@@ -1,0 +1,121 @@
+import type { MovementPolicy, Destination } from '../../navigation/policy'
+import { distance, inBounds, index, type Cell } from '../../world/hex'
+import type { Worker } from './model'
+
+export type Task = { kind: 'move' | 'patrol'; cell: Cell }
+  | { kind: 'return'; buildingId: number }
+  | { kind: 'tree' | 'stone'; cell: Cell }
+
+export interface Job {
+  id: number
+  owner: number
+  priority: number
+  task: Task
+  created: number
+  workerId?: number
+  spot?: Cell
+  retries: number
+  ready: number
+}
+
+export class JobManager {
+  private serial = 0
+  private readonly pending = new Set<Job>()
+  readonly all = new Map<number, Job>()
+  readonly spots = new Map<number, number>()
+  completed = 0
+  failed = 0
+  cancelled = 0
+
+  constructor(readonly policy: MovementPolicy) {}
+
+  add(task: Task, tick: number, priority = 0, owner = 1) {
+    const job: Job = { id: ++this.serial, task: structuredClone(task), created: tick, priority,
+      owner, retries: 0, ready: tick }
+    this.pending.add(job)
+    this.all.set(job.id, job)
+    return job
+  }
+
+  exists(task: Task) {
+    const { world } = this.policy.changes
+    if (task.kind === 'return') return world.buildings.some(b => b.id === task.buildingId)
+    if (!inBounds(world, task.cell)) return false
+    if (task.kind === 'tree' || task.kind === 'stone') {
+      return world.resources.get(index(world, task.cell))?.kind === task.kind
+    }
+    return true
+  }
+
+  private destinations(task: Task) {
+    const goal: Destination = task.kind === 'return' ? { buildingId: task.buildingId }
+      : task.kind === 'tree' || task.kind === 'stone' ? { resource: task.cell } : task.cell
+    return this.policy.goals(goal)
+  }
+
+  claim(job: Job, w: Worker, tick: number) {
+    if (w.state !== 'SeekingJob' || w.jobId || w.owner !== job.owner || !this.pending.has(job)
+      || job.ready > tick || !this.exists(job.task)) return false
+    const { world } = this.policy.changes
+    const spot = this.destinations(job.task)
+      .filter(p => !this.spots.has(index(world, p)))
+      .sort((a, b) => distance(w.cell, a) - distance(w.cell, b))[0]
+    if (!spot) return false
+    this.pending.delete(job)
+    this.spots.set(index(world, spot), job.id)
+    job.spot = w.target = spot
+    job.workerId = w.id
+    w.jobId = job.id
+    w.lastJob = tick
+    return true
+  }
+
+  alternative(job: Job, w: Worker) {
+    if (!job.spot) return
+    const { world } = this.policy.changes
+    const options = this.destinations(job.task).filter(p => !this.spots.has(index(world, p)))
+    if (!options.length) return
+    this.spots.delete(index(world, job.spot))
+    job.spot = w.target = options[(job.retries - 1) % options.length]
+    this.spots.set(index(world, job.spot), job.id)
+  }
+
+  dispatch(workers: Worker[], tick: number) {
+    if (!this.pending.size) return
+    const available = workers.filter(w => w.state === 'SeekingJob' && !w.jobId)
+    const score = (j: Job) => j.priority + Math.floor((tick - j.created) / 100)
+    const queue = [...this.pending].sort((a, b) => score(b) - score(a) || a.id - b.id)
+    for (const job of queue) {
+      if (!this.exists(job.task)) { this.close(job, 'cancelled'); continue }
+      if (job.ready > tick) continue
+      const goals = this.destinations(job.task)
+      if (!goals.length) { this.close(job, 'failed'); continue }
+      if (!available.length || goals.every(p => this.spots.has(index(this.policy.changes.world, p)))) continue
+      // Oldest service time takes precedence. Distance and stable ID break ties.
+      let best = -1, nearest = Infinity
+      for (let i = 0; i < available.length; i++) {
+        const w = available[i]
+        if (w.owner !== job.owner) continue
+        const d = distance(w.cell, goals[0])
+        if (best < 0 || w.lastJob < available[best].lastJob || (w.lastJob === available[best].lastJob && d < nearest)) {
+          best = i
+          nearest = d
+        }
+      }
+      if (best >= 0 && this.claim(job, available[best], tick)) available.splice(best, 1)
+    }
+  }
+
+  close(job: Job, reason: 'completed' | 'cancelled' | 'failed') {
+    if (!this.all.delete(job.id)) return
+    this.pending.delete(job)
+    if (job.spot) this.spots.delete(index(this.policy.changes.world, job.spot))
+    this[reason]++
+  }
+
+  clear() {
+    this.pending.clear()
+    this.all.clear()
+    this.spots.clear()
+  }
+}

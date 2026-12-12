@@ -1,0 +1,15 @@
+{
+  "count": 20,
+  "maxCount": 1000,
+  "spawnCellsPerWorker": 5,
+  "spawnStaggerTicks": 16,
+  "speed": 1.85,
+  "patrolRadius": 7,
+  "pathBudget": 12,
+  "workTicks": 30,
+  "idleTicks": 9,
+  "yieldTicks": 5,
+  "blockedTicks": 26,
+  "retryTicks": 8,
+  "maxRetries": 3
+}

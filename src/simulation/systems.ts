@@ -9,11 +9,13 @@ export interface SimulationSystem {
 
 export class Simulation {
   private readonly clock = new FixedClock()
+  speed: 0 | 1 | 2 | 4 = 1
+  get alpha() { return this.clock.alpha }
   constructor(readonly world: World, private readonly systems: readonly SimulationSystem[] = []) {}
 
   advance(seconds: number) {
     this.clock.advance(seconds, (tick, dt) => {
       for (const system of this.systems) system.update(this.world, tick, dt)
-    })
+    }, this.speed)
   }
 }

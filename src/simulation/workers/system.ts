@@ -1,0 +1,212 @@
+import defaults from '../../data/workers.json'
+import { random } from '../../core/random'
+import { affectsRoutes, Pathfinder } from '../../navigation/pathfinder'
+import { distance, index, neighbor, neighbors } from '../../world/hex'
+import type { WorldChanges } from '../../world/changes'
+import type { World } from '../../world/model'
+import type { SimulationSystem } from '../systems'
+import { JobManager, type Job, type Task } from './jobs'
+import { WorkerRoutes } from './routing'
+import { spawn, type Settings, type Worker } from './model'
+import { facing, Traffic } from './traffic'
+
+export class WorkerSystem implements SimulationSystem {
+  readonly name = 'workers'
+  readonly workers: Worker[]
+  readonly finder: Pathfinder
+  readonly jobs: JobManager
+  readonly traffic: Traffic
+  readonly routes: WorkerRoutes
+  readonly config: Settings
+  private readonly byId = new Map<number, Worker>()
+  private readonly stop: () => void
+  private dirty = false
+  private readonly removed = new Set<number>()
+  tick = 0
+  arrived = 0
+  blocked = 0
+  recoveries = 0
+  recovered = 0
+  autonomous = true
+  lastMs = 0
+  onSample?: () => void
+
+  constructor(readonly changes: WorldChanges, options: Partial<Settings> = {}, initial?: Worker[],
+    private readonly now = () => performance.now()) {
+    this.config = { ...defaults, ...options }
+    this.finder = new Pathfinder(changes)
+    const policy = this.finder.policy()
+    this.workers = initial ?? spawn(policy, this.config)
+    for (const w of this.workers) this.byId.set(w.id, w)
+    this.jobs = new JobManager(policy)
+    this.traffic = new Traffic(policy, this.config, this.workers)
+    this.routes = new WorkerRoutes(this.finder, now)
+    this.stop = changes.subscribe(({ kind }) => {
+      if (!affectsRoutes(kind)) return
+      this.dirty = true
+      if (kind === 'resource' || kind === 'building') {
+        for (const j of this.jobs.all.values()) if (!this.jobs.exists(j.task)) this.removed.add(j.id)
+      }
+    })
+  }
+
+  get active() { return this.jobs.spots.size }
+
+  private reset(w: Worker) {
+    this.routes.cancel(w)
+    this.traffic.abort(w)
+    w.path = []
+    w.cursor = w.wait = 0
+  }
+
+  private end(job: Job, reason: 'completed' | 'failed' | 'cancelled') {
+    const w = job.workerId && this.byId.get(job.workerId)
+    if (w) {
+      this.reset(w)
+      w.state = 'Idle'
+      w.delay = this.config.idleTicks
+      w.jobId = w.target = undefined
+    }
+    this.jobs.close(job, reason)
+  }
+
+  cancel(id: number) {
+    const job = this.jobs.all.get(id)
+    if (job) this.end(job, 'cancelled')
+  }
+
+  private recover(w: Worker, unreachable = false) {
+    this.reset(w)
+    const job = w.jobId && this.jobs.all.get(w.jobId)
+    w.stuck++
+    this.recoveries++
+    if (job && ++job.retries > this.config.maxRetries) {
+      this.end(job, 'failed')
+      return
+    }
+    if (job && unreachable) this.jobs.alternative(job, w)
+    w.state = 'Recovering'
+    w.delay = this.config.retryTicks + (w.id % 4)
+  }
+
+  private validate() {
+    for (const id of this.removed) this.cancel(id)
+    this.removed.clear()
+    const policy = this.jobs.policy
+    for (const w of this.workers) {
+      if (!policy.canStand(w.cell)) {
+        // An editor may place an obstacle directly on a unit. Only evacuate to an open neighbour.
+        this.traffic.displace(w)
+        this.recover(w)
+      } else if (w.target && !policy.canStand(w.target)) {
+        this.cancel(w.jobId!)
+      } else if (w.next && !Number.isFinite(policy.cost(w.cell, w.next))) {
+        this.recover(w)
+      }
+    }
+    this.dirty = false
+  }
+
+  /** Local, seed-stable walks around each spawn anchor keep large populations distributed. */
+  private patrol(w: Worker) {
+    const { world } = this.changes
+    const policy = this.jobs.policy
+    let p = w.cell
+    const legs = 4 + (w.id + w.trips) % 5
+    const heading = Math.floor(random(world.seed, w.id, ++w.trips) * 6)
+    for (let i = 0; i < legs; i++) {
+      const dir = (heading + Math.floor(random(w.id, w.trips, i) * 3) + 5) % 6
+      const step = [0, 1, 5, 2, 4, 3].map(d => neighbor(p, (dir + d) % 6)).find(q =>
+        distance(q, w.home) <= Math.max(this.config.patrolRadius, distance(p, w.home) - 1)
+          && Number.isFinite(policy.cost(p, q)))
+      if (!step) break
+      p = step
+    }
+    const free = (q: typeof p) => distance(w.cell, q) > 0 && !this.jobs.spots.has(index(world, q))
+    if (!free(p)) {
+      const alt = neighbors(world, w.cell).find(q => free(q) && Number.isFinite(policy.cost(w.cell, q)))
+      if (!alt) return
+      p = alt
+    }
+    const job = this.jobs.add({ kind: 'patrol', cell: p }, this.tick, -1, w.owner)
+    if (!this.jobs.claim(job, w, this.tick)) this.jobs.close(job, 'cancelled')
+  }
+
+  private arrive(w: Worker, job: Job) {
+    w.state = 'Working'
+    w.delay = this.config.workTicks
+    w.wait = 0
+    w.path = []
+    w.cursor = 0
+    const task: Task = job.task
+    if (task.kind === 'tree' || task.kind === 'stone') w.direction = facing(w.cell, task.cell)
+    this.arrived++
+    if (job.retries) this.recovered++
+  }
+
+  private prepare(w: Worker) {
+    w.snapshot()
+    if (w.state === 'Idle' && --w.delay <= 0) w.state = 'SeekingJob'
+    else if (w.state === 'Working' && --w.delay <= 0) this.end(this.jobs.all.get(w.jobId!)!, 'completed')
+    else if (w.state === 'Recovering' && --w.delay <= 0) {
+      if (!this.jobs.policy.canStand(w.cell) && !this.traffic.displace(w)) {
+        if (w.jobId) this.cancel(w.jobId)
+        w.state = 'Recovering'
+        w.delay = this.config.retryTicks
+      } else if (w.jobId) this.routes.submit(w, this.tick)
+      else w.state = 'SeekingJob'
+    } else if (w.state === 'WaitingPath') w.wait++
+  }
+
+  update(_world: World, tick: number, seconds: number) {
+    const start = this.now()
+    this.tick = tick
+    if (this.dirty) this.validate()
+    for (const w of this.workers) this.prepare(w)
+    this.jobs.dispatch(this.workers, tick)
+    for (const w of this.workers) {
+      if (w.state !== 'SeekingJob') continue
+      if (!w.jobId && this.autonomous) this.patrol(w)
+      if (w.jobId) this.routes.submit(w, tick)
+    }
+    this.routes.process(tick, this.config.pathBudget, w => this.recover(w, true))
+    const intents: Worker[] = []
+    for (const w of this.workers) {
+      if (w.next || (w.state !== 'Moving' && w.state !== 'Returning' && w.state !== 'Blocked')) continue
+      if (w.cursor + 1 < w.path.length) intents.push(w)
+      else if (w.jobId) this.arrive(w, this.jobs.all.get(w.jobId)!)
+      else { w.state = 'Idle'; w.path = [] }
+    }
+    const priority = (w: Worker) => this.jobs.all.get(w.jobId!)?.priority ?? 0
+    intents.sort((a, b) => b.wait - a.wait || priority(b) - priority(a) || a.id - b.id)
+    for (const w of intents) {
+      if (w.next) continue
+      const action = this.traffic.request(w)
+      if (action === 'invalid') this.recover(w)
+      else if (action === 'waiting') {
+        if (w.state !== 'Blocked') this.blocked++
+        w.state = 'Blocked'
+        if (++w.wait >= this.config.blockedTicks) this.recover(w)
+      }
+    }
+    for (const w of this.workers) {
+      if (!w.next) continue
+      w.state = this.jobs.all.get(w.jobId!)?.task.kind === 'return' ? 'Returning' : 'Moving'
+      this.traffic.advance(w, seconds)
+    }
+    this.lastMs = this.now() - start
+    this.onSample?.()
+  }
+
+  destroy() {
+    this.stop()
+    this.onSample = undefined
+    for (const w of this.workers) this.reset(w)
+    this.jobs.clear()
+    this.byId.clear()
+    this.removed.clear()
+    this.traffic.occupants.clear()
+    this.workers.length = 0
+    this.finder.destroy()
+  }
+}
