@@ -1,0 +1,10 @@
+{
+  "hall":  { "file": "settlement.png", "frame": [40,0,580,611], "anchor": 0.84 },
+  "oak":   { "file": "settlement.png", "frame": [633,49,602,546], "anchor": 0.94 },
+  "fir":   { "file": "settlement.png", "frame": [107,645,422,580], "anchor": 0.96 },
+  "stone": { "file": "settlement.png", "frame": [637,722,590,435], "anchor": 0.79 },
+  "peak":  { "file": "highlands.png", "frame": [23,34,604,578], "anchor": 0.83 },
+  "birch": { "file": "highlands.png", "frame": [676,22,507,591], "anchor": 0.94 },
+  "shrub": { "file": "highlands.png", "frame": [20,684,580,503], "anchor": 0.84 },
+  "ore":   { "file": "highlands.png", "frame": [635,684,601,499], "anchor": 0.8 }
+}

@@ -1,0 +1,23 @@
+# 原創圖集
+
+V0.1 使用內建 image_gen 生成下列透明 PNG 圖集。每個物件的來源、裁切範圍與錨點由 `src/data/art.json` 獨立設定。可新增單張圖並指定其檔名與範圍，無須重繪其他物件。下列為生成時的完整提示詞。
+
+## settlement.png
+
+Use case: stylized-concept. Asset type: one production sprite atlas for an original medieval European alpine settlement strategy video game. Render on real transparent alpha. SQUARE canvas, arranged PRECISELY as a symmetric TWO BY TWO array of 4 separated, complete objects with generous empty transparent gaps. Each centered in own quadrant with 8% padding each side, equal sized occupied areas. No outlines around cells or dividers.
+ALL FOUR ASSETS have the same elevated isometric 3/4 camera angle, orthographic from above at 36 degrees, looking down. Beautiful detailed hand-painted miniature diorama style, charming, vibrant natural colors, very legible at small scale, strong contrast, elegant pixel-crisp silhouettes, like premium painterly 2.5D historical city-builder game art. Sunlight from upper LEFT. Side faces in cool deep shadow. 
+TOP LEFT QUADRANT: A substantial picturesque medieval village headquarters, warm cream stone and exposed dark oak timber, multiple steep red-orange terracotta shingle gabled roofs including one tall central square watch tower with peaked red roof flying a bold royal blue pennant, a stone chimney, tiny glowing golden windows, small blue banners and wooden entry steps, a few stacked crates and barrels and a tiny bit of cobble by front door. Charming, bustling, richly detailed and heroic. Show full building from weathervane down to foundations, no trees. 
+TOP RIGHT QUADRANT: a single very healthy old European oak tree, rounded irregular leafy masses, lime green lit tips and rich dark blue-green shade beneath, visible brown trunk and roots. 
+BOTTOM LEFT QUADRANT: a single tall lush conical evergreen fir tree with many layered uneven boughs, forest green with yellow green sunlit tips, dark teal shade beneath, short visible trunk. 
+BOTTOM RIGHT QUADRANT: a low natural outcrop of craggy clustered angular slate grey boulders of mixed sizes, pale warm sunlit surfaces, subtle moss speckles, dark cracks, tiny stones at its foot. 
+These are individual isolated sprites, no ground planes, no bases, no environment or sky, NO cast shadows, no text or labels, no watermarks, no people. Keep everything completely inside its quadrant with padding.
+
+## highlands.png
+
+Use case: stylized-concept. Asset type: one production sprite atlas for an original medieval alpine settlement strategy video game. Transparent PNG. SQUARE canvas, arranged PRECISELY as a symmetric TWO BY TWO array of 4 separated, complete objects with generous empty transparent gaps. Each centered in own quadrant with 8% padding each side, equal sized occupied areas. No outlines around cells or dividers. 
+ALL FOUR ASSETS have the same elevated isometric 3/4 camera angle, orthographic from above at 36 degrees, looking down. Beautiful detailed hand-painted miniature diorama style, charming, vibrant natural colors, very legible at small scale, strong contrast, elegant pixel-crisp silhouettes, like premium painterly 2.5D historical city-builder game art. Sunlight from upper LEFT. Side faces in cool deep shadow. 
+TOP LEFT: A majestic sharp triangular grey granite mountainous peak with a dusting of broken white snow at the summit, forming a craggy alpine ridge of layered rocky cliffs with secondary spires on the right and smaller boulders and flecks of green moss towards its foot. Single wide mountain isolated, no trees, no base. 
+TOP RIGHT: A single healthy young birch tree, bright golden yellow and lime-green spring foliage in lacy irregular clusters, forest-green shade below, white slender forked trunk with roots. 
+BOTTOM LEFT: A small wild rounded cluster of dense green bushes speckled with tiny bright white and yellow wildflowers and a few blades of grass at the base. Rich dark green leafy shadow below, yellow-green sunlit tips.
+BOTTOM RIGHT: a low natural outcrop of angular charcoal grey boulders of mixed sizes with several extremely visible bright shiny golden ochre copper mineral veins and chunks of bright ore, subtle moss speckles, dark cracks, tiny stones at its foot. 
+These are individual isolated sprites, no ground planes, no platforms, no sky, NO cast shadows, no text or labels, no watermarks, no people. Keep everything completely inside its quadrant with padding.

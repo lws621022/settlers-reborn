@@ -1,0 +1,19 @@
+import type { World } from '../world/model'
+import { FixedClock } from '../core/clock'
+
+export type SystemName = 'construction' | 'workers' | 'economy' | 'military'
+export interface SimulationSystem {
+  readonly name: SystemName
+  update(world: World, tick: number, seconds: number): void
+}
+
+export class Simulation {
+  private readonly clock = new FixedClock()
+  constructor(readonly world: World, private readonly systems: readonly SimulationSystem[] = []) {}
+
+  advance(seconds: number) {
+    this.clock.advance(seconds, (tick, dt) => {
+      for (const system of this.systems) system.update(this.world, tick, dt)
+    })
+  }
+}

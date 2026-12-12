@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#132327">
+  <link rel="icon" type="image/svg+xml" href="./art/crest.svg">
+  <title>Settlers Reborn · 地圖引擎</title>
+</head>
+<body>
+  <main id="game" aria-label="地圖引擎">
+    <canvas id="world" tabindex="0" aria-label="遊戲地圖"></canvas>
+    <div id="nameplate" hidden>城鎮中心</div>
+    <div class="hud" hidden>
+      <header class="brand panel">
+        <img src="./art/crest.svg" alt="">
+        <div><h1>Settlers Reborn</h1><div class="version">地圖引擎 <span>v0.1</span></div></div>
+      </header>
+      <div class="top">
+        <form id="generate" class="panel">
+          <label for="seed">地圖種子</label>
+          <input id="seed" inputmode="numeric" autocomplete="off" required pattern="[0-9]{1,10}" maxlength="10" aria-label="地圖種子">
+          <button class="icon-btn" id="random" type="button" title="隨機種子並生成新地圖" aria-label="隨機生成" data-icon="roll"></button>
+          <button class="gold" type="submit"><i data-icon="refresh"></i>重新生成</button>
+        </form>
+        <button class="panel help" id="help" title="操作說明 (?)" aria-label="操作說明" data-icon="help"></button>
+      </div>
+      <div id="map-frame" class="panel">
+        <canvas id="minimap" aria-label="小地圖"></canvas>
+        <div class="compass" aria-hidden="true">N<svg viewBox="0 0 44 48"><circle cx="22" cy="24" r="13" fill="#16303380" stroke="#dbc181" stroke-width="1.2"/><path d="M22 3l4 17 16 4-16 4-4 17-4-17-16-4 16-4z" fill="#f8e5ab" stroke="#63452b"/><path d="M22 3v21l4-4zm20 21H22l4 4zM22 45V24l-4 4zM2 24h20l-4-4z" fill="#95632f"/></svg></div>
+        <b></b><b></b><b></b><b></b>
+      </div>
+      <nav class="controls panel" aria-label="地圖控制">
+        <button id="out" aria-label="縮小" title="縮小 (-)" data-icon="minus"></button>
+        <button id="zoom" aria-label="重設縮放" title="重設縮放 (0)">100%</button>
+        <button id="in" aria-label="放大" title="放大 (+)" data-icon="plus"></button>
+        <span></span>
+        <button id="home" aria-label="回到城鎮中心" title="回到城鎮中心 (Home)" data-icon="focus"></button>
+        <button id="border" aria-label="領土邊界" aria-pressed="true" title="領土邊界 (B)" data-icon="flag"></button>
+        <button id="grid" aria-label="六角格線" aria-pressed="false" title="六角格線 (G)" data-icon="grid"></button>
+        <span class="desktop"></span>
+        <button id="full" class="desktop" aria-label="全螢幕" title="全螢幕 (F)" data-icon="expand"></button>
+      </nav>
+      <aside id="debug" class="panel" aria-label="地形除錯資訊">
+        <div class="summary">
+          <span class="thumb"></span>
+          <div class="biome"><strong id="terrain"></strong><div id="owner"></div></div>
+          <div class="fps"><i data-icon="fps"></i><span id="fps">–</span> FPS</div>
+        </div>
+        <dl>
+          <div><dt><i data-icon="pin"></i>座標</dt><dd id="coords"></dd></div>
+          <div><dt><i data-icon="height"></i>高度</dt><dd id="altitude"></dd></div>
+          <div><dt><i data-icon="slope"></i>坡度</dt><dd id="slope"></dd></div>
+        </dl>
+      </aside>
+      <div id="notice" class="panel" role="status" hidden></div>
+    </div>
+    <div id="loading"><img src="./art/crest.svg" alt=""><span>正在繪製地圖…</span></div>
+  </main>
+  <dialog class="panel" id="guide">
+    <form method="dialog"><button aria-label="關閉" data-icon="close" autofocus></button></form>
+    <h2>地圖操作</h2>
+    <dl>
+      <div><dt>移動視角</dt><dd>拖曳、WASD 或方向鍵</dd></div>
+      <div><dt>縮放</dt><dd>滾輪、雙指或 ＋ / －</dd></div>
+      <div><dt>快速定位</dt><dd>點擊或拖曳小地圖</dd></div>
+      <div><dt>回到城鎮中心</dt><dd>Home 或空白鍵</dd></div>
+      <div><dt>顯示格線 / 領土邊界</dt><dd>G / B</dd></div>
+      <div><dt>地形資訊 / 全螢幕</dt><dd>I / F</dd></div>
+    </dl>
+    <p>輸入 0 到 4294967295 的整數並按「重新生成」，可重現相同地圖。點骰子即可換一張隨機地圖。</p>
+    <p>移動游標可查看地形格。游標離開時顯示畫面中心。藍旗標示初始領土，座標依序為欄、列。</p>
+  </dialog>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

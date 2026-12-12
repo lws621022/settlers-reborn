@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86 100">
+<defs>
+ <linearGradient id="g" x1="0" x2=".45" y2="1"><stop stop-color="#fff1a5"/><stop offset=".3" stop-color="#ca8c3e"/><stop offset=".51" stop-color="#ffdf87"/><stop offset="1" stop-color="#ad702b"/></linearGradient>
+ <linearGradient id="b" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#3973bc"/><stop offset=".5" stop-color="#183f79"/><stop offset="1" stop-color="#0a223e"/></linearGradient>
+</defs>
+<path d="M43 2Q26 13 4 12L7 49Q9 76 43 96Q77 76 79 49L82 12Q60 13 43 2Z" fill="url(#g)" stroke="#29190f" stroke-width="2"/>
+<path d="M43 9Q29 18 11 18L14 49Q16 73 43 88Q70 73 72 49L75 18Q57 18 43 9Z" fill="url(#b)" stroke="#452d1e" stroke-width="2"/>
+<path d="M43 13Q26 22 15 21L18 49Q20 70 43 84Q66 70 68 49L71 21Q60 22 43 13Z" fill="none" stroke="#ffe18e" opacity=".8"/>
+<path d="M43 12V84Q65 70 68 48L71 21Q58 21 43 12Z" fill="#001430" opacity=".23"/>
+<g fill="url(#g)" stroke="#533a1d" stroke-width=".55">
+<path d="M43 17l2.7 6.3L52 26l-6.3 2.7L43 35l-2.7-6.3L34 26l6.3-2.7z"/>
+<path d="M43 33L30 49l7-1-12 13 14-2v12l4 5 4-5V59l14 2-12-13 7 1z"/>
+<path d="M26 33l-8 13 4-1-4 8 8-2 6 1-5-5 5-5zM60 33l8 13-4-1 4 8-8-2-6 1 5-5-5-5z"/>
+</g>
+<path d="M43 36l-9 11 8-3zM40 49l-10 9 11-3zM43 18v8h-7z" fill="#fff0b3"/>
+<g fill="#fae3a6"><circle cx="10" cy="18" r="2"/><circle cx="76" cy="18" r="2"/><circle cx="43" cy="90" r="1.8"/></g>
+</svg>

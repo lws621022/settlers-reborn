@@ -1,0 +1,17 @@
+{
+  "generatorVersion": 1,
+  "width": 128,
+  "height": 128,
+  "defaultSeed": 240618,
+  "territoryRadius": 6.6,
+  "seaLevel": 0,
+  "beachLevel": 0.78,
+  "rockLevel": 6.5,
+  "mountainLevel": 8.4,
+  "forestMoisture": 0.54,
+  "resources": {
+    "tree": { "amount": 6 },
+    "stone": { "amount": 120 },
+    "ore": { "amount": 240 }
+  }
+}
