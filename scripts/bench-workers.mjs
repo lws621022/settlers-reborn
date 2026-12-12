@@ -36,7 +36,8 @@ try {
     console.log(n, row.fps, row.frameMs.p95, row.simulationMs.p95, row.cohort, row.movingAtLeastOnce)
     await page.close()
   }
-  await writeFile('docs/workers-benchmark.json', JSON.stringify(report, null, 2) + '\n')
+  const output = process.argv.includes('--regression') ? 'docs/workers-v04-regression.json' : 'docs/workers-benchmark.json'
+  await writeFile(output, JSON.stringify(report, null, 2) + '\n')
 } finally {
   await browser?.close()
   await server.close()
