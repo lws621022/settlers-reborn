@@ -1,10 +1,21 @@
 import type { MovementPolicy, Destination } from '../../navigation/policy'
 import { distance, inBounds, index, type Cell } from '../../world/hex'
 import type { Worker } from './model'
+import type { Material } from '../../world/model'
+import rules from '../../data/logistics.json'
 
 export type Task = { kind: 'move' | 'patrol'; cell: Cell }
   | { kind: 'return'; buildingId: number }
   | { kind: 'tree' | 'stone'; cell: Cell }
+  | { kind: 'harvest'; cell: Cell; material: Material; node: Cell }
+  | { kind: 'pickup' | 'deliver'; cell: Cell; shipment: number }
+
+export function capable(w: Worker, task: Task) {
+  if (w.cargo) return w.profession === 'porter' && task.kind === 'deliver'
+  if (task.kind === 'harvest') return rules.materials[task.material].profession === w.profession
+  if (task.kind === 'pickup') return w.profession === 'porter'
+  return task.kind !== 'deliver'
+}
 
 export interface Job {
   id: number
@@ -42,6 +53,7 @@ export class JobManager {
     const { world } = this.policy.changes
     if (task.kind === 'return') return world.buildings.some(b => b.id === task.buildingId)
     if (!inBounds(world, task.cell)) return false
+    if (task.kind === 'harvest') return world.resources.get(index(world, task.node))?.kind === rules.materials[task.material].source
     if (task.kind === 'tree' || task.kind === 'stone') {
       return world.resources.get(index(world, task.cell))?.kind === task.kind
     }
@@ -56,7 +68,7 @@ export class JobManager {
 
   claim(job: Job, w: Worker, tick: number) {
     if (w.state !== 'SeekingJob' || w.jobId || w.owner !== job.owner || !this.pending.has(job)
-      || job.ready > tick || !this.exists(job.task)) return false
+      || job.ready > tick || !capable(w, job.task) || !this.exists(job.task)) return false
     const { world } = this.policy.changes
     const spot = this.destinations(job.task)
       .filter(p => !this.spots.has(index(world, p)))
@@ -96,7 +108,7 @@ export class JobManager {
       let best = -1, nearest = Infinity
       for (let i = 0; i < available.length; i++) {
         const w = available[i]
-        if (w.owner !== job.owner || (job.assignee && w.id !== job.assignee)) continue
+        if (w.owner !== job.owner || !capable(w, job.task) || (job.assignee && w.id !== job.assignee)) continue
         const d = distance(w.cell, goals[0])
         if (best < 0 || w.lastJob < available[best].lastJob || (w.lastJob === available[best].lastJob && d < nearest)) {
           best = i

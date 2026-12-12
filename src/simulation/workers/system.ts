@@ -41,7 +41,7 @@ export class WorkerSystem implements SimulationSystem {
     this.workers = initial ?? spawn(policy, this.config)
     for (const w of this.workers) this.byId.set(w.id, w)
     this.jobs = new JobManager(policy)
-    this.traffic = new Traffic(policy, this.config, this.workers)
+    this.traffic = new Traffic(this.finder, this.config, this.workers)
     this.routes = new WorkerRoutes(this.finder, now)
     this.stop = changes.subscribe(({ kind }) => {
       if (!affectsRoutes(kind)) return
@@ -116,8 +116,8 @@ export class WorkerSystem implements SimulationSystem {
   private validate() {
     for (const id of this.removed) this.cancel(id)
     this.removed.clear()
-    const policy = this.jobs.policy
     for (const w of this.workers) {
+      const policy = this.finder.policy(w.profile)
       if (!policy.canStand(w.cell)) {
         // An editor may place an obstacle directly on a unit. Only evacuate to an open neighbour.
         this.traffic.displace(w)
@@ -173,7 +173,7 @@ export class WorkerSystem implements SimulationSystem {
     if (w.state === 'Idle' && --w.delay <= 0) w.state = 'SeekingJob'
     else if (w.state === 'Working' && --w.delay <= 0) this.end(this.jobs.all.get(w.jobId!)!, 'completed')
     else if (w.state === 'Recovering' && --w.delay <= 0) {
-      if (!this.jobs.policy.canStand(w.cell) && !this.traffic.displace(w)) {
+      if (!this.finder.policy(w.profile).canStand(w.cell) && !this.traffic.displace(w)) {
         if (w.jobId) this.cancel(w.jobId)
         w.state = 'Recovering'
         w.delay = this.config.retryTicks

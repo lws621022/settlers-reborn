@@ -10,7 +10,8 @@ const names = {
   Idle: '待命', SeekingJob: '尋找工作', WaitingPath: '等待尋路', Moving: '移動中',
   Working: '執行工作', Blocked: '等待讓路', Recovering: '重新規劃', Returning: '返回城鎮',
 }
-const tasks = { move: '移動', patrol: '巡遊', return: '返城', tree: '檢查樹木', stone: '檢查石材' }
+const tasks = { move: '移動', patrol: '巡遊', return: '返城', tree: '檢查樹木', stone: '檢查石材',
+  harvest: '採集', pickup: '取貨', deliver: '交貨' }
 const coords = (p?: Cell) => p ? p.col + ',' + p.row : '—'
 const text = (id: string, value: number | string) => {
   const el = byId(id)

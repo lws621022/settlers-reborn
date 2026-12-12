@@ -1,5 +1,6 @@
 import type { Cell, Size } from './hex'
 import { inBounds, index } from './hex'
+import type logistics from '../data/logistics.json'
 
 export type Terrain = 'grass' | 'forest' | 'rock' | 'mountain' | 'water' | 'sand'
 export type ResourceKind = 'tree' | 'stone' | 'ore'
@@ -26,14 +27,23 @@ export interface Building extends Cell {
   footprint: Cell[]
   entrances: Cell[]
 }
-export interface Goods { kind: ResourceKind; amount: number }
+export type Material = keyof typeof logistics.materials
+export type Product = Material | keyof typeof logistics.future
+export interface Goods { kind: ResourceKind | Material; amount: number }
+export interface Pile extends Goods, Cell {
+  id: number
+  owner: number
+  reserved: number
+  capacity: number
+}
+export interface Cargo { kind: Material; amount: number }
 export interface World extends Size {
   seed: number
   generatorVersion: number
   tiles: Tile[]
   resources: Map<number, Resource>
   buildings: Building[]
-  goods: Map<number, Goods>
+  goods: Map<number, Pile>
   barriers: Set<number>
 }
 export function tileAt(world: World, p: Cell) {

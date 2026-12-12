@@ -1,0 +1,18 @@
+{
+  "materials": {
+    "log": { "name": "原木", "source": "tree", "profession": "forester", "workTicks": 96, "yield": 1, "priority": 2 },
+    "stone": { "name": "石材", "source": "stone", "profession": "quarrier", "workTicks": 110, "yield": 1, "priority": 2 }
+  },
+  "future": {
+    "plank": "木板", "wheat": "小麥", "flour": "麵粉", "bread": "麵包", "fish": "魚肉",
+    "coal": "煤炭", "ironOre": "鐵礦石", "goldOre": "金礦石", "metal": "金屬", "tool": "工具", "weapon": "武器"
+  },
+  "staff": { "general": 2, "forester": 4, "quarrier": 4, "porter": 10 },
+  "pileLimit": 8,
+  "warehouseCapacity": 600,
+  "pickupTicks": 10,
+  "unloadTicks": 12,
+  "dispatchTicks": 5,
+  "retryTicks": 40,
+  "priorityAgeTicks": 100
+}

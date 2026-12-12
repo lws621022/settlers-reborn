@@ -1,5 +1,6 @@
 import { distance, inBounds, index, neighbors, type Cell } from './hex'
-import type { Building, Goods, World } from './model'
+import type { Building, Goods, Material, Pile, ResourceKind, World } from './model'
+import rules from '../data/logistics.json'
 import { biome, slopeAt } from './terrain'
 
 export type ChangeKind = 'terrain' | 'resource' | 'goods' | 'building' | 'owner' | 'barrier'
@@ -17,8 +18,11 @@ export class WorldChanges {
   private readonly listeners = new Set<Listener>()
   private readonly footprints = new Map<number, Building>()
   revision = 0
+  private pileId = 0
+  private readonly edits = new Set<(old?: Pile, next?: Pile) => void>()
 
   constructor(readonly world: World) {
+    for (const p of world.goods.values()) this.pileId = Math.max(this.pileId, p.id)
     for (const b of world.buildings) for (const cell of b.footprint) this.footprints.set(this.id(cell), b)
   }
 
@@ -69,7 +73,7 @@ export class WorldChanges {
       || w.resources.has(id) || w.goods.has(id)) throw new Error('Occupied or submerged cell')
   }
 
-  setResource(p: Cell, resource: Goods | null) {
+  setResource(p: Cell, resource: { kind: ResourceKind; amount: number } | null) {
     const id = this.id(p)
     if (resource) {
       if (!Number.isSafeInteger(resource.amount) || resource.amount < 1) throw new RangeError('Invalid amount')
@@ -79,14 +83,71 @@ export class WorldChanges {
     this.emit('resource', [id])
   }
 
-  setGoods(p: Cell, goods: Goods | null) {
+  onGoodsEdit(notify: (old?: Pile, next?: Pile) => void) {
+    this.edits.add(notify)
+    return () => this.edits.delete(notify)
+  }
+
+  /** Explicit scenario/editor input and withdrawal. Internal transfers use the transactions below. */
+  setGoods(p: Cell, goods: (Goods & { owner?: number; capacity?: number }) | null) {
     const id = this.id(p)
+    const old = this.world.goods.get(id)
     if (goods) {
-      if (!Number.isSafeInteger(goods.amount) || goods.amount < 1) throw new RangeError('Invalid amount')
-      if (!this.world.goods.has(id)) this.requireFree(id)
-      this.world.goods.set(id, { ...goods })
+      const owner = goods.owner ?? old?.owner ?? 1
+      const capacity = old?.capacity ?? goods.capacity ?? rules.pileLimit
+      if (!Number.isSafeInteger(capacity) || !Number.isSafeInteger(goods.amount) || goods.amount < 1
+        || goods.amount > capacity || goods.amount < (old?.reserved ?? 0)) throw new RangeError('Invalid amount')
+      if (!old) this.requireFree(id)
+      if (old && (old.kind !== goods.kind || old.owner !== owner)) throw new Error('Different pile')
+      this.world.goods.set(id, { col: p.col, row: p.row, kind: goods.kind, amount: goods.amount, owner,
+        capacity, id: old?.id ?? ++this.pileId, reserved: old?.reserved ?? 0 })
     } else if (!this.world.goods.delete(id)) return
+    for (const edit of this.edits) edit(old, this.world.goods.get(id))
     this.emit('goods', [id])
+  }
+
+  canStore(p: Cell, kind: Material, owner: number, amount: number) {
+    const id = this.id(p), existing = this.world.goods.get(id)
+    if (!Number.isSafeInteger(amount) || amount <= 0) return false
+    if (existing) return existing.kind === kind && existing.owner === owner && existing.amount + amount <= existing.capacity
+    return amount <= rules.pileLimit && this.world.tiles[id].terrain !== 'water'
+      && !this.world.barriers.has(id) && !this.footprints.has(id) && !this.world.resources.has(id)
+  }
+
+  /** Validate both sides before changing either. Subscribers see the entire exchange. */
+  harvest(source: Cell, drop: Cell, kind: Material, owner: number, record: (amount: number) => void) {
+    const spec = rules.materials[kind], from = this.id(source), to = this.id(drop)
+    const node = this.world.resources.get(from), amount = spec.yield
+    if (!node || node.kind !== spec.source || node.amount < amount || this.world.tiles[from].owner !== owner
+      || distance(source, drop) > 2 || !this.canStore(drop, kind, owner, amount)) return false
+    const pile = this.world.goods.get(to) ?? { id: ++this.pileId, col: drop.col, row: drop.row,
+      owner, kind, amount: 0, reserved: 0, capacity: rules.pileLimit }
+    node.amount -= amount
+    pile.amount += amount
+    this.world.goods.set(to, pile)
+    if (!node.amount) this.world.resources.delete(from)
+    record(amount)
+    if (!node.amount) this.emit('resource', [from])
+    this.emit('goods', [to])
+    return true
+  }
+
+  reserve(pile: Pile, delta: number) {
+    const id = this.id(pile)
+    if (this.world.goods.get(id) !== pile || !Number.isSafeInteger(delta)
+        || pile.reserved + delta < 0 || pile.reserved + delta > pile.amount) return false
+    pile.reserved += delta
+    return true
+  }
+
+  take(pile: Pile, amount: number, transfer: () => void) {
+    if (!Number.isSafeInteger(amount) || amount < 1 || !this.reserve(pile, -amount)) return false
+    const id = this.id(pile)
+    pile.amount -= amount
+    if (!pile.amount) this.world.goods.delete(id)
+    transfer()
+    this.emit('goods', [id])
+    return true
   }
 
   setBarrier(p: Cell, enabled: boolean) {

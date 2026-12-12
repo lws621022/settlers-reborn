@@ -1,4 +1,4 @@
-import type { MovementPolicy } from '../../navigation/policy'
+import type { Pathfinder } from '../../navigation/pathfinder'
 import { distance, index, neighbor, neighbors, type Cell } from '../../world/hex'
 import type { Settings, Worker } from './model'
 
@@ -17,11 +17,13 @@ export class Traffic {
   passes = 0
   yields = 0
 
-  constructor(private readonly policy: MovementPolicy, private readonly config: Settings, workers: Worker[]) {
+  constructor(private readonly finder: Pathfinder, private readonly config: Settings, workers: Worker[]) {
     for (const w of workers) this.occupants.set(this.id(w.cell), w)
   }
 
-  private id(p: Cell) { return index(this.policy.changes.world, p) }
+  private id(p: Cell) { return index(this.world, p) }
+  private get world() { return this.finder.changes.world }
+  private movement(w: Worker) { return this.finder.policy(w.profile) }
   free(p: Cell) { return !this.occupants.has(this.id(p)) && !this.inbound.has(this.id(p)) }
 
   private start(w: Worker, next: Cell, passing = false) {
@@ -47,8 +49,7 @@ export class Traffic {
 
   displace(w: Worker) {
     this.abort(w)
-    const { world } = this.policy.changes
-    const dest = neighbors(world, w.cell).find(p => this.free(p) && this.policy.canStand(p))
+    const dest = neighbors(this.world, w.cell).find(p => this.free(p) && this.movement(w).canStand(p))
     if (!dest) return false
     this.occupants.delete(this.id(w.cell))
     w.cell = dest
@@ -60,7 +61,8 @@ export class Traffic {
   /** Resolve conflicting intents in order of time blocked, then job priority and stable ID. */
   request(w: Worker) {
     const dest = w.path[w.cursor + 1]
-    if (!dest || !Number.isFinite(this.policy.cost(w.cell, dest))) return 'invalid'
+    const policy = this.movement(w)
+    if (!dest || !Number.isFinite(policy.cost(w.cell, dest))) return 'invalid'
     const other = this.occupants.get(this.id(dest))
     if (this.free(dest)) {
       this.start(w, dest)
@@ -71,7 +73,7 @@ export class Traffic {
     const idle = other && !other.jobId && !other.next && (other.state === 'Idle' || other.state === 'SeekingJob')
     if (other && !other.next && ((reverse && this.id(reverse) === this.id(w.cell)) || idle)
         && !this.inbound.has(this.id(dest)) && !this.inbound.has(this.id(w.cell))
-        && Number.isFinite(this.policy.cost(other.cell, w.cell))) {
+        && Number.isFinite(this.movement(other).cost(other.cell, w.cell))) {
       if (idle) {
         other.path = [other.cell, w.cell]
         other.cursor = 0
@@ -83,8 +85,8 @@ export class Traffic {
       return 'started'
     }
     // A free common neighbour makes an exact two-edge bypass. Never edit a cached path.
-    const bypass = neighbors(this.policy.changes.world, w.cell).find(p => distance(p, dest) === 1
-      && this.free(p) && Number.isFinite(this.policy.cost(w.cell, p)) && Number.isFinite(this.policy.cost(p, dest)))
+    const bypass = neighbors(this.world, w.cell).find(p => distance(p, dest) === 1
+      && this.free(p) && Number.isFinite(policy.cost(w.cell, p)) && Number.isFinite(policy.cost(p, dest)))
     if (bypass && w.detours < 2 && w.wait === this.config.yieldTicks && !w.path.slice(w.cursor + 2).some(p => this.id(p) === this.id(bypass))) {
       w.detours++
       w.path = [w.cell, bypass, ...w.path.slice(w.cursor + 1)]
@@ -108,7 +110,7 @@ export class Traffic {
     if (!w.next) return
     const partner = w.passing ? this.occupants.get(this.id(w.next)) : undefined
     if (partner && partner.id < w.id) return
-    const rate = (a: Worker) => a.speed * this.policy.minimum / this.policy.cost(a.cell, a.next!)
+    const rate = (a: Worker) => a.speed * this.movement(a).minimum / this.movement(a).cost(a.cell, a.next!)
     const speed = Math.min(rate(w), partner ? rate(partner) : Infinity)
     if (!speed) {
       this.abort(w)

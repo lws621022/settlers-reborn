@@ -1,4 +1,4 @@
-import { PathQueue, type Pathfinder } from '../../navigation/pathfinder'
+import { PathQueue, type Pathfinder, type Request, type Result } from '../../navigation/pathfinder'
 import type { Worker } from './model'
 
 interface Pending { worker: Worker; tick: number; jobId: number }
@@ -7,6 +7,7 @@ interface Pending { worker: Worker; tick: number; jobId: number }
 export class WorkerRoutes {
   private readonly queue: PathQueue
   private readonly pending = new Map<number, Pending>()
+  private readonly probes = new Map<number, { tick: number; done: (r: Result) => void }>()
   requested = 0
   cancelled = 0
   processed = 0
@@ -25,12 +26,24 @@ export class WorkerRoutes {
 
   submit(w: Worker, tick: number) {
     if (!w.target || !w.jobId || w.requestId) throw new Error('Invalid route request')
-    w.requestId = this.queue.enqueue({ start: w.cell, target: w.target })
+    w.requestId = this.queue.enqueue({ start: w.cell, target: w.target, profile: w.profile })
     this.pending.set(w.requestId, { worker: w, tick, jobId: w.jobId })
     w.state = 'WaitingPath'
     w.wait = 0
     this.requested++
     this.peak = Math.max(this.size, this.peak)
+  }
+
+  probe(request: Request, tick: number, done: (r: Result) => void) {
+    const id = this.queue.enqueue(request)
+    this.probes.set(id, { tick, done })
+    this.requested++
+    this.peak = Math.max(this.size, this.peak)
+    return id
+  }
+
+  cancelProbe(id: number) {
+    if (this.probes.delete(id) && this.queue.cancel(id)) this.cancelled++
   }
 
   cancel(w: Worker) {
@@ -48,6 +61,15 @@ export class WorkerRoutes {
     this.totalMs += this.lastMs
     this.lastWaits.length = 0
     for (const [id, result] of results) {
+      const probe = this.probes.get(id)
+      if (probe) {
+        this.probes.delete(id)
+        this.processed++
+        this.totalWait += tick - probe.tick
+        this.lastWaits.push(tick - probe.tick)
+        probe.done(result)
+        continue
+      }
       const request = this.pending.get(id)
       if (!request) continue
       this.pending.delete(id)
