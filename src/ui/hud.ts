@@ -29,13 +29,23 @@ export class Hud {
     byId<HTMLInputElement>('seed').value = String(map.world.seed)
   }
 
+  invalidate(ids: readonly number[]) {
+    this.tile = undefined
+    this.mini.invalidate(ids)
+  }
+
   update(camera: Camera) {
     this.mini.draw(camera)
     byId('zoom').textContent = Math.round(camera.zoom * 100) + '%'
     byId<HTMLButtonElement>('out').disabled = camera.zoom <= camera.minZoom + 1e-6
     byId<HTMLButtonElement>('in').disabled = camera.zoom >= 2.1 - 1e-6
     const name = byId('nameplate')
-    const p = this.map.center(this.map.world.buildings[0])
+    const hall = this.map.world.buildings.find(b => b.id === 1)
+    if (!hall) {
+      name.hidden = true
+      return
+    }
+    const p = this.map.center(hall)
     const x = (p.x - camera.bounds.left) * camera.zoom
     const y = (p.y - camera.bounds.top + 45) * camera.zoom
     name.hidden = x < -60 || y < -30 || x > innerWidth + 60 || y > innerHeight || camera.zoom < 0.65
@@ -63,8 +73,8 @@ export class Hud {
     }
     this.tile = t
     byId('terrain').textContent = names[t.terrain]
-    byId('owner').textContent = t.owner ? '我方領土' : '無主地'
-    byId('owner').classList.toggle('owned', !!t.owner)
+    byId('owner').textContent = t.owner === 1 ? '我方領土' : t.owner === null ? '無主地' : '其他領土'
+    byId('owner').classList.toggle('owned', t.owner === 1)
     byId('coords').textContent = t.col + ', ' + t.row
     byId('altitude').textContent = t.height.toFixed(1) + ' m'
     byId('slope').textContent = t.slope.toFixed(1) + '°'

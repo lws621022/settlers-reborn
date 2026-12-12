@@ -1,0 +1,72 @@
+import { generateWorld } from './world/generate'
+import { WorldChanges } from './world/changes'
+import { Simulation } from './simulation/systems'
+import { Camera } from './view/camera'
+import { Projection } from './view/projection'
+import { Scene } from './view/scene'
+import type { Textures } from './view/art'
+import type { Point, Size } from './world/hex'
+import { Hud } from './ui/hud'
+
+/** Own the listeners and presentation caches for exactly one world. */
+export class MapSession {
+  readonly changes: WorldChanges
+  readonly simulation: Simulation
+  readonly map: Projection
+  readonly camera: Camera
+  readonly scene: Scene
+  readonly hud: Hud
+  private readonly spawn
+  private readonly stop: () => void
+  private readonly dirty = new Set<number>()
+  private cameraRevision = -1
+  private previousCursor?: Point
+
+  constructor(seed: number, textures: Textures, viewport: Size) {
+    const world = generateWorld(seed)
+    this.spawn = world.buildings[0]
+    this.changes = new WorldChanges(world)
+    this.simulation = new Simulation(world)
+    this.map = new Projection(world)
+    this.camera = new Camera(this.map, viewport)
+    this.scene = new Scene(this.map, textures)
+    this.hud = new Hud(this.map, textures)
+    this.stop = this.changes.subscribe(change => {
+      this.scene.invalidate(change)
+      for (const id of change.ids) this.dirty.add(id)
+    })
+    this.home()
+  }
+
+  home() {
+    const p = this.map.center(this.spawn)
+    this.camera.move(p.x, p.y - 48)
+  }
+
+  present(canvas: HTMLCanvasElement, grid: boolean, borders: boolean, cursor?: Point) {
+    const { camera, map, hud, scene } = this
+    const refresh = this.cameraRevision !== camera.revision || this.dirty.size > 0
+    if (refresh) {
+      if (this.dirty.size) hud.invalidate([...this.dirty])
+      this.dirty.clear()
+      scene.update(camera, grid, borders)
+      hud.update(camera)
+      canvas.dataset.objects = String(scene.count)
+      canvas.dataset.center = [camera.x, camera.y].map(k => k.toFixed(2)).join(',')
+      canvas.dataset.seed = String(map.world.seed)
+      canvas.dataset.revision = String(this.changes.revision)
+      this.cameraRevision = camera.revision
+    }
+    if (refresh || this.previousCursor !== cursor) {
+      const t = map.pick(cursor ? camera.worldAt(cursor) : camera)
+      scene.highlight(cursor ? t : undefined)
+      hud.showTile(t)
+      this.previousCursor = cursor
+    }
+  }
+
+  destroy() {
+    this.stop()
+    this.scene.destroy()
+  }
+}

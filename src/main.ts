@@ -1,32 +1,13 @@
 import './ui/main.css'
 import { Application } from 'pixi.js'
 import settings from './data/world.json'
-import { generateWorld } from './world/generate'
-import { Simulation } from './simulation/systems'
-import { Camera } from './view/camera'
-import { Projection } from './view/projection'
-import { Scene } from './view/scene'
-import { loadArt, type Textures } from './view/art'
-import { byId, Hud, notify } from './ui/hud'
+import { MapSession } from './session'
+import { loadArt } from './view/art'
+import { byId, notify } from './ui/hud'
 import { Controls } from './ui/controls'
 import { initIcons } from './ui/icons'
 
 const viewport = () => ({ width: innerWidth, height: innerHeight })
-
-function createSession(seed: number, textures: Textures) {
-  const world = generateWorld(seed)
-  const map = new Projection(world)
-  const simulation = new Simulation(world)
-  const camera = new Camera(map, viewport())
-  const scene = new Scene(map, textures)
-  const hud = new Hud(map, textures)
-  const home = () => {
-    const p = map.center(world.buildings[0])
-    camera.move(p.x, p.y - 48)
-  }
-  home()
-  return { map, simulation, camera, scene, hud, home }
-}
 
 async function start() {
   initIcons()
@@ -41,22 +22,20 @@ async function start() {
   const url = new URL(location.href)
   const raw = url.searchParams.get('seed')
   const seed = raw && /^\d{1,10}$/.test(raw) && Number(raw) <= 0xffffffff ? Number(raw) : settings.defaultSeed
-  let session = createSession(seed, textures)
+  let session = new MapSession(seed, textures, viewport())
   app.stage.addChild(session.scene.root)
-  let lastRevision = -1, frames = 0, elapsed = 0
+  let frames = 0, elapsed = 0
   let sampling = false
-  let previousCursor: typeof controls.cursor
   const controls = new Controls({
     get camera() { return session.camera },
     home: () => session.home(),
     regenerate(seed) {
       const previous = session
-      session = createSession(seed, textures)
-      previous.scene.destroy()
+      session = new MapSession(seed, textures, viewport())
+      previous.destroy()
       app.stage.addChild(session.scene.root)
       url.searchParams.set('seed', String(seed))
       history.replaceState(null, '', url)
-      lastRevision = -1
       notify('已生成地圖 · 種子 ' + seed)
     },
   })
@@ -66,24 +45,9 @@ async function start() {
   })
   app.ticker.add(ticker => {
     const seconds = ticker.elapsedMS / 1000
-    const { simulation, scene, camera, map, hud } = session
-    simulation.advance(seconds)
+    session.simulation.advance(seconds)
     controls.advance(seconds)
-    const moved = lastRevision !== camera.revision
-    if (moved) {
-      scene.update(camera, controls.showGrid, controls.showTerritory)
-      hud.update(camera)
-      canvas.dataset.objects = String(scene.count)
-      canvas.dataset.center = [camera.x, camera.y].map(k => k.toFixed(2)).join(',')
-      canvas.dataset.seed = String(map.world.seed)
-      lastRevision = camera.revision
-    }
-    if (moved || previousCursor !== controls.cursor) {
-      const t = map.pick(controls.cursor ? camera.worldAt(controls.cursor) : camera)
-      scene.highlight(controls.cursor ? t : undefined)
-      hud.showTile(t)
-      previousCursor = controls.cursor
-    }
+    session.present(canvas, controls.showGrid, controls.showTerritory, controls.cursor)
     // Only count intervals between two game frames, excluding the loading screen.
     if (!sampling) {
       sampling = true

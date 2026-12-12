@@ -1,5 +1,5 @@
 import { Container, Rectangle, Sprite, Texture } from 'pixi.js'
-import type { Bounds, Projection } from '../projection'
+import { DY, type Bounds, type Projection } from '../projection'
 import { raster } from './raster'
 
 const SIDE = 432
@@ -9,6 +9,23 @@ export class Ground {
   readonly layer = new Container()
   private readonly cache = new Map<string, Sprite>()
   constructor(private readonly map: Projection) {}
+
+  invalidate(ids: readonly number[]) {
+    // Include the previous height, interpolated lighting, edge texels and hall yard.
+    for (const id of ids) {
+      const x = this.map.centers[id].x, y = (this.map.world.tiles[id].row + 0.5) * DY
+      for (let row = Math.floor((y - this.map.maxRise - 130) / SIDE); row <= Math.floor((y + 130) / SIDE); row++) {
+        for (let col = Math.floor((x - 170) / SIDE); col <= Math.floor((x + 170) / SIDE); col++) {
+          const key = col + ':' + row
+          const sprite = this.cache.get(key)
+          if (sprite) {
+            this.cache.delete(key)
+            sprite.destroy({ texture: true, textureSource: true })
+          }
+        }
+      }
+    }
+  }
 
   update({ left, top, right, bottom }: Bounds) {
     const visible = new Set<string>()

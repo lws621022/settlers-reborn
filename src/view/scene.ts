@@ -1,6 +1,7 @@
 import { Container, Graphics } from 'pixi.js'
 import { index } from '../world/hex'
 import type { Tile } from '../world/model'
+import type { Change } from '../world/changes'
 import type { Textures } from './art'
 import { Ground } from './ground/chunks'
 import { drawTerritory } from './territory'
@@ -12,7 +13,8 @@ export class Scene {
   readonly root = new Container()
   private readonly ground: Ground
   private readonly scenery: Scenery
-  private readonly border: ReturnType<typeof drawTerritory>
+  private border: ReturnType<typeof drawTerritory>
+  private readonly claimed = new Set<number>()
   private readonly grid = new Graphics()
   private readonly hover = new Graphics()
   private selected = -1
@@ -23,8 +25,33 @@ export class Scene {
   constructor(private readonly map: Projection, textures: Textures) {
     this.ground = new Ground(map)
     this.scenery = new Scenery(map, textures)
-    this.border = drawTerritory(map)
+    map.world.tiles.forEach((t, id) => { if (t.owner === 1) this.claimed.add(id) })
+    this.border = drawTerritory(map, this.claimed)
     this.root.addChild(this.ground.layer, this.grid, this.border.line, this.scenery.layer, this.hover)
+  }
+
+  invalidate({ kind, ids }: Change) {
+    this.region = ''
+    if (kind === 'terrain') {
+      this.map.refresh(ids)
+      this.gridRegion = ''
+      this.selected = -2
+    }
+    if (kind === 'terrain' || kind === 'building') this.ground.invalidate(ids)
+    if (kind === 'terrain' || kind === 'owner') {
+      let affectsBorder = false
+      for (const id of ids) {
+        const owned = this.map.world.tiles[id].owner === 1
+        if (owned || this.claimed.has(id)) affectsBorder = true
+        if (owned) this.claimed.add(id)
+        else this.claimed.delete(id)
+      }
+      if (affectsBorder) {
+        this.border.line.destroy()
+        this.border = drawTerritory(this.map, this.claimed)
+        this.root.addChildAt(this.border.line, 2)
+      }
+    }
   }
 
   update(camera: Camera, showGrid: boolean, showTerritory: boolean) {

@@ -5,10 +5,10 @@ import type { Projection } from './projection'
 
 const key = (p: Point) => Math.round(p.x * 100) + ':' + Math.round(p.y * 100)
 
-export function territoryLoops(map: Projection, owner: number): Point[][] {
+export function territoryLoops(map: Projection, owner: number, claimed: ReadonlySet<number>): Point[][] {
   const edges = new Map<string, [Point, Point]>()
-  for (const tile of map.world.tiles) {
-    if (tile.owner !== owner) continue
+  for (const id of claimed) {
+    const tile = map.world.tiles[id]
     const points = map.corners(tile)
     for (let i = 0; i < 6; i++) {
       if (tileAt(map.world, neighbor(tile, i))?.owner !== owner) {
@@ -32,10 +32,10 @@ export function territoryLoops(map: Projection, owner: number): Point[][] {
   return loops
 }
 
-export function drawTerritory(map: Projection) {
+export function drawTerritory(map: Projection, claimed: ReadonlySet<number>) {
   const line = new Graphics()
   const flags: Point[] = []
-  for (let loop of territoryLoops(map, 1)) {
+  for (let loop of territoryLoops(map, 1, claimed)) {
     for (let pass = 0; pass < 3; pass++) {
       loop = loop.map((p, i) => {
         const a = loop[(i + loop.length - 1) % loop.length], b = loop[(i + 1) % loop.length]

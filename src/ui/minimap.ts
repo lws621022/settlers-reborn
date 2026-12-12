@@ -1,6 +1,7 @@
 import type { Camera } from '../view/camera'
 import type { Projection } from '../view/projection'
-import type { Terrain } from '../world/model'
+import { index } from '../world/hex'
+import type { Terrain, Tile } from '../world/model'
 import { random } from '../core/random'
 import { DX, DY } from '../view/projection'
 
@@ -12,12 +13,50 @@ const colors: Record<Terrain, number[]> = {
 export class Minimap {
   private readonly base = document.createElement('canvas')
   constructor(private readonly canvas: HTMLCanvasElement, private readonly map: Projection) {
-    const { world } = map
     this.base.width = canvas.width = 512
     this.base.height = canvas.height = 304
+    // Use identical clipping for initial and subsequent passes at patch edges.
+    for (let y = 0; y < canvas.height; y += 32) {
+      for (let x = 0; x < canvas.width; x += 32) this.patch(x, y)
+    }
+  }
+
+  /** Clip repaint to the damaged area, including old marker positions. */
+  invalidate(ids: readonly number[]) {
+    const { map, base } = this
+    const sx = base.width / map.width, sy = base.height / map.height
+    const patches = new Set<number>()
+    const cols = Math.ceil(base.width / 32)
+    for (const id of ids) {
+      const t = map.world.tiles[id]
+      const x = map.centers[id].x * sx, y = (t.row + 0.5) * DY * sy
+      for (let i = Math.max(0, Math.floor((x - 10) / 32)); i <= Math.min(cols - 1, Math.floor((x + 10) / 32)); i++) {
+        for (let j = Math.max(0, Math.floor((y - map.maxRise * sy - 10) / 32)); j <= Math.floor((y + 10) / 32); j++) {
+          patches.add(j * cols + i)
+        }
+      }
+    }
+    for (const id of patches) this.patch((id % cols) * 32, Math.floor(id / cols) * 32)
+  }
+
+  private patch(x: number, y: number) {
+    const { map, base } = this, ctx = base.getContext('2d')!
+    const sx = base.width / map.width, sy = base.height / map.height
+    ctx.save()
+    ctx.beginPath()
+    ctx.rect(x, y, 32, 32)
+    ctx.clip()
+    ctx.clearRect(x, y, 32, 32)
+    this.paint([...map.visible({ left: x / sx, top: y / sy,
+      right: (x + 32) / sx, bottom: (y + 32) / sy }, 12 / Math.min(sx, sy))])
+    ctx.restore()
+  }
+
+  private paint(tiles: Tile[]) {
+    const { map, canvas } = this, { world } = map
     const ctx = this.base.getContext('2d')!
     const w = canvas.width / world.width, h = canvas.height / world.height
-    for (const t of world.tiles) {
+    for (const t of tiles) {
       const [r, g, b] = colors[t.terrain]
       const v = (random(world.seed, t.col, t.row) - 0.5) * 30
       const shade = v + (t.terrain === 'mountain' ? (t.height - 9) * 11 : 0)
@@ -25,24 +64,39 @@ export class Minimap {
       ctx.fillStyle = 'rgb(' + (r + shade) + ',' + (g + shade + water * 7) + ',' + (b + shade + water * 4) + ')'
       ctx.fillRect((t.col + (t.row & 1) * 0.5) * w - 1, t.row * h - 1, w + 1.5, h + 1.5)
     }
-    const p = map.center(world.buildings[0])
-    ctx.fillStyle = '#1460f4bb'
-    for (const t of world.tiles) if (t.owner) {
-      const center = map.center(t)
-      ctx.fillRect((center.x / DX - 0.5) * w, (center.y / DY - 0.5) * h, w + 0.25, h + 0.25)
+    for (const t of tiles) {
+      const id = index(world, t), p = map.centers[id]
+      const x = p.x / DX * w, y = p.y / DY * h
+      if (t.owner !== null) {
+        ctx.fillStyle = t.owner === 1 ? '#1460f4bb' : '#ce5134bb'
+        ctx.fillRect(x - w / 2, y - h / 2, w + 0.25, h + 0.25)
+      }
+      const resource = world.resources.get(id)
+      if (resource) {
+        ctx.fillStyle = resource.kind === 'tree' ? '#16401b69' : '#f5deb095'
+        ctx.fillRect(x - 1, y - 0.6, 2, 1.2)
+      }
+      if (world.barriers.has(id) || world.goods.has(id)) {
+        ctx.fillStyle = world.barriers.has(id) ? '#ff5848' : '#ffe799'
+        ctx.fillRect(x - 2, y - 2, 4, 4)
+      }
     }
-    ctx.beginPath()
-    ctx.arc(p.x / DX * w, p.y / DY * h, 6, 0, Math.PI * 2)
-    ctx.fillStyle = '#1154d7'
-    ctx.fill()
-    ctx.lineWidth = 3
-    ctx.strokeStyle = '#fff6bf'
-    ctx.stroke()
+    for (const building of world.buildings) {
+      const p = map.center(building)
+      ctx.beginPath()
+      ctx.arc(p.x / DX * w, p.y / DY * h, 6, 0, Math.PI * 2)
+      ctx.fillStyle = building.owner === 1 ? '#1154d7' : '#bc3618'
+      ctx.fill()
+      ctx.lineWidth = 3
+      ctx.strokeStyle = '#fff6bf'
+      ctx.stroke()
+    }
   }
 
   draw(camera: Camera) {
     const { canvas, map } = this
     const ctx = canvas.getContext('2d')!
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
     ctx.drawImage(this.base, 0, 0)
     const b = camera.bounds
     const x = canvas.width / map.width, y = canvas.height / map.height

@@ -13,7 +13,7 @@ export class Projection {
   readonly centers: Point[]
   readonly width: number
   readonly height: number
-  readonly maxRise: number
+  maxRise: number
   constructor(readonly world: World) {
     this.width = world.width * DX
     this.height = world.height * DY
@@ -22,6 +22,15 @@ export class Projection {
   }
 
   center(p: Cell) { return this.centers[index(this.world, p)] }
+
+  refresh(ids: readonly number[]) {
+    for (const id of ids) {
+      const t = this.world.tiles[id]
+      this.centers[id] = project(t)
+      // A conservative high-water mark avoids rescanning all tiles on a cut.
+      this.maxRise = Math.max(this.maxRise, t.height * LIFT)
+    }
+  }
 
   // A vertex is the centroid of the three neighbouring projected points.
   // Both adjacent tiles therefore always use the same shared edge.

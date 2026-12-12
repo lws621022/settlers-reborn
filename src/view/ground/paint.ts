@@ -29,7 +29,7 @@ function rgb(r: number, g: number, b: number) {
   return 0xff000000 | (clamp(b, 0, 255) << 16) | (clamp(g, 0, 255) << 8) | clamp(r, 0, 255)
 }
 
-export function paint(x: number, y: number, elevation: number, moisture: number, light: number, hall: Point) {
+export function paint(x: number, y: number, elevation: number, moisture: number, light: number, halls: Point[]) {
   const i = ((y & 511) << 9) + (x & 511)
   const cloud = grain[i], fine = fleck[i], wave = ripple[i]
   const height = elevation + cloud * 0.32 + fine * 0.06
@@ -64,8 +64,9 @@ export function paint(x: number, y: number, elevation: number, moisture: number,
     b = mix(b, stone - 3, rock)
   }
   // Worn earth at the hall entrance. Purely visual, no road or pathfinding data.
-  const dx = x - hall.x, dy = y - hall.y
-  if (Math.abs(dx) < 160 && Math.abs(dy) < 110) {
+  for (const hall of halls) {
+    const dx = x - hall.x, dy = y - hall.y
+    if (Math.abs(dx) >= 160 || Math.abs(dy) >= 110) continue
     const yard = clamp((1 - dx * dx / 13200 - dy * dy / 3000) * 1.2 + cloud * 0.56 + fine * 0.13)
     const trail = dy > 0 ? clamp((21 - Math.abs(dx + 12 + dy * dy * 0.008)) / 10 + cloud) * clamp((105 - dy) / 58) : 0
     const dust = Math.max(yard, trail) * 0.92

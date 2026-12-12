@@ -6,7 +6,7 @@ import type { ArtKey, Textures } from './art'
 import type { Bounds, Projection } from './projection'
 
 interface Item extends Point {
-  key: ArtKey | 'flag'
+  key: ArtKey | 'flag' | 'barrier' | 'crate'
   width: number
   tint: number
   mirror: boolean
@@ -41,7 +41,9 @@ export class Scenery {
     }
     for (const t of map.visible(view, 180)) {
       if (t.terrain === 'water') continue
-      const p = map.center(t), res = world.resources.get(index(world, t))
+      const p = map.center(t), id = index(world, t), res = world.resources.get(id)
+      if (world.barriers.has(id)) add('barrier', p.x, p.y, 43)
+      if (world.goods.has(id)) add('crate', p.x, p.y, 27)
       const rand = (n: number) => random(world.seed + n, t.col, t.row)
       const x = p.x + (rand(92) - 0.5) * 28, y = p.y + (rand(93) - 0.5) * 15
       const flip = rand(94) > 0.5
@@ -78,7 +80,7 @@ export class Scenery {
       const tex = this.textures[key]
       const h = width * tex.height / tex.width
       const s = this.sprite(key, x, y, mirror ? -width : width, h, key === 'flag' ? 0.16 : 0.5,
-        key === 'flag' ? 0.95 : art[key].anchor)
+        key === 'flag' ? 0.95 : key === 'barrier' || key === 'crate' ? 0.85 : art[key].anchor)
       s.tint = tint
     }
     for (let i = this.count; i < this.pool.length; i++) this.pool[i].visible = false

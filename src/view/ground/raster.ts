@@ -27,7 +27,7 @@ function vertex(map: Projection, col: number, row: number): Vertex {
 
 // Each triangle connects three hex centres. Sample in projected space so the
 // relief, shore and colour fields remain continuous across chunk boundaries.
-function triangle(pixels: Uint32Array, size: number, origin: Point, hall: Point, a: Vertex, b: Vertex, c: Vertex) {
+function triangle(pixels: Uint32Array, size: number, origin: Point, halls: Point[], a: Vertex, b: Vertex, c: Vertex) {
   const x0 = Math.max(origin.x, Math.ceil(Math.min(a.x, b.x, c.x)))
   const x1 = Math.min(origin.x + size - 1, Math.floor(Math.max(a.x, b.x, c.x)))
   const y0 = Math.max(origin.y, Math.ceil(Math.min(a.y, b.y, c.y)))
@@ -43,14 +43,14 @@ function triangle(pixels: Uint32Array, size: number, origin: Point, hall: Point,
       const z = a.elevation * w + b.elevation * u + c.elevation * v
       const wet = a.moisture * w + b.moisture * u + c.moisture * v
       const light = a.light * w + b.light * u + c.light * v
-      pixels[(y - origin.y) * size + x - origin.x] = paint(x, y, z, wet, light, hall)
+      pixels[(y - origin.y) * size + x - origin.x] = paint(x, y, z, wet, light, halls)
     }
   }
 }
 
-function scatter(ctx: CanvasRenderingContext2D, t: Tile, p: Point, seed: number, home: Point) {
+function scatter(ctx: CanvasRenderingContext2D, t: Tile, p: Point, seed: number, halls: Point[]) {
   if (t.terrain === 'water' || t.terrain === 'mountain') return
-  if (Math.abs(p.x - home.x) < 100 && Math.abs(p.y - home.y) < 45) return
+  if (halls.some(home => Math.abs(p.x - home.x) < 100 && Math.abs(p.y - home.y) < 45)) return
   const rand = (n: number) => random(seed + n, t.col, t.row)
   const grass = t.terrain === 'grass' || t.terrain === 'forest'
   const count = grass ? 17 : 6
@@ -90,7 +90,8 @@ export function raster(map: Projection, origin: Point, size: number) {
   const ctx = canvas.getContext('2d')!
   const data = ctx.createImageData(size, size)
   const pixels = new Uint32Array(data.data.buffer)
-  const hall = map.center(map.world.buildings[0])
+  const halls = map.world.buildings.map(b => map.center(b)).filter(p =>
+    p.x > origin.x - 160 && p.x < origin.x + size + 160 && p.y > origin.y - 110 && p.y < origin.y + size + 110)
   const bottom = Math.ceil((origin.y + size + map.maxRise) / DY)
   const right = Math.ceil((origin.x + size) / DX)
   for (let row = Math.floor(origin.y / DY) - 2; row <= bottom; row++) {
@@ -98,17 +99,17 @@ export function raster(map: Projection, origin: Point, size: number) {
       const a = vertex(map, col, row), b = vertex(map, col + 1, row)
       const c = vertex(map, col, row + 1), d = vertex(map, col + 1, row + 1)
       if (row & 1) {
-        triangle(pixels, size, origin, hall, a, c, d)
-        triangle(pixels, size, origin, hall, a, b, d)
+        triangle(pixels, size, origin, halls, a, c, d)
+        triangle(pixels, size, origin, halls, a, b, d)
       } else {
-        triangle(pixels, size, origin, hall, a, b, c)
-        triangle(pixels, size, origin, hall, b, c, d)
+        triangle(pixels, size, origin, halls, a, b, c)
+        triangle(pixels, size, origin, halls, b, c, d)
       }
     }
   }
   ctx.putImageData(data, 0, 0)
   ctx.translate(-origin.x, -origin.y)
   const bounds = { left: origin.x, top: origin.y, right: origin.x + size, bottom: origin.y + size }
-  for (const t of map.visible(bounds, DX)) scatter(ctx, t, map.center(t), map.world.seed, hall)
+  for (const t of map.visible(bounds, DX)) scatter(ctx, t, map.center(t), map.world.seed, halls)
   return canvas
 }
