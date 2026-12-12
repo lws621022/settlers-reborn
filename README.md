@@ -1,15 +1,17 @@
 # Settlers Reborn
 
-繁體中文的 2.5D 即時策略與聚落經營專案。**V0.2 加入通行政策、A* 尋路和局部世界更新。** 保留 128 × 128 六鄰格地圖與原有生成設定。按 P 可直接測試繞行和捷徑。工人、建造、物流和戰鬥尚未開放。
+繁體中文的 2.5D 即時策略與聚落經營專案。**V0.3 讓 20 位工人在城鎮周圍自主巡遊。** 在原有 128 × 128 六鄰格地圖上，點選工人可指派移動、檢查樹木或石材、返回城鎮中心。測試工作不會增減物資。建造、物流和戰鬥尚未開放。
 
-![V0.2 尋路測試，預設種子 240618 的繞行路線](docs/route.png)
+![V0.3 工人指派與工作格，種子 240618](docs/workers.png)
 
-## V0.2 原始碼審查
+## V0.3 原始碼審查
 
-目前 `main` 提供 **0.2.0 待驗收版本**。上個正式標籤是 `v0.1.0`。審查時可執行 `git diff v0.1.0 HEAD` 查看全部變更，或從 [修改紀錄與檔案索引](CHANGELOG.md) 選取模組。驗收通過後才建立 `v0.2.0` 標籤。
+`0.3.0` 待驗收。上個正式標籤是 `v0.2.0`。執行 `git diff v0.2.0 HEAD` 查看本版變更。[工人說明](docs/WORKERS.md) 提供操作步驟、測試情境及量測限制。
 
 | 審查重點 | 實作入口 | 驗證依據 |
 | --- | --- | --- |
+| 工人、任務、動態占用 | [固定步進](src/simulation/workers/system.ts)、[交會](src/simulation/workers/traffic.ts) | [A–H 情境](tests/unit/workers.test.ts) |
+| 畫面、控制、效能 | [圖集](src/view/worker-art.ts)、[工人面板](src/ui/worker-panel.ts) | [瀏覽器測試](tests/e2e/workers.spec.ts)、[壓測](docs/WORKERS.md) |
 | 通行能力、坡度與工作位置 | [通行政策](src/navigation/policy.ts) | [通行測試](tests/unit/policy.test.ts) |
 | 最短成本、捷徑及快取 | [搜尋](src/navigation/search.ts) 和 [快取](src/navigation/pathfinder.ts) | [Dijkstra 與變更測試](tests/unit/paths.test.ts) |
 | 鏡頭靜止時的局部刷新 | [世界寫入](src/world/changes.ts) 和 [場景更新](src/session.ts) | [瀏覽器畫面比對](tests/e2e/updates.spec.ts) |
@@ -38,10 +40,14 @@ npm run dev
 | 回到聚落 | 按 Home、空白鍵或底部定位圖示 |
 | 格線、邊界 | G、B 或工具列按鈕 |
 | 尋路測試 | P 或底部的路線圖示，預設關閉 |
+| 工人管理 | J、上方工人按鈕或點角色。左右箭頭切換，按名字定位 |
+| 指派與取消 | 點「指派」再選空地、樹木或石材所在格。可改按「返城」或「取消任務」 |
+| 模擬速度 | 上方暫停、1×、2×、4×。暫停時可移動視角，指令在下一個 tick 送出 |
+| 工人診斷 | 勾選路線、工作格與預約。展開除錯欄可用 1 至 1,000 人重建世界 |
 | 地形資訊、全螢幕、說明 | I、F、? |
-| 檢視地形 | 游標移到地面，右下方顯示地形、歸屬、欄列、高度、坡度及 FPS |
+| 檢視地形 | 按 I 再移動游標，右下方顯示地形、歸屬、欄列、高度、坡度及 FPS |
 
-地圖種子是 0 至 4294967295 的整數。輸入後按 Enter 或「重新生成」，骰子按鈕會直接生成隨機地圖。也能用 [指定種子 42](http://localhost:5173/?seed=42) 啟動。同一生成版本和種子會重現初始地圖。重新生成會重設鏡頭，網址僅記錄種子，尚無遊戲存檔。
+地圖種子是 0 至 4294967295 的整數。輸入後按 Enter 或「重新生成」，骰子按鈕會直接生成隨機地圖。也能用 [種子 240618，100 位工人](http://localhost:5173/?seed=240618&workers=100) 啟動。同一生成版本和種子會重現初始地圖。重新生成會重設鏡頭、角色與任務。網址可記錄種子和測試人數，尚無遊戲存檔。
 
 ## 試走一條路
 
@@ -64,10 +70,11 @@ npm run dev
 | `npm run test:e2e` | Playwright 在 4836 埠測試已建置的 `dist/`，另以 4837 埠的獨立測試頁驗證世界變更 |
 | `npm run check` | 依序執行單元測試、建置和瀏覽器測試 |
 | `npm run bench:paths` | 使用固定種子在 Node.js 量測 100、500、1000 筆不重複及混合查詢，輸出 JSON |
+| `npm run bench:workers` | 使用 4840 埠逐批實測 20、100、500、1000 位工人，寫入 docs/workers-benchmark.json。請與 check 分開執行 |
 
 瀏覽器測試會使用 Windows 預設安裝路徑的 Edge。其他環境請先執行 `npx playwright install chromium`，Linux CI 可使用 `npx playwright install --with-deps chromium`。測試中的桌機、格線及橫直式截圖位於 `test-results/`。
 
-詳見 [壓測方法及結果](docs/PATHFINDING.md)、[原始量測資料](docs/paths-benchmark.json) 和 [V0.1 實機截圖](docs/overview.png)。壓測只計算尋路請求，目前沒有模擬工人。
+詳見 [V0.3 工人實測](docs/WORKERS.md)、[V0.2 純尋路壓測](docs/PATHFINDING.md)、[尋路畫面](docs/route.png) 和 [V0.1 實機截圖](docs/overview.png)。
 
 ## 靜態部署
 
@@ -82,4 +89,4 @@ npm run dev
 - [開發規範](AGENTS.md) · [路線圖](ROADMAP.md) · [遊戲設計](GAME_DESIGN.md)
 - [架構與資料流](ARCHITECTURE.md) · [修改紀錄](CHANGELOG.md) · [圖集與生成紀錄](public/art/README.md)
 
-遊戲圖集為本專案使用內建 image_gen 生成的暫用美術，地表與陰影由程式繪製，盾徽、旗幟和控制圖示為專案自製向量圖。未使用原版遊戲素材。
+建築和自然物件使用專案以內建 image_gen 生成的暫用美術。工人動畫、地表與陰影由程式繪製，盾徽、旗幟和控制圖示為專案自製向量圖。未使用原版遊戲素材。
