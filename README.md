@@ -4,16 +4,28 @@
 
 ![V0.2 尋路測試，預設種子 240618 的繞行路線](docs/route.png)
 
+## V0.2 原始碼審查
+
+目前 `main` 提供 **0.2.0 待驗收版本**。上個正式標籤是 `v0.1.0`。審查時可執行 `git diff v0.1.0 HEAD` 查看全部變更，或從 [修改紀錄與檔案索引](CHANGELOG.md) 選取模組。驗收通過後才建立 `v0.2.0` 標籤。
+
+| 審查重點 | 實作入口 | 驗證依據 |
+| --- | --- | --- |
+| 通行能力、坡度與工作位置 | [通行政策](src/navigation/policy.ts) | [通行測試](tests/unit/policy.test.ts) |
+| 最短成本、捷徑及快取 | [搜尋](src/navigation/search.ts) 和 [快取](src/navigation/pathfinder.ts) | [Dijkstra 與變更測試](tests/unit/paths.test.ts) |
+| 鏡頭靜止時的局部刷新 | [世界寫入](src/world/changes.ts) 和 [場景更新](src/session.ts) | [瀏覽器畫面比對](tests/e2e/updates.spec.ts) |
+| 路障編輯與重新尋路 | [操作面板](src/ui/path-tool.ts) | [路線操作測試](tests/e2e/routes.spec.ts) |
+| 大量查詢 | [壓測程式](scripts/benchmark.ts) | [實測與複測結果](docs/PATHFINDING.md) |
+
 ## 啟動
 
-使用 Node.js 22.12 以上的 22.x 版本或相容版本。本次驗證環境為 Windows、Node.js 22.15.0 和 npm 10.9.2。
+本次驗證環境為 Windows、Node.js 22.15.0 和 npm 10.9.2。請使用符合 [package.json](package.json) 中 `engines` 規定的 Node.js 版本。在新下載的專案根目錄執行下列指令。
 
-```powershell
-Set-Location -LiteralPath 'E:\codex\The Settlers'
-npm.cmd run dev
+```sh
+npm ci
+npm run dev
 ```
 
-目前工作區已安裝依賴。全新下載時，請先在專案目錄執行 `npm ci`。其他平台直接使用 `npm run dev`。開啟終端機顯示的本機網址，預設為 [http://localhost:5173/](http://localhost:5173/)。若連接埠已使用，以終端機為準。請透過 HTTP 開啟，直接雙擊 HTML 會受到模組載入限制。
+已安裝相依套件時直接執行 `npm run dev`。若 PowerShell 限制執行腳本，可改用 `npm.cmd`。開啟終端機顯示的本機網址，預設為 [http://localhost:5173/](http://localhost:5173/)。若連接埠已使用，以終端機為準。請透過 HTTP 開啟，直接雙擊 HTML 會受到模組載入限制。
 
 ## 地圖操作
 
