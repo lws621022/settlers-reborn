@@ -2,7 +2,7 @@
 
 ## 版本邊界
 
-- 目前為 V0.1 地圖引擎。先讀使用者指定的里程碑、[設計規格](GAME_DESIGN.md)、[架構](ARCHITECTURE.md)及[開發路線](ROADMAP.md)。未獲指示時不要自動推進下一版。
+- 目前為 V0.2 通行與尋路。先讀使用者指定的里程碑、[設計規格](GAME_DESIGN.md)、[架構](ARCHITECTURE.md)及[開發路線](ROADMAP.md)。未獲指示時不要自動推進下一版。
 - 使用繁體中文介面與文件。使用 TypeScript 嚴格型別、PixiJS、Vite、Vitest 與 Playwright，保留 npm 鎖定檔。
 - 維護原創作品。只採用原創或有明確授權的素材，記錄來源與使用條件。勿擷取其他遊戲的圖像、音效、地圖或程式。正式場景不使用 Emoji。
 
@@ -10,6 +10,9 @@
 
 - `src/world` 與 `src/simulation` 不得依賴 DOM、PixiJS、畫面幀率或目前鏡頭位置。遊戲狀態是主畫面、小地圖和介面共同的資料來源。禁止偽造產量、單位、庫存或效能數字。
 - 以 `src/world/hex.ts` 統一計算 odd-r 偏移座標、軸向距離、六鄰接及陣列索引。所有世界投影和選格都使用 `Projection`。
+- 生成結束後，透過該世界唯一的 `WorldChanges` 修改高程、領土、資源、物資、占地和障礙。勿直接寫入 Tile、Map、Set 或建築陣列而讓通知和快取失去同步。
+- 以 `MovementPolicy` 判斷通行、邊成本與工作位置，沿用 `src/data/navigation.json`。新成本須維持可採納的六角格估價，並在增刪障礙或降低成本後用 Dijkstra 比對。
+- 更改尋路或快取時執行 `npm run bench:paths`，記錄條件和各批次數據。區分總耗時、單次延遲、可達率和快取命中率。請勿將請求數解讀為工人數。
 - 使用固定時間步長與明確的系統執行順序。生成和模擬中不得直接使用 `Math.random()`、系統時間或渲染器亂數。將平衡數值及素材對照設在 `src/data`。
 - 修改地圖生成規則前先評估同種子重現及存檔相容性。若既有種子的世界內容改變，更新 `generatorVersion`、回歸測試與變更紀錄，說明舊資料處理方式。
 - 保持模組單一職責。擴充系統先定義輸入、狀態與失效條件，再接畫面。不把模擬資料綁在 Sprite 上。
@@ -19,7 +22,7 @@
 ## 驗證與交付
 
 1. 全新環境先執行 `npm ci`。Windows 若限制 PowerShell 腳本，可使用 `npm.cmd`。
-2. 每批修改執行相關測試。交付前執行 `npm run check`，這會依序跑 Vitest、TypeScript 檢查與建置，以及 Playwright 正式版測試。E2E 使用連接埠 4836。缺少瀏覽器時依 README 安裝 Chromium。
+2. 每批修改執行相關測試。交付前執行 `npm run check`，這會依序跑 Vitest、TypeScript 檢查與建置，以及 Playwright。正式版預覽使用連接埠 4836，世界變更測試另啟本機測試頁，預設使用 4837。缺少瀏覽器時依 README 安裝 Chromium。
 3. 修改畫面後檢查實際截圖，至少含桌機和窄螢幕。測試應驗證真實互動或資料不變量，避免只比對靜態字串。
 4. 同步修改 README、ROADMAP、GAME_DESIGN、ARCHITECTURE、CHANGELOG 及本規範中受影響的部分。不要將 `dist/`、`node_modules/`、暫存測試輸出或金鑰加入版控。
 5. 回報完成範圍、啟動方式、實際測試結果、限制和下一步。未經明確授權不發佈網站或推送遠端。

@@ -1,5 +1,26 @@
 # 版本修改紀錄
 
+## V0.2.0 · 2026-12-12 · 待驗收
+
+### 通行、路線和局部更新
+
+- 新增步行與載重設定、六方向 A*、多目標工作格、建築入口、二元最小堆、局部失效 LRU 和可取消的 FIFO 查詢佇列。
+- 新增世界變更通知、占地索引、地面物資和測試路障。鏡頭靜止時也會更新場景與小地圖，保留未受影響的地表紋理。
+- 按 P 開啟尋路測試。支援路線光點、起終點、障礙、阻擋提示、工作位置、步數、成本、耗時、展開節點與快取狀態。
+- 修正小地圖重繪時邊緣像素累積、清除物件後圖像差異，以及拆除最後一座城鎮中心後的呈現問題。
+- 生成器維持版本 1。比對種子 0、1、42、240618、4294967295 的舊版資料，地形、領土、資源、原有建築欄位相同。保留原有圖集。
+- 通過 22 項 Vitest 與 10 項 Playwright，包含 720 次 Dijkstra 成本核對。[壓測報告](docs/PATHFINDING.md)列出兩組 100、500、1000 筆查詢結果。本版沒有自主工人、經濟、施工或戰鬥。
+
+### 檔案索引
+
+| 領域 | 新增 | 修改 |
+| --- | --- | --- |
+| 通行與世界 | `src/data/navigation.json`、`src/world/{changes,terrain}.ts`、`src/navigation/{policy,heap,search,pathfinder}.ts` | `src/world/{generate,hex,model}.ts` |
+| 場景與呈現 | `src/session.ts`、`src/view/route.ts`、`public/art/{barrier,crate}.svg` | `src/main.ts`、`src/view/{art,objects,projection,scene,territory}.ts`、`src/view/ground/{chunks,paint,raster}.ts` |
+| 介面 | `src/ui/path-tool.ts`、`src/ui/paths.css` | `index.html`、`src/ui/{controls,hud,icons,minimap}.ts` |
+| 測試與工具 | `tests/unit/fixture.ts`、`tests/unit/{paths,policy}.test.ts`、`tests/e2e/{routes,updates}.spec.ts`、`tests/e2e/world-harness.ts`、`scripts/benchmark.ts` | `package.json`、`package-lock.json`、`tsconfig.json` |
+| 文件 | `docs/route.png`、`docs/PATHFINDING.md`、`docs/paths-benchmark.json` | `README.md`、`AGENTS.md`、`ARCHITECTURE.md`、`GAME_DESIGN.md`、`ROADMAP.md`、`CHANGELOG.md` |
+
 ## V0.1.0 · 2026-12-12
 
 首個可操作版本，範圍為地圖引擎。生成器版本為 1。
