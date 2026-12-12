@@ -1,4 +1,6 @@
 const shapes = {
+  crew: '<path d="M6 9q0-6 6-6t6 6M3 9h18M7 10c0 8 10 8 10 0M3 21q1-5 6-5l3 3 3-3q5 0 6 5Z"/>',
+  pause: '<path stroke-width="4" d="M8 5v14M16 5v14"/>',
   route: '<circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H16a3 3 0 0 0 0-6H8a3 3 0 1 1 0-6h8.5"/>',
   barrier: '<path d="M3 7h18v7H3zM6 14v6m12-6v6m-4-13-5 7m11-7-5 7M8 7l-5 7"/>',
   minus: '<path d="M5 12h14"/>',

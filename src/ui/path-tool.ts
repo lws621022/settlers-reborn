@@ -51,6 +51,7 @@ export class PathTool {
   }
 
   private toggle(open: boolean) {
+    if (open && !byId('crew-panel').hidden) byId('close-crew').click()
     this.panel.hidden = !open
     byId('paths').setAttribute('aria-pressed', String(open))
     byId('game').classList.toggle('testing', open)

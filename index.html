@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#132327">
   <link rel="icon" type="image/svg+xml" href="./art/crest.svg">
-  <title>Settlers Reborn · 地圖引擎</title>
+  <title>Settlers Reborn · 自主工人</title>
 </head>
 <body>
   <main id="game" aria-label="地圖引擎">
@@ -14,8 +14,57 @@
     <div class="hud" hidden>
       <header class="brand panel">
         <img src="./art/crest.svg" alt="">
-        <div><h1>Settlers Reborn</h1><div class="version">通行與尋路 <span>v0.2</span></div></div>
+        <div><h1>Settlers Reborn</h1><div class="version">自主工人 <span>v0.3</span></div></div>
       </header>
+      <div class="crew-bar panel">
+        <button id="workers" aria-label="工人管理" aria-expanded="false" title="工人管理 (J)"><i data-icon="crew"></i>工人 <strong id="worker-count">0</strong></button>
+        <button data-speed="0" aria-label="暫停" data-icon="pause" title="暫停"></button>
+        <button data-speed="1" aria-pressed="true">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button>
+      </div>
+      <section id="crew-panel" class="panel" aria-label="工人管理面板" hidden>
+        <div class="path-title"><i data-icon="crew"></i><h2>工人管理</h2><button id="close-crew" data-icon="close" aria-label="關閉工人管理"></button></div>
+        <div class="crew-status">
+          <span>待命<b id="idle-count"></b></span><span>工作<b id="work-count"></b></span>
+          <span>移動<b id="move-count"></b></span><span>等路<b id="wait-count"></b></span>
+          <span title="等待讓路或重新規劃">受阻<b id="blocked-count"></b></span>
+        </div>
+        <div class="crew-person">
+          <button id="prev-worker" data-icon="left" aria-label="上一位工人"></button>
+          <button id="locate-worker" title="移至這位工人">選擇工人</button>
+          <button id="next-worker" data-icon="left" aria-label="下一位工人"></button>
+        </div>
+        <div id="worker-info" hidden>
+          <dl>
+            <div><dt>狀態</dt><dd id="worker-state"></dd></div>
+            <div><dt>任務</dt><dd id="worker-task"></dd></div>
+            <div><dt>位置 → 目標</dt><dd id="worker-goal"></dd></div>
+          </dl>
+          <div class="path-tools">
+            <button id="assign" title="點選空地、樹木或石材">指派</button>
+            <button id="return">返城</button><button id="cancel-task">取消任務</button>
+          </div>
+        </div>
+        <p id="worker-hint">點選工人或用箭頭切換，點名字可定位。</p>
+        <div class="path-checks">
+          <label><input type="checkbox" id="worker-routes">顯示路線</label>
+          <label><input type="checkbox" id="worker-spots">工作格與預約</label>
+        </div>
+        <details id="worker-debug">
+          <summary>工人與尋路除錯</summary>
+          <dl>
+            <div><dt>模擬 / 幀時間</dt><dd id="tick-time"></dd></div>
+            <div><dt>佇列 / 平均等待</dt><dd id="queue"></dd></div>
+            <div><dt>尋路 / 取消率</dt><dd id="route-time"></dd></div>
+            <div><dt>抵達 / 恢復嘗試</dt><dd id="arrivals"></dd></div>
+            <div><dt>請求 / 卡住</dt><dd id="worker-request"></dd></div>
+          </dl>
+          <form id="population">
+            <label for="population-count">測試人數</label>
+            <input id="population-count" type="number" min="1" max="1000" required>
+            <button class="gold">重建地圖</button>
+          </form>
+        </details>
+      </section>
       <div class="top">
         <form id="generate" class="panel">
           <label for="seed">地圖種子</label>
@@ -73,7 +122,7 @@
           <button id="clear-path" title="清除路線及所有測試障礙">清除全部</button>
         </div>
       </section>
-      <aside id="debug" class="panel" aria-label="地形除錯資訊">
+      <aside id="debug" class="panel" aria-label="地形除錯資訊" hidden>
         <div class="summary">
           <span class="thumb"></span>
           <div class="biome"><strong id="terrain"></strong><div id="owner"></div></div>
@@ -100,9 +149,11 @@
       <div><dt>顯示格線 / 領土邊界</dt><dd>G / B</dd></div>
       <div><dt>地形資訊 / 全螢幕</dt><dd>I / F</dd></div>
       <div><dt>開關尋路測試</dt><dd>P</dd></div>
+      <div><dt>工人管理</dt><dd>J 或點選工人</dd></div>
     </dl>
     <p>輸入 0 到 4294967295 的整數並按「重新生成」，可重現相同地圖。點骰子即可換一張隨機地圖。</p>
     <p>移動游標可查看地形格。游標離開時顯示畫面中心。藍旗標示初始領土，座標依序為欄、列。</p>
+    <p>按 I 顯示地形資訊。選工人後按「指派」，再點空地、樹木或石材。金色表示工作格，淺藍表示下一格預約。所有測試工作均不產生物資。暫停時指令會在恢復後生效。</p>
     <p>尋路測試中，依序點選起點和終點。選「障礙」可放置或移除路障。「工作位置」可將資源或建築終點改為鄰近工作格或入口。關閉測試會清除路線與路障。</p>
   </dialog>
   <script type="module" src="/src/main.ts"></script>

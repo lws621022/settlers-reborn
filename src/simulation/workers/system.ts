@@ -22,6 +22,8 @@ export class WorkerSystem implements SimulationSystem {
   private readonly stop: () => void
   private dirty = false
   private readonly removed = new Set<number>()
+  private readonly orders = new Map<Worker, Task | null>()
+  private readonly waiting = new Map<Worker, Job>()
   tick = 0
   arrived = 0
   blocked = 0
@@ -51,6 +53,28 @@ export class WorkerSystem implements SimulationSystem {
   }
 
   get active() { return this.jobs.spots.size }
+
+  /** Player input is consumed only at a tick boundary, including while paused. */
+  order(w: Worker, task: Task | null) {
+    if (this.byId.get(w.id) === w) this.orders.set(w, structuredClone(task))
+  }
+
+  pending(w: Worker) { return this.waiting.get(w) }
+
+  private issueOrders() {
+    for (const [w, task] of this.orders) {
+      const old = this.waiting.get(w)
+      if (old) this.cancel(old.id)
+      this.waiting.delete(w)
+      if (w.jobId) this.cancel(w.jobId)
+      if (!task) continue
+      const job = this.jobs.add(task, this.tick, 10, w.owner)
+      job.assignee = w.id
+      this.waiting.set(w, job)
+      if (!w.next && this.jobs.policy.canStand(w.cell)) w.state = 'SeekingJob'
+    }
+    this.orders.clear()
+  }
 
   private reset(w: Worker) {
     this.routes.cancel(w)
@@ -162,10 +186,13 @@ export class WorkerSystem implements SimulationSystem {
     const start = this.now()
     this.tick = tick
     if (this.dirty) this.validate()
+    this.issueOrders()
     for (const w of this.workers) this.prepare(w)
     this.jobs.dispatch(this.workers, tick)
+    for (const [w, j] of this.waiting) if (j.workerId || !this.jobs.all.has(j.id)) this.waiting.delete(w)
     for (const w of this.workers) {
       if (w.state !== 'SeekingJob') continue
+      if (this.waiting.has(w)) continue
       if (!w.jobId && this.autonomous) this.patrol(w)
       if (w.jobId) this.routes.submit(w, tick)
     }
@@ -203,6 +230,8 @@ export class WorkerSystem implements SimulationSystem {
     this.onSample = undefined
     for (const w of this.workers) this.reset(w)
     this.jobs.clear()
+    this.orders.clear()
+    this.waiting.clear()
     this.byId.clear()
     this.removed.clear()
     this.traffic.occupants.clear()

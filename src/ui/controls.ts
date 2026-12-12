@@ -14,7 +14,7 @@ const length = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
 const movements = new Set(['w', 'a', 's', 'd', 'arrowup', 'arrowleft', 'arrowdown', 'arrowright'])
 const hotkeys: Record<string, string> = {
   ' ': 'home', home: 'home', '+': 'in', '=': 'in', '-': 'out', '0': 'zoom',
-  b: 'border', g: 'grid', f: 'full', p: 'paths', '?': 'help',
+  b: 'border', g: 'grid', f: 'full', p: 'paths', j: 'workers', '?': 'help',
 }
 
 export class Controls {
@@ -131,7 +131,7 @@ export class Controls {
     }
     input.onfocus = () => { this.keys.clear(); input.select() }
     window.addEventListener('keydown', e => {
-      if (e.ctrlKey || e.metaKey || e.altKey || guide.open || e.target === input) return
+      if (e.ctrlKey || e.metaKey || e.altKey || guide.open || e.target === input || e.target === byId('population-count')) return
       if (e.target instanceof HTMLSelectElement && (e.key.startsWith('Arrow') || e.key === ' ')) return
       const key = e.key.toLowerCase()
       if (movements.has(key)) {

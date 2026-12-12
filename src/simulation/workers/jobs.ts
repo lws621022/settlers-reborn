@@ -13,6 +13,7 @@ export interface Job {
   task: Task
   created: number
   workerId?: number
+  assignee?: number
   spot?: Cell
   retries: number
   ready: number
@@ -95,7 +96,7 @@ export class JobManager {
       let best = -1, nearest = Infinity
       for (let i = 0; i < available.length; i++) {
         const w = available[i]
-        if (w.owner !== job.owner) continue
+        if (w.owner !== job.owner || (job.assignee && w.id !== job.assignee)) continue
         const d = distance(w.cell, goals[0])
         if (best < 0 || w.lastJob < available[best].lastJob || (w.lastJob === available[best].lastJob && d < nearest)) {
           best = i

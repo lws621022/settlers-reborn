@@ -7,6 +7,8 @@ import { byId, notify } from './ui/hud'
 import { Controls } from './ui/controls'
 import { initIcons } from './ui/icons'
 import { PathTool } from './ui/path-tool'
+import { WorkerPanel } from './ui/worker-panel'
+import workers from './data/workers.json'
 
 const viewport = () => ({ width: innerWidth, height: innerHeight })
 
@@ -23,26 +25,36 @@ async function start() {
   const url = new URL(location.href)
   const raw = url.searchParams.get('seed')
   const seed = raw && /^\d{1,10}$/.test(raw) && Number(raw) <= 0xffffffff ? Number(raw) : settings.defaultSeed
-  let session = new MapSession(seed, textures, viewport())
+  const requested = Number(url.searchParams.get('workers'))
+  let count = Number.isInteger(requested) && requested > 0 && requested <= workers.maxCount ? requested : workers.count
+  let session = new MapSession(seed, textures, viewport(), count)
   let paths = new PathTool(session)
+  const panel = new WorkerPanel(() => session, n => {
+    count = n
+    url.searchParams.set('workers', String(n))
+    regenerate(session.map.world.seed)
+  })
   app.stage.addChild(session.scene.root)
   let frames = 0, elapsed = 0
   let sampling = false
+  function regenerate(seed: number) {
+    const previous = session
+    session = new MapSession(seed, textures, viewport(), count)
+    session.simulation.speed = previous.simulation.speed
+    paths.destroy()
+    previous.destroy()
+    paths = new PathTool(session)
+    panel.reset()
+    app.stage.addChild(session.scene.root)
+    url.searchParams.set('seed', String(seed))
+    history.replaceState(null, '', url)
+    notify('已生成地圖 · 種子 ' + seed + ' · 工人 ' + session.crew.workers.length)
+  }
   const controls = new Controls({
     get camera() { return session.camera },
     home: () => session.home(),
-    select: p => paths.select(p),
-    regenerate(seed) {
-      const previous = session
-      session = new MapSession(seed, textures, viewport())
-      paths.destroy()
-      previous.destroy()
-      paths = new PathTool(session)
-      app.stage.addChild(session.scene.root)
-      url.searchParams.set('seed', String(seed))
-      history.replaceState(null, '', url)
-      notify('已生成地圖 · 種子 ' + seed)
-    },
+    select: p => byId('path-panel').hidden ? panel.select(p) : paths.select(p),
+    regenerate,
   })
   window.addEventListener('resize', () => {
     app.renderer.resize(innerWidth, innerHeight)
@@ -54,6 +66,7 @@ async function start() {
     controls.advance(seconds)
     session.present(canvas, controls.showGrid, controls.showTerritory, controls.cursor)
     paths.update(seconds)
+    panel.update(ticker.elapsedMS)
     // Only count intervals between two game frames, excluding the loading screen.
     if (!sampling) {
       sampling = true
@@ -72,6 +85,10 @@ async function start() {
   document.querySelector<HTMLElement>('.hud')!.hidden = false
   byId('loading').hidden = true
   app.start()
+  if (import.meta.env.MODE === 'worker-bench') {
+    const { measure } = await import('../scripts/worker-sample')
+    await measure(app, session)
+  }
 }
 
 start().catch(error => {
