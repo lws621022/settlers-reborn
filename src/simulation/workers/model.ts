@@ -73,11 +73,12 @@ export function spawn(policy: MovementPolicy, config: Settings): Worker[] {
   }
   if (cells.length >= config.count + hall.entrances.length) cells.splice(0, hall.entrances.length)
   const workers: Worker[] = []
+  const stagger = Math.max(config.spawnStaggerTicks, Math.ceil(config.count / config.pathBudget))
   for (let i = 0; i < Math.min(config.count, cells.length); i++) {
     const pick = i + Math.floor(random(world.seed, i, 103) * (cells.length - i))
     const w = new Worker(i + 1, hall.owner, cells[pick], config.speed)
     cells[pick] = cells[i]
-    w.delay = i % config.spawnStaggerTicks
+    w.delay = 1 + i % stagger
     workers.push(w)
   }
   return workers

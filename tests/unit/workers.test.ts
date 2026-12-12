@@ -148,6 +148,43 @@ test('unreachable jobs give up after bounded retries and release their slot', ()
   expect(s.routes.processed).toBe(1 + s.config.maxRetries)
 })
 
+test('an explicit order is applied on tick, only to the selected worker, and can be cancelled in the entrance queue', () => {
+  const c = plain()
+  c.addBuilding(building)
+  const s = manual(c, [cell(0, 4), cell(5, 6)])
+  const [a, b] = s.workers
+  const order = { kind: 'return', buildingId: building.id } as const
+  s.order(a, order)
+  s.order(b, order)
+  expect(s.active).toBe(0)
+  step(s)
+  expect(a.state).toBe('Returning')
+  expect(s.pending(b)?.assignee).toBe(b.id)
+  s.order(b, null)
+  step(s)
+  expect(s.pending(b)).toBeUndefined()
+  expect(s.jobs.all.size).toBe(1)
+  s.order(a, { kind: 'move', cell: cell(1, 1) })
+  step(s, 50)
+  expect(a.cell).toEqual(cell(1, 1))
+  expect(s.jobs.completed).toBe(1)
+})
+
+test('waiting requests are bounded each tick even when 1000 real workers spawn at once', () => {
+  const c = new WorldChanges(generateWorld(240618))
+  const s = new WorkerSystem(c, { count: 1000 })
+  expect(s.workers).toHaveLength(1000)
+  expect(s.workers.filter(w => w.delay <= 1)).toHaveLength(s.config.pathBudget)
+  for (const w of s.workers) w.delay = 0 // force a burst well above the normal stagger
+  step(s)
+  expect(s.routes.lastCount).toBe(s.config.pathBudget)
+  expect(s.routes.size).toBeGreaterThan(900)
+  step(s, 120)
+  expect(s.routes.processed).toBeGreaterThanOrEqual(1000)
+  expect(s.workers.every(w => w.lastJob > 0)).toBe(true)
+  expect(s.arrived).toBeGreaterThan(0)
+})
+
 test('manual cancellation aborts a moving pair safely and subsequent job wins', () => {
   const c = plain(5, 1), s = manual(c, [cell(1, 0), cell(2, 0)])
   const [a, b] = s.workers
