@@ -81,9 +81,11 @@ export class WorkerLayer {
       if (x < bounds.left - 20 || x > bounds.right + 20 || y < bounds.top - 8 || y > bounds.bottom + 38) continue
       const { body, shadow } = this.sprite(w)
       const phase = s.tick + w.id * 3
-      const frame = w.state === 'Working' ? 12 + Math.floor(phase / 3) % 6
+      const task = w.jobId ? s.jobs.all.get(w.jobId)?.task.kind : undefined
+      const handling = task === 'pickup' || task === 'deliver'
+      const frame = w.state === 'Working' ? 12 + (handling ? Math.floor(w.delay / 2) % 6 : Math.floor(phase / 3) % 6)
         : w.next || w.previous.next ? Math.floor(w.walk * 12) % 8 : 8 + Math.floor(phase / 7) % 4
-      body.texture = workerAtlas(w.profession)[frameIndex(w.direction, frame)]
+      body.texture = workerAtlas(w.profession, w.cargo?.kind)[frameIndex(w.direction, frame)]
       body.scale.set(38 / body.texture.width)
       shadow.position.set(x + 2, y)
       body.position.set(x, y)

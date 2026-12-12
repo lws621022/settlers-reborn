@@ -1,5 +1,6 @@
 import { Rectangle, Texture } from 'pixi.js'
 import type { Profession } from '../simulation/workers/model'
+import type { Material } from '../world/model'
 
 // Drawing coordinates are local to the worker's feet. Each row faces one odd-r direction.
 // Frames 0–7 walk, 8–11 idle, 12–17 inspect the ground.
@@ -8,7 +9,8 @@ const cloth: Record<Profession, string> = {
   general: '#2466ad', forester: '#287450', quarrier: '#aa4232', porter: '#895091', builder: '#be7222',
 }
 
-function draw(c: CanvasRenderingContext2D, direction: number, frame: number, colour: string) {
+function draw(c: CanvasRenderingContext2D, direction: number, frame: number, role: Profession, cargo?: Material) {
+  const colour = cloth[role]
   const back = direction === 0 || direction === 5
   const side = direction === 1 || direction === 4
   const mirror = direction >= 3
@@ -57,20 +59,50 @@ function draw(c: CanvasRenderingContext2D, direction: number, frame: number, col
   c.rotate(.04 * stride + bend * .38)
   function arm(sign: number) {
     const ax = -sign * y * 9
-    const hx = ax + x * (work ? 7 : 1 - sign * stride * 6)
-    const hy = -1 + sign * 2 - y * sign * stride * 5 - (work ? 6 - bend * 8 : 0)
+    const hx = ax + x * (cargo || work ? 7 : 1 - sign * stride * 6)
+    const hy = cargo ? -8 + sign + bend * 6 : -1 + sign * 2 - y * sign * stride * 5 - (work ? 6 - bend * 8 : 0)
     const d = 'M' + ax + ' -9 Q' + (ax - 2) + ' -5 ' + hx + ' ' + hy
     stroke(d, ink, 6.4); stroke(d, sign > 0 ? '#d6b78a' : '#92705c', 5)
     stroke('M' + (ax - 1) + ' -9 l-.3 3', '#fff1c3', 2.6)
+    if (sign > 0 && (role === 'forester' || role === 'quarrier')) {
+      c.save()
+      c.translate(hx, hy)
+      c.rotate(work ? -.38 + 1.8 * bend : .48 + .15 * stride)
+      stroke('M0 4 V-12', ink, 3.4)
+      stroke('M0 4 V-12', '#e6ac64', 1.7)
+      const steel = shade(4, '#ffffff', '#c4d9e0', '#536175')
+      if (role === 'forester') shape('M-2 -14 L2 -14 Q4 -14 6 -16 L7 -9 L-2 -11Z', steel, 1.6)
+      else shape('M-7 -10 Q0 -17 8 -10 L3 -11 H-3 Z', steel, 1.7)
+      c.restore()
+    }
     oval(hx, hy, 2.5, 2.7, shade(2.5, '#ffdda0', '#ed985a', '#924433'), 1.3)
   }
+  function bundle() {
+    c.save()
+    c.translate(6 * x, -9 + bend * 6 + y * 3)
+    c.rotate(-.25 + .06 * stride)
+    if (cargo === 'log') {
+      shape('M-10 -4 H10 Q15 0 10 4 H-10Z', shade(10, '#f7b161', '#9f4d23', '#592516'), 2)
+      stroke('M-7 -2 H9', '#ffd083', 1.2)
+      stroke('M0 -4V4', '#edce94', 2.1)
+      oval(-10, 0, 3.6, 4.2, '#ffce78', 1.5)
+      oval(-10, 0, 1.8, 2, '#aa5428')
+    } else {
+      shape('M-8 3 L-7 -4 L0 -7 L7 -4 L8 3 L1 6Z', shade(8, '#d7dee0', '#8e9caf', '#404358'), 2)
+      shape('M-7 -4 L0 -7 L7 -4 L0 -1 Z', '#ffedca')
+      shape('M0 -1 L7 -4 L8 3 L1 6Z', '#494e60')
+    }
+    c.restore()
+  }
   arm(-1)
+  if (back && cargo) bundle()
   shape('M-6 1 Q-5 -3 -7 -9 Q-6 -14 0 -14 Q7 -14 6 -8 L5 -4 L7 1 Q0 4 -6 1Z',
     shade(6, '#7ad7f3', colour, '#102948'), 2)
   shape('M-6 -4 Q0 -2 6 -5 L6 -2 Q0 0 -6 -1Z', '#5b3022', 1)
   if (!back) oval(4 * x, -2.8, 1.6, 1.5, '#ffd05b')
   shape('M-7 -11 L4 -14 L6 -11 L2 -7 L-5 -9Z', '#ac2e21', 1)
   stroke('M-5 -11l6 1', '#ff7450', 1.4)
+  if (!back && cargo) bundle()
   arm(1)
   c.translate(1 + bend * 2, -16)
   oval(0, 0, 7.4, 7.2, shade(7, '#a34c23', '#70301a', '#301b21'), 1.9)
@@ -95,9 +127,10 @@ function draw(c: CanvasRenderingContext2D, direction: number, frame: number, col
   oval(-4, -.9, 1.4, 1.2, '#ffdc66')
 }
 
-const atlases = new Map<Profession, Texture[]>()
-export function workerAtlas(profession: Profession) {
-  const existing = atlases.get(profession)
+const atlases = new Map<string, Texture[]>()
+export function workerAtlas(profession: Profession, cargo?: Material) {
+  const key = profession + (cargo ?? '')
+  const existing = atlases.get(key)
   if (existing) return existing
   const sheet = document.createElement('canvas')
   const pitch = density * size
@@ -109,7 +142,7 @@ export function workerAtlas(profession: Profession) {
     ctx.save()
     ctx.translate((i * size + 26) * density, (d * size + 44) * density)
     ctx.scale(density, density)
-    draw(ctx, d, i, cloth[profession])
+    draw(ctx, d, i, profession, cargo)
     ctx.restore()
     rects.push(new Rectangle(i * pitch, d * pitch, pitch, pitch))
   }
@@ -117,7 +150,7 @@ export function workerAtlas(profession: Profession) {
   source.autoGenerateMipmaps = true
   source.mipmapFilter = 'linear'
   const atlas = rects.map(frame => new Texture({ source, frame }))
-  atlases.set(profession, atlas)
+  atlases.set(key, atlas)
   return atlas
 }
 export const frameIndex = (direction: number, frame: number) => direction * frames + frame

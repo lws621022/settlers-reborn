@@ -2,7 +2,7 @@ import { Assets, Rectangle, Texture } from 'pixi.js'
 import art from '../data/art.json'
 
 export type ArtKey = keyof typeof art
-export type Textures = Record<ArtKey | 'shadow' | 'flag' | 'barrier' | 'crate', Texture>
+export type Textures = Record<ArtKey | 'shadow' | 'flag' | 'barrier' | 'crate' | 'log' | 'stone-pile', Texture>
 
 function shadow() {
   const canvas = document.createElement('canvas')
@@ -28,7 +28,7 @@ export async function loadArt(): Promise<Textures> {
     result[key] = new Texture({ source: sheet.source, frame: new Rectangle(...frame) })
   }))
   result.shadow = shadow()
-  await Promise.all((['flag', 'barrier', 'crate'] as const).map(async key => {
+  await Promise.all((['flag', 'barrier', 'crate', 'log', 'stone-pile'] as const).map(async key => {
     result[key] = await Assets.load<Texture>(base + key + '.svg')
   }))
   return result
