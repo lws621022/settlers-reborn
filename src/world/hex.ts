@@ -20,7 +20,8 @@ export function distance(a: Cell, b: Cell): number {
 }
 
 export function inBounds(s: Size, p: Cell): boolean {
-  return p.col >= 0 && p.row >= 0 && p.col < s.width && p.row < s.height
+  return Number.isInteger(p.col) && Number.isInteger(p.row)
+    && p.col >= 0 && p.row >= 0 && p.col < s.width && p.row < s.height
 }
 
 export function neighbors(s: Size, p: Cell): Cell[] {

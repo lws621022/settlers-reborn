@@ -1,0 +1,14 @@
+{
+  "spacingMetres": 5,
+  "cacheEntries": 512,
+  "profiles": {
+    "walker": {
+      "terrain": { "grass": 10, "sand": 14, "forest": 16, "rock": 20, "water": 0, "mountain": 0 },
+      "maxStepMetres": 2.4, "maxSlopeDegrees": 32, "uphillPerMetre": 6, "downhillPerMetre": 2
+    },
+    "carrier": {
+      "terrain": { "grass": 12, "sand": 19, "forest": 23, "rock": 0, "water": 0, "mountain": 0 },
+      "maxStepMetres": 1.4, "maxSlopeDegrees": 24, "uphillPerMetre": 10, "downhillPerMetre": 4
+    }
+  }
+}

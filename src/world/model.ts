@@ -24,13 +24,17 @@ export interface Building extends Cell {
   kind: 'hall'
   owner: number
   footprint: Cell[]
+  entrances: Cell[]
 }
+export interface Goods { kind: ResourceKind; amount: number }
 export interface World extends Size {
   seed: number
   generatorVersion: number
   tiles: Tile[]
   resources: Map<number, Resource>
   buildings: Building[]
+  goods: Map<number, Goods>
+  barriers: Set<number>
 }
 export function tileAt(world: World, p: Cell) {
   return inBounds(world, p) ? world.tiles[index(world, p)] : undefined

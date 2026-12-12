@@ -1,17 +1,10 @@
 import settings from '../data/world.json'
 import { clamp, field, mix, random, smooth } from '../core/random'
 import { distance, index, neighbors, planar, type Cell } from './hex'
-import { type Terrain, type Tile, type World, type ResourceKind, tileAt } from './model'
+import { type Tile, type World, type ResourceKind, tileAt } from './model'
+import { biome, slopeAt } from './terrain'
 
 const { width, height, generatorVersion, territoryRadius } = settings
-
-function biome(elevation: number, moisture: number): Terrain {
-  if (elevation <= settings.seaLevel) return 'water'
-  if (elevation < settings.beachLevel) return 'sand'
-  if (elevation >= settings.mountainLevel) return 'mountain'
-  if (elevation >= settings.rockLevel) return 'rock'
-  return moisture > settings.forestMoisture ? 'forest' : 'grass'
-}
 
 function createTile(seed: number, col: number, row: number): Tile {
   const { x, y } = planar({ col, row })
@@ -83,7 +76,8 @@ function settle(world: World, start: Cell) {
     }
   }
   for (const t of world.tiles) if (t.owner && !connected.has(t)) t.owner = null
-  world.buildings.push({ id: 1, col: start.col, row: start.row, owner: 1, kind: 'hall', footprint })
+  world.buildings.push({ id: 1, col: start.col, row: start.row, owner: 1, kind: 'hall', footprint,
+    entrances: [{ col: start.col, row: start.row + 2 }] })
 }
 
 function resourceAt(seed: number, tile: Tile): ResourceKind | undefined {
@@ -99,18 +93,15 @@ function resourceAt(seed: number, tile: Tile): ResourceKind | undefined {
 
 export function generateWorld(seed: number): World {
   if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new RangeError('Invalid uint32 seed')
-  const world: World = { width, height, seed, generatorVersion, tiles: [], resources: new Map(), buildings: [] }
+  const world: World = { width, height, seed, generatorVersion, tiles: [], resources: new Map(),
+    buildings: [], goods: new Map(), barriers: new Set() }
   for (let row = 0; row < height; row++) {
     for (let col = 0; col < width; col++) world.tiles.push(createTile(seed, col, row))
   }
   const start = chooseStart(world)
   settle(world, start)
   for (const t of world.tiles) {
-    let rise = 0
-    for (const n of neighbors(world, t)) {
-      rise = Math.max(rise, Math.abs(tileAt(world, n)!.height - t.height))
-    }
-    t.slope = Math.atan(rise / 5) * 180 / Math.PI
+    t.slope = slopeAt(world, t)
     if (distance(t, start) <= 2) continue
     const kind = resourceAt(seed, t)
     if (!kind) continue
