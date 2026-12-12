@@ -9,6 +9,7 @@ import { JobManager, type Job, type Task } from './jobs'
 import { WorkerRoutes } from './routing'
 import { spawn, type Settings, type Worker } from './model'
 import { facing, Traffic } from './traffic'
+import type { Logistics } from '../logistics/system'
 
 export class WorkerSystem implements SimulationSystem {
   readonly name = 'workers'
@@ -30,6 +31,7 @@ export class WorkerSystem implements SimulationSystem {
   recoveries = 0
   recovered = 0
   autonomous = true
+  logistics?: Logistics
   lastMs = 0
   onSample?: () => void
 
@@ -63,11 +65,13 @@ export class WorkerSystem implements SimulationSystem {
 
   private issueOrders() {
     for (const [w, task] of this.orders) {
+      const transport = this.logistics?.shipping.get(w)
+      if (transport) this.logistics!.shipping.cancel(transport.id)
       const old = this.waiting.get(w)
       if (old) this.cancel(old.id)
       this.waiting.delete(w)
       if (w.jobId) this.cancel(w.jobId)
-      if (!task) continue
+      if (!task || w.cargo) continue
       const job = this.jobs.add(task, this.tick, 10, w.owner)
       job.assignee = w.id
       this.waiting.set(w, job)
@@ -92,6 +96,7 @@ export class WorkerSystem implements SimulationSystem {
       w.jobId = w.target = undefined
     }
     this.jobs.close(job, reason)
+    this.logistics?.release(job, reason)
   }
 
   cancel(id: number) {
@@ -164,6 +169,7 @@ export class WorkerSystem implements SimulationSystem {
     w.cursor = 0
     const task: Task = job.task
     if (task.kind === 'tree' || task.kind === 'stone') w.direction = facing(w.cell, task.cell)
+    this.logistics?.arrive(w, job)
     this.arrived++
     if (job.retries) this.recovered++
   }
@@ -171,7 +177,12 @@ export class WorkerSystem implements SimulationSystem {
   private prepare(w: Worker) {
     w.snapshot()
     if (w.state === 'Idle' && --w.delay <= 0) w.state = 'SeekingJob'
-    else if (w.state === 'Working' && --w.delay <= 0) this.end(this.jobs.all.get(w.jobId!)!, 'completed')
+    else if (w.state === 'Working' && --w.delay <= 0) {
+      const job = this.jobs.all.get(w.jobId!)!
+      const result = this.logistics?.finish(w, job) ?? true
+      if (result === 'wait') w.delay = this.config.retryTicks
+      else this.end(job, result ? 'completed' : 'failed')
+    }
     else if (w.state === 'Recovering' && --w.delay <= 0) {
       if (!this.finder.policy(w.profile).canStand(w.cell) && !this.traffic.displace(w)) {
         if (w.jobId) this.cancel(w.jobId)
@@ -185,15 +196,17 @@ export class WorkerSystem implements SimulationSystem {
   update(_world: World, tick: number, seconds: number) {
     const start = this.now()
     this.tick = tick
+    this.logistics?.validate()
     if (this.dirty) this.validate()
     this.issueOrders()
     for (const w of this.workers) this.prepare(w)
     this.jobs.dispatch(this.workers, tick)
     for (const [w, j] of this.waiting) if (j.workerId || !this.jobs.all.has(j.id)) this.waiting.delete(w)
+    this.logistics?.dispatch()
     for (const w of this.workers) {
       if (w.state !== 'SeekingJob') continue
       if (this.waiting.has(w)) continue
-      if (!w.jobId && this.autonomous) this.patrol(w)
+      if (!w.jobId && this.autonomous && !this.logistics?.hold(w)) this.patrol(w)
       if (w.jobId) this.routes.submit(w, tick)
     }
     this.routes.process(tick, this.config.pathBudget, w => this.recover(w, true))
@@ -227,8 +240,12 @@ export class WorkerSystem implements SimulationSystem {
 
   destroy() {
     this.stop()
+    this.logistics?.destroy()
     this.onSample = undefined
-    for (const w of this.workers) this.reset(w)
+    for (const w of this.workers) {
+      this.reset(w)
+      w.jobId = w.target = undefined
+    }
     this.jobs.clear()
     this.orders.clear()
     this.waiting.clear()

@@ -91,7 +91,8 @@ export class WorldChanges {
   /** Explicit scenario/editor input and withdrawal. Internal transfers use the transactions below. */
   setGoods(p: Cell, goods: (Goods & { owner?: number; capacity?: number }) | null) {
     const id = this.id(p)
-    const old = this.world.goods.get(id)
+    const existing = this.world.goods.get(id)
+    const old = existing && { ...existing }
     if (goods) {
       const owner = goods.owner ?? old?.owner ?? 1
       const capacity = old?.capacity ?? goods.capacity ?? rules.pileLimit
@@ -99,8 +100,9 @@ export class WorldChanges {
         || goods.amount > capacity || goods.amount < (old?.reserved ?? 0)) throw new RangeError('Invalid amount')
       if (!old) this.requireFree(id)
       if (old && (old.kind !== goods.kind || old.owner !== owner)) throw new Error('Different pile')
-      this.world.goods.set(id, { col: p.col, row: p.row, kind: goods.kind, amount: goods.amount, owner,
-        capacity, id: old?.id ?? ++this.pileId, reserved: old?.reserved ?? 0 })
+      if (existing) existing.amount = goods.amount
+      else this.world.goods.set(id, { col: p.col, row: p.row, kind: goods.kind, amount: goods.amount, owner,
+        capacity, id: ++this.pileId, reserved: 0 })
     } else if (!this.world.goods.delete(id)) return
     for (const edit of this.edits) edit(old, this.world.goods.get(id))
     this.emit('goods', [id])
