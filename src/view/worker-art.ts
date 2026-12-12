@@ -1,0 +1,123 @@
+import { Rectangle, Texture } from 'pixi.js'
+import type { Profession } from '../simulation/workers/model'
+
+// Drawing coordinates are local to the worker's feet. Each row faces one odd-r direction.
+// Frames 0–7 walk, 8–11 idle, 12–17 inspect the ground.
+const size = 52, density = 3, frames = 18
+const cloth: Record<Profession, string> = {
+  general: '#2466ad', forester: '#287450', quarrier: '#aa4232', porter: '#895091', builder: '#be7222',
+}
+
+function draw(c: CanvasRenderingContext2D, direction: number, frame: number, colour: string) {
+  const back = direction === 0 || direction === 5
+  const side = direction === 1 || direction === 4
+  const mirror = direction >= 3
+  const x = side ? 1 : 0.68, y = side ? 0 : back ? -0.52 : 0.52
+  const walking = frame < 8, work = frame >= 12
+  const phase = frame * Math.PI / 4
+  const stride = walking ? Math.cos(phase) : 0
+  const bend = work ? (1 - Math.cos((frame - 12) * Math.PI / 3)) / 2 : 0
+  const lift = walking ? Math.sin(phase) ** 2 * 1.8 : work ? -3 * bend : Math.sin(frame * Math.PI / 2) * .85
+  c.lineJoin = c.lineCap = 'round'
+  c.scale(mirror ? -1 : 1, 1)
+  const ink = '#392431'
+  const fill = (path: Path2D, colour: string | CanvasGradient, line = 0) => {
+    if (line) { c.strokeStyle = ink; c.lineWidth = line; c.stroke(path) }
+    c.fillStyle = colour
+    c.fill(path)
+  }
+  const shape = (d: string, col: string | CanvasGradient, line = 0) => fill(new Path2D(d), col, line)
+  const oval = (px: number, py: number, a: number, b: number, col: string | CanvasGradient, line = 0) => {
+    const path = new Path2D()
+    path.ellipse(px, py, a, b, 0, 0, Math.PI * 2)
+    fill(path, col, line)
+  }
+  const shade = (r: number, high: string, mid: string, dark: string) => {
+    const dx = mirror ? r : -r
+    const g = c.createLinearGradient(dx, -2, -dx, 3)
+    g.addColorStop(0, high); g.addColorStop(.46, mid); g.addColorStop(1, dark)
+    return g
+  }
+  const stroke = (d: string, col: string, width: number) => {
+    c.lineWidth = width
+    c.strokeStyle = col
+    c.stroke(new Path2D(d))
+  }
+  function leg(sign: number) {
+    const shift = sign * stride * 6.4
+    const fx = -sign * y * 5 + shift * x, fy = sign * 1.3 + shift * y - Math.max(0, sign * Math.sin(phase)) * (walking ? 3 : 0)
+    const kx = (fx - sign * y * 5) / 2 + 1.7 + bend * 2
+    const d = 'M' + (-sign * y * 5) + ' -11 L' + kx + ' ' + (-6 - lift) + ' L' + fx + ' ' + (fy - 2)
+    stroke(d, ink, 5.9); stroke(d, sign < 0 ? '#543435' : '#985639', 4.3)
+    oval(fx + x, fy - 1, 3.5, 2.2, shade(3, '#aa6541', '#502c26', '#241d21'), 1.6)
+    stroke('M' + (fx - 1) + ' ' + (fy - 3.3) + 'h2.5', '#cd9159', 1.1)
+  }
+  leg(-1); leg(1)
+  c.translate(0, -10 - lift)
+  c.rotate(.04 * stride + bend * .38)
+  function arm(sign: number) {
+    const ax = -sign * y * 9
+    const hx = ax + x * (work ? 7 : 1 - sign * stride * 6)
+    const hy = -1 + sign * 2 - y * sign * stride * 5 - (work ? 6 - bend * 8 : 0)
+    const d = 'M' + ax + ' -9 Q' + (ax - 2) + ' -5 ' + hx + ' ' + hy
+    stroke(d, ink, 6.4); stroke(d, sign > 0 ? '#d6b78a' : '#92705c', 5)
+    stroke('M' + (ax - 1) + ' -9 l-.3 3', '#fff1c3', 2.6)
+    oval(hx, hy, 2.5, 2.7, shade(2.5, '#ffdda0', '#ed985a', '#924433'), 1.3)
+  }
+  arm(-1)
+  shape('M-6 1 Q-5 -3 -7 -9 Q-6 -14 0 -14 Q7 -14 6 -8 L5 -4 L7 1 Q0 4 -6 1Z',
+    shade(6, '#7ad7f3', colour, '#102948'), 2)
+  shape('M-6 -4 Q0 -2 6 -5 L6 -2 Q0 0 -6 -1Z', '#5b3022', 1)
+  if (!back) oval(4 * x, -2.8, 1.6, 1.5, '#ffd05b')
+  shape('M-7 -11 L4 -14 L6 -11 L2 -7 L-5 -9Z', '#ac2e21', 1)
+  stroke('M-5 -11l6 1', '#ff7450', 1.4)
+  arm(1)
+  c.translate(1 + bend * 2, -16)
+  oval(0, 0, 7.4, 7.2, shade(7, '#a34c23', '#70301a', '#301b21'), 1.9)
+  if (!back) {
+    oval(side ? 4 : 2, 1, side ? 4.5 : 6.1, 5.9, shade(7, '#ffe5a6', '#f6ad6b', '#bd6033'), 1)
+    oval(side ? .5 : -3, 1.8, 2, 2.3, '#e38752', 1)
+    oval(side ? 6.7 : 5.9, .6, 1, 1.6, '#2c1a23')
+    if (!side) oval(.6, .8, 1.1, 1.6, '#2c1a23')
+    oval(side ? 8 : 3.7, 2.3, 1.9, 1.5, '#ffb273')
+    oval(side ? 4 : 0, 3, 1.4, .84, '#d76646')
+    stroke(side ? 'M5 4.6l1 .1' : 'M2 4.6q1 1 3 0', '#823723', .9)
+  } else {
+    stroke('M-5 0q1 4 2 4M0 0l1 4M4 0l1 2', '#aa5428', 1.6)
+  }
+  c.translate(-.6, back ? -4.5 : -3.2)
+  c.rotate(back ? -.14 : .09)
+  oval(0, 0, 11.2, back ? 6.4 : 4, shade(10, '#ffe09a', '#e5a13e', '#8d4320'), 2)
+  shape('M-7 0 Q-7 -8 -4 -8 Q0 -10 5 -8 Q7 -7 7 0 Q1 4 -7 0Z',
+    shade(7, '#fff2b1', '#efa943', '#a34b20'), 1.4)
+  shape('M-7 -3 Q0 0 7 -3 L7 0 Q0 3 -7 0Z', colour)
+  stroke('M-6 -5 Q-5 -9 1 -8 M-10 0 Q-8 2 -4 2', '#fff2a5', 1.4)
+  oval(-4, -.9, 1.4, 1.2, '#ffdc66')
+}
+
+const atlases = new Map<Profession, Texture[]>()
+export function workerAtlas(profession: Profession) {
+  const existing = atlases.get(profession)
+  if (existing) return existing
+  const sheet = document.createElement('canvas')
+  const pitch = density * size
+  sheet.width = pitch * frames
+  sheet.height = pitch * 6
+  const ctx = sheet.getContext('2d')!
+  const rects: Rectangle[] = []
+  for (let d = 0; d < 6; d++) for (let i = 0; i < frames; i++) {
+    ctx.save()
+    ctx.translate((i * size + 26) * density, (d * size + 44) * density)
+    ctx.scale(density, density)
+    draw(ctx, d, i, cloth[profession])
+    ctx.restore()
+    rects.push(new Rectangle(i * pitch, d * pitch, pitch, pitch))
+  }
+  const { source } = Texture.from(sheet)
+  source.autoGenerateMipmaps = true
+  source.mipmapFilter = 'linear'
+  const atlas = rects.map(frame => new Texture({ source, frame }))
+  atlases.set(profession, atlas)
+  return atlas
+}
+export const frameIndex = (direction: number, frame: number) => direction * frames + frame

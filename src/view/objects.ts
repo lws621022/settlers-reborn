@@ -26,6 +26,7 @@ export class Scenery {
     s.visible = true
     s.texture = this.textures[key]
     s.position.set(x, y)
+    s.zIndex = key === 'shadow' ? -1000 : y
     s.anchor.set(ax, ay)
     s.scale.set(w / s.texture.width, h / s.texture.height)
     s.tint = 0xffffff

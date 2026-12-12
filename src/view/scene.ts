@@ -8,9 +8,11 @@ import { drawTerritory } from './territory'
 import type { Camera } from './camera'
 import type { Projection } from './projection'
 import { Scenery } from './objects'
+import { WorkerLayer } from './workers'
 
 export class Scene {
   readonly root = new Container()
+  readonly workers: WorkerLayer
   private readonly ground: Ground
   private readonly scenery: Scenery
   private border: ReturnType<typeof drawTerritory>
@@ -25,9 +27,11 @@ export class Scene {
   constructor(private readonly map: Projection, textures: Textures) {
     this.ground = new Ground(map)
     this.scenery = new Scenery(map, textures)
+    this.scenery.layer.sortableChildren = true
+    this.workers = new WorkerLayer(map, this.scenery.layer, textures.shadow)
     map.world.tiles.forEach((t, id) => { if (t.owner === 1) this.claimed.add(id) })
     this.border = drawTerritory(map, this.claimed)
-    this.root.addChild(this.ground.layer, this.grid, this.border.line, this.scenery.layer, this.hover)
+    this.root.addChild(this.ground.layer, this.grid, this.border.line, this.workers.overlay, this.scenery.layer, this.hover)
   }
 
   invalidate({ kind, ids }: Change) {

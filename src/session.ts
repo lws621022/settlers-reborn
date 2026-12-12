@@ -1,6 +1,8 @@
 import { generateWorld } from './world/generate'
 import { WorldChanges } from './world/changes'
 import { Simulation } from './simulation/systems'
+import { WorkerSystem } from './simulation/workers/system'
+import settings from './data/workers.json'
 import { Camera } from './view/camera'
 import { Projection } from './view/projection'
 import { Scene } from './view/scene'
@@ -12,6 +14,7 @@ import { Hud } from './ui/hud'
 export class MapSession {
   readonly changes: WorldChanges
   readonly simulation: Simulation
+  readonly crew: WorkerSystem
   readonly map: Projection
   readonly camera: Camera
   readonly scene: Scene
@@ -22,11 +25,10 @@ export class MapSession {
   private cameraRevision = -1
   private previousCursor?: Point
 
-  constructor(seed: number, textures: Textures, viewport: Size) {
+  constructor(seed: number, textures: Textures, viewport: Size, count = settings.count) {
     const world = generateWorld(seed)
     this.spawn = world.buildings[0]
     this.changes = new WorldChanges(world)
-    this.simulation = new Simulation(world)
     this.map = new Projection(world)
     this.camera = new Camera(this.map, viewport)
     this.scene = new Scene(this.map, textures)
@@ -35,6 +37,8 @@ export class MapSession {
       this.scene.invalidate(change)
       for (const id of change.ids) this.dirty.add(id)
     })
+    this.crew = new WorkerSystem(this.changes, { count })
+    this.simulation = new Simulation(world, [this.crew])
     this.home()
   }
 
@@ -57,6 +61,7 @@ export class MapSession {
       canvas.dataset.revision = String(this.changes.revision)
       this.cameraRevision = camera.revision
     }
+    scene.workers.update(this.crew, camera, this.simulation.alpha)
     if (refresh || this.previousCursor !== cursor) {
       const t = map.pick(cursor ? camera.worldAt(cursor) : camera)
       scene.highlight(cursor ? t : undefined)
@@ -67,6 +72,7 @@ export class MapSession {
 
   destroy() {
     this.stop()
+    this.crew.destroy()
     this.scene.destroy()
   }
 }
