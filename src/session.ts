@@ -3,6 +3,7 @@ import { WorldChanges } from './world/changes'
 import { Simulation } from './simulation/systems'
 import { WorkerSystem } from './simulation/workers/system'
 import { Logistics } from './simulation/logistics/system'
+import { fixture } from '../scripts/logistics-sample'
 import settings from './data/workers.json'
 import { Camera } from './view/camera'
 import { Projection } from './view/projection'
@@ -39,6 +40,7 @@ export class MapSession {
       for (const id of change.ids) this.dirty.add(id)
     })
     this.crew = new WorkerSystem(this.changes, { count })
+    if (import.meta.env.MODE === 'logistics-bench') fixture(this.crew)
     if (import.meta.env.MODE !== 'worker-bench') new Logistics(this.crew)
     this.simulation = new Simulation(world, [this.crew])
     this.home()

@@ -1,0 +1,38 @@
+#stock { display: flex; top: calc(var(--gap) + 65px); left: 50%; transform: translateX(-50%); justify-content: center; align-items: center; gap: 7px; width: auto; padding: 5px 14px; height: 43px; white-space: nowrap; font-size: 13px }
+#stock img { width: 30px; filter: drop-shadow(1px 2px 2px #0007) }
+#stock b { color: var(--text); min-width: 22px; font: bold 17px Georgia, serif }
+#stock span { height: 20px; width: 1px; background: #be9a5566; margin-inline: 3px }
+#stock[aria-expanded=true] { border-color: #ffefac }
+#stock i svg { width: 17px }
+#logistics { top: calc(var(--gap) + 72px); right: var(--gap); width: 308px; padding: 12px 16px; z-index: 2; max-height: calc(100% - 170px); overflow: auto; scrollbar-width: thin; font-size: 13px; font-variant-numeric: tabular-nums }
+.storage, .shipment-row { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+.storage { color: #ddc495 }
+.storage b { color: var(--text) }
+.capacity-track { margin: 7px 0 12px; height: 7px; display: flex; background: #040e13; border-radius: 5px; overflow: hidden }
+#filled { background: linear-gradient(#e7cc88,#b88336) }
+#booked { background: #67bccc }
+.material-list { display: grid; grid-template-columns: 1fr repeat(3,.9fr) 1.4fr; text-align: center; align-items: center; gap: 7px 3px }
+.material-list span { color: #cebc9b; font-size: 12px }
+#logistics select { min-width: 0; padding: 3px; cursor: pointer; border-radius: 4px; color: #ffe3ac; border: 1px solid #9a835c; background: #132329; font: inherit }
+#roster, #balance-detail { white-space: pre-line; line-height: 1.8; font-size: 12px; padding: 8px; border-block: 1px solid #be9a5555; margin-block: 10px; background: #0a171b80 }
+#pile-info, #shipment-info { color: #eacb8f; font-size: 12px; text-align: center; margin-block: 8px }
+#shipment { flex: 1 }
+#cancel-shipment { width: 80px; height: 28px; border: 1px solid #be9a5566 }
+#balance { padding-top: 9px; color: #d7c7a7; border-top: 1px solid #be9a5555 }
+#balance summary { cursor: pointer }
+#balance-state { color: #a9e6be }
+#notice { z-index: 3 }
+@media (max-width: 1180px) {
+  #stock { top: calc(var(--gap) + 71px); left: auto; right: var(--gap); transform: none }
+  #logistics { top: calc(var(--gap) + 124px); max-height: calc(100% - 202px) }
+  .testing #stock { display: none }
+}
+@media (max-width: 720px) {
+  #stock { top: 120px; right: 50%; transform: translateX(50%); height: 38px }
+  #logistics { top: 166px; right: 50%; transform: translateX(50%); max-height: calc(100% - 246px); width: min(94vw,308px) }
+  .hud:has(#crew-panel:not([hidden])) #stock { display: none }
+}
+@media (max-height: 560px) {
+  #stock { top: 79px; right: var(--gap); transform: none }
+  #logistics { top: 130px; right: var(--gap); transform: none; max-height: calc(100% - 145px) }
+}

@@ -9,6 +9,8 @@ import { initIcons } from './ui/icons'
 import { PathTool } from './ui/path-tool'
 import { WorkerPanel } from './ui/worker-panel'
 import workers from './data/workers.json'
+import { LogisticsPanel } from './ui/logistics-panel'
+import { measure as measureLogistics } from '../scripts/logistics-sample'
 
 const viewport = () => ({ width: innerWidth, height: innerHeight })
 
@@ -29,6 +31,7 @@ async function start() {
   let count = Number.isInteger(requested) && requested > 0 && requested <= workers.maxCount ? requested : workers.count
   let session = new MapSession(seed, textures, viewport(), count)
   let paths = new PathTool(session)
+  const stock = new LogisticsPanel(() => session)
   const panel = new WorkerPanel(() => session, n => {
     count = n
     url.searchParams.set('workers', String(n))
@@ -45,6 +48,7 @@ async function start() {
     previous.destroy()
     paths = new PathTool(session)
     panel.reset()
+    stock.reset()
     app.stage.addChild(session.scene.root)
     url.searchParams.set('seed', String(seed))
     history.replaceState(null, '', url)
@@ -53,7 +57,10 @@ async function start() {
   const controls = new Controls({
     get camera() { return session.camera },
     home: () => session.home(),
-    select: p => byId('path-panel').hidden ? panel.select(p) : paths.select(p),
+    select: p => {
+      if (!byId('path-panel').hidden) paths.select(p)
+      else if (panel.choosing || !stock.pick(p)) panel.select(p)
+    },
     regenerate,
   })
   window.addEventListener('resize', () => {
@@ -67,6 +74,7 @@ async function start() {
     session.present(canvas, controls.showGrid, controls.showTerritory, controls.cursor)
     paths.update(seconds)
     panel.update(ticker.elapsedMS)
+    stock.update(ticker.elapsedMS)
     // Only count intervals between two game frames, excluding the loading screen.
     if (!sampling) {
       sampling = true
@@ -84,6 +92,7 @@ async function start() {
   app.render()
   document.querySelector<HTMLElement>('.hud')!.hidden = false
   byId('loading').hidden = true
+  if (import.meta.env.MODE === 'logistics-bench') measureLogistics(app, session)
   app.start()
   if (import.meta.env.MODE === 'worker-bench') {
     const { measure } = await import('../scripts/worker-sample')

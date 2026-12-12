@@ -47,7 +47,8 @@ export class Hud {
     }
     const p = this.map.center(hall)
     const x = (p.x - camera.bounds.left) * camera.zoom
-    const y = (p.y - camera.bounds.top + 45) * camera.zoom
+    // Keep the label clear of the doorway and the unloading animation.
+    const y = (p.y - camera.bounds.top - 172) * camera.zoom - 26
     name.hidden = x < -60 || y < -30 || x > innerWidth + 60 || y > innerHeight || camera.zoom < 0.65
     name.style.left = x + 'px'
     name.style.top = y + 'px'

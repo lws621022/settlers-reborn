@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#132327">
   <link rel="icon" type="image/svg+xml" href="./art/crest.svg">
-  <title>Settlers Reborn · 自主工人</title>
+  <title>Settlers Reborn · 實體物流</title>
 </head>
 <body>
   <main id="game" aria-label="地圖引擎">
@@ -14,13 +14,35 @@
     <div class="hud" hidden>
       <header class="brand panel">
         <img src="./art/crest.svg" alt="">
-        <div><h1>Settlers Reborn</h1><div class="version">自主工人 <span>v0.3</span></div></div>
+        <div><h1>Settlers Reborn</h1><div class="version">實體物流 <span>v0.4</span></div></div>
       </header>
       <div class="crew-bar panel">
         <button id="workers" aria-label="工人管理" aria-expanded="false" title="工人管理 (J)"><i data-icon="crew"></i>工人 <strong id="worker-count">0</strong></button>
         <button data-speed="0" aria-label="暫停" data-icon="pause" title="暫停"></button>
         <button data-speed="1" aria-pressed="true">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button>
       </div>
+      <button class="panel" id="stock" aria-expanded="false" aria-label="倉庫與物流" title="倉庫與物流 (L)">
+        <img src="./art/log.svg" alt="">原木 <b id="log-stock">0</b><span></span>
+        <img src="./art/stone-pile.svg" alt="">石材 <b id="stone-stock">0</b>
+        <i data-icon="layers"></i>
+      </button>
+      <section class="panel" id="logistics" aria-label="倉庫與物流面板" hidden>
+        <div class="path-title"><i data-icon="layers"></i><h2>城鎮倉庫</h2><button id="close-stock" data-icon="close" aria-label="關閉倉庫"></button></div>
+        <div class="storage"><span>已入庫 <b id="capacity"></b></span><span>預留 <b id="reserved"></b></span></div>
+        <div class="capacity-track"><div id="filled"></div><div id="booked"></div></div>
+        <div class="material-list">
+          <span>資源</span><span>待運</span><span>攜帶</span><span>入庫</span><span>優先度</span>
+          <strong>原木</strong><b id="log-ground"></b><b id="log-carried"></b><b id="log-stored"></b><select id="log-priority" aria-label="原木優先度"></select>
+          <strong>石材</strong><b id="stone-ground"></b><b id="stone-carried"></b><b id="stone-stored"></b><select id="stone-priority" aria-label="石材優先度"></select>
+        </div>
+        <div id="roster"></div>
+        <div id="pile-info">點選地面物資堆可檢查預約。</div>
+        <div class="shipment-row"><select id="shipment" aria-label="運輸任務"></select><button id="cancel-shipment">取消運輸</button></div>
+        <div id="shipment-info"></div>
+        <details id="balance"><summary>物資守恆除錯</summary>
+          <div id="balance-detail"></div><div id="balance-state"></div>
+        </details>
+      </section>
       <section id="crew-panel" class="panel" aria-label="工人管理面板" hidden>
         <div class="path-title"><i data-icon="crew"></i><h2>工人管理</h2><button id="close-crew" data-icon="close" aria-label="關閉工人管理"></button></div>
         <div class="crew-status">
@@ -37,6 +59,7 @@
           <dl>
             <div><dt>狀態</dt><dd id="worker-state"></dd></div>
             <div><dt>任務</dt><dd id="worker-task"></dd></div>
+            <div><dt>攜帶</dt><dd id="worker-cargo"></dd></div>
             <div><dt>位置 → 目標</dt><dd id="worker-goal"></dd></div>
           </dl>
           <div class="path-tools">
@@ -150,10 +173,12 @@
       <div><dt>地形資訊 / 全螢幕</dt><dd>I / F</dd></div>
       <div><dt>開關尋路測試</dt><dd>P</dd></div>
       <div><dt>工人管理</dt><dd>J 或點選工人</dd></div>
+      <div><dt>倉庫與物流</dt><dd>L 或上方物資列</dd></div>
     </dl>
     <p>輸入 0 到 4294967295 的整數並按「重新生成」，可重現相同地圖。點骰子即可換一張隨機地圖。</p>
     <p>移動游標可查看地形格。游標離開時顯示畫面中心。藍旗標示初始領土，座標依序為欄、列。</p>
-    <p>按 I 顯示地形資訊。選工人後按「指派」，再點空地、樹木或石材。金色表示工作格，淺藍表示下一格預約。所有測試工作均不產生物資。暫停時指令會在恢復後生效。</p>
+    <p>按 I 顯示地形資訊。伐木工和採石工會自動採集，搬運工實際送達才增加庫存。按 L 可調整運輸順序。取消已取貨的運輸會保留貨物並重新派送。</p>
+    <p>J 面板的「指派」保留移動及檢查功能。測試檢查不採集。金圈是工作格，淺藍圈是通行預約。暫停時指令會在恢復後生效。</p>
     <p>尋路測試中，依序點選起點和終點。選「障礙」可放置或移除路障。「工作位置」可將資源或建築終點改為鄰近工作格或入口。關閉測試會清除路線與路障。</p>
   </dialog>
   <script type="module" src="/src/main.ts"></script>

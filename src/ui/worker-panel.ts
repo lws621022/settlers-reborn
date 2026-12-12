@@ -5,6 +5,8 @@ import type { Task } from '../simulation/workers/jobs'
 import type { Simulation } from '../simulation/systems'
 import { index, type Cell, type Point } from '../world/hex'
 import { byId, notify } from './hud'
+import rules from '../data/logistics.json'
+import { roles } from './logistics-panel'
 
 const names = {
   Idle: '待命', SeekingJob: '尋找工作', WaitingPath: '等待尋路', Moving: '移動中',
@@ -24,6 +26,7 @@ export class WorkerPanel {
   private readonly routes = byId<HTMLInputElement>('worker-routes')
   private readonly spots = byId<HTMLInputElement>('worker-spots')
   private assigning = false
+  get choosing() { return this.assigning }
   private elapsed = 0
   private get layer() { return this.session().scene.workers }
 
@@ -85,6 +88,7 @@ export class WorkerPanel {
   }
 
   private toggle(open: boolean) {
+    if (open && innerWidth < 780 && !byId('logistics').hidden) byId('close-stock').click()
     if (open && !byId('path-panel').hidden) byId('close-paths').click()
     this.panel.hidden = !open
     byId('workers').setAttribute('aria-expanded', String(open))
@@ -106,6 +110,7 @@ export class WorkerPanel {
 
   private order(task: Task | null) {
     if (this.layer.selected) {
+      if (task && this.layer.selected.cargo) { this.mode(false); notify('請先完成交付，貨物會留在工人身上'); return }
       this.session().crew.order(this.layer.selected, task)
       this.mode(false)
       notify(task ? '已指派 · ' + tasks[task.kind] : '已下達取消指令')
@@ -131,12 +136,15 @@ export class WorkerPanel {
 
   private detail(w?: Worker) {
     byId('worker-info').hidden = !w
-    text('locate-worker', w ? '一般工人 · ' + w.id : '選擇工人')
+    text('locate-worker', w ? roles[w.profession] + ' · ' + w.id : '選擇工人')
     if (!w) return
     const s = this.session().crew
     const j = w.jobId ? s.jobs.all.get(w.jobId) : s.pending(w)
     text('worker-state', names[w.state])
-    text('worker-task', j ? tasks[j.task.kind] + ' #' + j.id + (j.spot ? '' : ' · 等候工作格') : '—')
+    const t = s.logistics?.shipping.get(w)
+    text('worker-task', j ? tasks[j.task.kind] + ' #' + j.id + (j.spot ? '' : ' · 等候工作格')
+      : t?.phase === 'checking' ? '確認載重路線' : w.cargo ? '等待倉庫入口' : '—')
+    text('worker-cargo', w.cargo ? rules.materials[w.cargo.kind].name + ' × ' + w.cargo.amount : '空手')
     text('worker-goal', coords(w.cell) + ' → ' + coords(w.target))
   }
 
