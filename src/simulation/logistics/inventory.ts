@@ -12,7 +12,6 @@ export class Warehouse {
   readonly accepted = new Set(materials)
   readonly receipts = new Map<number, { kind: Material; amount: number }>()
   active = true
-  get id() { return this.building.id }
   get owner() { return this.building.owner }
   get reserved() {
     let n = 0
@@ -21,7 +20,7 @@ export class Warehouse {
   }
   get available() { return this.capacity - sum(this.stock) - this.reserved }
 
-  constructor(readonly building: Building, public capacity = rules.warehouseCapacity) {
+  constructor(readonly building: Building, public capacity = rules.warehouseCapacity, readonly id = building.id) {
     if (!Number.isSafeInteger(capacity) || capacity < 0) throw new RangeError('Invalid capacity')
   }
 

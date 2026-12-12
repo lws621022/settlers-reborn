@@ -6,6 +6,17 @@ import type { Worker } from '../workers/model'
 import { supported, type Ledger, type Warehouse } from './inventory'
 
 type Phase = 'checking' | 'pickup' | 'carrying' | 'deliver' | 'completed' | 'cancelled' | 'failed'
+/** One waiting bid per available pile. No worker or stock has been reserved yet. */
+export interface Demand {
+  id: number
+  phase: 'waiting'
+  owner: number
+  source: Pile
+  kind: Material
+  amount: number
+  priority: number
+  created: number
+}
 export interface Shipment {
   id: number
   owner: number
@@ -29,7 +40,7 @@ export interface Shipment {
 export class Shipping {
   private serial = 0
   private readonly retry = new Map<number, number>()
-  private readonly oldest = new Map<number, number>()
+  readonly pending = new Map<number, Demand>()
   private readonly lastStore = new Map<number, Warehouse>()
   private readonly rejected = new Map<number, Warehouse>()
   private readonly assigned = new Map<Worker, Shipment>()
@@ -112,7 +123,7 @@ export class Shipping {
     for (const store of options) {
       const entrance = store.building.entrances.find(e => carrier.canStand(e))
       if (!entrance) continue
-      const id = ++this.serial
+      const id = (source && this.pending.get(source.id)?.id) ?? ++this.serial
       if (!store.book(id, kind, amount)) continue
       if (source && !changes.reserve(source, amount)) { store.receipts.delete(id); return false }
       const t: Shipment = { id, worker: w, owner: w.owner, kind, amount, source: source ?? this.origins.get(w),
@@ -140,19 +151,26 @@ export class Shipping {
     const porters = free.filter(w => w.profession === 'porter' && !this.assigned.has(w))
     for (const w of porters) if (w.cargo) this.start(w, w.cargo.kind, w.cargo.amount)
     if (!porters.some(w => !w.cargo) || !this.stores.some(b => b.active && b.available > 0)) return
-    const waiting: { pile: Pile; kind: Material; score: number }[] = []
+    for (const [id, bid] of this.pending) if (!this.current(bid.source)) this.pending.delete(id)
+    const waiting: Demand[] = []
     for (const [cell, pile] of world.goods) {
       if (!supported(pile.kind) || pile.amount <= pile.reserved || tick < (this.retry.get(pile.id) ?? 0)
         || jobs.spots.has(cell)) continue
-      if (!this.oldest.has(pile.id)) this.oldest.set(pile.id, tick)
-      const age = (tick - this.oldest.get(pile.id)!) / rules.priorityAgeTicks
-      waiting.push({ pile, kind: pile.kind, score: this.priorities[pile.kind] + age })
+      const bid: Demand = this.pending.get(pile.id) ?? {
+        id: ++this.serial, phase: 'waiting', source: pile, kind: pile.kind, amount: 1,
+        owner: pile.owner, created: tick, priority: this.priorities[pile.kind],
+      }
+      bid.priority = this.priorities[bid.kind]
+      this.pending.set(pile.id, bid)
+      waiting.push(bid)
     }
-    for (const { pile, kind } of waiting.sort((a, b) => b.score - a.score || a.pile.id - b.pile.id)) {
+    const score = (bid: Demand) => bid.priority + (tick - bid.created) / rules.priorityAgeTicks
+    waiting.sort((a, b) => score(b) - score(a) || a.source.id - b.source.id)
+    for (const { source: pile, kind, amount } of waiting) {
       const w = porters.filter(p => !p.cargo && !this.assigned.has(p) && p.owner === pile.owner)
         .sort((a, b) => distance(a.cell, pile) - distance(b.cell, pile) || a.lastJob - b.lastJob)[0]
-      if (w && this.start(w, kind, 1, pile)) {
-        this.oldest.delete(pile.id)
+      if (w && this.start(w, kind, amount, pile)) {
+        this.pending.delete(pile.id)
         this.rejected.delete(pile.id)
         this.retry.delete(pile.id)
       }
@@ -219,7 +237,7 @@ export class Shipping {
   destroy() {
     for (const id of this.active.keys()) this.cancel(id, '切換世界')
     this.history.length = 0
-    this.oldest.clear()
+    this.pending.clear()
     this.retry.clear()
     this.lastStore.clear()
     this.rejected.clear()

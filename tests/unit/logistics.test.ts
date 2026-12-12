@@ -229,3 +229,109 @@ test('seeded perturbations, duplicate cancellations and blocked entrance preserv
   expect(l.stores[0].stock.log).toBe(8)
   expect(l.ledger.errors).toBe(0)
 })
+
+test('the last natural unit has one extractor and identical output can merge up to its cap', () => {
+  const l = fixture(['forester', 'forester', 'forester'], 0)
+  const { s } = l
+  s.changes.setResource(pile, { kind: 'tree', amount: 1 })
+  until(l, () => s.workers.some(w => w.state === 'Working'))
+  expect(s.active).toBe(1)
+  const w = s.workers.find(w => w.state === 'Working')!
+  const drop = neighbors(s.changes.world, w.cell).find(p => s.jobs.policy.canStand(p))!
+  s.changes.setGoods(drop, { kind: 'log', amount: 7 })
+  const id = ground(l, drop)?.id
+  step(l, 200)
+  expect(l.ledger.produced.log).toBe(1)
+  expect(ground(l, drop)).toMatchObject({ id, amount: 8, reserved: 0 })
+  expect(s.changes.world.goods.size).toBe(1)
+})
+
+test('losing ownership or removing a harvesting target interrupts work with zero output', () => {
+  const l = fixture(['quarrier'], 0)
+  const { s } = l
+  s.changes.setResource(pile, { kind: 'stone', amount: 2 })
+  until(l, () => s.workers[0].state === 'Working')
+  s.changes.setOwner(pile, 2)
+  step(l, 150)
+  expect(l.ledger.produced.stone).toBe(0)
+  s.changes.setOwner(pile, 1)
+  until(l, () => s.workers[0].state === 'Working')
+  s.changes.setResource(pile, null)
+  step(l, 150)
+  expect(l.ledger.produced.stone).toBe(0)
+  expect(s.active).toBe(0)
+})
+
+test('retry exhaustion releases the receipt and keeps the load until a corridor opens', () => {
+  const l = fixture()
+  const { s } = l, w = s.workers[0]
+  until(l, () => !!w.cargo && !!w.next)
+  for (let row = 0; row < 7; row++) s.changes.setBarrier(cell(5, row), true)
+  until(l, () => l.shipping.history.some(t => t.reason === '無路或重試用盡'))
+  expect(w.cargo?.amount).toBe(1)
+  expect(l.stores[0].reserved).toBe(0)
+  step(l, 80)
+  expect(l.stores[0].stock.log).toBe(0)
+  s.changes.clearBarriers()
+  until(l, () => l.stores[0].stock.log === 1)
+})
+
+test('an invalidated loaded path is checked again before the physical handoff', () => {
+  const l = fixture()
+  const { s } = l
+  until(l, () => s.workers[0].state === 'Working')
+  for (let row = 0; row < 7; row++) s.changes.setBarrier(cell(5, row), true)
+  step(l, rules.pickupTicks + 1)
+  expect(ground(l)).toMatchObject({ amount: 1, reserved: 0 })
+  expect(s.workers[0].cargo).toBeNull()
+  expect(l.shipping.failed).toBe(1)
+})
+
+test('retired inventory stays accounted for and cannot receive a replay after removal', () => {
+  const l = fixture()
+  until(l, () => l.shipping.completed > 0)
+  const receipt = l.shipping.history[0]
+  l.s.changes.removeBuilding(1)
+  step(l)
+  expect(l.stores[0].active).toBe(false)
+  expect(l.ledger.balance('log')).toMatchObject({ actual: 1, stored: 1 })
+  expect(l.stores[0].receive(receipt.id, 'log', 1)).toBe(false)
+  l.ledger.verify()
+})
+
+test('the ledger rejects independently introduced losses and invalid units', () => {
+  const l = fixture()
+  expect(() => l.s.changes.setGoods(pile, { kind: 'log', amount: 0.5 })).toThrow()
+  expect(l.stores[0].book(1, 'log', -1)).toBe(false)
+  expect(l.stores[0].book(1, 'log', 0.5)).toBe(false)
+  // Simulate a faulty inventory writer to prove that reconciliation catches it.
+  l.stores[0].stock.log++
+  expect(() => l.ledger.verify()).toThrow(/conservation/)
+  expect(l.ledger.errors).toBe(1)
+})
+
+test('waiting demand retains its transport ID and aging wins over fresh high priority bids', () => {
+  const l = fixture()
+  const other = cell(3, 4)
+  l.s.changes.setGoods(other, { kind: 'stone', amount: 8 })
+  l.shipping.priorities.log = 1
+  l.shipping.priorities.stone = 3
+  step(l, 2)
+  const bid = l.shipping.pending.get(ground(l)!.id)!
+  expect(bid.phase).toBe('waiting')
+  expect(ground(l)?.reserved).toBe(0)
+  until(l, () => l.shipping.active.has(bid.id), 800)
+  expect(l.shipping.active.get(bid.id)?.kind).toBe('log')
+  expect(ground(l, other)?.amount).toBeGreaterThan(0)
+})
+
+test('a rebuilt warehouse has a new identity even if its building number is reused', () => {
+  const l = fixture()
+  const c = l.s.changes
+  c.removeBuilding(1)
+  c.addBuilding(hall())
+  expect(l.stores[1].id).not.toBe(l.stores[0].id)
+  step(l, 150)
+  expect(l.stores[0].stock.log).toBe(0)
+  expect(l.stores[1].stock.log).toBe(1)
+})

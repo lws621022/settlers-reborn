@@ -44,7 +44,11 @@ export class Logistics {
   private sync() {
     const buildings = this.s.changes.world.buildings
     for (const store of this.stores) store.active = buildings.includes(store.building)
-    for (const b of buildings) if (!this.stores.some(store => store.building === b)) this.stores.push(new Warehouse(b))
+    for (const b of buildings) if (!this.stores.some(store => store.building === b)) {
+      let id = b.id
+      while (this.stores.some(store => store.id === id)) id++
+      this.stores.push(new Warehouse(b, rules.warehouseCapacity, id))
+    }
   }
 
   cancel(id: number) { this.cancelIds.add(id) }
