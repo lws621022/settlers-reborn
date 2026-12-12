@@ -1,15 +1,17 @@
 # Settlers Reborn
 
-繁體中文的 2.5D 即時策略與聚落經營專案。**V0.3 讓 20 位工人在城鎮周圍自主巡遊。** 在原有 128 × 128 六鄰格地圖上，點選工人可指派移動、檢查樹木或石材、返回城鎮中心。測試工作不會增減物資。建造、物流和戰鬥尚未開放。
+繁體中文的 2.5D 即時策略與聚落經營專案。**V0.4 加入實體原木和石材物流。** 預設 20 位工人，伐木工和採石工完成工作後產生地面物資堆，搬運工實際前往取貨並送到城鎮中心。倉庫在卸貨完成時入帳。保留 128 × 128 六鄰格地圖、尋路和自主工人。尚未開放施工、加工及戰鬥。
 
-![V0.3 工人指派與工作格，種子 240618](docs/workers.png)
+![V0.4 城鎮庫存與實體物資，種子 240618](docs/logistics.png)
 
-## V0.3 原始碼審查
+## V0.4 原始碼審查
 
-`0.3.0` 待驗收。上個正式標籤是 `v0.2.0`。執行 `git diff v0.2.0 HEAD` 查看本版變更。[工人說明](docs/WORKERS.md) 提供操作步驟、測試情境及量測限制。
+`0.4.0` 待驗收。上個正式標籤為 `v0.3.0`。使用 `git diff v0.3.0 HEAD` 查看變更。[物流系統與壓測](docs/LOGISTICS.md) 說明資源流向、A–J 異常情境與每組量測限制。
 
 | 審查重點 | 實作入口 | 驗證依據 |
 | --- | --- | --- |
+| 採集與實體物資 | [採集](src/simulation/logistics/harvest.ts)、[世界寫入](src/world/changes.ts) | [物流單元測試](tests/unit/logistics.test.ts) |
+| 預約與交付 | [運輸](src/simulation/logistics/shipping.ts)、[倉儲與帳本](src/simulation/logistics/inventory.ts) | [瀏覽器驗證](tests/e2e/logistics.spec.ts)、[重播](scripts/verify-logistics.ts) |
 | 工人、任務、動態占用 | [固定步進](src/simulation/workers/system.ts)、[交會](src/simulation/workers/traffic.ts) | [A–H 情境](tests/unit/workers.test.ts) |
 | 畫面、控制、效能 | [圖集](src/view/worker-art.ts)、[工人面板](src/ui/worker-panel.ts) | [瀏覽器測試](tests/e2e/workers.spec.ts)、[壓測](docs/WORKERS.md) |
 | 通行能力、坡度與工作位置 | [通行政策](src/navigation/policy.ts) | [通行測試](tests/unit/policy.test.ts) |
@@ -40,6 +42,8 @@ npm run dev
 | 回到聚落 | 按 Home、空白鍵或底部定位圖示 |
 | 格線、邊界 | G、B 或工具列按鈕 |
 | 尋路測試 | P 或底部的路線圖示，預設關閉 |
+| 倉庫與物流 | L 或點上方物資列。檢查待運、攜帶、庫存和預留容量，調整優先度或取消運輸 |
+| 物資與守恆 | 點地面物資堆查看數量及預約。倉庫面板底部可展開帳本核對 |
 | 工人管理 | J、上方工人按鈕或點角色。左右箭頭切換，按名字定位 |
 | 指派與取消 | 點「指派」再選空地、樹木或石材所在格。可改按「返城」或「取消任務」 |
 | 模擬速度 | 上方暫停、1×、2×、4×。暫停時可移動視角，指令在下一個 tick 送出 |
@@ -48,6 +52,13 @@ npm run dev
 | 檢視地形 | 按 I 再移動游標，右下方顯示地形、歸屬、欄列、高度、坡度及 FPS |
 
 地圖種子是 0 至 4294967295 的整數。輸入後按 Enter 或「重新生成」，骰子按鈕會直接生成隨機地圖。也能用 [種子 240618，100 位工人](http://localhost:5173/?seed=240618&workers=100) 啟動。同一生成版本和種子會重現初始地圖。重新生成會重設鏡頭、角色與任務。網址可記錄種子和測試人數，尚無遊戲存檔。
+
+## 驗收一次交付
+
+1. 開啟 [預設城鎮](http://localhost:5173/?seed=240618)，按 L。起始庫存為零。按 4× 可加速觀察。
+2. 觀察樹木和石材附近的職業工人，待地面出現物資堆後，搬運工才會前往取貨。取貨時待運量減少，攜帶量增加。卸貨後入庫量增加。
+3. 在物流面板調整原木或石材的優先度。取消已取貨的運輸後，貨物仍由該工人持有並等待改派。展開「物資守恆除錯」核對兩種差額均為 0。
+4. J 的手動移動和檢查是 V0.3 測試工作。正式採集和運輸由各職業自動執行。
 
 ## 試走一條路
 
@@ -70,11 +81,13 @@ npm run dev
 | `npm run test:e2e` | Playwright 在 4836 埠測試已建置的 `dist/`，另以 4837 埠的獨立測試頁驗證世界變更 |
 | `npm run check` | 依序執行單元測試、建置和瀏覽器測試 |
 | `npm run bench:paths` | 使用固定種子在 Node.js 量測 100、500、1000 筆不重複及混合查詢，輸出 JSON |
-| `npm run bench:workers` | 使用 4840 埠逐批實測 20、100、500、1000 位工人，寫入 docs/workers-benchmark.json。請與 check 分開執行 |
+| `npm run bench:workers -- --regression` | 使用 4840 埠重跑 V0.3 純巡遊模式，另存本版回歸資料。請與 check 分開執行 |
+| `npm run bench:logistics` | 4841 埠，實際時間約 15 分鐘。分別用 `-- endurance`、`-- scale`、`-- scenarios` 可只跑單一組別 |
+| `npm run verify:logistics` | 在 Node 以每組實測 tick 數重播並比對數量和模擬事件 |
 
 瀏覽器測試會使用 Windows 預設安裝路徑的 Edge。其他環境請先執行 `npx playwright install chromium`，Linux CI 可使用 `npx playwright install --with-deps chromium`。測試中的桌機、格線及橫直式截圖位於 `test-results/`。
 
-詳見 [V0.3 工人實測](docs/WORKERS.md)、[V0.2 純尋路壓測](docs/PATHFINDING.md)、[尋路畫面](docs/route.png) 和 [V0.1 實機截圖](docs/overview.png)。
+詳見 [V0.4 物流實測](docs/LOGISTICS.md)、[V0.3 工人實測](docs/WORKERS.md)、[V0.2 純尋路壓測](docs/PATHFINDING.md)、[尋路畫面](docs/route.png) 和 [V0.1 實機截圖](docs/overview.png)。
 
 ## 靜態部署
 

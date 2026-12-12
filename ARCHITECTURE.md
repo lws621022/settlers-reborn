@@ -14,6 +14,8 @@
 | `src/navigation/` | 可配置的通行政策、六方向成本、二元堆、A*、LRU 與請求佇列 |
 | `src/simulation/systems.ts` | 固定步長派送與建築、工人、經濟、軍事系統介面 |
 | `src/simulation/workers/` | Worker 與出生配置、JobManager、WorkerRoutes、Traffic 及固定 tick 狀態機 |
+| `src/simulation/logistics/` | 產物交易、派送、倉庫收貨憑證、職業配置與實體帳本 |
+| `src/ui/logistics-panel.ts` | 倉庫、職業與地面物資讀取，調整優先度和送出取消要求 |
 | `src/view/worker-art.ts`、`workers.ts` | 職業圖集、雙姿勢內插、深度、角色池、選取及預約圖層 |
 | `src/ui/worker-panel.ts` | 工人選擇、指令、統計、測試人數與模擬速度 |
 | `src/view/projection.ts`、`camera.ts` | 投影、反查、視野範圍、縮放和移動限制 |
@@ -90,6 +92,15 @@ PixiJS 每個畫面幀提供實際相隔時間，最多採用 250 毫秒再乘�
 - **放置路障**。從 [PathTool.select](src/ui/path-tool.ts) 進入 `WorldChanges.setBarrier`，檢查占用並發出事件。依訂閱順序，`MapSession` 將格點標為待刷新，`Pathfinder` 更新受影響的邊和快取，`PathTool` 重算已選路線。即使相機版本未改變，下一次 `present` 仍會更新場景和小地圖。
 - **切換種子**。[主程式](src/main.ts) 建立新的 `MapSession`，解除舊工具的訂閱、清空舊尋路服務並銷毀舊場景，再連接新工具。跨世界的查詢不會共用快取。單一世界的 `revision` 標示結果所依據的狀態，無關的領土或地面物資變動可保留既有路徑。
 
+## V0.4 物流整合
+
+1. MapSession 建立 WorkerSystem 後掛上 Logistics，後者與工人共用固定 tick。舊版純巡遊基準使用獨立建置模式。普通遊戲不依賴壓測指令或資料。
+2. `World.goods` 仍以格點編號作鍵。Pile 有獨立流水號、座標、種類、所有者、容量、實際量及預約量。新堆不重用已消失的 ID。WorldChanges.harvest 在寫入前核對節點、產出和堆放空間，完成兩側變更才通知渲染及通行層。取貨經 WorldChanges.take 同步轉移到工人。情境編輯器的 setGoods 額外通知外部存入或取出，不混入採集。
+3. JobManager 管理工作格及職業限制。Harvest 維護領土內的候選節點及採集權。Shipping 管理待派、已預約、空手取貨及載重交付。每個運輸 ID 可跨兩個不同的工人任務 ID。取貨前預查與實際路線共用 PathQueue，貨物決定 profile。領土、來源或倉庫變動在下個 tick 驗證。
+4. 工人開始取貨和交付前必須實際抵達，工作倒數歸零後才結算。Shipping 檢查運輸 ID、階段、工人、任務、座標及收貨憑證。取消後若仍有貨物，下一筆運輸沿用攜帶量，略過取貨。倉庫入口沿用互斥工作格，與倉容預約分離。
+5. Ledger 讀取地面堆、工人欄位與全部庫存，另核對自然節點減少量。移除倉庫後原有庫存封存，無法再接單，但仍計入帳本。替代倉庫取得新的識別碼。物資不會因建築消失而轉移到另一座倉庫。
+6. 共用的圖集中依角色與攜帶種類分組。原木及石材堆由 SVG 素材呈現。堆量改變只送出 goods 事件，節點耗盡才同時送出 resource 事件並修正路徑快取。
+
 ## 測試邊界
 
-`tests/unit` 驗證鄰接、決定性、起點、坡度、座標、時鐘、通行規則、A* 與快取。獨立 Dijkstra 使用順序掃描及相同的原始通行政策，不共用堆或有向成本表。`tests/e2e` 在正式建置測試操作、路線、重建、靜態子路徑、裁切及窄螢幕。另由獨立 Vite 測試頁載入同一個 MapSession，比對固定鏡頭下的畫面與小地圖。測試寫入介面不打包至正式版。
+`tests/unit` 驗證鄰接、決定性、起點、坡度、座標、時鐘、通行規則、A*、快取、工人和物流守恆。獨立 Dijkstra 使用順序掃描及相同的原始通行政策，不共用堆或有向成本表。`tests/e2e` 在正式建置測試操作、路線、重建、物流、靜態子路徑、裁切及窄螢幕。另由獨立 Vite 測試頁載入同一個 MapSession，比對固定鏡頭下的畫面與小地圖。測試寫入介面不打包至正式版。
