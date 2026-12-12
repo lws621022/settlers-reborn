@@ -5,6 +5,7 @@ import { byId, notify } from './hud'
 export interface Actions {
   camera: Camera
   home(): void
+  select(point: Point): void
   regenerate(seed: number): void
 }
 
@@ -13,12 +14,13 @@ const length = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
 const movements = new Set(['w', 'a', 's', 'd', 'arrowup', 'arrowleft', 'arrowdown', 'arrowright'])
 const hotkeys: Record<string, string> = {
   ' ': 'home', home: 'home', '+': 'in', '=': 'in', '-': 'out', '0': 'zoom',
-  b: 'border', g: 'grid', f: 'full', '?': 'help',
+  b: 'border', g: 'grid', f: 'full', p: 'paths', '?': 'help',
 }
 
 export class Controls {
   private keys = new Set<string>()
   private pointers = new Map<number, Point>()
+  private tap?: Point
   cursor?: Point
   showGrid = false
   showTerritory = true
@@ -43,6 +45,7 @@ export class Controls {
       el.setPointerCapture(e.pointerId)
       el.classList.add('drag')
       this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY })
+      this.tap = this.pointers.size === 1 && e.button === 0 ? this.pointers.get(e.pointerId) : undefined
       this.cursor = undefined
     })
     el.addEventListener('pointermove', e => {
@@ -53,6 +56,8 @@ export class Controls {
         return
       }
       const c = this.actions.camera
+      if (this.tap && length(this.tap, p) > 4) this.tap = undefined
+      if (this.tap) return
       const second = [...this.pointers].find(([id]) => id !== e.pointerId)?.[1]
       if (second) {
         const a = center(prev, second), b = center(p, second)
@@ -61,7 +66,15 @@ export class Controls {
       } else c.move(c.x + (prev.x - p.x) / c.zoom, c.y + (prev.y - p.y) / c.zoom)
       this.pointers.set(e.pointerId, p)
     })
+    el.addEventListener('pointerup', e => {
+      const p = { x: e.clientX, y: e.clientY }
+      if (this.tap && length(this.tap, p) <= 4 && this.pointers.has(e.pointerId)) {
+        this.actions.select(this.actions.camera.worldAt(p))
+      }
+      this.tap = undefined
+    })
     el.addEventListener('lostpointercapture', e => {
+      this.tap = undefined
       this.pointers.delete(e.pointerId)
       if (!this.pointers.size) el.classList.remove('drag')
     })
@@ -119,6 +132,7 @@ export class Controls {
     input.onfocus = () => { this.keys.clear(); input.select() }
     window.addEventListener('keydown', e => {
       if (e.ctrlKey || e.metaKey || e.altKey || guide.open || e.target === input) return
+      if (e.target instanceof HTMLSelectElement && (e.key.startsWith('Arrow') || e.key === ' ')) return
       const key = e.key.toLowerCase()
       if (movements.has(key)) {
         e.preventDefault()
@@ -126,7 +140,7 @@ export class Controls {
       } else if (!e.repeat && key === 'i') {
         byId('debug').hidden = !byId('debug').hidden
       } else if (!e.repeat && Object.hasOwn(hotkeys, key)) {
-        if (key === ' ' && e.target instanceof HTMLButtonElement) return
+        if (key === ' ' && (e.target instanceof HTMLButtonElement || e.target instanceof HTMLInputElement)) return
         e.preventDefault()
         byId(hotkeys[key]).click()
       }

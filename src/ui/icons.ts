@@ -1,4 +1,6 @@
 const shapes = {
+  route: '<circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="6" r="2.5"/><path d="M7.5 18H16a3 3 0 0 0 0-6H8a3 3 0 1 1 0-6h8.5"/>',
+  barrier: '<path d="M3 7h18v7H3zM6 14v6m12-6v6m-4-13-5 7m11-7-5 7M8 7l-5 7"/>',
   minus: '<path d="M5 12h14"/>',
   plus: '<path d="M5 12h14M12 5v14"/>',
   home: '<path d="M3 10L12 3l9 7v10H3zM10 20v-6h4v6M16 6V3h3v5"/>',

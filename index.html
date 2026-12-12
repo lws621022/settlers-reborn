@@ -14,7 +14,7 @@
     <div class="hud" hidden>
       <header class="brand panel">
         <img src="./art/crest.svg" alt="">
-        <div><h1>Settlers Reborn</h1><div class="version">地圖引擎 <span>v0.1</span></div></div>
+        <div><h1>Settlers Reborn</h1><div class="version">通行與尋路 <span>v0.2</span></div></div>
       </header>
       <div class="top">
         <form id="generate" class="panel">
@@ -38,9 +38,41 @@
         <button id="home" aria-label="回到城鎮中心" title="回到城鎮中心 (Home)" data-icon="focus"></button>
         <button id="border" aria-label="領土邊界" aria-pressed="true" title="領土邊界 (B)" data-icon="flag"></button>
         <button id="grid" aria-label="六角格線" aria-pressed="false" title="六角格線 (G)" data-icon="grid"></button>
+        <button id="paths" aria-label="尋路測試" aria-pressed="false" title="尋路測試 (P)" data-icon="route"></button>
         <span class="desktop"></span>
         <button id="full" class="desktop" aria-label="全螢幕" title="全螢幕 (F)" data-icon="expand"></button>
       </nav>
+      <section id="path-panel" class="panel" aria-label="尋路測試工具" hidden>
+        <div class="path-title">
+          <i data-icon="route"></i><h2>尋路測試</h2>
+          <select id="profile" aria-label="通行能力">
+            <option value="walker">步行</option>
+            <option value="carrier">載重</option>
+          </select>
+          <button id="close-paths" data-icon="close" aria-label="關閉尋路測試"></button>
+        </div>
+        <div class="path-tools">
+          <button data-tool="start"><i class="pin-start"></i>起點</button>
+          <button data-tool="end"><i class="pin-end"></i>終點</button>
+          <button data-tool="barrier"><i data-icon="barrier"></i>障礙</button>
+        </div>
+        <div id="path-hint" aria-live="polite"></div>
+        <div class="path-checks">
+          <label><input type="checkbox" id="blocked">標示阻擋</label>
+          <label title="點選資源或建築時，尋找工作格或指定入口"><input type="checkbox" id="approach">工作位置</label>
+        </div>
+        <dl class="metrics">
+          <div><dt>路徑長度</dt><dd id="steps">—</dd></div>
+          <div><dt>移動成本</dt><dd id="cost">—</dd></div>
+          <div><dt>展開節點</dt><dd id="expanded">—</dd></div>
+          <div><dt>搜尋耗時</dt><dd id="duration">—</dd></div>
+        </dl>
+        <div class="path-footer">
+          <div>快取 <strong id="cache">—</strong></div>
+          <button id="retry" title="使用相同條件再次尋路">重算</button>
+          <button id="clear-path" title="清除路線及所有測試障礙">清除全部</button>
+        </div>
+      </section>
       <aside id="debug" class="panel" aria-label="地形除錯資訊">
         <div class="summary">
           <span class="thumb"></span>
@@ -67,9 +99,11 @@
       <div><dt>回到城鎮中心</dt><dd>Home 或空白鍵</dd></div>
       <div><dt>顯示格線 / 領土邊界</dt><dd>G / B</dd></div>
       <div><dt>地形資訊 / 全螢幕</dt><dd>I / F</dd></div>
+      <div><dt>開關尋路測試</dt><dd>P</dd></div>
     </dl>
     <p>輸入 0 到 4294967295 的整數並按「重新生成」，可重現相同地圖。點骰子即可換一張隨機地圖。</p>
     <p>移動游標可查看地形格。游標離開時顯示畫面中心。藍旗標示初始領土，座標依序為欄、列。</p>
+    <p>尋路測試中，依序點選起點和終點。選「障礙」可放置或移除路障。「工作位置」可將資源或建築終點改為鄰近工作格或入口。關閉測試會清除路線與路障。</p>
   </dialog>
   <script type="module" src="/src/main.ts"></script>
 </body>

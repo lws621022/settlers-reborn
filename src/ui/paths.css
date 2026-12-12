@@ -1,0 +1,87 @@
+.testing #nameplate { display: none }
+.testing #world:not(.drag) { cursor: crosshair }
+#path-panel {
+  top: calc(var(--gap) + 71px);
+  right: var(--gap);
+  width: 284px;
+  padding: 11px 15px 10px;
+  background-color: var(--ink);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.path-title, .path-tools, .path-footer, .path-checks, .path-tools button,
+.path-checks label, .path-footer div { display: flex; align-items: center; gap: 7px }
+.path-title { color: var(--gold); padding-bottom: 9px }
+.path-title h2 { font-size: 17px; letter-spacing: 2px; flex: 1 }
+.path-title button { width: 26px; height: 28px }
+.path-title select {
+  font: inherit; padding: 2px 5px; border: 1px solid #9a835c;
+  border-radius: 3px; background: #172828; color: var(--text); cursor: pointer;
+}
+.path-tools { gap: 5px }
+.path-tools button, .path-footer button {
+  width: auto; height: 32px; padding: 0 9px; color: #f1d79f;
+  background: #0b171a9c; border: 1px solid #b49d6761;
+}
+.path-tools button { justify-content: center; flex: 1; padding: 0; gap: 5px }
+.path-tools button[aria-pressed=true] {
+  background: linear-gradient(#665638, #453921); color: #fff3d3; border-color: #edc477;
+}
+.path-tools button i:not([data-icon]) {
+  width: 11px; height: 11px; border-radius: 50%;
+  box-shadow: 0 0 0 1px #fff0b8, 0 0 0 2px #392913;
+}
+.pin-start { background: #168775 }
+.pin-end { background: #c84b3c }
+.path-tools i svg { width: 18px; height: 18px }
+#path-hint {
+  margin: 9px 0; font-size: 13px; color: #ffedc4; text-align: center;
+  padding: 6px 0; background: #050f125c; border-radius: 3px; line-height: 19px;
+}
+#path-panel[data-status=ok] #path-hint { color: #a9e6be }
+#path-panel[data-status^=blocked] #path-hint, #path-panel[data-status=unreachable] #path-hint { color: #ffb19b }
+.path-checks { justify-content: space-between; margin: 0 5px }
+.path-checks label { cursor: pointer; font-size: 13px; letter-spacing: .5px }
+.path-checks input { margin: 0; accent-color: #eab661; width: 15px; height: 15px; cursor: pointer }
+.metrics { padding: 10px 2px; border-block: 1px solid #be9a5555; grid-template-columns: 1fr 1fr; gap: 8px 14px }
+.metrics div { display: grid; justify-items: start; gap: 1px }
+.metrics dt { font-size: 12px; letter-spacing: 1px; color: #d4c29b }
+.metrics dd { font-size: 16px; font-weight: bold }
+.path-footer { margin-top: 9px; font-size: 13px }
+.path-footer div { flex: 1; color: #d4c29b }
+.path-footer strong { color: var(--text) }
+.path-footer button { height: 29px }
+@media (max-width: 960px) {
+  .controls { gap: 0; padding-inline: 6px }
+  .controls .desktop { display: none }
+}
+@media (max-width: 720px), (max-height: 670px) {
+  #path-panel { width: 252px; font-size: 13px; top: 72px; padding: 8px 11px; max-height: calc(100% - 144px); overflow: auto }
+  .path-title { padding-bottom: 5px }
+  .path-title h2 { font-size: 15px }
+  .path-title button { height: 22px }
+  .path-tools button { height: 29px }
+  #path-hint { margin: 5px 0; padding: 3px 0 }
+  .metrics { margin-top: 6px; padding: 5px 0; gap: 2px 8px }
+  .metrics dd { font-size: 13px }
+  .path-footer { margin-top: 5px }
+  .path-checks label { font-size: 12px }
+  .testing #debug { display: none }
+  #notice { top: 48%; z-index: 2; font-size: 12px }
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  #path-panel { top: 70px; right: 50%; transform: translateX(50%); width: min(340px, 94vw) }
+  .metrics { grid-template-columns: repeat(4,1fr); gap: 3px }
+  .metrics dd { font-size: 12px; letter-spacing: 0; white-space: nowrap }
+  .path-checks { justify-content: space-evenly }
+}
+@media (max-height: 480px) {
+  #path-panel { width: 230px; right: 9px; top: 80px; max-height: calc(100% - 90px) }
+  .path-footer button { padding-inline: 6px }
+  .path-footer div { gap: 3px }
+  .controls { padding: 5px }
+}
+@media (max-width: 365px) {
+  .controls button { width: 32px }
+  .controls span { margin: 0 3px }
+}
