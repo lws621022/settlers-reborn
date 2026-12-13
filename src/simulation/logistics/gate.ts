@@ -54,11 +54,15 @@ export class Gate {
     const cost = (p: Cell) => 2 * distance(door, p) + distance(w.cell, p)
     const spot = ranked.sort((a, b) => cost(a) - cost(b))[0]
     if (spot) return spot
-    // A one-tile canyon has no safe waiting bay. Allow the oldest to traverse it.
-    if (!spaces.length && free(door)) return door
-    // Never reserve an entrance remotely just because its queue is busy.
-    // When all nearby cells are blocked by stationary units the traffic system can swap.
-    const fallback = spaces.find(p => !jobs.spots.has(index(world, p)) && distance(p, door) < d)
-    if (tick - (t.stalled ??= tick) >= 40) return fallback ?? (free(door) ? door : undefined)
+    // A single-file corridor may have no wide waiting bay. Use the last approach
+    // cell and let Traffic handle swaps. A remote worker never locks the door.
+    const age = tick - (t.stalled ??= tick)
+    if (spaces.length && age < 40) return
+    const fallback = spaces.find(p => free(p) && distance(p, door) < d)
+    if (fallback) return fallback
+    const single = neighbors(world, door).find(p => free(p) && !this.s.logistics?.entrance(p)
+      && Number.isFinite(finder.policy('carrier').cost(p, door)))
+    if (single) return single
+    if (age > 120) this.s.logistics?.shipping.cancel(t.id, '候位區無可用位置', true)
   }
 }

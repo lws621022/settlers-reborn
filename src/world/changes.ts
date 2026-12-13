@@ -19,6 +19,7 @@ export class WorldChanges {
   private readonly footprints = new Map<number, Building>()
   revision = 0
   private pileId = 0
+  private readonly managed = new Set<(building: Building) => boolean>()
   private readonly edits = new Set<(old?: Pile, next?: Pile) => void>()
 
   constructor(readonly world: World) {
@@ -205,9 +206,15 @@ export class WorldChanges {
     return true
   }
 
+  preventRemoval(guard: (building: Building) => boolean) {
+    this.managed.add(guard)
+    return () => this.managed.delete(guard)
+  }
+
   removeBuilding(buildingId: number) {
     const slot = this.world.buildings.findIndex(b => b.id === buildingId)
     if (slot < 0) return
+    for (const guard of this.managed) if (guard(this.world.buildings[slot])) throw Error('Use construction removal to refund materials')
     const [b] = this.world.buildings.splice(slot, 1)
     const ids = b.footprint.map(p => this.id(p))
     for (const id of ids) this.footprints.delete(id)

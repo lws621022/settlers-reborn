@@ -18,6 +18,8 @@ export class Logistics {
   readonly ledger: Ledger
   readonly shipping: Shipping
   readonly harvest: Harvest
+  private serial = 0
+  private readonly stopRemove: () => void
   private readonly stop: () => void
   private readonly stopEdits: () => void
   private readonly cancelIds = new Set<number>()
@@ -31,6 +33,8 @@ export class Logistics {
     this.shipping = new Shipping(s, this.ports, this.ledger)
     this.harvest = new Harvest(s, this.ledger)
     this.construction = new Construction(this)
+    // An editor removal must not bypass a managed site's refunds.
+    this.stopRemove = s.changes.preventRemoval(b => this.construction.sites.has(b.id))
     this.stop = s.changes.subscribe(({ kind }) => {
       if (kind === 'building') this.sync()
       if (kind !== 'goods' && kind !== 'owner' && kind !== 'appearance') this.shipping.invalidate()
@@ -48,12 +52,20 @@ export class Logistics {
   }
 
   open(b: Building, capacity: number, port: Port) {
-    let id = b.id
-    while (this.ports.some(p => p.id === id)) id++
+    const id = this.serial = Math.max(b.id, this.serial + 1)
     const p = new Warehouse(b, capacity, id, port)
     this.ports.push(p)
     if (port === 'warehouse') this.stores.push(p)
     return p
+  }
+
+  retire(b: Building) {
+    for (const items of [this.ports, this.stores]) {
+      for (let i = items.length - 1; i >= 0; i--) {
+        const p = items[i]
+        if (p.building === b && !p.active) items.splice(i, 1)
+      }
+    }
   }
 
   private sync() {
@@ -84,7 +96,11 @@ export class Logistics {
     this.shipping.validate()
     const { changes: { world } } = this.s
     for (const j of this.s.jobs.all.values()) {
-      if (j.task.kind === 'harvest' && world.tiles[index(world, j.task.node)].owner !== j.owner) this.s.cancel(j.id)
+      if (j.task.kind !== 'harvest') continue
+      const { node, baseId } = j.task
+      const base = baseId && this.construction.sites.get(baseId)
+      if (world.tiles[index(world, node)].owner !== j.owner ||
+        (baseId && (!base || distance(base.building, node) > base.range))) this.s.cancel(j.id)
     }
   }
 
@@ -132,6 +148,7 @@ export class Logistics {
   destroy() {
     this.stop()
     this.stopEdits()
+    this.stopRemove()
     this.construction.destroy()
     this.shipping.destroy()
     this.ports.length = 0

@@ -35,9 +35,11 @@ export class Harvest {
     const used = new Set<number>()
     const bases = [...(this.s.logistics?.construction.sites.values() ?? [])].filter(a => a.state === 'Completed' && a.range)
     for (const [id, node] of this.nodes) {
+      let baseId: number | undefined
       if (bases.length) {
         const hubs = bases.filter(a => defs[a.building.kind].production === node.kind && a.building.owner === world.tiles[id].owner)
-        if (hubs.length && !hubs.some(a => distance(node, a.building) <= a.range)) continue
+        baseId = hubs.find(a => distance(node, a.building) <= a.range)?.building.id
+        if (hubs.length && !baseId) continue
       }
       const material = node.kind === 'tree' ? 'log' : 'stone'
       const spec = rules.materials[material]
@@ -51,7 +53,7 @@ export class Harvest {
           && carrier.canStand(p) && !world.goods.has(index(world, p)))
         .sort((a, b) => distance(worker.cell, a) - distance(worker.cell, b))[0]
       if (!spot) continue
-      const job = jobs.add({ kind: 'harvest', node, cell: spot, material }, tick, 1, owner)
+      const job = jobs.add({ kind: 'harvest', node, cell: spot, material, baseId }, tick, 1, owner)
       if (jobs.claim(job, worker, tick)) {
         this.reserved.set(id, job.id)
         used.add(worker.id)

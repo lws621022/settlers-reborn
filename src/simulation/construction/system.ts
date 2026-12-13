@@ -25,6 +25,7 @@ export interface Site {
   jobs: Set<number>
   batches: number
   sawTicks: number
+  operators: Set<number>
 }
 
 const recipe = rules.saw
@@ -70,7 +71,7 @@ export class Construction {
     const port = this.l.open(b, sum(cost), 'site')
     Object.assign(port.limit, cost)
     port.paused = true
-    this.sites.set(b.id, { building: b, level: 0, work: 0, batches: 0, sawTicks: 0, cost, paid: quantities(),
+    this.sites.set(b.id, { building: b, level: 0, work: 0, batches: 0, sawTicks: 0, operators: new Set(), cost, paid: quantities(),
       materials: port, paused: false, priority: 0, range: defs[kind].range, jobs: new Set(), state: 'Planned' })
     this.message = defs[kind].name + '已放置'
   }
@@ -94,6 +95,8 @@ export class Construction {
       a.state = 'Cancelled'
       this.sites.delete(b.id)
       this.s.changes.removeBuilding(b.id)
+      this.l.retire(b)
+      if (defs[b.kind].production === 'saw') this.staff(b.owner)
       this.message = defs[b.kind].name + '已移除，剩餘材料已放回地面'
     } else if (order.type === 'range' && defs[b.kind].range && Number.isInteger(order.value)) {
       a.range = Math.min(12, Math.max(1, order.value))
@@ -125,6 +128,23 @@ export class Construction {
     this.commands.length = 0
   }
 
+  /** Assign separate shifts before issuing input orders. Only the on-duty worker can process a batch. */
+  private staff(owner: number) {
+    const mills = [...this.sites.values()].filter(a => a.state === 'Completed' &&
+      a.building.owner === owner && defs[a.building.kind].production === 'saw')
+    if (!mills.length) return
+    for (const mill of mills) mill.operators.clear()
+    const workers = this.s.workers.filter(w => w.owner === owner && w.profession === 'general')
+    workers.forEach((w, i) => mills[i % mills.length].operators.add(w.id))
+    for (const a of mills) {
+      for (const id of a.jobs) {
+        const w = this.s.jobs.all.get(id)?.workerId
+        if (w && !a.operators.has(w)) this.s.cancel(id)
+      }
+      this.mill(a).supply.paused = !a.operators.size
+    }
+  }
+
   private mill(a: Site) {
     const ports = this.l.ports.filter(p => p.building === a.building && p.active)
     const supply = ports.find(p => p.port === 'input')!
@@ -142,7 +162,8 @@ export class Construction {
       const role = mill ? 'general' : 'builder'
       const limit = mill ? 1 : def.builders
       if (a.jobs.size >= limit) continue
-      const eligible = free.filter(w => !w.jobId && w.profession === role && w.owner === b.owner)
+      const eligible = free.filter(w => !w.jobId && w.profession === role && w.owner === b.owner &&
+        (!mill || a.operators.has(w.id)))
         .sort((x, y) => distance(b, x.cell) - distance(b, y.cell) || x.id - y.id)
       const cells = b.footprint.flatMap(p => neighbors(world, p)).filter(p =>
         !this.l.entrance(p) && jobs.policy.canStand(p) && !world.goods.has(index(world, p)))
@@ -181,6 +202,7 @@ export class Construction {
       || distance(t.cell, w.cell) || !a.building.footprint.some(n => distance(n, w.cell) === 1)) return false
     const b = a.building, def = defs[b.kind], { changes } = this.s, { ledger } = this.l
     if (t.kind === 'saw') {
+      if (!a.operators.has(w.id)) return false
       const { supply, product, ready } = this.mill(a)
       if (!ready) return false
       a.sawTicks++
@@ -225,7 +247,9 @@ export class Construction {
     a.state = 'Completed'
     this.completed++
     a.materials.active = false
+    this.l.retire(b)
     changes.stage(b, undefined)
+    if (def.production === 'saw') this.staff(b.owner)
     ledger.verify()
     return true
   }

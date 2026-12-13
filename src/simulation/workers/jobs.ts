@@ -7,7 +7,7 @@ import rules from '../../data/logistics.json'
 export type Task = { kind: 'move' | 'patrol'; cell: Cell }
   | { kind: 'return'; buildingId: number }
   | { kind: 'tree' | 'stone'; cell: Cell }
-  | { kind: 'harvest'; cell: Cell; material: Material; node: Cell }
+  | { kind: 'harvest'; cell: Cell; material: Material; node: Cell; baseId?: number }
   | { kind: 'grade' | 'build' | 'saw'; cell: Cell; buildingId: number }
   | { kind: 'pickup' | 'deliver' | 'approach'; cell: Cell; shipment: number }
 

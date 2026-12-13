@@ -238,3 +238,60 @@ test('a real single blocked approach cannot be used for construction', () => {
   expect(l.construction.preview('house',point).reason).toMatch(/封閉/)
   check(l)
 })
+
+test('a mill without any eligible operator cannot book inputs or start converting raw material', () => {
+  const l = fixture(['builder','porter','porter'])
+  const a = plan(l, 'mill')
+  give(l)
+  until(l, () => a.state === 'Completed')
+  step(l,300)
+  const supply = l.ports.find(p => p.port === 'input')!
+  expect(a.operators.size).toBe(0)
+  expect(supply.reserved + sum(supply.stock) + a.batches).toBe(0)
+  expect(() => l.s.changes.removeBuilding(a.building.id)).toThrow(/refund/)
+  check(l)
+})
+
+test('a blocked work spot interrupts the builder and cleanup releases the reservation before retry', () => {
+  const l = fixture(['builder'])
+  const a = plan(l)
+  const w = l.s.workers[0]
+  until(l, () => !!w.next)
+  const spot = w.target!
+  l.s.changes.setBarrier(spot,true)
+  step(l)
+  expect(l.s.jobs.spots.has(index(l.s.changes.world, spot))).toBe(false)
+  expect(a.level).toBe(0)
+  until(l, () => a.state === 'WaitingMaterials')
+  expect(a.jobs.size).toBe(0)
+})
+
+test('a narrow passage has no waiting bay, yet a distant porter never holds its service door', () => {
+  const c = plain(15,1)
+  const entry = cell(13,0)
+  c.addBuilding({id:1,kind:'hall',owner:1,...cell(14,0),footprint:[cell(14,0)],entrances:[entry]})
+  c.setGoods(cell(2,0),{kind:'log',amount:1})
+  const w = new Worker(1,1,cell(0,0),4)
+  const l = new Logistics(new WorkerSystem(c,{},[w]),{porter:1})
+  l.s.autonomous = false
+  until(l, () => {
+    if (w.cell.col < 12 && l.s.jobs.spots.has(index(c.world,entry))) throw Error('Premature gate lock')
+    return l.shipping.completed > 0
+  })
+  expect(l.stores[0].stock.log).toBe(1)
+})
+
+test('dual doors can receive two loads concurrently and a blocked door leaves its sibling operational', () => {
+  const l = fixture(['porter','porter','porter'])
+  const changes = l.s.changes
+  changes.removeBuilding(1)
+  const left = cell(3,4), right = cell(3,5)
+  changes.addBuilding({id:2,kind:'depot',owner:1,...cell(2,5),footprint:[cell(2,5)],entrances:[left,right]})
+  give(l)
+  const held = () => [left,right].every(p => l.s.jobs.spots.has(index(changes.world,p)))
+  until(l,held)
+  changes.setBarrier(left,true)
+  until(l, () => l.shipping.completed === 24)
+  expect(l.stores[1].reserved).toBe(0)
+  expect(l.shipping.history.filter(t => t.phase === 'completed').every(t => t.entrance.row === right.row)).toBe(true)
+})
