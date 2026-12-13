@@ -65,7 +65,7 @@ export class MapSession {
       canvas.dataset.seed = String(map.world.seed)
       canvas.dataset.revision = String(this.changes.revision)
       this.cameraRevision = camera.revision
-    }
+    } else if (scene.ground.pending) scene.ground.update(camera.bounds)
     scene.workers.update(this.crew, camera, this.simulation.alpha)
     if (refresh || this.previousCursor !== cursor) {
       const t = map.pick(cursor ? camera.worldAt(cursor) : camera)

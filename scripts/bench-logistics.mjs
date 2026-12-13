@@ -50,10 +50,10 @@ try {
       console.log(scenario, n, row.fps, row.ticks, row.stock, row.transport, row.ledger.errors)
       report.samples.push(row)
       if (scenario === 'town') await page.screenshot({ path: 'tmp/constructed.png' })
-      if (construction) await writeFile('docs/construction.json', JSON.stringify(report, null, 2) + '\n')
+      if (construction) await writeFile('docs/v06-construction.json', JSON.stringify(report, null, 2) + '\n')
       await page.close()
     }
-    if (!construction) await writeFile('docs/v05-logistics-' + suite + '.json', JSON.stringify(report, null, 2) + '\n')
+    if (!construction) await writeFile('docs/v06-logistics-' + suite + '.json', JSON.stringify(report, null, 2) + '\n')
   }
 } finally {
   await browser?.close()

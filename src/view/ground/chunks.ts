@@ -10,6 +10,8 @@ export class Ground {
   chunks = 0
   readonly layer = new Container()
   private readonly cache = new Map<string, Sprite>()
+  private readonly dirty = new Set<string>()
+  pending = false
   constructor(private readonly map: Projection) {}
 
   invalidate(ids: readonly number[]) {
@@ -19,23 +21,31 @@ export class Ground {
       for (let row = Math.floor((y - this.map.maxRise - 130) / SIDE); row <= Math.floor((y + 130) / SIDE); row++) {
         for (let col = Math.floor((x - 170) / SIDE); col <= Math.floor((x + 170) / SIDE); col++) {
           const key = col + ':' + row
-          const sprite = this.cache.get(key)
-          if (sprite) {
-            this.cache.delete(key)
-            sprite.destroy({ texture: true, textureSource: true })
-          }
+          if (this.cache.has(key)) this.dirty.add(key)
         }
       }
     }
   }
 
   update({ left, top, right, bottom }: Bounds) {
+    let budget = 1
+    this.pending = false
     const visible = new Set<string>()
     for (let row = Math.floor(top / SIDE); row < Math.ceil(bottom / SIDE); row++) {
       for (let col = Math.floor(left / SIDE); col < Math.ceil(right / SIDE); col++) {
         const key = col + ':' + row
         visible.add(key)
         let sprite = this.cache.get(key)
+        // Keep the previous raster visible while draining only visible dirty keys.
+        if (sprite && this.dirty.has(key)) {
+          if (budget > 0) {
+            this.dirty.delete(key)
+            sprite.destroy({ texture: true, textureSource: true })
+            this.cache.delete(key)
+            sprite = undefined
+            budget--
+          } else this.pending = true
+        }
         if (!sprite) {
           const x = col * SIDE, y = row * SIDE
           // Sample a border texel outside each chunk to prevent filtering seams.
@@ -57,6 +67,7 @@ export class Ground {
       if (this.cache.size > MAX_CACHED) {
         sprite.destroy({ texture: true, textureSource: true })
         this.cache.delete(key)
+        this.dirty.delete(key)
       }
     }
   }
@@ -64,5 +75,6 @@ export class Ground {
   destroy() {
     for (const sprite of this.cache.values()) sprite.destroy({ texture: true, textureSource: true })
     this.cache.clear()
+    this.dirty.clear()
   }
 }

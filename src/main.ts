@@ -94,6 +94,7 @@ async function start() {
   })
   // Prepare initial textures, chunks and shaders before measuring frame cadence.
   session.scene.update(session.camera, false, true)
+  session.scene.workers.update(session.crew, session.camera, 0)
   app.render()
   document.querySelector<HTMLElement>('.hud')!.hidden = false
   byId('loading').hidden = true

@@ -109,7 +109,7 @@ export function measure(app: Application, session: MapSession) {
     const frame = stats(frames)
     const result = {
       construction: run ? { ...summary(l), maxSites, maxBuilders, maxShipments, maxCouriers } : undefined,
-      warmup, spikes, scenario, speed, wallMs, targetMs: duration, seed: session.map.world.seed, ticks: s.tick, count: s.workers.length,
+      terrain: { chunks: ground.chunks - warmup.chunks, rasterMs: ground.rasterMs - warmup.rasterMs }, warmup, spikes, scenario, speed, wallMs, targetMs: duration, seed: session.map.world.seed, ticks: s.tick, count: s.workers.length,
       moved: s.workers.filter(w => w.walk > 0).length, initialDistances, heapStart, heapEnd: memory(),
       fps: 1000 / frame.mean, frameMs: frame, tickMs: stats(tick), pathsMs: stats(paths),
       requests: stats(requests), waitTicks: stats(waits), queue: stats(queue), peakBeforeProcessing: s.routes.peak,
