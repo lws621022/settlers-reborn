@@ -5,16 +5,17 @@ import { Logistics } from '../src/simulation/logistics/system'
 import { WorkerSystem } from '../src/simulation/workers/system'
 import { WorldChanges } from '../src/world/changes'
 import { generateWorld } from '../src/world/generate'
+import { legacyStaff } from '../src/data/logistics.json'
 import { distance } from '../src/world/hex'
 
 /** Replay the recorded tick count on the current source. Wall-clock timings are deliberately excluded. */
 for (const suite of ['endurance', 'scale', 'scenarios']) {
-  const report = JSON.parse(readFileSync('docs/logistics-' + suite + '.json', 'utf8'))
+  const report = JSON.parse(readFileSync('docs/v05-logistics-' + suite + '.json', 'utf8'))
   for (const row of report.samples) {
     const changes = new WorldChanges(generateWorld(row.seed))
     const s = new WorkerSystem(changes, { count: row.count })
     fixture(s, row.scenario)
-    const l = new Logistics(s)
+    const l = new Logistics(s, legacyStaff)
     if (row.scenario === 'cut') closeGate(s)
     const { ledger, shipping: t } = l
     assert.equal(s.workers.length, row.count)

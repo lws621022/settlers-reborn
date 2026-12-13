@@ -152,7 +152,7 @@ test('G: two piles compete for one final slot, higher priority wins, full wareho
   expect(l.stores[0].reserved).toBe(1)
   expect(ground(l)?.reserved).toBe(0)
   step(l, 200)
-  expect(l.stores[0].stock).toEqual({ log: 0, stone: 1 })
+  expect(l.stores[0].stock).toEqual({ log: 0, stone: 1, plank: 0 })
   expect(l.stores[0].available).toBe(0)
   expect(ground(l)?.amount).toBe(1)
 })

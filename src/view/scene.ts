@@ -13,7 +13,7 @@ import { WorkerLayer } from './workers'
 export class Scene {
   readonly root = new Container()
   readonly workers: WorkerLayer
-  private readonly ground: Ground
+  readonly ground: Ground
   private readonly scenery: Scenery
   private border: ReturnType<typeof drawTerritory>
   private readonly claimed = new Set<number>()

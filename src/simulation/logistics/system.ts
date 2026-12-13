@@ -1,5 +1,5 @@
 import rules from '../../data/logistics.json'
-import { index } from '../../world/hex'
+import { distance, index, type Cell } from '../../world/hex'
 import type { WorkerSystem } from '../workers/system'
 import type { Job } from '../workers/jobs'
 import type { Profession, Worker } from '../workers/model'
@@ -27,7 +27,7 @@ export class Logistics {
     this.harvest = new Harvest(s, this.ledger)
     this.stop = s.changes.subscribe(({ kind }) => {
       if (kind === 'building') this.sync()
-      if (kind !== 'goods' && kind !== 'owner') this.shipping.version++
+      if (kind !== 'goods' && kind !== 'owner') this.shipping.invalidate()
     })
     this.stopEdits = s.changes.onGoodsEdit((old, next) => {
       // Explicit editor events only. Game production always goes through harvest.
@@ -49,6 +49,10 @@ export class Logistics {
       while (this.stores.some(store => store.id === id)) id++
       this.stores.push(new Warehouse(b, rules.warehouseCapacity, id))
     }
+  }
+
+  entrance(p: Cell) {
+    return this.s.changes.world.buildings.some(b => b.entrances.some(e => distance(e, p) === 0))
   }
 
   cancel(id: number) { this.cancelIds.add(id) }
@@ -81,6 +85,7 @@ export class Logistics {
       w.delay = rules.materials[t.material].workTicks
       w.direction = facing(w.cell, t.node)
     }
+    if (t.kind === 'approach') w.delay = 1
     if (t.kind === 'pickup') w.delay = rules.pickupTicks
     if (t.kind === 'deliver') w.delay = rules.unloadTicks
   }
@@ -96,7 +101,7 @@ export class Logistics {
   release(job: Job, reason: 'completed' | 'failed' | 'cancelled') {
     const t = job.task
     if (t.kind === 'harvest') this.harvest.release(job, reason)
-    if (reason !== 'completed' && (t.kind === 'pickup' || t.kind === 'deliver')) this.shipping.release(t.shipment, reason)
+    if (reason !== 'completed' && (t.kind === 'pickup' || t.kind === 'deliver' || t.kind === 'approach')) this.shipping.release(t.shipment, reason)
   }
 
   destroy() {

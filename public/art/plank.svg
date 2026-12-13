@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 48">
+<defs><linearGradient id="grain"><stop stop-color="#ffdfa1"/><stop offset=".6" stop-color="#d69036"/><stop offset="1" stop-color="#ffcd70"/></linearGradient>
+<g id="board" stroke="#532919" stroke-width="1.5" stroke-linejoin="round">
+<path fill="#a65c25" d="M2 24l13 5 46-19v6L15 36 2 31z"/>
+<path fill="url(#grain)" d="M2 24 47 5 61 10 15 30z"/>
+<path d="M15 30v6M21 19l21-9m-9 7 12-5" fill="none" stroke="#a26529"/></g></defs>
+<use href="#board" y="10"/><use href="#board" y="4"/><use href="#board" y="-2"/>
+<path d="M12 18l15 6v17m4-31 15 6v17" fill="none" stroke="#533325" stroke-width="4"/></svg>

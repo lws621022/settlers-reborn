@@ -6,6 +6,8 @@ const SIDE = 432
 const MAX_CACHED = 48
 
 export class Ground {
+  rasterMs = 0
+  chunks = 0
   readonly layer = new Container()
   private readonly cache = new Map<string, Sprite>()
   constructor(private readonly map: Projection) {}
@@ -37,7 +39,10 @@ export class Ground {
         if (!sprite) {
           const x = col * SIDE, y = row * SIDE
           // Sample a border texel outside each chunk to prevent filtering seams.
+          const start = performance.now()
           const canvas = raster(this.map, { x: x - 1, y: y - 1 }, SIDE + 2)
+          this.rasterMs += performance.now() - start
+          this.chunks++
           const source = Texture.from(canvas, true).source
           sprite = new Sprite(new Texture({ source, frame: new Rectangle(1, 1, SIDE, SIDE) }))
           sprite.position.set(x, y)

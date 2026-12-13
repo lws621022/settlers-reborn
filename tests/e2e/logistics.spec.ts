@@ -60,7 +60,7 @@ test('real harvest, reservation, cancellation and delivery are reflected in the 
   await page.keyboard.press('l')
   await expect(page.locator('#balance-detail')).toBeHidden()
   const roster = page.locator('#roster')
-  for (const label of ['一般工人 2 人', '伐木工 4 人', '採石工 4 人', '搬運工 10 人']) {
+  for (const label of ['一般工人 2 人', '伐木工 3 人', '採石工 3 人', '搬運工 8 人', '建築工 4 人']) {
     await expect(roster).toContainText(label)
   }
   await expect(page.locator('#capacity')).toHaveText('0 / 600')

@@ -23,7 +23,8 @@
       </div>
       <button class="panel" id="stock" aria-expanded="false" aria-label="倉庫與物流" title="倉庫與物流 (L)">
         <img src="./art/log.svg" alt="">原木 <b id="log-stock">0</b><span></span>
-        <img src="./art/stone-pile.svg" alt="">石材 <b id="stone-stock">0</b>
+        <img src="./art/stone-pile.svg" alt="">石材 <b id="stone-stock">0</b><span></span>
+        <img src="./art/plank.svg" alt="">木板 <b id="plank-stock">0</b>
         <i data-icon="layers"></i>
       </button>
       <section class="panel" id="logistics" aria-label="倉庫與物流面板" hidden>
@@ -34,6 +35,7 @@
           <span>資源</span><span>待運</span><span>攜帶</span><span>入庫</span><span>優先度</span>
           <strong>原木</strong><b id="log-ground"></b><b id="log-carried"></b><b id="log-stored"></b><select id="log-priority" aria-label="原木優先度"></select>
           <strong>石材</strong><b id="stone-ground"></b><b id="stone-carried"></b><b id="stone-stored"></b><select id="stone-priority" aria-label="石材優先度"></select>
+          <strong>木板</strong><b id="plank-ground"></b><b id="plank-carried"></b><b id="plank-stored"></b><select id="plank-priority" aria-label="木板優先度"></select>
         </div>
         <div id="roster"></div>
         <div id="pile-info">點選地面物資堆可檢查預約。</div>

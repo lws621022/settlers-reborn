@@ -47,6 +47,10 @@ export function measure(app: Application, session: MapSession) {
   session.simulation.speed = speed
   const duration = scenario === 'endurance' ? 600000 : scenario === 'far' ? 75000 : scenario === 'cut' ? 20000 : 40000
   const memory = () => (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory?.usedJSHeapSize
+  const { ground } = session.scene
+  const warmup = { chunks: ground.chunks, rasterMs: ground.rasterMs }
+  const spikes: object[] = []
+  let sim = 0, routing = 0, chunks = ground.chunks, raster = ground.rasterMs, lastHeap = memory()
   const tick: number[] = [], paths: number[] = [], queue: number[] = [], waits: number[] = [], frames: number[] = []
   const piles: number[] = [], requests: number[] = []
   const start = performance.now(), heapStart = memory()
@@ -56,6 +60,8 @@ export function measure(app: Application, session: MapSession) {
     produced: { ...ledger.produced }, delivered: { ...ledger.delivered }, piles: s.changes.world.goods.size,
     inTransit: s.workers.filter(w => w.cargo).length, errors: ledger.errors, failed: shipping.failed })
   s.onSample = () => {
+    sim += s.lastMs
+    routing += s.routes.lastMs
     tick.push(s.lastMs)
     paths.push(s.routes.lastMs)
     requests.push(s.routes.lastCount)
@@ -68,6 +74,14 @@ export function measure(app: Application, session: MapSession) {
   const sample = () => {
     const now = performance.now(), wallMs = now - start
     if (previous !== start) frames.push(now - previous)
+    if (previous !== start && now - previous > 100) {
+      spikes.push({ frame: frames.length, atMs: wallMs, gapMs: now - previous, sim, routing,
+        chunks: ground.chunks - chunks, rasterMs: ground.rasterMs - raster, heap: memory(), lastHeap })
+    }
+    chunks = ground.chunks
+    raster = ground.rasterMs
+    if (frames.length % 15 === 0) lastHeap = memory()
+    sim = routing = 0
     previous = now
     if (wallMs >= (checkpoints.length + 1) * 60000) {
       checkpoints.push(snapshot())
@@ -79,7 +93,7 @@ export function measure(app: Application, session: MapSession) {
     ledger.verify()
     const frame = stats(frames)
     const result = {
-      scenario, speed, wallMs, targetMs: duration, seed: session.map.world.seed, ticks: s.tick, count: s.workers.length,
+      warmup, spikes, scenario, speed, wallMs, targetMs: duration, seed: session.map.world.seed, ticks: s.tick, count: s.workers.length,
       moved: s.workers.filter(w => w.walk > 0).length, initialDistances, heapStart, heapEnd: memory(),
       fps: 1000 / frame.mean, frameMs: frame, tickMs: stats(tick), pathsMs: stats(paths),
       requests: stats(requests), waitTicks: stats(waits), queue: stats(queue), peakBeforeProcessing: s.routes.peak,

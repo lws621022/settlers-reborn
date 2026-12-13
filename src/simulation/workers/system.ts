@@ -92,7 +92,7 @@ export class WorkerSystem implements SimulationSystem {
     if (w) {
       this.reset(w)
       w.state = 'Idle'
-      w.delay = this.config.idleTicks
+      w.delay = job.task.kind === 'approach' ? 1 : this.config.idleTicks
       w.jobId = w.target = undefined
     }
     this.jobs.close(job, reason)
@@ -152,6 +152,7 @@ export class WorkerSystem implements SimulationSystem {
       p = step
     }
     const free = (q: typeof p) => distance(w.cell, q) > 0 && !this.jobs.spots.has(index(world, q))
+      && !this.logistics?.entrance(q)
     if (!free(p)) {
       const alt = neighbors(world, w.cell).find(q => free(q) && Number.isFinite(policy.cost(w.cell, q)))
       if (!alt) return

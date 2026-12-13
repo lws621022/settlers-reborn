@@ -74,7 +74,7 @@ export class LogisticsPanel {
     if (!this.l || (this.elapsed += ms) < 150) return
     this.elapsed = 0
     const { ledger, shipping, stores, s } = this.l
-    const active = stores.filter(b => b.active)
+    const active = stores.filter(b => b.active && b.port === 'warehouse')
     const capacity = active.reduce((a, b) => a + b.capacity, 0)
     const booked = active.reduce((a, b) => a + b.reserved, 0)
     const stocked = active.reduce((a, b) => a + sum(b.stock), 0)
@@ -94,7 +94,7 @@ export class LogisticsPanel {
         + '\n應有 ' + b.expected + '　實有 ' + b.actual + '　差額 ' + b.difference)
     }
     const lines = []
-    for (const role of ['forester', 'quarrier', 'porter', 'general'] as const) {
+    for (const role of ['forester', 'quarrier', 'porter', 'builder', 'general'] as const) {
       const group = s.workers.filter(w => w.profession === role)
       const working = group.filter(w => w.state === 'Working').length
       const moving = group.filter(w => w.next).length

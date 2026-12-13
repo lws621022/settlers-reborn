@@ -44,7 +44,7 @@ try {
       report.samples.push(row)
       await page.close()
     }
-    await writeFile('docs/logistics-' + suite + '.json', JSON.stringify(report, null, 2) + '\n')
+    await writeFile('docs/v05-logistics-' + suite + '.json', JSON.stringify(report, null, 2) + '\n')
   }
 } finally {
   await browser?.close()

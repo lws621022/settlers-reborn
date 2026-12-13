@@ -3,11 +3,53 @@ import type { Building, Material, World } from '../../world/model'
 import type { Worker } from '../workers/model'
 
 export const materials = Object.keys(rules.materials) as Material[]
-export const quantities = () => ({ log: 0, stone: 0 })
-export const sum = (q: ReturnType<typeof quantities>) => q.log + q.stone
+export type Stock = Record<Material, number>
+export const quantities = (values: Partial<Stock> = {}): Stock =>
+  Object.fromEntries(materials.map(k => [k, values[k] ?? 0])) as Stock
+export const sum = (q: ReturnType<typeof quantities>) => materials.reduce((n, k) => n + q[k], 0)
 export function supported(kind: string): kind is Material { return Object.hasOwn(rules.materials, kind) }
 
+export type Port = 'warehouse' | 'site' | 'input' | 'output'
+
+/** An inventory with distinct incoming and outgoing claims, addressed by shipment ID. */
 export class Warehouse {
+  readonly withdrawals = new Map<number, Material>()
+  readonly limit = quantities()
+  priority = 0
+  paused = false
+
+  free(kind: Material) {
+    let n = this.stock[kind]
+    for (const k of this.withdrawals.values()) if (kind === k) n--
+    return n
+  }
+
+  incoming(kind: Material) {
+    let n = 0
+    for (const r of this.receipts.values()) if (r.kind === kind) n += r.amount
+    return n
+  }
+
+  needs(k: Material) {
+    if (!this.active || this.paused || !this.accepted.has(k) || this.port === 'output') return 0
+    if (this.port === 'warehouse') return this.available
+    return Math.min(this.available, this.limit[k] - this.stock[k] - this.incoming(k))
+  }
+
+  reserveOut(id: number, k: Material) {
+    if (!this.active || this.free(k) < 1 || this.withdrawals.has(id)
+      || (this.port !== 'output' && this.port !== 'warehouse')) return false
+    this.withdrawals.set(id, k)
+    return true
+  }
+
+  take(id: number, k: Material, transfer: () => void) {
+    if (!this.active || this.withdrawals.get(id) !== k || this.stock[k] < 1) return false
+    this.withdrawals.delete(id)
+    this.stock[k]--
+    transfer()
+    return true
+  }
   readonly stock = quantities()
   readonly accepted = new Set(materials)
   readonly receipts = new Map<number, { kind: Material; amount: number }>()
@@ -20,13 +62,14 @@ export class Warehouse {
   }
   get available() { return this.capacity - sum(this.stock) - this.reserved }
 
-  constructor(readonly building: Building, public capacity = rules.warehouseCapacity, readonly id = building.id) {
+  constructor(readonly building: Building, public capacity = rules.warehouseCapacity, readonly id = building.id,
+    readonly port: Port = 'warehouse') {
     if (!Number.isSafeInteger(capacity) || capacity < 0) throw new RangeError('Invalid capacity')
   }
 
   book(id: number, kind: Material, amount: number) {
     if (!this.active || !this.accepted.has(kind) || this.receipts.has(id)
-      || !Number.isSafeInteger(amount) || amount <= 0 || amount > this.available) return false
+      || !Number.isSafeInteger(amount) || amount <= 0 || amount > this.needs(kind)) return false
     this.receipts.set(id, { kind, amount })
     return true
   }
@@ -48,6 +91,10 @@ export class Ledger {
   readonly extracted = quantities()
   readonly consumed = quantities()
   readonly delivered = quantities()
+  readonly processed = quantities()
+  readonly ingredients = quantities()
+  readonly built = quantities()
+  readonly salvaged = quantities()
   readonly external = quantities()
   errors = 0
   checks = 0
@@ -63,10 +110,17 @@ export class Ledger {
       reserved += p.reserved
     }
     for (const w of this.workers) if (w.cargo?.kind === k) carried += w.cargo.amount
-    for (const s of this.stores) stored += s.stock[k]
-    const actual = ground + carried + stored
+    let site = 0, input = 0, output = 0
+    for (const s of this.stores) {
+      if (s.port === 'site') site += s.stock[k]
+      else if (s.port === 'input') input += s.stock[k]
+      else if (s.port === 'output') output += s.stock[k]
+      else stored += s.stock[k]
+    }
+    const actual = ground + carried + stored + site + input + output
     const expected = this.initial[k] + this.external[k] + this.produced[k] - this.consumed[k]
-    return { ground, carried, stored, reserved, actual, expected, difference: actual - expected }
+      + this.processed[k] + this.salvaged[k] - this.ingredients[k] - this.built[k]
+    return { ground, carried, stored, site, input, output, reserved, actual, expected, difference: actual - expected }
   }
 
   verify() {
@@ -82,7 +136,9 @@ export class Ledger {
       && Number.isSafeInteger(p.reserved) && p.reserved >= 0 && p.reserved <= p.amount
     for (const w of this.workers) if (w.cargo) valid &&= positive(w.cargo.amount)
     for (const store of this.stores) valid &&= store.available >= 0
-      && materials.every(k => Number.isSafeInteger(store.stock[k]) && store.stock[k] >= 0)
+      && materials.every(k => Number.isSafeInteger(store.stock[k]) && store.stock[k] >= 0 && store.free(k) >= 0)
+    const recipe = rules.saw
+    valid &&= this.ingredients[recipe.input as Material] * recipe.yield === this.processed[recipe.output as Material] * recipe.cost
     if (!valid) {
       this.errors++
       throw new Error('Logistics conservation invariant failed')

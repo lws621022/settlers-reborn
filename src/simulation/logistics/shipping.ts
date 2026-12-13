@@ -3,7 +3,16 @@ import { distance, index, type Cell } from '../../world/hex'
 import type { Material, Pile } from '../../world/model'
 import type { WorkerSystem } from '../workers/system'
 import type { Worker } from '../workers/model'
-import { supported, type Ledger, type Warehouse } from './inventory'
+import { Gate } from './gate'
+import { materials, supported, type Ledger, type Warehouse } from './inventory'
+
+interface Supply extends Cell {
+  id: number
+  reserved: number
+  inventory: Warehouse
+}
+type Source = Pile | Supply
+const inventory = (p: Source) => 'inventory' in p ? p.inventory : undefined
 
 type Phase = 'checking' | 'pickup' | 'carrying' | 'deliver' | 'completed' | 'cancelled' | 'failed'
 /** One waiting bid per available pile. No worker or stock has been reserved yet. */
@@ -23,7 +32,9 @@ export interface Shipment {
   kind: Material
   amount: number
   worker: Worker
-  source?: Pile
+  near?: number
+  stalled?: number
+  source?: Source
   store: Warehouse
   entrance: Cell
   priority: number
@@ -44,10 +55,15 @@ export class Shipping {
   private readonly lastStore = new Map<number, Warehouse>()
   private readonly rejected = new Map<number, Warehouse>()
   private readonly assigned = new Map<Worker, Shipment>()
-  private readonly origins = new Map<Worker, Pile>()
+  private readonly origins = new Map<Worker, Source>()
   readonly active = new Map<number, Shipment>()
   readonly history: Shipment[] = []
-  readonly priorities = { log: rules.materials.log.priority, stone: rules.materials.stone.priority }
+  readonly priorities = Object.fromEntries(materials.map(k => [k, rules.materials[k].priority])) as Record<Material, number>
+  readonly service = { ...rules.service }
+  private gate: Gate
+  private readonly retries = new Map<string, number>()
+  private readonly waitingSince = new Map<string, number>()
+  private doorOrder = 0
   completed = 0
   failed = 0
   cancelled = 0
@@ -56,11 +72,18 @@ export class Shipping {
   admissions = 0
   version = 0
 
-  constructor(private s: WorkerSystem, private stores: Warehouse[], private ledger: Ledger) {}
+  constructor(private s: WorkerSystem, private stores: Warehouse[], private ledger: Ledger) { this.gate = new Gate(s) }
+  invalidate() { this.gate.reset(); this.version++ }
+  unlink(b: Warehouse) {
+    for (const t of this.active.values()) {
+      if (t.store === b || (t.sourceReserved && t.source && inventory(t.source) === b)) this.cancel(t.id, '建築停止收發')
+    }
+  }
 
   get(w: Worker) { return this.assigned.get(w) }
 
-  private current(p: Pile) {
+  private current(p: Source) {
+    if ('inventory' in p) return p.inventory.active
     const { world } = this.s.changes
     return world.goods.get(index(world, p))?.id === p.id
   }
@@ -70,14 +93,21 @@ export class Shipping {
     this.assigned.delete(t.worker)
     this[phase]++
     if (t.probe) this.s.routes.cancelProbe(t.probe)
-    if (t.sourceReserved && t.source && this.current(t.source)) this.s.changes.reserve(t.source, -t.amount)
+    if (t.sourceReserved && t.source) {
+      if ('inventory' in t.source) {
+        t.source.inventory.withdrawals.delete(t.id)
+        t.source.reserved = 0
+      } else if (this.current(t.source)) this.s.changes.reserve(t.source, -t.amount)
+    }
     t.store.receipts.delete(t.id)
     t.capacityReserved = t.sourceReserved = false
     t.phase = phase
     t.reason = reason
     if (phase !== 'completed') {
       this.lastStore.set(t.worker.id, t.store)
-      if (t.source) {
+      if (t.source && 'inventory' in t.source) {
+        this.retries.set(t.source.id + ':' + t.kind + ':' + t.store.id, this.s.tick + rules.retryTicks)
+      } else if (t.source) {
         this.retry.set(t.source.id, this.s.tick + rules.retryTicks)
         this.rejected.set(t.source.id, t.store)
       }
@@ -111,21 +141,24 @@ export class Shipping {
     }
   }
 
-  private start(w: Worker, kind: Material, amount: number, source?: Pile) {
+  private start(w: Worker, kind: Material, amount: number, source?: Source, target?: Warehouse) {
     const { tick, changes, routes, finder } = this.s
     const carrier = finder.policy('carrier')
     const from = source ?? w.cell
     if (!carrier.canStand(from)) return false
     const previous = source ? this.rejected.get(source.id) : this.lastStore.get(w.id)
-    const options = this.stores.filter(b => b.active && b.owner === w.owner && b.available >= amount && b.accepted.has(kind))
+    const options = this.stores.filter(b => (!target || target === b) && b.owner === w.owner && b.needs(kind) >= amount)
       .sort((a, b) => Number(a === previous) - Number(b === previous)
+        || this.rank(b) - this.rank(a)
         || distance(from, a.building) - distance(from, b.building))
     for (const store of options) {
-      const entrance = store.building.entrances.find(e => carrier.canStand(e))
+      if (store.receipts.size >= rules.inboundPerDoor * store.building.entrances.length) continue
+      const doors = store.building.entrances.filter(e => carrier.canStand(e))
+      const entrance = doors[this.doorOrder++ % doors.length]
       if (!entrance) continue
       const id = (source && this.pending.get(source.id)?.id) ?? ++this.serial
       if (!store.book(id, kind, amount)) continue
-      if (source && !changes.reserve(source, amount)) { store.receipts.delete(id); return false }
+      if (source && !('inventory' in source ? source.inventory.reserveOut(id, kind) : changes.reserve(source, amount))) { store.receipts.delete(id); return false }
       const t: Shipment = { id, worker: w, owner: w.owner, kind, amount, source: source ?? this.origins.get(w),
         store, entrance, sourceReserved: !!source, capacityReserved: true, phase: 'checking',
         version: this.version, priority: this.priorities[kind] }
@@ -145,12 +178,14 @@ export class Shipping {
     return false
   }
 
+  private rank(b: Warehouse) { return this.service[b.port] + b.priority }
+
   /** Only one inbound job per work cell. Age grows without bound relative to the adjustable priority. */
   dispatch(free: Worker[]) {
     const { changes: { world }, tick, jobs } = this.s
     const porters = free.filter(w => w.profession === 'porter' && !this.assigned.has(w))
     for (const w of porters) if (w.cargo) this.start(w, w.cargo.kind, w.cargo.amount)
-    if (!porters.some(w => !w.cargo) || !this.stores.some(b => b.active && b.available > 0)) return
+    if (!porters.some(w => !w.cargo)) return
     for (const [id, bid] of this.pending) if (!this.current(bid.source)) this.pending.delete(id)
     const waiting: Demand[] = []
     for (const [cell, pile] of world.goods) {
@@ -164,12 +199,38 @@ export class Shipping {
       this.pending.set(pile.id, bid)
       waiting.push(bid)
     }
-    const score = (bid: Demand) => bid.priority + (tick - bid.created) / rules.priorityAgeTicks
+    const destinations = this.stores.filter(b => b.active && !b.paused && b.available > 0)
+    const rank = (k: Material, owner: number) => Math.max(-100, ...destinations
+      .filter(b => b.owner === owner && b.needs(k)).map(b => this.rank(b)))
+    const score = (bid: Demand) => bid.priority + rank(bid.kind, bid.owner) + (tick - bid.created) / rules.priorityAgeTicks
     waiting.sort((a, b) => score(b) - score(a) || a.source.id - b.source.id)
-    for (const { source: pile, kind, amount } of waiting) {
-      const w = porters.filter(p => !p.cargo && !this.assigned.has(p) && p.owner === pile.owner)
+    const requests: { source: Source; kind: Material; owner: number; score: number; to?: Warehouse; key?: string }[] =
+      waiting.map(d => ({ ...d, score: score(d) }))
+    for (const b of this.stores) {
+      if (!b.active || (b.port !== 'warehouse' && b.port !== 'output')) continue
+      const doors = b.building.entrances.filter(e => this.s.finder.policy('carrier').canStand(e))
+      if (!doors.length) continue
+      for (const kind of materials) {
+        if (!b.free(kind)) continue
+        const key = -b.id + ':' + kind
+        const to = destinations.filter(d => d.owner === b.owner && d.building !== b.building && d.needs(kind)
+          && (b.port === 'output' || d.port !== 'warehouse')
+          && tick >= (this.retries.get(key + ':' + d.id) ?? 0))
+          .sort((x, y) => this.rank(y) - this.rank(x) || distance(x.building, b.building) - distance(y.building, b.building))[0]
+        if (!to) continue
+        const since = this.waitingSince.get(key) ?? tick
+        this.waitingSince.set(key, since)
+        const p = doors[(Math.floor(tick / rules.dispatchTicks) + b.id) % doors.length]
+        const source = { ...p, id: -b.id, reserved: 1, inventory: b }
+        requests.push({ source, kind, owner: b.owner, to, key,
+          score: this.priorities[kind] + this.rank(to) + (tick - since) / rules.priorityAgeTicks })
+      }
+    }
+    for (const { source: pile, kind, owner, to, key } of requests.sort((a, b) => b.score - a.score)) {
+      const w = porters.filter(p => !p.cargo && !this.assigned.has(p) && p.owner === owner)
         .sort((a, b) => distance(a.cell, pile) - distance(b.cell, pile) || a.lastJob - b.lastJob)[0]
-      if (w && this.start(w, kind, amount, pile)) {
+      if (w && this.start(w, kind, 1, pile, to)) {
+        if (key) this.waitingSince.delete(key)
         this.pending.delete(pile.id)
         this.rejected.delete(pile.id)
         this.retry.delete(pile.id)
@@ -179,17 +240,21 @@ export class Shipping {
 
   assignLegs() {
     const { jobs, tick, changes: { world } } = this.s
-    for (const t of this.active.values()) {
+    const queue = [...this.active.values()].sort((a, b) => (a.near ?? tick) - (b.near ?? tick) || a.id - b.id)
+    for (const t of queue) {
       const w = t.worker
       if (w.jobId || w.state !== 'SeekingJob' || t.probe) continue
       const pickup = t.phase === 'pickup'
       if (!pickup && t.phase !== 'carrying') continue
-      const cell = pickup ? t.source! : t.entrance
-      if (jobs.spots.has(index(world, cell))) continue
-      const job = jobs.add({ kind: pickup ? 'pickup' : 'deliver', cell, shipment: t.id }, tick, t.priority, t.owner)
+      const goal = pickup ? t.source! : t.entrance
+      const cell = pickup && !inventory(t.source!) ? goal : this.gate.target(t, goal)
+      if (!cell || jobs.spots.has(index(world, cell))) continue
+      const stage = distance(cell, goal) > 0
+      const job = jobs.add({ kind: stage ? 'approach' : pickup ? 'pickup' : 'deliver', cell: { col: cell.col, row: cell.row }, shipment: t.id }, tick, t.priority, t.owner)
       if (!jobs.claim(job, w, tick)) { jobs.close(job, 'cancelled'); this.cancel(t.id, '工作格無法使用', true); continue }
       t.job = job.id
-      if (!pickup) {
+      t.stalled = undefined
+      if (!stage && !pickup) {
         t.phase = 'deliver'
         const wait = tick - t.picked!
         this.admissions++
@@ -212,7 +277,9 @@ export class Shipping {
         })
       return 'wait'
     }
-    return this.s.changes.take(t.source, t.amount, () => {
+    const transfer = () => {
+      t.near = undefined
+      if (t.source && 'inventory' in t.source) t.source.reserved = 0
       w.cargo = { kind: t.kind, amount: t.amount }
       this.origins.set(w, t.source!)
       t.sourceReserved = false
@@ -220,7 +287,9 @@ export class Shipping {
       t.phase = 'carrying'
       t.job = undefined
       this.ledger.verify()
-    })
+    }
+    return 'inventory' in t.source ? t.source.inventory.take(id, t.kind, transfer)
+      : this.s.changes.take(t.source, t.amount, transfer)
   }
 
   deliver(id: number, w: Worker) {
