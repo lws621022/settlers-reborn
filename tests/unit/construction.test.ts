@@ -243,7 +243,10 @@ test('a mill without any eligible operator cannot book inputs or start convertin
   const l = fixture(['builder','porter','porter'])
   const a = plan(l, 'mill')
   give(l)
+  until(l, () => a.work === defs.mill.work - 1)
+  const cancelled = l.s.jobs.cancelled
   until(l, () => a.state === 'Completed')
+  expect(l.s.jobs.cancelled).toBe(cancelled)
   step(l,300)
   const supply = l.ports.find(p => p.port === 'input')!
   expect(a.operators.size).toBe(0)

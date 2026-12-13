@@ -138,8 +138,9 @@ export class Construction {
     workers.forEach((w, i) => mills[i % mills.length].operators.add(w.id))
     for (const a of mills) {
       for (const id of a.jobs) {
-        const w = this.s.jobs.all.get(id)?.workerId
-        if (w && !a.operators.has(w)) this.s.cancel(id)
+        // Activation runs inside the final builder's completion. Only transfer saw shifts.
+        const task = this.s.jobs.all.get(id)
+        if (task?.task.kind === 'saw' && task.workerId && !a.operators.has(task.workerId)) this.s.cancel(id)
       }
       this.mill(a).supply.paused = !a.operators.size
     }
