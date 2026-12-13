@@ -1,0 +1,93 @@
+{
+  "browser": "159.0.4402.55",
+  "seed": 240618,
+  "workers": 20,
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "frames": 241,
+  "gaps": [
+    {
+      "frame": 3,
+      "atMs": 942.2000000001863,
+      "gapMs": 555,
+      "sim": 1.599999999627471,
+      "routing": 0.20000000018626451,
+      "chunks": 0,
+      "rasterMs": 0,
+      "heap": 29171214,
+      "lastHeap": 27397891
+    }
+  ],
+  "spans": [
+    {
+      "frame": 3,
+      "gapMs": 555.098,
+      "longest": [
+        {
+          "name": "Scheduler::RunTask",
+          "thread": "other process",
+          "overlapMs": 147.763
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "thread": "other process",
+          "overlapMs": 147.758
+        },
+        {
+          "name": "RendererMainThread",
+          "thread": "other process",
+          "overlapMs": 147.756
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "thread": "other process",
+          "overlapMs": 147.756
+        },
+        {
+          "name": "CommandBufferStub::OnAsyncFlush",
+          "thread": "other process",
+          "overlapMs": 147.755
+        },
+        {
+          "name": "CommandBufferService:PutChanged",
+          "thread": "other process",
+          "overlapMs": 147.749
+        },
+        {
+          "name": "RasterDecoderImpl::DoEndRasterCHROMIUM",
+          "thread": "other process",
+          "overlapMs": 141.636
+        },
+        {
+          "name": "RasterDecoderImpl::DoEndRasterCHROMIUM::Flush",
+          "thread": "other process",
+          "overlapMs": 141.605
+        },
+        {
+          "name": "Scheduler::RunTask",
+          "thread": "other process",
+          "overlapMs": 116.815
+        },
+        {
+          "name": "GpuChannel::ExecuteDeferredRequest",
+          "thread": "other process",
+          "overlapMs": 116.813
+        },
+        {
+          "name": "RendererMainThread",
+          "thread": "other process",
+          "overlapMs": 116.806
+        },
+        {
+          "name": "CommandBuffer::Flush",
+          "thread": "other process",
+          "overlapMs": 116.804
+        }
+      ],
+      "longestGC": null,
+      "longestShader": null
+    }
+  ]
+}

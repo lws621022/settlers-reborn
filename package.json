@@ -1,6 +1,6 @@
 {
   "name": "settlers-reborn",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "engines": { "node": "^20.19.0 || >=22.12.0" },
@@ -14,6 +14,9 @@
     "bench:workers": "node scripts/bench-workers.mjs",
     "bench:logistics": "node scripts/bench-logistics.mjs",
     "verify:logistics": "vite-node scripts/verify-logistics.ts",
+    "bench:construction": "node scripts/bench-logistics.mjs construction",
+    "verify:construction": "vite-node scripts/verify-logistics.ts construction",
+    "trace:startup": "node scripts/trace-startup.mjs",
     "check": "npm run test && npm run build && npm run test:e2e"
   },
   "dependencies": {

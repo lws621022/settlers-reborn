@@ -1,3 +1,4 @@
+import { scenario as workload, summary } from './construction-scenario'
 import type { Application } from 'pixi.js'
 import type { MapSession } from '../src/session'
 import { sum } from '../src/simulation/logistics/inventory'
@@ -42,10 +43,12 @@ function stats(values: number[]) {
 
 export function measure(app: Application, session: MapSession) {
   const s = session.crew, l = s.logistics!, { ledger, shipping, harvest, stores } = l
-  const scenario = mode(), speed = scenario === 'gate' ? 4 : 1
+  const scenario = mode(), speed = ['gate', 'district', 'rebuild'].includes(scenario) ? 4 : 1
+  const run = import.meta.env.MODE === 'construction-bench' ? workload(l, scenario) : undefined
+  let maxBuilders = 0, maxShipments = 0, maxSites = 0, maxCouriers = 0
   if (scenario === 'cut') closeGate(s)
   session.simulation.speed = speed
-  const duration = scenario === 'endurance' ? 600000 : scenario === 'far' ? 75000 : scenario === 'cut' ? 20000 : 40000
+  const duration = ['endurance','town'].includes(scenario) ? 600000 : scenario === 'rebuild' ? 90000 : scenario === 'far' ? 75000 : scenario === 'cut' ? 20000 : 40000
   const memory = () => (performance as Performance & { memory?: { usedJSHeapSize: number } }).memory?.usedJSHeapSize
   const { ground } = session.scene
   const warmup = { chunks: ground.chunks, rasterMs: ground.rasterMs }
@@ -60,6 +63,14 @@ export function measure(app: Application, session: MapSession) {
     produced: { ...ledger.produced }, delivered: { ...ledger.delivered }, piles: s.changes.world.goods.size,
     inTransit: s.workers.filter(w => w.cargo).length, errors: ledger.errors, failed: shipping.failed })
   s.onSample = () => {
+    if (run) {
+      run()
+      maxShipments = Math.max(maxShipments, shipping.active.size)
+      maxCouriers = Math.max(maxCouriers, s.workers.filter(w => w.cargo).length)
+      maxBuilders = Math.max(maxBuilders, s.workers.filter(w => w.profession === 'builder' &&
+        w.state === 'Working' && s.jobs.all.get(w.jobId!)?.task.kind === 'build').length)
+      maxSites = Math.max(maxSites, [...l.construction.sites.values()].filter(a => a.state !== 'Completed').length)
+    }
     sim += s.lastMs
     routing += s.routes.lastMs
     tick.push(s.lastMs)
@@ -68,15 +79,18 @@ export function measure(app: Application, session: MapSession) {
     queue.push(s.routes.size)
     waits.push(...s.routes.lastWaits)
     piles.push(s.changes.world.goods.size)
-    if (s.tick % 20 === 0) ledger.verify()
+    if (s.tick % 20 === 0) { ledger.verify(); shipping.audit() }
   }
   let previous = start
+  const trace = new URL(location.href).searchParams.has('trace')
   const sample = () => {
     const now = performance.now(), wallMs = now - start
+    if (trace) performance.mark('settlement.frame')
     if (previous !== start) frames.push(now - previous)
     if (previous !== start && now - previous > 100) {
       spikes.push({ frame: frames.length, atMs: wallMs, gapMs: now - previous, sim, routing,
         chunks: ground.chunks - chunks, rasterMs: ground.rasterMs - raster, heap: memory(), lastHeap })
+      if (trace) console.log('gap ' + JSON.stringify(spikes.at(-1)))
     }
     chunks = ground.chunks
     raster = ground.rasterMs
@@ -91,8 +105,10 @@ export function measure(app: Application, session: MapSession) {
     app.ticker.remove(sample)
     s.onSample = undefined
     ledger.verify()
+    shipping.audit()
     const frame = stats(frames)
     const result = {
+      construction: run ? { ...summary(l), maxSites, maxBuilders, maxShipments, maxCouriers } : undefined,
       warmup, spikes, scenario, speed, wallMs, targetMs: duration, seed: session.map.world.seed, ticks: s.tick, count: s.workers.length,
       moved: s.workers.filter(w => w.walk > 0).length, initialDistances, heapStart, heapEnd: memory(),
       fps: 1000 / frame.mean, frameMs: frame, tickMs: stats(tick), pathsMs: stats(paths),

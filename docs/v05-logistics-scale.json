@@ -1,0 +1,857 @@
+{
+  "os": "win32 10.0.26200 x64",
+  "cpu": "Intel(R) Core(TM) i5-9500 CPU @ 3.00GHz",
+  "cores": 6,
+  "ram": 34202669056,
+  "node": "v22.15.0",
+  "startedUTC": "2026-12-13T03:36:02.970Z",
+  "browser": "Edge 159.0.4402.55",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scale": 1,
+  "samples": [
+    {
+      "warmup": {
+        "chunks": 15,
+        "rasterMs": 206.39999999990687
+      },
+      "spikes": [
+        {
+          "frame": 2,
+          "atMs": 684.5,
+          "gapMs": 558.0999999996275,
+          "sim": 0,
+          "routing": 0,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 25739989,
+          "lastHeap": 24267653
+        },
+        {
+          "frame": 454,
+          "atMs": 8319.200000000186,
+          "gapMs": 125.39999999990687,
+          "sim": 0.20000000018626451,
+          "routing": 0,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 28270857,
+          "lastHeap": 26101604
+        },
+        {
+          "frame": 1200,
+          "atMs": 20891.80000000028,
+          "gapMs": 152.10000000009313,
+          "sim": 0.20000000018626451,
+          "routing": 0,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 31619605,
+          "lastHeap": 29597553
+        }
+      ],
+      "scenario": "standard",
+      "speed": 1,
+      "wallMs": 40009.5,
+      "targetMs": 40000,
+      "seed": 240618,
+      "ticks": 799,
+      "count": 20,
+      "moved": 20,
+      "initialDistances": [],
+      "heapStart": 27191685,
+      "heapEnd": 37323012,
+      "fps": 58.78815215757029,
+      "frameMs": {
+        "n": 2346,
+        "total": 39906,
+        "mean": 17.010230179028135,
+        "p50": 16.699999999720603,
+        "p95": 17.600000000093132,
+        "p99": 25.399999999906868,
+        "max": 558.0999999996275
+      },
+      "tickMs": {
+        "n": 799,
+        "total": 199.80000000353903,
+        "mean": 0.2500625782272078,
+        "p50": 0.19999999972060323,
+        "p95": 0.5,
+        "p99": 1.7000000001862645,
+        "max": 16
+      },
+      "pathsMs": {
+        "n": 799,
+        "total": 11.40000000456348,
+        "mean": 0.014267834799203355,
+        "p50": 0,
+        "p95": 0.10000000009313226,
+        "p99": 0.19999999972060323,
+        "max": 0.7000000001862645
+      },
+      "requests": {
+        "n": 799,
+        "total": 183,
+        "mean": 0.22903629536921152,
+        "p50": 0,
+        "p95": 1,
+        "p99": 3,
+        "max": 7
+      },
+      "waitTicks": {
+        "n": 183,
+        "total": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "queue": {
+        "n": 799,
+        "total": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "peakBeforeProcessing": 7,
+      "cancelledRequests": 0,
+      "pileCounts": {
+        "n": 799,
+        "total": 3708,
+        "mean": 4.640801001251565,
+        "p50": 6,
+        "p95": 7,
+        "p99": 8,
+        "max": 8
+      },
+      "ledger": {
+        "initial": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "produced": {
+          "log": 22,
+          "stone": 14,
+          "plank": 0
+        },
+        "extracted": {
+          "log": 22,
+          "stone": 14,
+          "plank": 0
+        },
+        "delivered": {
+          "log": 2,
+          "stone": 7,
+          "plank": 0
+        },
+        "consumed": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "external": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "log": {
+          "ground": 16,
+          "carried": 4,
+          "stored": 2,
+          "site": 0,
+          "input": 0,
+          "output": 0,
+          "reserved": 1,
+          "actual": 22,
+          "expected": 22,
+          "difference": 0
+        },
+        "stone": {
+          "ground": 5,
+          "carried": 2,
+          "stored": 7,
+          "site": 0,
+          "input": 0,
+          "output": 0,
+          "reserved": 2,
+          "actual": 14,
+          "expected": 14,
+          "difference": 0
+        },
+        "checks": 154,
+        "errors": 0
+      },
+      "harvestPerMinute": 53.987178045214264,
+      "deliveryPerMinute": 13.496794511303566,
+      "stockGain": 9,
+      "stock": {
+        "log": 2,
+        "stone": 7,
+        "plank": 0
+      },
+      "booked": 9,
+      "active": 9,
+      "harvest": {
+        "completed": 36,
+        "failed": 0,
+        "cancelled": 0
+      },
+      "transport": {
+        "completed": 9,
+        "failed": 0,
+        "cancelled": 0
+      },
+      "allJobs": {
+        "completed": 131,
+        "failed": 0,
+        "cancelled": 0
+      },
+      "gate": {
+        "admissions": 10,
+        "meanTicks": 111.1,
+        "maxTicks": 185
+      },
+      "blocked": 186,
+      "recoveries": 14,
+      "recovered": 7,
+      "checkpoints": []
+    },
+    {
+      "warmup": {
+        "chunks": 15,
+        "rasterMs": 201.3000000002794
+      },
+      "spikes": [
+        {
+          "frame": 3,
+          "atMs": 623,
+          "gapMs": 519.8999999999069,
+          "sim": 3.7999999998137355,
+          "routing": 0.5000000004656613,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 25934798,
+          "lastHeap": 23509199
+        },
+        {
+          "frame": 639,
+          "atMs": 11344.899999999907,
+          "gapMs": 147.79999999981374,
+          "sim": 1.8999999999068677,
+          "routing": 0.40000000037252903,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 31575484,
+          "lastHeap": 29365084
+        },
+        {
+          "frame": 740,
+          "atMs": 13145.899999999907,
+          "gapMs": 146.6999999997206,
+          "sim": 1.7999999998137355,
+          "routing": 0.19999999925494194,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 30556155,
+          "lastHeap": 28305219
+        }
+      ],
+      "scenario": "standard",
+      "speed": 1,
+      "wallMs": 40010.10000000009,
+      "targetMs": 40000,
+      "seed": 240618,
+      "ticks": 800,
+      "count": 100,
+      "moved": 100,
+      "initialDistances": [],
+      "heapStart": 26831447,
+      "heapEnd": 36855881,
+      "fps": 58.878036563986974,
+      "frameMs": {
+        "n": 2351,
+        "total": 39930,
+        "mean": 16.984262016163335,
+        "p50": 16.699999999720603,
+        "p95": 17.600000000093132,
+        "p99": 23.699999999720603,
+        "max": 519.8999999999069
+      },
+      "tickMs": {
+        "n": 800,
+        "total": 346.6000000038184,
+        "mean": 0.43325000000477304,
+        "p50": 0.3000000002793968,
+        "p95": 0.8999999999068677,
+        "p99": 1.7000000001862645,
+        "max": 12.300000000279397
+      },
+      "pathsMs": {
+        "n": 800,
+        "total": 22.40000000130385,
+        "mean": 0.028000000001629815,
+        "p50": 0,
+        "p95": 0.10000000009313226,
+        "p99": 0.20000000018626451,
+        "max": 1.400000000372529
+      },
+      "requests": {
+        "n": 800,
+        "total": 858,
+        "mean": 1.0725,
+        "p50": 0,
+        "p95": 5,
+        "p99": 8,
+        "max": 20
+      },
+      "waitTicks": {
+        "n": 858,
+        "total": 23,
+        "mean": 0.026806526806526808,
+        "p50": 0,
+        "p95": 0,
+        "p99": 1,
+        "max": 1
+      },
+      "queue": {
+        "n": 800,
+        "total": 23,
+        "mean": 0.02875,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 10
+      },
+      "peakBeforeProcessing": 30,
+      "cancelledRequests": 0,
+      "pileCounts": {
+        "n": 800,
+        "total": 5000,
+        "mean": 6.25,
+        "p50": 8,
+        "p95": 11,
+        "p99": 11,
+        "max": 11
+      },
+      "ledger": {
+        "initial": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "produced": {
+          "log": 23,
+          "stone": 6,
+          "plank": 0
+        },
+        "extracted": {
+          "log": 23,
+          "stone": 6,
+          "plank": 0
+        },
+        "delivered": {
+          "log": 2,
+          "stone": 2,
+          "plank": 0
+        },
+        "consumed": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "external": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "log": {
+          "ground": 18,
+          "carried": 3,
+          "stored": 2,
+          "site": 0,
+          "input": 0,
+          "output": 0,
+          "reserved": 3,
+          "actual": 23,
+          "expected": 23,
+          "difference": 0
+        },
+        "stone": {
+          "ground": 3,
+          "carried": 1,
+          "stored": 2,
+          "site": 0,
+          "input": 0,
+          "output": 0,
+          "reserved": 2,
+          "actual": 6,
+          "expected": 6,
+          "difference": 0
+        },
+        "checks": 130,
+        "errors": 0
+      },
+      "harvestPerMinute": 43.48901902269667,
+      "deliveryPerMinute": 5.9984853824409194,
+      "stockGain": 4,
+      "stock": {
+        "log": 2,
+        "stone": 2,
+        "plank": 0
+      },
+      "booked": 9,
+      "active": 9,
+      "harvest": {
+        "completed": 29,
+        "failed": 4,
+        "cancelled": 0
+      },
+      "transport": {
+        "completed": 4,
+        "failed": 1,
+        "cancelled": 0
+      },
+      "allJobs": {
+        "completed": 636,
+        "failed": 8,
+        "cancelled": 0
+      },
+      "gate": {
+        "admissions": 5,
+        "meanTicks": 148,
+        "maxTicks": 213
+      },
+      "blocked": 1118,
+      "recoveries": 121,
+      "recovered": 56,
+      "checkpoints": []
+    },
+    {
+      "warmup": {
+        "chunks": 15,
+        "rasterMs": 212.6999999997206
+      },
+      "spikes": [
+        {
+          "frame": 1,
+          "atMs": 618.3999999999069,
+          "gapMs": 537,
+          "sim": 3.1999999997206032,
+          "routing": 0.10000000009313226,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 31539242,
+          "lastHeap": 29467146
+        },
+        {
+          "frame": 849,
+          "atMs": 14870.799999999814,
+          "gapMs": 140.60000000009313,
+          "sim": 3.1000000000931323,
+          "routing": 0.20000000018626451,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 30118295,
+          "lastHeap": 33861882
+        },
+        {
+          "frame": 1995,
+          "atMs": 34119.19999999972,
+          "gapMs": 150.6999999997206,
+          "sim": 11.300000000279397,
+          "routing": 1.5,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 19848234,
+          "lastHeap": 25897591
+        }
+      ],
+      "scenario": "standard",
+      "speed": 1,
+      "wallMs": 40005.799999999814,
+      "targetMs": 40000,
+      "seed": 240618,
+      "ticks": 799,
+      "count": 500,
+      "moved": 500,
+      "initialDistances": [],
+      "heapStart": 23999326,
+      "heapEnd": 26966548,
+      "fps": 58.836200418791655,
+      "frameMs": {
+        "n": 2349,
+        "total": 39924.39999999991,
+        "mean": 16.996338867603196,
+        "p50": 16.700000000186265,
+        "p95": 19.399999999906868,
+        "p99": 23,
+        "max": 537
+      },
+      "tickMs": {
+        "n": 799,
+        "total": 1098.1000000066124,
+        "mean": 1.3743429286691018,
+        "p50": 1,
+        "p95": 3.3999999999068677,
+        "p99": 4.899999999906868,
+        "max": 15.700000000186265
+      },
+      "pathsMs": {
+        "n": 799,
+        "total": 72.80000001005828,
+        "mean": 0.09111389237804542,
+        "p50": 0,
+        "p95": 0.3000000002793968,
+        "p99": 0.7000000001862645,
+        "max": 5.100000000093132
+      },
+      "requests": {
+        "n": 799,
+        "total": 4286,
+        "mean": 5.364205256570713,
+        "p50": 1,
+        "p95": 20,
+        "p99": 20,
+        "max": 20
+      },
+      "waitTicks": {
+        "n": 4286,
+        "total": 1279,
+        "mean": 0.2984134391040597,
+        "p50": 0,
+        "p95": 2,
+        "p99": 4,
+        "max": 4
+      },
+      "queue": {
+        "n": 799,
+        "total": 1279,
+        "mean": 1.6007509386733416,
+        "p50": 0,
+        "p95": 7,
+        "p99": 52,
+        "max": 75
+      },
+      "peakBeforeProcessing": 95,
+      "cancelledRequests": 0,
+      "pileCounts": {
+        "n": 799,
+        "total": 3252,
+        "mean": 4.07008760951189,
+        "p50": 4,
+        "p95": 8,
+        "p99": 8,
+        "max": 9
+      },
+      "ledger": {
+        "initial": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "produced": {
+          "log": 11,
+          "stone": 8,
+          "plank": 0
+        },
+        "extracted": {
+          "log": 11,
+          "stone": 8,
+          "plank": 0
+        },
+        "delivered": {
+          "log": 0,
+          "stone": 3,
+          "plank": 0
+        },
+        "consumed": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "external": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "log": {
+          "ground": 8,
+          "carried": 3,
+          "stored": 0,
+          "site": 0,
+          "input": 0,
+          "output": 0,
+          "reserved": 2,
+          "actual": 11,
+          "expected": 11,
+          "difference": 0
+        },
+        "stone": {
+          "ground": 3,
+          "carried": 2,
+          "stored": 3,
+          "site": 0,
+          "input": 0,
+          "output": 0,
+          "reserved": 2,
+          "actual": 8,
+          "expected": 8,
+          "difference": 0
+        },
+        "checks": 101,
+        "errors": 0
+      },
+      "harvestPerMinute": 28.495868099125758,
+      "deliveryPerMinute": 4.499347594598804,
+      "stockGain": 3,
+      "stock": {
+        "log": 0,
+        "stone": 3,
+        "plank": 0
+      },
+      "booked": 9,
+      "active": 9,
+      "harvest": {
+        "completed": 19,
+        "failed": 0,
+        "cancelled": 0
+      },
+      "transport": {
+        "completed": 3,
+        "failed": 0,
+        "cancelled": 0
+      },
+      "allJobs": {
+        "completed": 3537,
+        "failed": 0,
+        "cancelled": 0
+      },
+      "gate": {
+        "admissions": 4,
+        "meanTicks": 61.75,
+        "maxTicks": 132
+      },
+      "blocked": 4563,
+      "recoveries": 299,
+      "recovered": 203,
+      "checkpoints": []
+    },
+    {
+      "warmup": {
+        "chunks": 15,
+        "rasterMs": 208.29999999981374
+      },
+      "spikes": [
+        {
+          "frame": 1,
+          "atMs": 606.1000000000931,
+          "gapMs": 526.5,
+          "sim": 4.899999999906868,
+          "routing": 0.6000000000931323,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 29612478,
+          "lastHeap": 27173898
+        },
+        {
+          "frame": 540,
+          "atMs": 9702.799999999814,
+          "gapMs": 142.5,
+          "sim": 11.999999999534339,
+          "routing": 0.8000000002793968,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 32296160,
+          "lastHeap": 33209333
+        },
+        {
+          "frame": 822,
+          "atMs": 14518,
+          "gapMs": 153.10000000009313,
+          "sim": 9.800000000279397,
+          "routing": 0.39999999990686774,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 23867632,
+          "lastHeap": 33539553
+        }
+      ],
+      "scenario": "standard",
+      "speed": 1,
+      "wallMs": 40007.39999999991,
+      "targetMs": 40000,
+      "seed": 240618,
+      "ticks": 799,
+      "count": 1000,
+      "moved": 1000,
+      "initialDistances": [],
+      "heapStart": 22936918,
+      "heapEnd": 36134543,
+      "fps": 58.881280711684866,
+      "frameMs": {
+        "n": 2351,
+        "total": 39927.799999999814,
+        "mean": 16.983326244151346,
+        "p50": 16.699999999720603,
+        "p95": 20.199999999720603,
+        "p99": 22.399999999906868,
+        "max": 526.5
+      },
+      "tickMs": {
+        "n": 799,
+        "total": 1894.9000000022352,
+        "mean": 2.3715894868613705,
+        "p50": 2.1000000000931323,
+        "p95": 4.400000000372529,
+        "p99": 5.699999999720603,
+        "max": 11.199999999720603
+      },
+      "pathsMs": {
+        "n": 799,
+        "total": 113.69999999506399,
+        "mean": 0.14230287859207008,
+        "p50": 0.10000000009313226,
+        "p95": 0.39999999990686774,
+        "p99": 0.7999999998137355,
+        "max": 2.6000000000931323
+      },
+      "requests": {
+        "n": 799,
+        "total": 8335,
+        "mean": 10.431789737171464,
+        "p50": 9,
+        "p95": 20,
+        "p99": 20,
+        "max": 20
+      },
+      "waitTicks": {
+        "n": 8335,
+        "total": 5940,
+        "mean": 0.7126574685062987,
+        "p50": 1,
+        "p95": 2,
+        "p99": 4,
+        "max": 4
+      },
+      "queue": {
+        "n": 799,
+        "total": 5940,
+        "mean": 7.434292866082603,
+        "p50": 0,
+        "p95": 32,
+        "p99": 66,
+        "max": 80
+      },
+      "peakBeforeProcessing": 100,
+      "cancelledRequests": 0,
+      "pileCounts": {
+        "n": 799,
+        "total": 2024,
+        "mean": 2.5331664580725906,
+        "p50": 2,
+        "p95": 6,
+        "p99": 6,
+        "max": 6
+      },
+      "ledger": {
+        "initial": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "produced": {
+          "log": 7,
+          "stone": 5,
+          "plank": 0
+        },
+        "extracted": {
+          "log": 7,
+          "stone": 5,
+          "plank": 0
+        },
+        "delivered": {
+          "log": 1,
+          "stone": 2,
+          "plank": 0
+        },
+        "consumed": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "external": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "log": {
+          "ground": 4,
+          "carried": 2,
+          "stored": 1,
+          "site": 0,
+          "input": 0,
+          "output": 0,
+          "reserved": 3,
+          "actual": 7,
+          "expected": 7,
+          "difference": 0
+        },
+        "stone": {
+          "ground": 3,
+          "carried": 0,
+          "stored": 2,
+          "site": 0,
+          "input": 0,
+          "output": 0,
+          "reserved": 2,
+          "actual": 5,
+          "expected": 5,
+          "difference": 0
+        },
+        "checks": 84,
+        "errors": 0
+      },
+      "harvestPerMinute": 17.996670615936093,
+      "deliveryPerMinute": 4.499167653984023,
+      "stockGain": 3,
+      "stock": {
+        "log": 1,
+        "stone": 2,
+        "plank": 0
+      },
+      "booked": 7,
+      "active": 7,
+      "harvest": {
+        "completed": 12,
+        "failed": 0,
+        "cancelled": 0
+      },
+      "transport": {
+        "completed": 3,
+        "failed": 1,
+        "cancelled": 0
+      },
+      "allJobs": {
+        "completed": 6813,
+        "failed": 7,
+        "cancelled": 0
+      },
+      "gate": {
+        "admissions": 4,
+        "meanTicks": 149.25,
+        "maxTicks": 287
+      },
+      "blocked": 9743,
+      "recoveries": 653,
+      "recovered": 457,
+      "checkpoints": []
+    }
+  ],
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00003E92) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

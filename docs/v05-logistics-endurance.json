@@ -1,0 +1,418 @@
+{
+  "os": "win32 10.0.26200 x64",
+  "cpu": "Intel(R) Core(TM) i5-9500 CPU @ 3.00GHz",
+  "cores": 6,
+  "ram": 34202669056,
+  "node": "v22.15.0",
+  "startedUTC": "2026-12-13T03:26:01.424Z",
+  "browser": "Edge 159.0.4402.55",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scale": 1,
+  "samples": [
+    {
+      "warmup": {
+        "chunks": 15,
+        "rasterMs": 238.59999999962747
+      },
+      "spikes": [
+        {
+          "frame": 3,
+          "atMs": 936.6000000000931,
+          "gapMs": 540,
+          "sim": 1.400000000372529,
+          "routing": 0.20000000018626451,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 25858806,
+          "lastHeap": 24286755
+        },
+        {
+          "frame": 445,
+          "atMs": 8416.700000000186,
+          "gapMs": 128.70000000018626,
+          "sim": 0.20000000018626451,
+          "routing": 0,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 27969291,
+          "lastHeap": 25317826
+        },
+        {
+          "frame": 1191,
+          "atMs": 20984.299999999814,
+          "gapMs": 150.5,
+          "sim": 0.19999999972060323,
+          "routing": 0,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 32127789,
+          "lastHeap": 30381089
+        }
+      ],
+      "scenario": "endurance",
+      "speed": 1,
+      "wallMs": 600010.5,
+      "targetMs": 600000,
+      "seed": 240618,
+      "ticks": 11997,
+      "count": 20,
+      "moved": 20,
+      "initialDistances": [],
+      "heapStart": 27908099,
+      "heapEnd": 28337832,
+      "fps": 59.86570989595293,
+      "frameMs": {
+        "n": 35898,
+        "total": 599642.1000000001,
+        "mean": 16.70405315059335,
+        "p50": 16.699999999720603,
+        "p95": 17.100000000093132,
+        "p99": 21.799999999813735,
+        "max": 540
+      },
+      "tickMs": {
+        "n": 11997,
+        "total": 1686.9999999720603,
+        "mean": 0.14061848795299328,
+        "p50": 0.10000000009313226,
+        "p95": 0.3000000002793968,
+        "p99": 0.5,
+        "max": 7.7999999998137355
+      },
+      "pathsMs": {
+        "n": 11997,
+        "total": 97.39999999850988,
+        "mean": 0.008118696340627648,
+        "p50": 0,
+        "p95": 0.10000000009313226,
+        "p99": 0.10000000009313226,
+        "max": 0.6000000000931323
+      },
+      "requests": {
+        "n": 11997,
+        "total": 2556,
+        "mean": 0.21305326331582897,
+        "p50": 0,
+        "p95": 1,
+        "p99": 2,
+        "max": 7
+      },
+      "waitTicks": {
+        "n": 2556,
+        "total": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "queue": {
+        "n": 11997,
+        "total": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "peakBeforeProcessing": 7,
+      "cancelledRequests": 0,
+      "pileCounts": {
+        "n": 11997,
+        "total": 193384,
+        "mean": 16.119363174126864,
+        "p50": 17,
+        "p95": 21,
+        "p99": 22,
+        "max": 22
+      },
+      "ledger": {
+        "initial": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "produced": {
+          "log": 96,
+          "stone": 239,
+          "plank": 0
+        },
+        "extracted": {
+          "log": 96,
+          "stone": 239,
+          "plank": 0
+        },
+        "delivered": {
+          "log": 96,
+          "stone": 136,
+          "plank": 0
+        },
+        "consumed": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "external": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "log": {
+          "ground": 0,
+          "carried": 0,
+          "stored": 96,
+          "site": 0,
+          "input": 0,
+          "output": 0,
+          "reserved": 0,
+          "actual": 96,
+          "expected": 96,
+          "difference": 0
+        },
+        "stone": {
+          "ground": 95,
+          "carried": 8,
+          "stored": 136,
+          "site": 0,
+          "input": 0,
+          "output": 0,
+          "reserved": 1,
+          "actual": 239,
+          "expected": 239,
+          "difference": 0
+        },
+        "checks": 1990,
+        "errors": 0
+      },
+      "harvestPerMinute": 33.499413760259195,
+      "deliveryPerMinute": 23.199594007104874,
+      "stockGain": 232,
+      "stock": {
+        "log": 96,
+        "stone": 136,
+        "plank": 0
+      },
+      "booked": 9,
+      "active": 9,
+      "harvest": {
+        "completed": 335,
+        "failed": 1,
+        "cancelled": 0
+      },
+      "transport": {
+        "completed": 232,
+        "failed": 3,
+        "cancelled": 0
+      },
+      "allJobs": {
+        "completed": 1973,
+        "failed": 12,
+        "cancelled": 0
+      },
+      "gate": {
+        "admissions": 233,
+        "meanTicks": 265.09871244635195,
+        "maxTicks": 690
+      },
+      "blocked": 2774,
+      "recoveries": 288,
+      "recovered": 167,
+      "checkpoints": [
+        {
+          "wallMs": 60006.39999999991,
+          "tick": 1197,
+          "heap": 35509693,
+          "produced": {
+            "log": 32,
+            "stone": 21,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 7,
+            "stone": 11,
+            "plank": 0
+          },
+          "piles": 10,
+          "inTransit": 5,
+          "errors": 0,
+          "failed": 0
+        },
+        {
+          "wallMs": 120015.5,
+          "tick": 2397,
+          "heap": 21550328,
+          "produced": {
+            "log": 66,
+            "stone": 44,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 23,
+            "stone": 21,
+            "plank": 0
+          },
+          "piles": 13,
+          "inTransit": 4,
+          "errors": 0,
+          "failed": 1
+        },
+        {
+          "wallMs": 180009,
+          "tick": 3597,
+          "heap": 27403833,
+          "produced": {
+            "log": 96,
+            "stone": 64,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 36,
+            "stone": 29,
+            "plank": 0
+          },
+          "piles": 22,
+          "inTransit": 8,
+          "errors": 0,
+          "failed": 1
+        },
+        {
+          "wallMs": 240001.7999999998,
+          "tick": 4797,
+          "heap": 28296719,
+          "produced": {
+            "log": 96,
+            "stone": 88,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 50,
+            "stone": 36,
+            "plank": 0
+          },
+          "piles": 17,
+          "inTransit": 6,
+          "errors": 0,
+          "failed": 1
+        },
+        {
+          "wallMs": 300011.7000000002,
+          "tick": 5997,
+          "heap": 34595339,
+          "produced": {
+            "log": 96,
+            "stone": 113,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 64,
+            "stone": 46,
+            "plank": 0
+          },
+          "piles": 18,
+          "inTransit": 6,
+          "errors": 0,
+          "failed": 2
+        },
+        {
+          "wallMs": 360004.7999999998,
+          "tick": 7197,
+          "heap": 25724305,
+          "produced": {
+            "log": 96,
+            "stone": 140,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 76,
+            "stone": 59,
+            "plank": 0
+          },
+          "piles": 19,
+          "inTransit": 8,
+          "errors": 0,
+          "failed": 2
+        },
+        {
+          "wallMs": 420014.2999999998,
+          "tick": 8397,
+          "heap": 30151418,
+          "produced": {
+            "log": 96,
+            "stone": 165,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 86,
+            "stone": 74,
+            "plank": 0
+          },
+          "piles": 17,
+          "inTransit": 8,
+          "errors": 0,
+          "failed": 2
+        },
+        {
+          "wallMs": 480007.2000000002,
+          "tick": 9597,
+          "heap": 28293639,
+          "produced": {
+            "log": 96,
+            "stone": 188,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 91,
+            "stone": 92,
+            "plank": 0
+          },
+          "piles": 17,
+          "inTransit": 6,
+          "errors": 0,
+          "failed": 2
+        },
+        {
+          "wallMs": 540000.7999999998,
+          "tick": 10797,
+          "heap": 22649036,
+          "produced": {
+            "log": 96,
+            "stone": 215,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 95,
+            "stone": 111,
+            "plank": 0
+          },
+          "piles": 17,
+          "inTransit": 8,
+          "errors": 0,
+          "failed": 3
+        },
+        {
+          "wallMs": 600010.6000000001,
+          "tick": 11997,
+          "heap": 24239828,
+          "produced": {
+            "log": 96,
+            "stone": 239,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 96,
+            "stone": 136,
+            "plank": 0
+          },
+          "piles": 17,
+          "inTransit": 8,
+          "errors": 0,
+          "failed": 3
+        }
+      ]
+    }
+  ],
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00003E92) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

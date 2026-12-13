@@ -1,0 +1,3060 @@
+{
+  "os": "win32 10.0.26200 x64",
+  "cpu": "Intel(R) Core(TM) i5-9500 CPU @ 3.00GHz",
+  "cores": 6,
+  "ram": 34202669056,
+  "node": "v22.15.0",
+  "startedUTC": "2026-12-13T03:42:06.733Z",
+  "browser": "Edge 159.0.4402.55",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scale": 1,
+  "samples": [
+    {
+      "construction": {
+        "completed": 7,
+        "cancelled": 0,
+        "demolished": 0,
+        "buildings": [
+          {
+            "id": 2,
+            "kind": "mill",
+            "state": "Completed",
+            "work": 320,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 6,
+              "stone": 4,
+              "plank": 0
+            },
+            "batches": 36
+          },
+          {
+            "id": 3,
+            "kind": "depot",
+            "state": "Completed",
+            "work": 380,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 6,
+              "plank": 8
+            },
+            "batches": 0
+          },
+          {
+            "id": 4,
+            "kind": "house",
+            "state": "Completed",
+            "work": 260,
+            "level": 60,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 4,
+              "plank": 6
+            },
+            "batches": 0
+          },
+          {
+            "id": 5,
+            "kind": "tower",
+            "state": "Completed",
+            "work": 360,
+            "level": 60,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 8,
+              "plank": 8
+            },
+            "batches": 0
+          },
+          {
+            "id": 6,
+            "kind": "depot",
+            "state": "Completed",
+            "work": 380,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 6,
+              "plank": 8
+            },
+            "batches": 0
+          },
+          {
+            "id": 7,
+            "kind": "lodge",
+            "state": "Completed",
+            "work": 220,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 4,
+              "stone": 2,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 8,
+            "kind": "quarry",
+            "state": "Completed",
+            "work": 240,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 4,
+              "stone": 2,
+              "plank": 0
+            },
+            "batches": 0
+          }
+        ],
+        "ports": [
+          {
+            "id": 1,
+            "port": "warehouse",
+            "stock": {
+              "log": 1,
+              "stone": 50,
+              "plank": 3
+            },
+            "booked": 4,
+            "outgoing": 0
+          },
+          {
+            "id": 9,
+            "port": "input",
+            "stock": {
+              "log": 2,
+              "stone": 0,
+              "plank": 0
+            },
+            "booked": 2,
+            "outgoing": 0
+          },
+          {
+            "id": 10,
+            "port": "output",
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 11,
+            "port": "warehouse",
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 12,
+            "port": "warehouse",
+            "stock": {
+              "log": 0,
+              "stone": 11,
+              "plank": 0
+            },
+            "booked": 1,
+            "outgoing": 0
+          }
+        ],
+        "consumed": {
+          "log": 36,
+          "stone": 0,
+          "plank": 0
+        },
+        "products": {
+          "log": 0,
+          "stone": 0,
+          "plank": 36
+        },
+        "built": {
+          "log": 14,
+          "stone": 32,
+          "plank": 30
+        },
+        "salvage": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "plank": {
+          "ground": 0,
+          "carried": 3,
+          "stored": 3,
+          "site": 0,
+          "input": 0,
+          "output": 0,
+          "reserved": 0,
+          "actual": 6,
+          "expected": 6,
+          "difference": 0
+        },
+        "maxSites": 7,
+        "maxBuilders": 4,
+        "maxShipments": 8,
+        "maxCouriers": 8
+      },
+      "warmup": {
+        "chunks": 15,
+        "rasterMs": 259.1000000005588
+      },
+      "spikes": [
+        {
+          "frame": 3,
+          "atMs": 1266.6000000005588,
+          "gapMs": 775.6000000005588,
+          "sim": 1.699999999254942,
+          "routing": 0.20000000018626451,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 32762674,
+          "lastHeap": 37183505
+        },
+        {
+          "frame": 365,
+          "atMs": 7520.600000000559,
+          "gapMs": 139.6000000005588,
+          "sim": 0.20000000018626451,
+          "routing": 0,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 19365881,
+          "lastHeap": 43398965
+        },
+        {
+          "frame": 373,
+          "atMs": 7741.9000000003725,
+          "gapMs": 110.40000000037253,
+          "sim": 10.299999999813735,
+          "routing": 0,
+          "chunks": 6,
+          "rasterMs": 76.89999999850988,
+          "heap": 27897936,
+          "lastHeap": 43398965
+        },
+        {
+          "frame": 541,
+          "atMs": 10688.400000000373,
+          "gapMs": 103.29999999981374,
+          "sim": 1.900000000372529,
+          "routing": 0,
+          "chunks": 4,
+          "rasterMs": 70.6000000005588,
+          "heap": 37194534,
+          "lastHeap": 31163360
+        },
+        {
+          "frame": 972,
+          "atMs": 18176.900000000373,
+          "gapMs": 168.09999999962747,
+          "sim": 1.099999999627471,
+          "routing": 0.09999999962747097,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 42269400,
+          "lastHeap": 40202386
+        },
+        {
+          "frame": 5051,
+          "atMs": 91837.70000000019,
+          "gapMs": 105.20000000018626,
+          "sim": 2.5,
+          "routing": 0,
+          "chunks": 4,
+          "rasterMs": 68.29999999888241,
+          "heap": 51090811,
+          "lastHeap": 35511644
+        },
+        {
+          "frame": 5576,
+          "atMs": 100798.40000000037,
+          "gapMs": 105.70000000018626,
+          "sim": 2.7000000001862645,
+          "routing": 0.09999999962747097,
+          "chunks": 4,
+          "rasterMs": 71.90000000037253,
+          "heap": 28861957,
+          "lastHeap": 30239263
+        },
+        {
+          "frame": 5865,
+          "atMs": 105752.40000000037,
+          "gapMs": 122.90000000037253,
+          "sim": 3.8999999994412065,
+          "routing": 0.20000000018626451,
+          "chunks": 4,
+          "rasterMs": 84.09999999962747,
+          "heap": 30264744,
+          "lastHeap": 32276362
+        },
+        {
+          "frame": 7445,
+          "atMs": 134979.80000000075,
+          "gapMs": 310.30000000074506,
+          "sim": 1.5,
+          "routing": 0.10000000055879354,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 19889469,
+          "lastHeap": 35701545
+        },
+        {
+          "frame": 13405,
+          "atMs": 242892.2000000002,
+          "gapMs": 133.70000000018626,
+          "sim": 3.400000000372529,
+          "routing": 0,
+          "chunks": 2,
+          "rasterMs": 75.59999999962747,
+          "heap": 31669957,
+          "lastHeap": 31459155
+        },
+        {
+          "frame": 16629,
+          "atMs": 306252.4000000004,
+          "gapMs": 112.59999999962747,
+          "sim": 0,
+          "routing": 0,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 30792761,
+          "lastHeap": 30384333
+        }
+      ],
+      "scenario": "town",
+      "speed": 1,
+      "wallMs": 600004.7000000002,
+      "targetMs": 600000,
+      "seed": 240618,
+      "ticks": 11988,
+      "count": 20,
+      "moved": 20,
+      "initialDistances": [],
+      "heapStart": 31840794,
+      "heapEnd": 23886234,
+      "fps": 57.090523230000336,
+      "frameMs": {
+        "n": 34229,
+        "total": 599556.5999999996,
+        "mean": 17.51604195273013,
+        "p50": 16.700000000186265,
+        "p95": 24.300000000745058,
+        "p99": 35.799999999813735,
+        "max": 775.6000000005588
+      },
+      "tickMs": {
+        "n": 11988,
+        "total": 6383.499999988824,
+        "mean": 0.5324908241565586,
+        "p50": 0.2999999998137355,
+        "p95": 1.7000000001862645,
+        "p99": 4.7999999998137355,
+        "max": 18.700000000186265
+      },
+      "pathsMs": {
+        "n": 11988,
+        "total": 316.7999999905005,
+        "mean": 0.02642642642563401,
+        "p50": 0,
+        "p95": 0.10000000055879354,
+        "p99": 0.2999999998137355,
+        "max": 6.599999999627471
+      },
+      "requests": {
+        "n": 11988,
+        "total": 2963,
+        "mean": 0.24716383049716384,
+        "p50": 0,
+        "p95": 1,
+        "p99": 3,
+        "max": 7
+      },
+      "waitTicks": {
+        "n": 2963,
+        "total": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "queue": {
+        "n": 11988,
+        "total": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "peakBeforeProcessing": 7,
+      "cancelledRequests": 0,
+      "pileCounts": {
+        "n": 11988,
+        "total": 41218,
+        "mean": 3.4382716049382718,
+        "p50": 1,
+        "p95": 10,
+        "p99": 11,
+        "max": 11
+      },
+      "ledger": {
+        "initial": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "produced": {
+          "log": 55,
+          "stone": 96,
+          "plank": 0
+        },
+        "extracted": {
+          "log": 55,
+          "stone": 96,
+          "plank": 0
+        },
+        "delivered": {
+          "log": 84,
+          "stone": 94,
+          "plank": 33
+        },
+        "consumed": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "external": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "log": {
+          "ground": 0,
+          "carried": 2,
+          "stored": 1,
+          "site": 0,
+          "input": 2,
+          "output": 0,
+          "reserved": 0,
+          "actual": 5,
+          "expected": 5,
+          "difference": 0
+        },
+        "stone": {
+          "ground": 2,
+          "carried": 1,
+          "stored": 61,
+          "site": 0,
+          "input": 0,
+          "output": 0,
+          "reserved": 1,
+          "actual": 64,
+          "expected": 64,
+          "difference": 0
+        },
+        "checks": 1613,
+        "errors": 0
+      },
+      "harvestPerMinute": 15.099881717593208,
+      "deliveryPerMinute": 21.099834717961368,
+      "stockGain": 54,
+      "stock": {
+        "log": 1,
+        "stone": 50,
+        "plank": 3
+      },
+      "booked": 4,
+      "active": 7,
+      "harvest": {
+        "completed": 151,
+        "failed": 7,
+        "cancelled": 0
+      },
+      "transport": {
+        "completed": 211,
+        "failed": 4,
+        "cancelled": 0
+      },
+      "allJobs": {
+        "completed": 2438,
+        "failed": 11,
+        "cancelled": 20
+      },
+      "gate": {
+        "admissions": 211,
+        "meanTicks": 127.45971563981043,
+        "maxTicks": 371
+      },
+      "blocked": 2550,
+      "recoveries": 224,
+      "recovered": 135,
+      "checkpoints": [
+        {
+          "wallMs": 60011.700000000186,
+          "tick": 1190,
+          "heap": 32543138,
+          "produced": {
+            "log": 20,
+            "stone": 21,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 6,
+            "stone": 14,
+            "plank": 0
+          },
+          "piles": 8,
+          "inTransit": 2,
+          "errors": 0,
+          "failed": 2
+        },
+        {
+          "wallMs": 120005.10000000056,
+          "tick": 2390,
+          "heap": 22473751,
+          "produced": {
+            "log": 42,
+            "stone": 38,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 19,
+            "stone": 32,
+            "plank": 0
+          },
+          "piles": 10,
+          "inTransit": 3,
+          "errors": 0,
+          "failed": 4
+        },
+        {
+          "wallMs": 180002.7000000002,
+          "tick": 3588,
+          "heap": 29560543,
+          "produced": {
+            "log": 55,
+            "stone": 47,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 36,
+            "stone": 38,
+            "plank": 2
+          },
+          "piles": 7,
+          "inTransit": 6,
+          "errors": 0,
+          "failed": 4
+        },
+        {
+          "wallMs": 240005.60000000056,
+          "tick": 4788,
+          "heap": 23477781,
+          "produced": {
+            "log": 55,
+            "stone": 55,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 54,
+            "stone": 45,
+            "plank": 7
+          },
+          "piles": 3,
+          "inTransit": 6,
+          "errors": 0,
+          "failed": 4
+        },
+        {
+          "wallMs": 300007,
+          "tick": 5988,
+          "heap": 27188410,
+          "produced": {
+            "log": 55,
+            "stone": 62,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 60,
+            "stone": 59,
+            "plank": 10
+          },
+          "piles": 1,
+          "inTransit": 5,
+          "errors": 0,
+          "failed": 4
+        },
+        {
+          "wallMs": 360015.9000000004,
+          "tick": 7188,
+          "heap": 25347181,
+          "produced": {
+            "log": 55,
+            "stone": 70,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 66,
+            "stone": 69,
+            "plank": 16
+          },
+          "piles": 1,
+          "inTransit": 1,
+          "errors": 0,
+          "failed": 4
+        },
+        {
+          "wallMs": 420008.80000000075,
+          "tick": 8388,
+          "heap": 27807598,
+          "produced": {
+            "log": 55,
+            "stone": 76,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 70,
+            "stone": 75,
+            "plank": 20
+          },
+          "piles": 1,
+          "inTransit": 1,
+          "errors": 0,
+          "failed": 4
+        },
+        {
+          "wallMs": 480001.60000000056,
+          "tick": 9588,
+          "heap": 29520177,
+          "produced": {
+            "log": 55,
+            "stone": 82,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 74,
+            "stone": 81,
+            "plank": 24
+          },
+          "piles": 1,
+          "inTransit": 1,
+          "errors": 0,
+          "failed": 4
+        },
+        {
+          "wallMs": 540011.4000000004,
+          "tick": 10788,
+          "heap": 22425718,
+          "produced": {
+            "log": 55,
+            "stone": 88,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 79,
+            "stone": 87,
+            "plank": 29
+          },
+          "piles": 1,
+          "inTransit": 4,
+          "errors": 0,
+          "failed": 4
+        },
+        {
+          "wallMs": 600004.7000000002,
+          "tick": 11988,
+          "heap": 23018554,
+          "produced": {
+            "log": 55,
+            "stone": 96,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 84,
+            "stone": 94,
+            "plank": 33
+          },
+          "piles": 1,
+          "inTransit": 6,
+          "errors": 0,
+          "failed": 4
+        }
+      ]
+    },
+    {
+      "construction": {
+        "completed": 4,
+        "cancelled": 1,
+        "demolished": 0,
+        "buildings": [
+          {
+            "id": 3,
+            "kind": "quarry",
+            "state": "Completed",
+            "work": 240,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 4,
+              "stone": 2,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 4,
+            "kind": "mill",
+            "state": "Completed",
+            "work": 320,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 6,
+              "stone": 4,
+              "plank": 0
+            },
+            "batches": 11
+          },
+          {
+            "id": 5,
+            "kind": "lodge",
+            "state": "Completed",
+            "work": 220,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 4,
+              "stone": 2,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 6,
+            "kind": "house",
+            "state": "Completed",
+            "work": 260,
+            "level": 60,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 4,
+              "plank": 6
+            },
+            "batches": 0
+          }
+        ],
+        "ports": [
+          {
+            "id": 1,
+            "port": "warehouse",
+            "stock": {
+              "log": 42,
+              "stone": 8,
+              "plank": 1
+            },
+            "booked": 9,
+            "outgoing": 0
+          },
+          {
+            "id": 7,
+            "port": "input",
+            "stock": {
+              "log": 4,
+              "stone": 0,
+              "plank": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 8,
+            "port": "output",
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 4
+            },
+            "booked": 0,
+            "outgoing": 1
+          }
+        ],
+        "consumed": {
+          "log": 11,
+          "stone": 0,
+          "plank": 0
+        },
+        "products": {
+          "log": 0,
+          "stone": 0,
+          "plank": 11
+        },
+        "built": {
+          "log": 14,
+          "stone": 12,
+          "plank": 6
+        },
+        "salvage": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "plank": {
+          "ground": 0,
+          "carried": 0,
+          "stored": 1,
+          "site": 0,
+          "input": 0,
+          "output": 4,
+          "reserved": 0,
+          "actual": 5,
+          "expected": 5,
+          "difference": 0
+        },
+        "maxSites": 5,
+        "maxBuilders": 3,
+        "maxShipments": 18,
+        "maxCouriers": 12
+      },
+      "warmup": {
+        "chunks": 15,
+        "rasterMs": 214.50000000186265
+      },
+      "spikes": [
+        {
+          "frame": 2,
+          "atMs": 936.8999999994412,
+          "gapMs": 728.3999999994412,
+          "sim": 0.599999999627471,
+          "routing": 0,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 35022223,
+          "lastHeap": 32273729
+        },
+        {
+          "frame": 115,
+          "atMs": 3395.7000000001863,
+          "gapMs": 143.30000000074506,
+          "sim": 2.7999999998137355,
+          "routing": 0.19999999925494194,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 29890549,
+          "lastHeap": 57646052
+        },
+        {
+          "frame": 201,
+          "atMs": 4907.0999999996275,
+          "gapMs": 105.20000000018626,
+          "sim": 5.199999999254942,
+          "routing": 0,
+          "chunks": 6,
+          "rasterMs": 77.30000000074506,
+          "heap": 35135096,
+          "lastHeap": 30567505
+        },
+        {
+          "frame": 207,
+          "atMs": 5166.200000000186,
+          "gapMs": 147.80000000074506,
+          "sim": 4.6000000005587935,
+          "routing": 0.10000000055879354,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 36184038,
+          "lastHeap": 30567505
+        },
+        {
+          "frame": 2103,
+          "atMs": 36977,
+          "gapMs": 143.5,
+          "sim": 2.5,
+          "routing": 0.10000000055879354,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 20469749,
+          "lastHeap": 29335287
+        }
+      ],
+      "scenario": "rebuild",
+      "speed": 4,
+      "wallMs": 90002.70000000019,
+      "targetMs": 90000,
+      "seed": 240618,
+      "ticks": 7181,
+      "count": 100,
+      "moved": 100,
+      "initialDistances": [],
+      "heapStart": 31691493,
+      "heapEnd": 22740997,
+      "fps": 58.71869681227011,
+      "frameMs": {
+        "n": 5275,
+        "total": 89835.10000000056,
+        "mean": 17.03035071090058,
+        "p50": 16.700000000186265,
+        "p95": 19.09999999962747,
+        "p99": 25.600000000558794,
+        "max": 728.3999999994412
+      },
+      "tickMs": {
+        "n": 7181,
+        "total": 2754.900000024587,
+        "mean": 0.3836373764133946,
+        "p50": 0.2999999998137355,
+        "p95": 0.7999999998137355,
+        "p99": 1.5,
+        "max": 13.200000000186265
+      },
+      "pathsMs": {
+        "n": 7181,
+        "total": 149.09999999124557,
+        "mean": 0.02076312491174566,
+        "p50": 0,
+        "p95": 0.10000000055879354,
+        "p99": 0.20000000018626451,
+        "max": 3.099999999627471
+      },
+      "requests": {
+        "n": 7181,
+        "total": 8032,
+        "mean": 1.1185071717031054,
+        "p50": 0,
+        "p95": 5,
+        "p99": 8,
+        "max": 20
+      },
+      "waitTicks": {
+        "n": 8032,
+        "total": 23,
+        "mean": 0.002863545816733068,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 1
+      },
+      "queue": {
+        "n": 7181,
+        "total": 23,
+        "mean": 0.003202896532516363,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 10
+      },
+      "peakBeforeProcessing": 30,
+      "cancelledRequests": 0,
+      "pileCounts": {
+        "n": 7181,
+        "total": 70787,
+        "mean": 9.857540732488511,
+        "p50": 11,
+        "p95": 12,
+        "p99": 13,
+        "max": 13
+      },
+      "ledger": {
+        "initial": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "produced": {
+          "log": 90,
+          "stone": 32,
+          "plank": 0
+        },
+        "extracted": {
+          "log": 90,
+          "stone": 32,
+          "plank": 0
+        },
+        "delivered": {
+          "log": 75,
+          "stone": 22,
+          "plank": 7
+        },
+        "consumed": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "external": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "log": {
+          "ground": 17,
+          "carried": 2,
+          "stored": 42,
+          "site": 0,
+          "input": 4,
+          "output": 0,
+          "reserved": 2,
+          "actual": 65,
+          "expected": 65,
+          "difference": 0
+        },
+        "stone": {
+          "ground": 9,
+          "carried": 3,
+          "stored": 8,
+          "site": 0,
+          "input": 0,
+          "output": 0,
+          "reserved": 1,
+          "actual": 20,
+          "expected": 20,
+          "difference": 0
+        },
+        "checks": 1050,
+        "errors": 0
+      },
+      "harvestPerMinute": 81.33089340653098,
+      "deliveryPerMinute": 69.33125339573132,
+      "stockGain": 51,
+      "stock": {
+        "log": 42,
+        "stone": 8,
+        "plank": 1
+      },
+      "booked": 9,
+      "active": 9,
+      "harvest": {
+        "completed": 122,
+        "failed": 14,
+        "cancelled": 0
+      },
+      "transport": {
+        "completed": 104,
+        "failed": 43,
+        "cancelled": 0
+      },
+      "allJobs": {
+        "completed": 6305,
+        "failed": 108,
+        "cancelled": 14
+      },
+      "gate": {
+        "admissions": 111,
+        "meanTicks": 275.97297297297297,
+        "maxTicks": 974
+      },
+      "blocked": 9749,
+      "recoveries": 1433,
+      "recovered": 685,
+      "checkpoints": [
+        {
+          "wallMs": 60006.89999999944,
+          "tick": 4782,
+          "heap": 34235988,
+          "produced": {
+            "log": 90,
+            "stone": 24,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 49,
+            "stone": 18,
+            "plank": 4
+          },
+          "piles": 11,
+          "inTransit": 9,
+          "errors": 0,
+          "failed": 24
+        }
+      ]
+    },
+    {
+      "construction": {
+        "completed": 3,
+        "cancelled": 0,
+        "demolished": 0,
+        "buildings": [
+          {
+            "id": 2,
+            "kind": "mill",
+            "state": "Completed",
+            "work": 320,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 6,
+              "stone": 4,
+              "plank": 0
+            },
+            "batches": 2
+          },
+          {
+            "id": 3,
+            "kind": "depot",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 6,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 4,
+            "kind": "house",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 60,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 4,
+              "plank": 1
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 5,
+            "kind": "tower",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 60,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 8,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 6,
+            "kind": "depot",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 6,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 7,
+            "kind": "lodge",
+            "state": "Completed",
+            "work": 220,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 4,
+              "stone": 2,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 8,
+            "kind": "quarry",
+            "state": "Completed",
+            "work": 240,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 4,
+              "stone": 2,
+              "plank": 0
+            },
+            "batches": 0
+          }
+        ],
+        "ports": [
+          {
+            "id": 1,
+            "port": "warehouse",
+            "stock": {
+              "log": 11,
+              "stone": 5,
+              "plank": 0
+            },
+            "booked": 5,
+            "outgoing": 1
+          },
+          {
+            "id": 3,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 6,
+              "plank": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 4,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 4,
+              "plank": 1
+            },
+            "booked": 1,
+            "outgoing": 0
+          },
+          {
+            "id": 5,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 8,
+              "plank": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 6,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 6,
+              "plank": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 9,
+            "port": "input",
+            "stock": {
+              "log": 3,
+              "stone": 0,
+              "plank": 0
+            },
+            "booked": 1,
+            "outgoing": 0
+          },
+          {
+            "id": 10,
+            "port": "output",
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 1
+            },
+            "booked": 0,
+            "outgoing": 1
+          }
+        ],
+        "consumed": {
+          "log": 2,
+          "stone": 0,
+          "plank": 0
+        },
+        "products": {
+          "log": 0,
+          "stone": 0,
+          "plank": 2
+        },
+        "built": {
+          "log": 14,
+          "stone": 8,
+          "plank": 0
+        },
+        "salvage": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "plank": {
+          "ground": 0,
+          "carried": 0,
+          "stored": 0,
+          "site": 1,
+          "input": 0,
+          "output": 1,
+          "reserved": 0,
+          "actual": 2,
+          "expected": 2,
+          "difference": 0
+        },
+        "maxSites": 7,
+        "maxBuilders": 4,
+        "maxShipments": 8,
+        "maxCouriers": 7
+      },
+      "warmup": {
+        "chunks": 15,
+        "rasterMs": 205.69999999832362
+      },
+      "spikes": [
+        {
+          "frame": 2,
+          "atMs": 916.1000000005588,
+          "gapMs": 722.6000000005588,
+          "sim": 0.2999999998137355,
+          "routing": 0,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 34757262,
+          "lastHeap": 32631753
+        },
+        {
+          "frame": 61,
+          "atMs": 2174.2999999998137,
+          "gapMs": 206.5,
+          "sim": 12.400000000372529,
+          "routing": 0.09999999962747097,
+          "chunks": 6,
+          "rasterMs": 68.19999999832362,
+          "heap": 49583802,
+          "lastHeap": 40773426
+        },
+        {
+          "frame": 64,
+          "atMs": 2315.100000000559,
+          "gapMs": 112.80000000074506,
+          "sim": 3.300000000745058,
+          "routing": 0,
+          "chunks": 2,
+          "rasterMs": 30.799999999813735,
+          "heap": 28074814,
+          "lastHeap": 40773426
+        },
+        {
+          "frame": 196,
+          "atMs": 4767.600000000559,
+          "gapMs": 147.80000000074506,
+          "sim": 5.499999999068677,
+          "routing": 3.2000000001862645,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 37772855,
+          "lastHeap": 35756139
+        },
+        {
+          "frame": 1919,
+          "atMs": 33902,
+          "gapMs": 135.79999999981374,
+          "sim": 1.1000000005587935,
+          "routing": 0.09999999962747097,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 19956767,
+          "lastHeap": 35785374
+        }
+      ],
+      "scenario": "district",
+      "speed": 4,
+      "wallMs": 40005.10000000056,
+      "targetMs": 40000,
+      "seed": 240618,
+      "ticks": 3183,
+      "count": 20,
+      "moved": 20,
+      "initialDistances": [],
+      "heapStart": 26195850,
+      "heapEnd": 35300688,
+      "fps": 57.346500859570085,
+      "frameMs": {
+        "n": 2285,
+        "total": 39845.5,
+        "mean": 17.43785557986871,
+        "p50": 16.700000000186265,
+        "p95": 21.90000000037253,
+        "p99": 35.40000000037253,
+        "max": 722.6000000005588
+      },
+      "tickMs": {
+        "n": 3183,
+        "total": 701.9999999701977,
+        "mean": 0.22054665409054278,
+        "p50": 0.20000000018626451,
+        "p95": 0.5,
+        "p99": 0.900000000372529,
+        "max": 10.299999999813735
+      },
+      "pathsMs": {
+        "n": 3183,
+        "total": 41.69999999925494,
+        "mean": 0.013100848256127848,
+        "p50": 0,
+        "p95": 0.09999999962747097,
+        "p99": 0.10000000055879354,
+        "max": 4.7000000001862645
+      },
+      "requests": {
+        "n": 3183,
+        "total": 806,
+        "mean": 0.25322023248507697,
+        "p50": 0,
+        "p95": 1,
+        "p99": 2,
+        "max": 7
+      },
+      "waitTicks": {
+        "n": 806,
+        "total": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "queue": {
+        "n": 3183,
+        "total": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "peakBeforeProcessing": 7,
+      "cancelledRequests": 0,
+      "pileCounts": {
+        "n": 3183,
+        "total": 23364,
+        "mean": 7.340245051837889,
+        "p50": 9,
+        "p95": 11,
+        "p99": 11,
+        "max": 11
+      },
+      "ledger": {
+        "initial": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "produced": {
+          "log": 54,
+          "stone": 44,
+          "plank": 0
+        },
+        "extracted": {
+          "log": 54,
+          "stone": 44,
+          "plank": 0
+        },
+        "delivered": {
+          "log": 30,
+          "stone": 38,
+          "plank": 1
+        },
+        "consumed": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "external": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "log": {
+          "ground": 22,
+          "carried": 2,
+          "stored": 11,
+          "site": 0,
+          "input": 3,
+          "output": 0,
+          "reserved": 3,
+          "actual": 38,
+          "expected": 38,
+          "difference": 0
+        },
+        "stone": {
+          "ground": 7,
+          "carried": 0,
+          "stored": 5,
+          "site": 24,
+          "input": 0,
+          "output": 0,
+          "reserved": 0,
+          "actual": 36,
+          "expected": 36,
+          "difference": 0
+        },
+        "checks": 595,
+        "errors": 0
+      },
+      "harvestPerMinute": 146.98125988936206,
+      "deliveryPerMinute": 103.48680543230593,
+      "stockGain": 16,
+      "stock": {
+        "log": 11,
+        "stone": 5,
+        "plank": 0
+      },
+      "booked": 5,
+      "active": 7,
+      "harvest": {
+        "completed": 98,
+        "failed": 7,
+        "cancelled": 0
+      },
+      "transport": {
+        "completed": 69,
+        "failed": 4,
+        "cancelled": 0
+      },
+      "allJobs": {
+        "completed": 547,
+        "failed": 11,
+        "cancelled": 14
+      },
+      "gate": {
+        "admissions": 69,
+        "meanTicks": 118.73913043478261,
+        "maxTicks": 339
+      },
+      "blocked": 801,
+      "recoveries": 118,
+      "recovered": 49,
+      "checkpoints": []
+    },
+    {
+      "construction": {
+        "completed": 3,
+        "cancelled": 0,
+        "demolished": 0,
+        "buildings": [
+          {
+            "id": 2,
+            "kind": "mill",
+            "state": "Completed",
+            "work": 320,
+            "level": 100,
+            "jobs": 1,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 6,
+              "stone": 4,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 3,
+            "kind": "depot",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 1,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 4,
+            "kind": "house",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 60,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 5,
+            "kind": "tower",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 60,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 5,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 6,
+            "kind": "depot",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 6,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 7,
+            "kind": "lodge",
+            "state": "Completed",
+            "work": 220,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 4,
+              "stone": 2,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 8,
+            "kind": "quarry",
+            "state": "Completed",
+            "work": 240,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 4,
+              "stone": 2,
+              "plank": 0
+            },
+            "batches": 0
+          }
+        ],
+        "ports": [
+          {
+            "id": 1,
+            "port": "warehouse",
+            "stock": {
+              "log": 18,
+              "stone": 0,
+              "plank": 0
+            },
+            "booked": 9,
+            "outgoing": 0
+          },
+          {
+            "id": 3,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 1,
+              "plank": 0
+            },
+            "booked": 1,
+            "outgoing": 0
+          },
+          {
+            "id": 4,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 5,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 5,
+              "plank": 0
+            },
+            "booked": 1,
+            "outgoing": 0
+          },
+          {
+            "id": 6,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 6,
+              "plank": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 9,
+            "port": "input",
+            "stock": {
+              "log": 4,
+              "stone": 0,
+              "plank": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 10,
+            "port": "output",
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          }
+        ],
+        "consumed": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "products": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "built": {
+          "log": 14,
+          "stone": 8,
+          "plank": 0
+        },
+        "salvage": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "plank": {
+          "ground": 0,
+          "carried": 0,
+          "stored": 0,
+          "site": 0,
+          "input": 0,
+          "output": 0,
+          "reserved": 0,
+          "actual": 0,
+          "expected": 0,
+          "difference": 0
+        },
+        "maxSites": 7,
+        "maxBuilders": 3,
+        "maxShipments": 19,
+        "maxCouriers": 11
+      },
+      "warmup": {
+        "chunks": 15,
+        "rasterMs": 203.60000000149012
+      },
+      "spikes": [
+        {
+          "frame": 2,
+          "atMs": 933.9000000003725,
+          "gapMs": 735,
+          "sim": 0.6000000005587935,
+          "routing": 0,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 36650928,
+          "lastHeap": 33834039
+        },
+        {
+          "frame": 104,
+          "atMs": 3093.600000000559,
+          "gapMs": 127.1000000005588,
+          "sim": 2.2999999998137355,
+          "routing": 0.19999999925494194,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 22494137,
+          "lastHeap": 51567018
+        },
+        {
+          "frame": 210,
+          "atMs": 5091.700000000186,
+          "gapMs": 140,
+          "sim": 1.2999999998137355,
+          "routing": 0.10000000055879354,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 34077966,
+          "lastHeap": 29134299
+        }
+      ],
+      "scenario": "district",
+      "speed": 4,
+      "wallMs": 40003.5,
+      "targetMs": 40000,
+      "seed": 240618,
+      "ticks": 3181,
+      "count": 100,
+      "moved": 100,
+      "initialDistances": [],
+      "heapStart": 25829067,
+      "heapEnd": 36807615,
+      "fps": 57.32327415282632,
+      "frameMs": {
+        "n": 2284,
+        "total": 39844.199999999255,
+        "mean": 17.444921190892845,
+        "p50": 16.699999999254942,
+        "p95": 22.699999999254942,
+        "p99": 39.59999999962747,
+        "max": 735
+      },
+      "tickMs": {
+        "n": 3181,
+        "total": 1283.7999999672174,
+        "mean": 0.4035837786756421,
+        "p50": 0.2999999998137355,
+        "p95": 0.900000000372529,
+        "p99": 1.8999999994412065,
+        "max": 10.400000000372529
+      },
+      "pathsMs": {
+        "n": 3181,
+        "total": 74.69999999552965,
+        "mean": 0.02348318138809483,
+        "p50": 0,
+        "p95": 0.10000000055879354,
+        "p99": 0.20000000018626451,
+        "max": 2
+      },
+      "requests": {
+        "n": 3181,
+        "total": 3604,
+        "mean": 1.1329770512417479,
+        "p50": 0,
+        "p95": 5,
+        "p99": 8,
+        "max": 20
+      },
+      "waitTicks": {
+        "n": 3604,
+        "total": 22,
+        "mean": 0.006104328523862375,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 1
+      },
+      "queue": {
+        "n": 3181,
+        "total": 22,
+        "mean": 0.0069160641307764855,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 10
+      },
+      "peakBeforeProcessing": 30,
+      "cancelledRequests": 0,
+      "pileCounts": {
+        "n": 3181,
+        "total": 25624,
+        "mean": 8.055328513046211,
+        "p50": 8,
+        "p95": 12,
+        "p99": 12,
+        "max": 12
+      },
+      "ledger": {
+        "initial": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "produced": {
+          "log": 65,
+          "stone": 22,
+          "plank": 0
+        },
+        "extracted": {
+          "log": 65,
+          "stone": 22,
+          "plank": 0
+        },
+        "delivered": {
+          "log": 37,
+          "stone": 22,
+          "plank": 0
+        },
+        "consumed": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "external": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "log": {
+          "ground": 21,
+          "carried": 8,
+          "stored": 18,
+          "site": 0,
+          "input": 4,
+          "output": 0,
+          "reserved": 1,
+          "actual": 51,
+          "expected": 51,
+          "difference": 0
+        },
+        "stone": {
+          "ground": 0,
+          "carried": 2,
+          "stored": 0,
+          "site": 12,
+          "input": 0,
+          "output": 0,
+          "reserved": 0,
+          "actual": 14,
+          "expected": 14,
+          "difference": 0
+        },
+        "checks": 596,
+        "errors": 0
+      },
+      "harvestPerMinute": 130.4885822490532,
+      "deliveryPerMinute": 88.49225692751884,
+      "stockGain": 18,
+      "stock": {
+        "log": 18,
+        "stone": 0,
+        "plank": 0
+      },
+      "booked": 9,
+      "active": 11,
+      "harvest": {
+        "completed": 87,
+        "failed": 9,
+        "cancelled": 1
+      },
+      "transport": {
+        "completed": 59,
+        "failed": 24,
+        "cancelled": 0
+      },
+      "allJobs": {
+        "completed": 2766,
+        "failed": 36,
+        "cancelled": 16
+      },
+      "gate": {
+        "admissions": 62,
+        "meanTicks": 161.2741935483871,
+        "maxTicks": 650
+      },
+      "blocked": 4403,
+      "recoveries": 607,
+      "recovered": 306,
+      "checkpoints": []
+    },
+    {
+      "construction": {
+        "completed": 0,
+        "cancelled": 0,
+        "demolished": 0,
+        "buildings": [
+          {
+            "id": 2,
+            "kind": "mill",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 6,
+              "stone": 2,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 3,
+            "kind": "depot",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 2,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 4,
+            "kind": "house",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 60,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 5,
+            "kind": "tower",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 60,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 6,
+            "kind": "depot",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 3,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 7,
+            "kind": "lodge",
+            "state": "Ready",
+            "work": 0,
+            "level": 100,
+            "jobs": 2,
+            "stock": {
+              "log": 4,
+              "stone": 2,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 8,
+            "kind": "quarry",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 4,
+              "stone": 1,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "batches": 0
+          }
+        ],
+        "ports": [
+          {
+            "id": 1,
+            "port": "warehouse",
+            "stock": {
+              "log": 11,
+              "stone": 0,
+              "plank": 0
+            },
+            "booked": 9,
+            "outgoing": 0
+          },
+          {
+            "id": 2,
+            "port": "site",
+            "stock": {
+              "log": 6,
+              "stone": 2,
+              "plank": 0
+            },
+            "booked": 1,
+            "outgoing": 0
+          },
+          {
+            "id": 3,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 2,
+              "plank": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 4,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 5,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 6,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 3,
+              "plank": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 7,
+            "port": "site",
+            "stock": {
+              "log": 4,
+              "stone": 2,
+              "plank": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 8,
+            "port": "site",
+            "stock": {
+              "log": 4,
+              "stone": 1,
+              "plank": 0
+            },
+            "booked": 1,
+            "outgoing": 0
+          }
+        ],
+        "consumed": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "products": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "built": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "salvage": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "plank": {
+          "ground": 0,
+          "carried": 0,
+          "stored": 0,
+          "site": 0,
+          "input": 0,
+          "output": 0,
+          "reserved": 0,
+          "actual": 0,
+          "expected": 0,
+          "difference": 0
+        },
+        "maxSites": 7,
+        "maxBuilders": 0,
+        "maxShipments": 14,
+        "maxCouriers": 7
+      },
+      "warmup": {
+        "chunks": 15,
+        "rasterMs": 202.80000000074506
+      },
+      "spikes": [
+        {
+          "frame": 2,
+          "atMs": 912.8999999994412,
+          "gapMs": 671,
+          "sim": 1,
+          "routing": 0,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 35823252,
+          "lastHeap": 38626151
+        },
+        {
+          "frame": 238,
+          "atMs": 5444.5999999996275,
+          "gapMs": 223.70000000018626,
+          "sim": 22.299999999813735,
+          "routing": 0.6000000014901161,
+          "chunks": 4,
+          "rasterMs": 59.00000000093132,
+          "heap": 50355316,
+          "lastHeap": 33025090
+        },
+        {
+          "frame": 363,
+          "atMs": 7648,
+          "gapMs": 141.6000000005588,
+          "sim": 12.699999999254942,
+          "routing": 0.9999999990686774,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 46365560,
+          "lastHeap": 45410828
+        }
+      ],
+      "scenario": "district",
+      "speed": 4,
+      "wallMs": 40000.299999999814,
+      "targetMs": 40000,
+      "seed": 240618,
+      "ticks": 3183,
+      "count": 500,
+      "moved": 500,
+      "initialDistances": [],
+      "heapStart": 26694147,
+      "heapEnd": 45080198,
+      "fps": 57.73277684862859,
+      "frameMs": {
+        "n": 2299,
+        "total": 39821.40000000037,
+        "mean": 17.32118312309716,
+        "p50": 16.699999999254942,
+        "p95": 20.799999999813735,
+        "p99": 33.299999999813735,
+        "max": 671
+      },
+      "tickMs": {
+        "n": 3183,
+        "total": 3577.200000004843,
+        "mean": 1.1238454288422377,
+        "p50": 0.900000000372529,
+        "p95": 2.5,
+        "p99": 4,
+        "max": 12.700000000186265
+      },
+      "pathsMs": {
+        "n": 3183,
+        "total": 197.89999999385327,
+        "mean": 0.06217404963677451,
+        "p50": 0,
+        "p95": 0.20000000018626451,
+        "p99": 0.5,
+        "max": 1.8999999994412065
+      },
+      "requests": {
+        "n": 3183,
+        "total": 16934,
+        "mean": 5.320138234370091,
+        "p50": 1,
+        "p95": 20,
+        "p99": 20,
+        "max": 20
+      },
+      "waitTicks": {
+        "n": 16934,
+        "total": 2861,
+        "mean": 0.16895004133695524,
+        "p50": 0,
+        "p95": 1,
+        "p99": 2,
+        "max": 4
+      },
+      "queue": {
+        "n": 3183,
+        "total": 2861,
+        "mean": 0.8988375746151429,
+        "p50": 0,
+        "p95": 6,
+        "p99": 12,
+        "max": 75
+      },
+      "peakBeforeProcessing": 95,
+      "cancelledRequests": 0,
+      "pileCounts": {
+        "n": 3183,
+        "total": 20447,
+        "mean": 6.423814011938423,
+        "p50": 7,
+        "p95": 10,
+        "p99": 11,
+        "max": 11
+      },
+      "ledger": {
+        "initial": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "produced": {
+          "log": 47,
+          "stone": 14,
+          "plank": 0
+        },
+        "extracted": {
+          "log": 47,
+          "stone": 14,
+          "plank": 0
+        },
+        "delivered": {
+          "log": 27,
+          "stone": 10,
+          "plank": 0
+        },
+        "consumed": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "external": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "log": {
+          "ground": 15,
+          "carried": 7,
+          "stored": 11,
+          "site": 14,
+          "input": 0,
+          "output": 0,
+          "reserved": 3,
+          "actual": 47,
+          "expected": 47,
+          "difference": 0
+        },
+        "stone": {
+          "ground": 4,
+          "carried": 0,
+          "stored": 0,
+          "site": 10,
+          "input": 0,
+          "output": 0,
+          "reserved": 2,
+          "actual": 14,
+          "expected": 14,
+          "difference": 0
+        },
+        "checks": 440,
+        "errors": 0
+      },
+      "harvestPerMinute": 91.49931375514726,
+      "deliveryPerMinute": 55.49958375312211,
+      "stockGain": 11,
+      "stock": {
+        "log": 11,
+        "stone": 0,
+        "plank": 0
+      },
+      "booked": 9,
+      "active": 11,
+      "harvest": {
+        "completed": 61,
+        "failed": 11,
+        "cancelled": 2
+      },
+      "transport": {
+        "completed": 37,
+        "failed": 8,
+        "cancelled": 0
+      },
+      "allJobs": {
+        "completed": 15071,
+        "failed": 30,
+        "cancelled": 10
+      },
+      "gate": {
+        "admissions": 38,
+        "meanTicks": 135.71052631578948,
+        "maxTicks": 322
+      },
+      "blocked": 18219,
+      "recoveries": 1366,
+      "recovered": 968,
+      "checkpoints": []
+    },
+    {
+      "construction": {
+        "completed": 0,
+        "cancelled": 0,
+        "demolished": 0,
+        "buildings": [
+          {
+            "id": 2,
+            "kind": "mill",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 5,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 3,
+            "kind": "depot",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 2,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 4,
+            "kind": "house",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 60,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 5,
+            "kind": "tower",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 60,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 3,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 6,
+            "kind": "depot",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 3,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 7,
+            "kind": "lodge",
+            "state": "Ready",
+            "work": 0,
+            "level": 100,
+            "jobs": 2,
+            "stock": {
+              "log": 4,
+              "stone": 2,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 8,
+            "kind": "quarry",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 3,
+              "stone": 1,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "batches": 0
+          }
+        ],
+        "ports": [
+          {
+            "id": 1,
+            "port": "warehouse",
+            "stock": {
+              "log": 9,
+              "stone": 0,
+              "plank": 0
+            },
+            "booked": 9,
+            "outgoing": 2
+          },
+          {
+            "id": 2,
+            "port": "site",
+            "stock": {
+              "log": 5,
+              "stone": 0,
+              "plank": 0
+            },
+            "booked": 1,
+            "outgoing": 0
+          },
+          {
+            "id": 3,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 2,
+              "plank": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 4,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 5,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 3,
+              "plank": 0
+            },
+            "booked": 2,
+            "outgoing": 0
+          },
+          {
+            "id": 6,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 3,
+              "plank": 0
+            },
+            "booked": 1,
+            "outgoing": 0
+          },
+          {
+            "id": 7,
+            "port": "site",
+            "stock": {
+              "log": 4,
+              "stone": 2,
+              "plank": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 8,
+            "port": "site",
+            "stock": {
+              "log": 3,
+              "stone": 1,
+              "plank": 0
+            },
+            "booked": 1,
+            "outgoing": 0
+          }
+        ],
+        "consumed": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "products": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "built": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "salvage": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "plank": {
+          "ground": 0,
+          "carried": 0,
+          "stored": 0,
+          "site": 0,
+          "input": 0,
+          "output": 0,
+          "reserved": 0,
+          "actual": 0,
+          "expected": 0,
+          "difference": 0
+        },
+        "maxSites": 7,
+        "maxBuilders": 0,
+        "maxShipments": 14,
+        "maxCouriers": 8
+      },
+      "warmup": {
+        "chunks": 15,
+        "rasterMs": 242.79999999981374
+      },
+      "spikes": [
+        {
+          "frame": 2,
+          "atMs": 1036.9000000003725,
+          "gapMs": 762.3000000007451,
+          "sim": 34.59999999962747,
+          "routing": 5.199999999254942,
+          "chunks": 4,
+          "rasterMs": 43.09999999962747,
+          "heap": 40558747,
+          "lastHeap": 33681763
+        },
+        {
+          "frame": 318,
+          "atMs": 6821.0999999996275,
+          "gapMs": 119.59999999962747,
+          "sim": 12.599999999627471,
+          "routing": 0.30000000074505806,
+          "chunks": 6,
+          "rasterMs": 87.79999999981374,
+          "heap": 53789697,
+          "lastHeap": 40916470
+        },
+        {
+          "frame": 394,
+          "atMs": 8304.700000000186,
+          "gapMs": 205,
+          "sim": 29.800000000745058,
+          "routing": 3,
+          "chunks": 4,
+          "rasterMs": 47.99999999906868,
+          "heap": 59074368,
+          "lastHeap": 52316420
+        },
+        {
+          "frame": 417,
+          "atMs": 8829.200000000186,
+          "gapMs": 157.5,
+          "sim": 26.000000001862645,
+          "routing": 1.400000000372529,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 65275785,
+          "lastHeap": 53674331
+        }
+      ],
+      "scenario": "district",
+      "speed": 4,
+      "wallMs": 40006.90000000037,
+      "targetMs": 40000,
+      "seed": 240618,
+      "ticks": 3181,
+      "count": 1000,
+      "moved": 1000,
+      "initialDistances": [],
+      "heapStart": 27856792,
+      "heapEnd": 35826696,
+      "fps": 57.452495553522446,
+      "frameMs": {
+        "n": 2287,
+        "total": 39806.800000000745,
+        "mean": 17.405684302580124,
+        "p50": 16.600000000558794,
+        "p95": 21.5,
+        "p99": 31.799999999813735,
+        "max": 762.3000000007451
+      },
+      "tickMs": {
+        "n": 3181,
+        "total": 7008.299999953248,
+        "mean": 2.203175102154432,
+        "p50": 2,
+        "p95": 4.2000000001862645,
+        "p99": 5.7999999998137355,
+        "max": 11.5
+      },
+      "pathsMs": {
+        "n": 3181,
+        "total": 528.2999999858439,
+        "mean": 0.16607984909960513,
+        "p50": 0.09999999962747097,
+        "p95": 0.5,
+        "p99": 2,
+        "max": 3.2000000001862645
+      },
+      "requests": {
+        "n": 3181,
+        "total": 33539,
+        "mean": 10.543539767368753,
+        "p50": 9,
+        "p95": 20,
+        "p99": 20,
+        "max": 20
+      },
+      "waitTicks": {
+        "n": 33539,
+        "total": 21110,
+        "mean": 0.6294165001938042,
+        "p50": 1,
+        "p95": 2,
+        "p99": 3,
+        "max": 4
+      },
+      "queue": {
+        "n": 3181,
+        "total": 21135,
+        "mean": 6.64413706381641,
+        "p50": 0,
+        "p95": 29,
+        "p99": 39,
+        "max": 80
+      },
+      "peakBeforeProcessing": 100,
+      "cancelledRequests": 0,
+      "pileCounts": {
+        "n": 3181,
+        "total": 21613,
+        "mean": 6.794404275385099,
+        "p50": 8,
+        "p95": 11,
+        "p99": 12,
+        "max": 12
+      },
+      "ledger": {
+        "initial": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "produced": {
+          "log": 38,
+          "stone": 14,
+          "plank": 0
+        },
+        "extracted": {
+          "log": 38,
+          "stone": 14,
+          "plank": 0
+        },
+        "delivered": {
+          "log": 21,
+          "stone": 11,
+          "plank": 0
+        },
+        "consumed": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "external": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "log": {
+          "ground": 10,
+          "carried": 7,
+          "stored": 9,
+          "site": 12,
+          "input": 0,
+          "output": 0,
+          "reserved": 2,
+          "actual": 38,
+          "expected": 38,
+          "difference": 0
+        },
+        "stone": {
+          "ground": 2,
+          "carried": 1,
+          "stored": 0,
+          "site": 11,
+          "input": 0,
+          "output": 0,
+          "reserved": 2,
+          "actual": 14,
+          "expected": 14,
+          "difference": 0
+        },
+        "checks": 473,
+        "errors": 0
+      },
+      "harvestPerMinute": 77.98654732058647,
+      "deliveryPerMinute": 47.99172142805321,
+      "stockGain": 9,
+      "stock": {
+        "log": 9,
+        "stone": 0,
+        "plank": 0
+      },
+      "booked": 9,
+      "active": 14,
+      "harvest": {
+        "completed": 52,
+        "failed": 75,
+        "cancelled": 2
+      },
+      "transport": {
+        "completed": 32,
+        "failed": 7,
+        "cancelled": 0
+      },
+      "allJobs": {
+        "completed": 29329,
+        "failed": 124,
+        "cancelled": 13
+      },
+      "gate": {
+        "admissions": 32,
+        "meanTicks": 100.15625,
+        "maxTicks": 377
+      },
+      "blocked": 38452,
+      "recoveries": 3288,
+      "recovered": 2208,
+      "checkpoints": []
+    }
+  ],
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00003E92) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}
