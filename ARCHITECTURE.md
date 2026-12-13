@@ -14,6 +14,8 @@
 | `src/navigation/` | 可配置的通行政策、六方向成本、二元堆、A*、LRU 與請求佇列 |
 | `src/simulation/systems.ts` | 固定步長派送與建築、工人、經濟、軍事系統介面 |
 | `src/simulation/workers/` | Worker 與出生配置、JobManager、WorkerRoutes、Traffic 及固定 tick 狀態機 |
+| `src/simulation/construction/` | 放置預查、指令、工地狀態、職業與工作量、鋸木及原子退料 |
+| `src/ui/construction-panel.ts`、`src/view/construction-art.ts` | 建造選單、預覽、建築檢視與施工圖集 |
 | `src/simulation/logistics/` | 產物交易、派送、倉庫收貨憑證、職業配置與實體帳本 |
 | `src/ui/logistics-panel.ts` | 倉庫、職業與地面物資讀取，調整優先度和送出取消要求 |
 | `src/view/worker-art.ts`、`workers.ts` | 職業圖集、雙姿勢內插、深度、角色池、選取及預約圖層 |
@@ -92,7 +94,15 @@ PixiJS 每個畫面幀提供實際相隔時間，最多採用 250 毫秒再乘�
 - **放置路障**。從 [PathTool.select](src/ui/path-tool.ts) 進入 `WorldChanges.setBarrier`，檢查占用並發出事件。依訂閱順序，`MapSession` 將格點標為待刷新，`Pathfinder` 更新受影響的邊和快取，`PathTool` 重算已選路線。即使相機版本未改變，下一次 `present` 仍會更新場景和小地圖。
 - **切換種子**。[主程式](src/main.ts) 建立新的 `MapSession`，解除舊工具的訂閱、清空舊尋路服務並銷毀舊場景，再連接新工具。跨世界的查詢不會共用快取。單一世界的 `revision` 標示結果所依據的狀態，無關的領土或地面物資變動可保留既有路徑。
 
-## V0.4 物流整合
+## V0.5 工地與收發
+
+- [Construction](src/simulation/construction/system.ts) 是 Logistics 持有的每世界系統。輸入排入命令，WorkerSystem 在下一個固定 tick 驗證。預覽和放置共用 [placement](src/simulation/construction/placement.ts)。檢查當前站位、動態進格、相鄰通行、地形與原有入口能否繼續接通。新建築沿用同一筆 Building，放置及啟用經 WorldChanges。階段切換使用 appearance 事件，保留 A* 與地表快取。
+- 所有工作共用 JobManager、Traffic 和 WorkerRoutes。建築工抵達合法相鄰格後，每個有效工作 tick 增加一單位整地或施工。多位工人依穩定順序工作。過門檻時終止同階段其他工作，防止重複完工。鋸木工作從分配給該廠的一般工人中選一人。達到加工量後，原料扣減與成品增加在同一次模擬更新完成。
+- [物資定義](src/data/logistics.json) 衍生 Material 與數量表。Logistics.ports 包含一般倉庫、工地、輸入及輸出庫存。stores 只列一般倉庫。每個入口收發工作格只屬一個任務。Gate 在鄰近格短距排隊。地面來源以堆 ID、建築來源以庫存身分與運輸編號核對。兩種來源共用載重預查。容量憑證存放於目的端。
+- [Recovery](src/simulation/construction/recovery.ts) 先規劃可達堆放位置，確認全數容納後才取消工作及憑證。WorldChanges.refund 一次寫入所有地面堆並同步核帳，再釋放占地與退役庫存。受管理的工地與建築禁止用低階 removeBuilding 略過退料流程。舊版測試用城鎮中心仍有獨立移除測試。
+- [Ledger](src/simulation/logistics/inventory.ts) 分別累計自然產出、加工投入與產出、建築消耗、拆除回收及測試編輯器事件。Shipping.audit 核對任務、取貨權、容量與待補量，不把預約重複算成資產。完整公式及重播方式見 [施工文件](docs/CONSTRUCTION.md)。
+
+## V0.4 物流整合（歷史版本）
 
 1. MapSession 建立 WorkerSystem 後掛上 Logistics，後者與工人共用固定 tick。舊版純巡遊基準使用獨立建置模式。普通遊戲不依賴壓測指令或資料。
 2. `World.goods` 仍以格點編號作鍵。Pile 有獨立流水號、座標、種類、所有者、容量、實際量及預約量。新堆不重用已消失的 ID。WorldChanges.harvest 在寫入前核對節點、產出和堆放空間，完成兩側變更才通知渲染及通行層。取貨經 WorldChanges.take 同步轉移到工人。情境編輯器的 setGoods 額外通知外部存入或取出，不混入採集。

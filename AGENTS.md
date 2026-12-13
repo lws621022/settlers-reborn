@@ -2,7 +2,7 @@
 
 ## 版本邊界
 
-- 目前為 V0.4 實體資源物流。先讀使用者指定的里程碑、[設計規格](GAME_DESIGN.md)、[架構](ARCHITECTURE.md)、[工人實測](docs/WORKERS.md)、[物流驗證](docs/LOGISTICS.md)及[開發路線](ROADMAP.md)。未獲指示時不要自動推進下一版。
+- 目前為 V0.5 工地與建築，先讀[施工規則](docs/CONSTRUCTION.md)。先讀使用者指定的里程碑、[設計規格](GAME_DESIGN.md)、[架構](ARCHITECTURE.md)、[工人實測](docs/WORKERS.md)、[物流驗證](docs/LOGISTICS.md)及[開發路線](ROADMAP.md)。未獲指示時不要自動推進下一版。
 - 使用繁體中文介面與文件。使用 TypeScript 嚴格型別、PixiJS、Vite、Vitest 與 Playwright，保留 npm 鎖定檔。
 - 維護原創作品。只採用原創或有明確授權的素材，記錄來源與使用條件。勿擷取其他遊戲的圖像、音效、地圖或程式。正式場景不使用 Emoji。
 
@@ -20,6 +20,8 @@
 - 工人狀態只在固定 tick 更新，經 WorkerSystem 接收指令。工作格與通行預約彼此分開，禁止把工人寫進靜態路障。中斷任務須解除路線、預約與交會中的雙方移動鎖。效能計時只用於觀察。
 - 物流數量以非負安全整數表示。來源預約與收貨容量預留不計入資產。採集、取貨、交付須經 WorldChanges、Shipping、Warehouse 的交易介面。取消或失敗時釋放預約，載貨者保留貨物直到合法交付。不得用時間或任務數直接增加庫存。
 - 載貨工人的尋路、動態進格及互讓一律採 carrier。新增物資或任務階段時補上重播、異常、守恆與職業能力測試。V0.4 物流壓測使用 `npm run bench:logistics`，各組原始資料和方法見 docs/LOGISTICS.md。
+- 建造和拆除須經 Construction 的固定 tick 指令和 WorldChanges。不可繞過占地、既有入口、移動預約、所有權或全額退料檢查。工地與工廠收發庫存不列為一般倉儲。經由 Gate 接近入口後才鎖定服務格。變更配方與回收時分別驗證實體守恆與收發憑證。
+- 執行 `npm run bench:construction`、`npm run verify:construction`。以 `npm run verify:logistics` 驗證 V0.5 的舊配置對照。保留 V0.4 原始 JSON。重播若不一致，查出第一處差異並重跑有改變的情境。純計時差異不影響模擬判定。
 - 工人排程或效能變更需以 `npm run bench:workers -- --regression` 分級回歸壓測，記錄裝置、瀏覽器、解析度、種子、負載、取樣區間、更新耗時及幀時間分布。不要與 Playwright 測試並行，兩者共用 test-results。不可從靜態地圖 FPS 推論千人效能。
 
 ## 驗證與交付
