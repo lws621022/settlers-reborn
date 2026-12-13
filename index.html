@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#132327">
   <link rel="icon" type="image/svg+xml" href="./art/crest.svg">
-  <title>Settlers Reborn · 實體物流</title>
+  <title>Settlers Reborn · 工地與建築</title>
 </head>
 <body>
   <main id="game" aria-label="地圖引擎">
@@ -14,7 +14,7 @@
     <div class="hud" hidden>
       <header class="brand panel">
         <img src="./art/crest.svg" alt="">
-        <div><h1>Settlers Reborn</h1><div class="version">實體物流 <span>v0.4</span></div></div>
+        <div><h1>Settlers Reborn</h1><div class="version">工地與建築 <span>v0.5</span></div></div>
       </header>
       <div class="crew-bar panel">
         <button id="workers" aria-label="工人管理" aria-expanded="false" title="工人管理 (J)"><i data-icon="crew"></i>工人 <strong id="worker-count">0</strong></button>
@@ -37,6 +37,7 @@
           <strong>石材</strong><b id="stone-ground"></b><b id="stone-carried"></b><b id="stone-stored"></b><select id="stone-priority" aria-label="石材優先度"></select>
           <strong>木板</strong><b id="plank-ground"></b><b id="plank-carried"></b><b id="plank-stored"></b><select id="plank-priority" aria-label="木板優先度"></select>
         </div>
+        <details id="services"><summary>配送順序</summary></details>
         <div id="roster"></div>
         <div id="pile-info">點選地面物資堆可檢查預約。</div>
         <div class="shipment-row"><select id="shipment" aria-label="運輸任務"></select><button id="cancel-shipment">取消運輸</button></div>
@@ -112,10 +113,42 @@
         <button id="home" aria-label="回到城鎮中心" title="回到城鎮中心 (Home)" data-icon="focus"></button>
         <button id="border" aria-label="領土邊界" aria-pressed="true" title="領土邊界 (B)" data-icon="flag"></button>
         <button id="grid" aria-label="六角格線" aria-pressed="false" title="六角格線 (G)" data-icon="grid"></button>
+        <button id="build" aria-label="建造選單" aria-pressed="false" title="建造選單 (C)"><i data-icon="home"></i><b>建造</b></button>
         <button id="paths" aria-label="尋路測試" aria-pressed="false" title="尋路測試 (P)" data-icon="route"></button>
         <span class="desktop"></span>
         <button id="full" class="desktop" aria-label="全螢幕" title="全螢幕 (F)" data-icon="expand"></button>
       </nav>
+      <div class="panel" id="placement" hidden>
+        <div><strong id="placing"></strong><div id="place-hint"></div></div>
+        <button id="cancel-plan" title="取消放置 (Esc)" aria-label="取消放置" data-icon="close"></button>
+      </div>
+      <section id="construction" class="panel" aria-label="建造與施工" hidden>
+        <div class="path-title"><i data-icon="home"></i><h2 id="build-title">建造選單</h2>
+          <button id="catalog-link" title="返回建造選單" data-icon="left" aria-label="返回建造選單"></button>
+          <button id="close-build" aria-label="關閉建造選單" data-icon="close"></button>
+        </div>
+        <select id="site-list" aria-label="工地與建築列表" hidden></select>
+        <div id="catalog"></div>
+        <p id="catalog-guide">鋸木廠供應木板。住宅與瞭望塔暫無人口或領土效果。</p>
+        <section id="site-info" hidden>
+          <div class="site-summary"><strong id="site-name"></strong><span id="site-state"></span>
+            <button id="center-site" aria-label="定位建築" data-icon="focus"></button>
+          </div>
+          <p id="site-description"></p>
+          <div id="progress-block">
+            <div>整地 <progress max="1" id="grade-bar"></progress><b id="grade-pct"></b></div>
+            <div>施工 <progress max="1" id="work-bar"></progress><b id="work-pct"></b></div>
+            <p id="site-workers"></p>
+          </div>
+          <div id="site-stock"></div>
+          <label id="range-block">採集範圍 <select id="site-range"><option value="1">1 格</option><option value="2">2 格</option><option value="3">3 格</option><option value="4">4 格</option><option value="5">5 格</option><option value="6">6 格</option><option value="7">7 格</option><option value="8">8 格</option><option value="9">9 格</option><option value="10">10 格</option><option value="11">11 格</option><option value="12">12 格</option></select></label>
+          <div id="site-actions">
+            <label>施工優先度 <select id="site-priority"><option value="-2">低</option><option value="0">普通</option><option value="2">高</option></select></label>
+            <button id="pause-site"></button>
+          </div>
+          <button id="remove-site"></button>
+        </section>
+      </section>
       <section id="path-panel" class="panel" aria-label="尋路測試工具" hidden>
         <div class="path-title">
           <i data-icon="route"></i><h2>尋路測試</h2>
@@ -174,10 +207,12 @@
       <div><dt>顯示格線 / 領土邊界</dt><dd>G / B</dd></div>
       <div><dt>地形資訊 / 全螢幕</dt><dd>I / F</dd></div>
       <div><dt>開關尋路測試</dt><dd>P</dd></div>
+      <div><dt>建造 / 取消放置</dt><dd>C / Esc 或右鍵</dd></div>
       <div><dt>工人管理</dt><dd>J 或點選工人</dd></div>
       <div><dt>倉庫與物流</dt><dd>L 或上方物資列</dd></div>
     </dl>
     <p>輸入 0 到 4294967295 的整數並按「重新生成」，可重現相同地圖。點骰子即可換一張隨機地圖。</p>
+    <p>按 C 選建築，綠色占地可放置，金色格是入口。點地基或從選單切換工地。建築工會整地並等候備料，鋸木廠完工後才有木板。可按 Esc 取消放置。</p>
     <p>移動游標可查看地形格。游標離開時顯示畫面中心。藍旗標示初始領土，座標依序為欄、列。</p>
     <p>按 I 顯示地形資訊。伐木工和採石工會自動採集，搬運工實際送達才增加庫存。按 L 可調整運輸順序。取消已取貨的運輸會保留貨物並重新派送。</p>
     <p>J 面板的「指派」保留移動及檢查功能。測試檢查不採集。金圈是工作格，淺藍圈是通行預約。暫停時指令會在恢復後生效。</p>

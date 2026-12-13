@@ -36,3 +36,10 @@
   #stock { top: 79px; right: var(--gap); transform: none }
   #logistics { top: 130px; right: var(--gap); transform: none; max-height: calc(100% - 145px) }
 }
+#services { margin-top: 8px; color: #edcb91 }
+#services summary { cursor: pointer }
+#services label { display: flex; align-items: center; justify-content: space-between; font-size: 12px; margin-top: 5px }
+#services select { width: 80px }
+@media (max-width: 720px) {
+  #logistics:has(#balance[open]) #roster { display: none }
+}

@@ -3,6 +3,7 @@ import { byId, notify } from './hud'
 import type { MapSession } from '../session'
 import { index, type Point } from '../world/hex'
 import { materials, sum, supported } from '../simulation/logistics/inventory'
+import defs from '../data/buildings.json'
 import rules from '../data/logistics.json'
 
 export const roles = { general: '一般工人', forester: '伐木工', quarrier: '採石工', porter: '搬運工', builder: '建築工' }
@@ -32,6 +33,15 @@ export class LogisticsPanel {
         el.blur()
       }
     }
+    for (const [key, title] of [['site','工地備料'],['input','鋸木補給'],['warehouse','倉庫收貨']] as const) {
+      const label = document.createElement('label')
+      const el = document.createElement('select')
+      el.id = 'priority-' + key
+      for (const [i, name] of ['低','普通','高'].entries()) el.add(new Option(name, String(i*3)))
+      el.onchange = () => { if (this.l) this.l.shipping.service[key] = Number(el.value) }
+      label.append(title, el)
+      byId('services').append(label)
+    }
     byId('cancel-shipment').onclick = () => {
       const id = Number(this.select.value)
       if (!this.l?.shipping.active.has(id)) return
@@ -50,10 +60,14 @@ export class LogisticsPanel {
     if (this.l) for (const k of materials) {
       byId<HTMLSelectElement>(k + '-priority').value = String(this.l.shipping.priorities[k])
     }
+    for (const key of ['site','input','warehouse'] as const) {
+      byId<HTMLSelectElement>('priority-' + key).value = String(rules.service[key])
+    }
     this.update(200)
   }
 
   private toggle(open: boolean) {
+    if (open && !byId('construction').hidden) byId('close-build').click()
     if (open && !byId('path-panel').hidden) byId('close-paths').click()
     if (open && innerWidth < 780 && !byId('crew-panel').hidden) byId('close-crew').click()
     this.panel.hidden = !open
@@ -91,6 +105,7 @@ export class LogisticsPanel {
       put(k + '-carried', b.carried)
       put(k + '-stored', b.stored)
       detail.push(rules.materials[k].name + '　產出 ' + ledger.produced[k] + '　交付 ' + ledger.delivered[k]
+        + '\n加工 ' + ledger.processed[k] + '　用料 ' + (ledger.ingredients[k] + ledger.built[k]) + '　回收 ' + ledger.salvaged[k]
         + '\n應有 ' + b.expected + '　實有 ' + b.actual + '　差額 ' + b.difference)
     }
     const lines = []
@@ -115,7 +130,8 @@ export class LogisticsPanel {
     }
     const t = shipping.active.get(Number(this.select.value))
     byId<HTMLButtonElement>('cancel-shipment').disabled = !t
-    put('shipment-info', t ? phases[t.phase] + ' · 來源 #' + t.source?.id + ' → 倉庫 #' + t.store.id + ' · 待派 ' + shipping.pending.size
+    put('shipment-info', t ? phases[t.phase] + ' · ' + (t.source && 'inventory' in t.source ? defs[t.source.inventory.building.kind].name : '地面 #' + t.source?.id)
+      + ' → ' + defs[t.store.building.kind].name + ' #' + t.store.building.id + ' · 待派 ' + shipping.pending.size
       : '目前無運輸任務' + (shipping.history.length ? ' · 上筆' + shipping.history.at(-1)!.reason : ''))
     put('balance-detail', detail.join('\n'))
     put('balance-state', '核對 ' + ledger.checks + ' 次　異常 ' + ledger.errors + ' 次')

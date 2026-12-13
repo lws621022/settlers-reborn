@@ -1,0 +1,55 @@
+#build { display: flex; justify-content: center; width: 76px; gap: 6px; background: linear-gradient(#ffdfa0,#cf913c); color: #342411; border: 1px solid #ffe5ac; font-size: 14px }
+#build:hover, #build[aria-pressed=true] { color: #301e0a; filter: brightness(1.12) }
+#construction { width: min(320px,94vw); right: var(--gap); top: calc(var(--gap) + 74px); z-index: 2; padding: 14px 16px; max-height: calc(100% - 180px); overflow: auto; scrollbar-width: thin; font-size: 13px }
+#catalog { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px }
+#catalog button { width: 100%; height: auto; display: grid; gap: 4px; grid-template-columns: 1fr auto; padding: 5px 10px 10px; border: 1px solid #99733d; background: radial-gradient(ellipse at 50% 30%,#445045,#122123 76%); border-radius: 6px }
+#catalog button:hover { border-color: #ffe194; background: radial-gradient(ellipse at 50% 30%,#605d41,#213132 76%) }
+#catalog button div { height: 71px; grid-column: span 2; display: grid; place-items: center; filter: drop-shadow(1px 4px 3px #0008) }
+.mini-art { display: block; overflow: hidden }
+.mini-art img { max-width: none; display: block }
+#catalog strong { font-size: 15px; justify-self: start; color: #ffdfa3 }
+#catalog small { color: #b8cab8; font-size: 11px }
+#catalog button>span { font-size: 12px; justify-self: start; color: var(--text); grid-column: span 2 }
+#construction p { color: #d4c6a8; line-height: 1.65; margin: 10px 0 2px }
+#construction select { color: #fbe6b9; border: 1px solid #997949; border-radius: 4px; padding: 6px; background: #101c20; font: inherit }
+#site-list, #remove-site { width: 100% }
+.site-summary, #site-actions, #range-block { display: flex; align-items: center; gap: 10px; justify-content: space-between; margin-top: 9px }
+#site-name { font-size: 17px }
+#site-state { color: #adeabc; margin-left: auto }
+#progress-block { padding: 14px 0 5px }
+#progress-block div { display: grid; grid-template-columns: 36px 1fr 40px; align-items: center; gap: 5px; margin-bottom: 7px }
+#progress-block b { text-align: right }
+#progress-block progress { accent-color: #e5ba6c; width: 100% }
+#site-stock { white-space: pre-line; margin: 10px 0; line-height: 2; font-variant-numeric: tabular-nums; background: #08161980; padding: 8px 12px; border-block: 1px solid #be9a5555 }
+#site-stock:empty { display:none }
+#pause-site { width: 90px; border: 1px solid #947a4c }
+#remove-site { color: #f4b399; border: 1px solid #c875525e; margin-top: 13px }
+#placement { bottom: 99px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; padding: 10px 12px 10px 18px; font-size: 14px; white-space: nowrap }
+#place-hint { color: #adf3ac; margin-top: 4px }
+.invalid #place-hint { color: #ffae89 }
+#stock { gap: 4px; padding-inline: 8px }
+#logistics #balance-detail { line-height: 1.5; margin: 5px 0 }
+@media (max-width: 1180px) {
+  #construction { top: calc(var(--gap) + 124px); max-height: calc(100% - 207px) }
+}
+@media (max-width: 900px) {
+  #build { width: 38px }
+  #build b { display: none }
+}
+@media (max-width: 720px) {
+  #construction { top: 167px; right: 50%; transform: translateX(50%); max-height: calc(100% - 248px) }
+  #placement { bottom: 188px }
+  #stock img { width: 23px }
+  #stock b { min-width: 16px; font-size: 15px }
+  #logistics #roster { line-height: 1.45; margin: 6px 0; padding: 5px }
+  #logistics { padding: 8px 12px }
+  #catalog button { padding: 3px 9px 6px }
+}
+@media (max-height: 560px) {
+  #construction { top: 80px; right: var(--gap); transform: none; max-height: calc(100% - 99px) }
+  .hud:has(#construction:not([hidden])) #stock { display: none }
+}
+@media (max-width: 389px) {
+  .controls button, .controls #build { width: 31px }
+  .controls span { margin: 0 2px }
+}

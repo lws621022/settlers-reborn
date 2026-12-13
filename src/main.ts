@@ -9,6 +9,7 @@ import { initIcons } from './ui/icons'
 import { PathTool } from './ui/path-tool'
 import { WorkerPanel } from './ui/worker-panel'
 import workers from './data/workers.json'
+import { ConstructionPanel } from './ui/construction-panel'
 import { LogisticsPanel } from './ui/logistics-panel'
 import { measure as measureLogistics } from '../scripts/logistics-sample'
 
@@ -37,6 +38,7 @@ async function start() {
     url.searchParams.set('workers', String(n))
     regenerate(session.map.world.seed)
   })
+  const build = new ConstructionPanel(() => session)
   app.stage.addChild(session.scene.root)
   let frames = 0, elapsed = 0
   let sampling = false
@@ -49,6 +51,7 @@ async function start() {
     paths = new PathTool(session)
     panel.reset()
     stock.reset()
+    build.reset()
     app.stage.addChild(session.scene.root)
     url.searchParams.set('seed', String(seed))
     history.replaceState(null, '', url)
@@ -59,7 +62,8 @@ async function start() {
     home: () => session.home(),
     select: p => {
       if (!byId('path-panel').hidden) paths.select(p)
-      else if (panel.choosing || !stock.pick(p)) panel.select(p)
+      else if (panel.choosing) panel.select(p)
+      else if (!build.pick(p) && !stock.pick(p)) panel.select(p)
     },
     regenerate,
   })
@@ -75,6 +79,7 @@ async function start() {
     paths.update(seconds)
     panel.update(ticker.elapsedMS)
     stock.update(ticker.elapsedMS)
+    build.update(ticker.elapsedMS, controls.cursor)
     // Only count intervals between two game frames, excluding the loading screen.
     if (!sampling) {
       sampling = true
@@ -92,7 +97,7 @@ async function start() {
   app.render()
   document.querySelector<HTMLElement>('.hud')!.hidden = false
   byId('loading').hidden = true
-  if (import.meta.env.MODE === 'logistics-bench') measureLogistics(app, session)
+  if (import.meta.env.MODE === 'logistics-bench' || import.meta.env.MODE === 'construction-bench') measureLogistics(app, session)
   app.start()
   if (import.meta.env.MODE === 'worker-bench') {
     const { measure } = await import('../scripts/worker-sample')

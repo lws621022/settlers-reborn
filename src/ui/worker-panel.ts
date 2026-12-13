@@ -143,7 +143,8 @@ export class WorkerPanel {
     const j = w.jobId ? s.jobs.all.get(w.jobId) : s.pending(w)
     text('worker-state', names[w.state])
     const t = s.logistics?.shipping.get(w)
-    text('worker-task', j ? tasks[j.task.kind] + ' #' + j.id + (j.spot ? '' : ' · 等候工作格')
+    text('worker-task', j ? tasks[j.task.kind] + ' #' + j.id +
+      (j.task.kind === 'harvest' && j.task.baseId ? ' · 據點 #' + j.task.baseId : '') + (j.spot ? '' : ' · 等候工作格')
       : t?.phase === 'checking' ? '確認載重路線' : w.cargo ? '等待倉庫入口' : '—')
     text('worker-cargo', w.cargo ? rules.materials[w.cargo.kind].name + ' × ' + w.cargo.amount : '空手')
     text('worker-goal', coords(w.cell) + ' → ' + coords(w.target))

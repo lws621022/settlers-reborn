@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { createServer } from 'vite'
 
-test('harvesting tools and both loads have separate, animated six-direction artwork', async ({ page }, info) => {
+test('harvesting and building tools and all loads have separate animated six-direction artwork', async ({ page }, info) => {
   const server = await createServer({
     configFile: false, cacheDir: 'node_modules/.vite-e2e',
     server: { host: '127.0.0.1', port: 4837, hmr: false },
@@ -15,7 +15,7 @@ test('harvesting tools and both loads have separate, animated six-direction artw
     const checks = await page.evaluate(async path => {
       const { workerAtlas, frameIndex } = await import(path) as typeof import('../../src/view/worker-art')
       const variants = [workerAtlas('forester'), workerAtlas('quarrier'), workerAtlas('porter'),
-        workerAtlas('porter', 'log'), workerAtlas('porter', 'stone')]
+        workerAtlas('porter', 'log'), workerAtlas('porter', 'stone'), workerAtlas('builder'), workerAtlas('porter', 'plank')]
       const sheet = document.createElement('canvas')
       sheet.width = 12 * 86
       sheet.height = variants.length * 86
@@ -41,7 +41,7 @@ test('harvesting tools and both loads have separate, animated six-direction artw
     }, '/src/view/worker-art.ts')
     await page.locator('canvas').screenshot({ path: info.outputPath('professions.png') })
     for (let i = 0; i < 6; i++) {
-      expect(new Set(checks.map(atlas => atlas[i][0])).size).toBe(5)
+      expect(new Set(checks.map(atlas => atlas[i][0])).size).toBe(7)
       for (const frames of checks) {
         expect(frames[i][0]).not.toBe(frames[i][1])
         expect(frames[i][2]).not.toBe(frames[i][3])
