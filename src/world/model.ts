@@ -20,9 +20,13 @@ export interface Resource extends Cell {
   kind: ResourceKind
   amount: number
 }
+export type BuildingKind = keyof typeof import('../data/buildings.json')
+export type Stage = 'foundation' | 'frame' | 'walls' | 'roof'
 export interface Building extends Cell {
   id: number
-  kind: 'hall'
+  kind: BuildingKind
+  stage?: Stage
+  supplies?: Material[]
   owner: number
   footprint: Cell[]
   entrances: Cell[]

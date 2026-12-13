@@ -1,0 +1,68 @@
+import definitions from '../../data/buildings.json'
+import { axial, distance, inBounds, index, neighbors, type Cell } from '../../world/hex'
+import type { Building, BuildingKind } from '../../world/model'
+import type { WorkerSystem } from '../workers/system'
+
+export type Plan = Exclude<BuildingKind, 'hall'>
+export const plans = (Object.keys(definitions) as BuildingKind[]).filter((k): k is Plan => k !== 'hall')
+
+export function blueprint(kind: Plan, center: Cell, id: number, owner = 1): Building {
+  const def = definitions[kind]
+  const offset = ([dq, dr]: number[]) => {
+    const row = center.row + dr
+    return { col: axial(center).q + dq + Math.floor(row / 2), row }
+  }
+  return { col: center.col, row: center.row, kind, id, owner, stage: 'foundation',
+    footprint: def.footprint.map(offset), entrances: def.entrances.map(offset) }
+}
+
+export function placement(s: WorkerSystem, b: Building): string {
+  const { changes, traffic, finder } = s, { world } = changes
+  const def = definitions[b.kind], policy = finder.policy('carrier')
+  const entries = world.buildings.flatMap(other => other.entrances)
+  const blocked = new Set(b.footprint.map(p => index(world, p)))
+  const heights: number[] = []
+  for (const p of [...b.footprint, ...b.entrances]) {
+    if (!inBounds(world, p)) return '超出地圖邊界'
+    const id = index(world, p), t = world.tiles[id]
+    if (!def.terrain.includes(t.terrain)) return '水域、岩地或山脈無法建造'
+    if (t.owner !== b.owner) return '超出我方領土'
+    if (changes.buildingAt(p)) return '與建築或工地重疊'
+    if (entries.some(e => !distance(e, p))) return '必須保留既有入口'
+    if (world.barriers.has(id)) return '有臨時路障'
+    if (world.resources.has(id)) return '請先採完樹木或石材'
+    if (world.goods.has(id)) return '請等搬運工取走地面物資'
+    if (t.slope > def.slope) return '坡度過陡'
+    if (blocked.has(id)) {
+      if (!traffic.free(p)) return '工人正在使用此格'
+      heights.push(t.height)
+    } else if (!policy.canStand(p)) return '搬運工無法使用入口'
+  }
+  if (Math.max(...heights) - Math.min(...heights) > def.rise) return '地基高差過大'
+  const level = heights.reduce((a, v) => a + v, 0) / heights.length
+  for (const p of b.footprint) for (const n of neighbors(world, p)) {
+    if (!blocked.has(index(world, n)) && Math.abs(world.tiles[index(world, n)].height - level) > 2)
+      return '整地後周圍坡度過陡'
+  }
+  // Local routes are checked with the proposed footprint removed, before committing any edits.
+  const doors = [...entries, ...b.entrances]
+  const start = doors[0]
+  if (!policy.canStand(start)) return '城鎮入口受阻'
+  const goals = new Set(doors.map(e => index(world, e)))
+  const seen = new Set([index(world, start)]), open = [start]
+  for (const p of open) {
+    goals.delete(index(world, p))
+    if (!goals.size) break
+    for (const n of neighbors(world, p)) {
+      const id = index(world, n)
+      if (!seen.has(id) && !blocked.has(id) && Number.isFinite(policy.cost(p, n))) {
+        seen.add(id)
+        open.push(n)
+      }
+    }
+  }
+  if (goals.size) return '入口或通道將被封閉'
+  const usable = b.footprint.some(p => neighbors(world, p).some(n =>
+    !blocked.has(index(world, n)) && !doors.some(d => !distance(d, n)) && s.jobs.policy.canStand(n)))
+  return usable ? '' : '建築工沒有工作空間'
+}

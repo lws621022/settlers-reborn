@@ -4,11 +4,16 @@ import type { WorkerSystem } from '../workers/system'
 import type { Job } from '../workers/jobs'
 import type { Profession, Worker } from '../workers/model'
 import { facing } from '../workers/traffic'
-import { Ledger, supported, Warehouse } from './inventory'
+import { Construction } from '../construction/system'
+import type { Building, Material } from '../../world/model'
+import defs from '../../data/buildings.json'
+import { Ledger, supported, Warehouse, type Port } from './inventory'
 import { Shipping } from './shipping'
 import { Harvest } from './harvest'
 
 export class Logistics {
+  readonly construction: Construction
+  readonly ports: Warehouse[] = []
   readonly stores: Warehouse[] = []
   readonly ledger: Ledger
   readonly shipping: Shipping
@@ -22,12 +27,13 @@ export class Logistics {
     const roster = Object.entries(staff).flatMap(([role, count]) => Array<Profession>(count).fill(role as Profession))
     if (roster.length) s.workers.forEach((w, i) => { w.profession = roster[i % roster.length] })
     this.sync()
-    this.ledger = new Ledger(s.changes.world, s.workers, this.stores)
-    this.shipping = new Shipping(s, this.stores, this.ledger)
+    this.ledger = new Ledger(s.changes.world, s.workers, this.ports)
+    this.shipping = new Shipping(s, this.ports, this.ledger)
     this.harvest = new Harvest(s, this.ledger)
+    this.construction = new Construction(this)
     this.stop = s.changes.subscribe(({ kind }) => {
       if (kind === 'building') this.sync()
-      if (kind !== 'goods' && kind !== 'owner') this.shipping.invalidate()
+      if (kind !== 'goods' && kind !== 'owner' && kind !== 'appearance') this.shipping.invalidate()
     })
     this.stopEdits = s.changes.onGoodsEdit((old, next) => {
       // Explicit editor events only. Game production always goes through harvest.
@@ -41,13 +47,27 @@ export class Logistics {
     s.logistics = this
   }
 
+  open(b: Building, capacity: number, port: Port) {
+    let id = b.id
+    while (this.ports.some(p => p.id === id)) id++
+    const p = new Warehouse(b, capacity, id, port)
+    this.ports.push(p)
+    if (port === 'warehouse') this.stores.push(p)
+    return p
+  }
+
   private sync() {
     const buildings = this.s.changes.world.buildings
-    for (const store of this.stores) store.active = buildings.includes(store.building)
-    for (const b of buildings) if (!this.stores.some(store => store.building === b)) {
-      let id = b.id
-      while (this.stores.some(store => store.id === id)) id++
-      this.stores.push(new Warehouse(b, rules.warehouseCapacity, id))
+    for (const p of this.ports) if (!buildings.includes(p.building)) p.active = false
+    for (const b of buildings) {
+      if (b.stage || this.ports.some(p => p.active && p.building === b)) continue
+      const def = defs[b.kind]
+      if (def.warehouse) this.open(b, def.warehouse, 'warehouse')
+      if (def.production === 'saw') {
+        const input = this.open(b, rules.saw.buffer, 'input')
+        input.limit[rules.saw.input as Material] = rules.saw.buffer
+        this.open(b, rules.saw.buffer, 'output')
+      }
     }
   }
 
@@ -60,6 +80,7 @@ export class Logistics {
   validate() {
     for (const id of this.cancelIds) this.shipping.cancel(id)
     this.cancelIds.clear()
+    this.construction.update()
     this.shipping.validate()
     const { changes: { world } } = this.s
     for (const j of this.s.jobs.all.values()) {
@@ -72,6 +93,7 @@ export class Logistics {
     if ((this.s.tick - 1) % rules.dispatchTicks) return
     const free = this.s.workers.filter(w => w.state === 'SeekingJob' && !w.jobId && !this.s.pending(w) && !this.shipping.get(w))
     this.shipping.dispatch(free)
+    this.construction.dispatch(free)
     this.harvest.dispatch(free)
   }
 
@@ -80,6 +102,7 @@ export class Logistics {
   }
 
   arrive(w: Worker, j: Job) {
+    this.construction.arrive(w, j)
     const t = j.task
     if (t.kind === 'harvest') {
       w.delay = rules.materials[t.material].workTicks
@@ -92,6 +115,7 @@ export class Logistics {
 
   finish(w: Worker, job: Job) {
     const t = job.task
+    if (t.kind === 'grade' || t.kind === 'build' || t.kind === 'saw') return this.construction.work(w, job)
     if (t.kind === 'harvest') return this.harvest.finish(w, job)
     if (t.kind === 'pickup') return this.shipping.pickup(t.shipment, w)
     if (t.kind === 'deliver') return this.shipping.deliver(t.shipment, w)
@@ -100,6 +124,7 @@ export class Logistics {
 
   release(job: Job, reason: 'completed' | 'failed' | 'cancelled') {
     const t = job.task
+    this.construction.releaseJob(job)
     if (t.kind === 'harvest') this.harvest.release(job, reason)
     if (reason !== 'completed' && (t.kind === 'pickup' || t.kind === 'deliver' || t.kind === 'approach')) this.shipping.release(t.shipment, reason)
   }
@@ -107,7 +132,9 @@ export class Logistics {
   destroy() {
     this.stop()
     this.stopEdits()
+    this.construction.destroy()
     this.shipping.destroy()
+    this.ports.length = 0
     this.harvest.destroy()
     this.cancelIds.clear()
     this.stores.length = 0

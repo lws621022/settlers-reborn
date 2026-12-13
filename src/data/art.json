@@ -1,4 +1,10 @@
 {
+  "lodge": {"file":"settlement-buildings.png","frame":[40,80,448,390],"anchor":0.85},
+  "quarry": {"file":"settlement-buildings.png","frame":[514,30,495,450],"anchor":0.85},
+  "mill": {"file":"settlement-buildings.png","frame":[1030,76,490,395],"anchor":0.85},
+  "house": {"file":"settlement-buildings.png","frame":[60,526,388,478],"anchor":0.85},
+  "depot": {"file":"settlement-buildings.png","frame":[513,544,510,437],"anchor":0.85},
+  "tower": {"file":"settlement-buildings.png","frame":[1142,502,285,502],"anchor":0.92},
   "hall":  { "file": "settlement.png", "frame": [40,0,580,611], "anchor": 0.84 },
   "oak":   { "file": "settlement.png", "frame": [633,49,602,546], "anchor": 0.94 },
   "fir":   { "file": "settlement.png", "frame": [107,645,422,580], "anchor": 0.96 },

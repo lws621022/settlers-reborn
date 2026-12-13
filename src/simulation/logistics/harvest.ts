@@ -1,3 +1,4 @@
+import defs from '../../data/buildings.json'
 import rules from '../../data/logistics.json'
 import { distance, index, neighbors, type Cell } from '../../world/hex'
 import type { Material, Resource } from '../../world/model'
@@ -32,7 +33,12 @@ export class Harvest {
     const { tick, jobs, finder, changes: { world } } = this.s
     const carrier = finder.policy('carrier')
     const used = new Set<number>()
+    const bases = [...(this.s.logistics?.construction.sites.values() ?? [])].filter(a => a.state === 'Completed' && a.range)
     for (const [id, node] of this.nodes) {
+      if (bases.length) {
+        const hubs = bases.filter(a => defs[a.building.kind].production === node.kind && a.building.owner === world.tiles[id].owner)
+        if (hubs.length && !hubs.some(a => distance(node, a.building) <= a.range)) continue
+      }
       const material = node.kind === 'tree' ? 'log' : 'stone'
       const spec = rules.materials[material]
       const owner = world.tiles[id].owner!

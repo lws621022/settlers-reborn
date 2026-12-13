@@ -181,7 +181,8 @@ export class WorkerSystem implements SimulationSystem {
     else if (w.state === 'Working' && --w.delay <= 0) {
       const job = this.jobs.all.get(w.jobId!)!
       const result = this.logistics?.finish(w, job) ?? true
-      if (result === 'wait') w.delay = this.config.retryTicks
+      if (result === 'again') w.delay = 1
+      else if (result === 'wait') w.delay = this.config.retryTicks
       else this.end(job, result ? 'completed' : 'failed')
     }
     else if (w.state === 'Recovering' && --w.delay <= 0) {

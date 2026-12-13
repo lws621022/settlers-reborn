@@ -1,6 +1,8 @@
-import { Container, Graphics } from 'pixi.js'
-import { index } from '../world/hex'
-import type { Tile } from '../world/model'
+import { Container, Graphics, Sprite } from 'pixi.js'
+import { index, inBounds } from '../world/hex'
+import defs from '../data/buildings.json'
+import art from '../data/art.json'
+import type { Building, Tile } from '../world/model'
 import type { Change } from '../world/changes'
 import type { Textures } from './art'
 import { Ground } from './ground/chunks'
@@ -19,19 +21,22 @@ export class Scene {
   private readonly claimed = new Set<number>()
   private readonly grid = new Graphics()
   private readonly hover = new Graphics()
+  private readonly area = new Graphics()
+  private readonly ghost = new Sprite()
   private selected = -1
   private region = ''
   private gridRegion = ''
   count = 0
 
-  constructor(private readonly map: Projection, textures: Textures) {
+  constructor(private readonly map: Projection, private readonly textures: Textures) {
     this.ground = new Ground(map)
     this.scenery = new Scenery(map, textures)
     this.scenery.layer.sortableChildren = true
     this.workers = new WorkerLayer(map, this.scenery.layer, textures.shadow)
     map.world.tiles.forEach((t, id) => { if (t.owner === 1) this.claimed.add(id) })
     this.border = drawTerritory(map, this.claimed)
-    this.root.addChild(this.ground.layer, this.grid, this.border.line, this.workers.overlay, this.scenery.layer, this.hover)
+    this.root.addChild(this.ground.layer, this.grid, this.border.line, this.workers.overlay, this.scenery.layer, this.hover, this.ghost, this.area)
+    this.ghost.visible = false
   }
 
   invalidate({ kind, ids }: Change) {
@@ -82,6 +87,28 @@ export class Scene {
         this.grid.moveTo(a.x, a.y).lineTo(b.x, b.y).lineTo(c.x, c.y).lineTo(d.x, d.y)
       }
       this.grid.stroke({ color: 0xf9ffde, alpha: 0.42, width: 1.3 })
+    }
+  }
+
+  preview(b?: Building, valid = true) {
+    this.area.clear()
+    this.ghost.visible = !!b
+    if (!b) return
+    const g = this.ghost
+    const point = this.map.center(b)
+    g.texture = this.textures[b.kind]
+    g.anchor.set(.5, art[b.kind].anchor)
+    g.scale.set(defs[b.kind].width / g.texture.width)
+    g.position.set(point.x, point.y)
+    g.alpha = .74
+    g.tint = valid ? 0xffffff : 0xff9393
+    for (const p of [...b.footprint, ...b.entrances]) {
+      if (!inBounds(this.map.world, p)) continue
+      const tile = this.map.world.tiles[index(this.map.world, p)]
+      const points = this.map.corners(tile).flatMap(v => [v.x, v.y])
+      const color = !valid ? 0xff5343 : b.entrances.includes(p) ? 0xffdb77 : 0x79ff97
+      this.area.poly(points).fill({ color, alpha: .32 }).stroke({ color: 0x181f1c, width: 4, alpha: .7 })
+      this.area.poly(points).stroke({ color, width: 2 })
     }
   }
 

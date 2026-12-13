@@ -1,4 +1,7 @@
 import { Container, Sprite } from 'pixi.js'
+import defs from '../data/buildings.json'
+import type { BuildingKind, Stage } from '../world/model'
+import { constructionArt } from './construction-art'
 import art from '../data/art.json'
 import { field, random } from '../core/random'
 import { index, type Point } from '../world/hex'
@@ -6,7 +9,8 @@ import type { ArtKey, Textures } from './art'
 import type { Bounds, Projection } from './projection'
 
 interface Item extends Point {
-  key: ArtKey | 'flag' | 'barrier' | 'crate' | 'log' | 'stone-pile'
+  key: ArtKey | 'flag' | 'barrier' | 'crate' | 'log' | 'plank' | 'stone-pile'
+  stage?: Stage
   width: number
   tint: number
   mirror: boolean
@@ -36,16 +40,16 @@ export class Scenery {
   update(view: Bounds, flags: Point[]) {
     const map = this.map, { world } = map
     const objects: Item[] = []
-    const add = (key: Item['key'], x: number, y: number, w: number, tint = 0xffffff, mirror = false) => {
+    const add = (key: Item['key'], x: number, y: number, w: number, tint = 0xffffff, mirror = false, stage?: Stage) => {
       if (x + w < view.left || x - w > view.right || y + w / 2 < view.top || y - w * 1.65 > view.bottom) return
-      objects.push({ key, x, y, width: w, tint, mirror })
+      objects.push({ key, x, y, width: w, tint, mirror, stage })
     }
     for (const t of map.visible(view, 180)) {
       if (t.terrain === 'water') continue
       const p = map.center(t), id = index(world, t), res = world.resources.get(id)
       if (world.barriers.has(id)) add('barrier', p.x, p.y, 43)
       const pile = world.goods.get(id)
-      if (pile) add(pile.kind === 'log' ? 'log' : pile.kind === 'stone' ? 'stone-pile' : 'crate',
+      if (pile) add(pile.kind === 'plank' ? 'plank' : pile.kind === 'log' ? 'log' : pile.kind === 'stone' ? 'stone-pile' : 'crate',
         p.x, p.y + 4, 25 + Math.min(10, pile.amount * 2))
       const rand = (n: number) => random(world.seed + n, t.col, t.row)
       const x = p.x + (rand(92) - 0.5) * 28, y = p.y + (rand(93) - 0.5) * 15
@@ -69,7 +73,11 @@ export class Scenery {
     }
     for (const b of world.buildings) {
       const p = map.center(b)
-      add(b.kind, p.x, p.y, 189)
+      const width = defs[b.kind].width
+      add(b.kind, p.x, p.y, width, 0xffffff, false, b.stage)
+      for (const [i, k] of (b.supplies ?? []).entries()) {
+        add(k === 'stone' ? 'stone-pile' : k, p.x - width * .29 + 30*i, p.y + 13, 30)
+      }
     }
     for (const flag of flags) add('flag', flag.x, flag.y, 31)
 
@@ -79,11 +87,12 @@ export class Scenery {
       const width = key === 'flag' ? 20 : w * 1.45
       this.sprite('shadow', x + width * 0.1, y, width, width * 0.42, 0.5, 0.5)
     }
-    for (const { key, x, y, width, tint, mirror } of objects) {
+    for (const { key, x, y, width, tint, mirror, stage } of objects) {
       const tex = this.textures[key]
       const h = width * tex.height / tex.width
       const s = this.sprite(key, x, y, mirror ? -width : width, h, key === 'flag' ? 0.16 : 0.5,
-        key === 'flag' ? 0.95 : key === 'barrier' || key === 'crate' || key === 'log' || key === 'stone-pile' ? 0.85 : art[key].anchor)
+        key === 'flag' ? 0.95 : key === 'barrier' || key === 'crate' || key === 'log' || key === 'plank' || key === 'stone-pile' ? 0.85 : art[key].anchor)
+      if (stage) s.texture = constructionArt(key as BuildingKind, stage, this.textures)
       s.tint = tint
     }
     for (let i = this.count; i < this.pool.length; i++) this.pool[i].visible = false

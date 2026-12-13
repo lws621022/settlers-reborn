@@ -303,6 +303,33 @@ export class Shipping {
     return true
   }
 
+  /** Cross-check claim identities independently from the physical units in Ledger. */
+  audit() {
+    const byPile = new Map<number, number>()
+    for (const t of this.active.values()) {
+      const r = t.store.receipts.get(t.id)
+      if (!t.capacityReserved || !t.store.active || !r || r.kind !== t.kind || r.amount !== t.amount
+        || this.get(t.worker) !== t) throw Error('Invalid destination reservation')
+      if (!t.sourceReserved) {
+        if (t.worker.cargo?.kind !== t.kind || t.worker.cargo.amount !== t.amount) throw Error('Missing load')
+      } else if (!t.source || !this.current(t.source) || t.worker.cargo) throw Error('Invalid source')
+      else if ('inventory' in t.source) {
+        if (t.source.inventory.withdrawals.get(t.id) !== t.kind) throw Error('Missing withdrawal')
+      } else byPile.set(t.source.id, (byPile.get(t.source.id) ?? 0) + t.amount)
+    }
+    for (const p of this.s.changes.world.goods.values()) {
+      if ((byPile.get(p.id) ?? 0) !== p.reserved) throw Error('Orphaned pile reservation')
+    }
+    for (const b of this.stores) {
+      for (const id of b.receipts.keys()) if (this.active.get(id)?.store !== b) throw Error('Orphaned receipt')
+      for (const id of b.withdrawals.keys()) {
+        const t = this.active.get(id)
+        if (!t?.sourceReserved || !t.source || inventory(t.source) !== b) throw Error('Orphaned withdrawal')
+      }
+      if (b.port === 'site' && materials.some(k => b.stock[k] + b.incoming(k) > b.limit[k])) throw Error('Excess construction delivery')
+    }
+  }
+
   destroy() {
     for (const id of this.active.keys()) this.cancel(id, '切換世界')
     this.history.length = 0

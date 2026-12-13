@@ -24,7 +24,7 @@ interface Entry {
 }
 
 export function affectsRoutes(kind: Change['kind']) {
-  return kind !== 'goods' && kind !== 'owner'
+  return kind !== 'goods' && kind !== 'owner' && kind !== 'appearance'
 }
 
 /** One bounded LRU and search workspace per world. No global cross-seed cache. */

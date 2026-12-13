@@ -13,7 +13,7 @@ const names = {
   Working: '執行工作', Blocked: '等待讓路', Recovering: '重新規劃', Returning: '返回城鎮',
 }
 const tasks = { move: '移動', patrol: '巡遊', return: '返城', tree: '檢查樹木', stone: '檢查石材',
-  approach: '前往候位區', harvest: '採集', pickup: '取貨', deliver: '交貨' }
+  grade: '整地', build: '施工', saw: '鋸木', approach: '前往候位區', harvest: '採集', pickup: '取貨', deliver: '交貨' }
 const coords = (p?: Cell) => p ? p.col + ',' + p.row : '—'
 const text = (id: string, value: number | string) => {
   const el = byId(id)
@@ -88,6 +88,7 @@ export class WorkerPanel {
   }
 
   private toggle(open: boolean) {
+    if (open && !byId('construction').hidden) byId('close-build').click()
     if (open && innerWidth < 780 && !byId('logistics').hidden) byId('close-stock').click()
     if (open && !byId('path-panel').hidden) byId('close-paths').click()
     this.panel.hidden = !open

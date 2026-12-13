@@ -12,6 +12,8 @@
   "saw": { "input": "log", "output": "plank", "cost": 1, "yield": 1, "ticks": 85, "buffer": 4 },
   "service": { "site": 6, "input": 3, "warehouse": 0, "output": 0 },
   "legacyStaff": { "general": 2, "forester": 4, "quarrier": 4, "porter": 10 },
+  "salvagePercent": 50,
+  "salvageRadius": 6,
   "pileLimit": 8,
   "warehouseCapacity": 600,
   "pickupTicks": 10,

@@ -64,14 +64,17 @@ function draw(c: CanvasRenderingContext2D, direction: number, frame: number, rol
     const d = 'M' + ax + ' -9 Q' + (ax - 2) + ' -5 ' + hx + ' ' + hy
     stroke(d, ink, 6.4); stroke(d, sign > 0 ? '#d6b78a' : '#92705c', 5)
     stroke('M' + (ax - 1) + ' -9 l-.3 3', '#fff1c3', 2.6)
-    if (sign > 0 && (role === 'forester' || role === 'quarrier')) {
+    if (sign > 0 && (role === 'forester' || role === 'quarrier' || role === 'builder')) {
       c.save()
       c.translate(hx, hy)
       c.rotate(work ? -.38 + 1.8 * bend : .48 + .15 * stride)
       stroke('M0 4 V-12', ink, 3.4)
       stroke('M0 4 V-12', '#e6ac64', 1.7)
       const steel = shade(4, '#ffffff', '#c4d9e0', '#536175')
-      if (role === 'forester') shape('M-2 -14 L2 -14 Q4 -14 6 -16 L7 -9 L-2 -11Z', steel, 1.6)
+      if (role === 'builder') {
+        shape('M-5 -15 H5 V-10 H-5 Z', shade(6, '#ffc976', '#986231', '#4e2e1b'), 1.7)
+        stroke('M-3 -14V-11M3 -14V-11', '#d2dcea', 1.3)
+      } else if (role === 'forester') shape('M-2 -14 L2 -14 Q4 -14 6 -16 L7 -9 L-2 -11Z', steel, 1.6)
       else shape('M-7 -10 Q0 -17 8 -10 L3 -11 H-3 Z', steel, 1.7)
       c.restore()
     }
@@ -81,7 +84,16 @@ function draw(c: CanvasRenderingContext2D, direction: number, frame: number, rol
     c.save()
     c.translate(6 * x, -9 + bend * 6 + y * 3)
     c.rotate(-.25 + .06 * stride)
-    if (cargo === 'log') {
+    if (cargo === 'plank') {
+      for (const y of [-4,0]) {
+        c.save()
+        c.translate(0, y)
+        shape('M-13 0 L-11 -3 H13 V3 H-13 Z', shade(11,'#ffe4a0','#e8a54c','#8d5124'), 1.5)
+        stroke('M-12 0H12', '#905628', 1.1)
+        c.restore()
+      }
+      stroke('M-7 -6V3M8 -6V3','#68402b',2)
+    } else if (cargo === 'log') {
       shape('M-10 -4 H10 Q15 0 10 4 H-10Z', shade(10, '#f7b161', '#9f4d23', '#592516'), 2)
       stroke('M-7 -2 H9', '#ffd083', 1.2)
       stroke('M0 -4V4', '#edce94', 2.1)

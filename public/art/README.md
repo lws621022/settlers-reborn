@@ -25,3 +25,8 @@ TOP RIGHT: A single healthy young birch tree, bright golden yellow and lime-gree
 BOTTOM LEFT: A small wild rounded cluster of dense green bushes speckled with tiny bright white and yellow wildflowers and a few blades of grass at the base. Rich dark green leafy shadow below, yellow-green sunlit tips.
 BOTTOM RIGHT: a low natural outcrop of angular charcoal grey boulders of mixed sizes with several extremely visible bright shiny golden ochre copper mineral veins and chunks of bright ore, subtle moss speckles, dark cracks, tiny stones at its foot. 
 These are individual isolated sprites, no ground planes, no platforms, no sky, NO cast shadows, no text or labels, no watermarks, no people. Keep everything completely inside its quadrant with padding.
+
+## V0.5 工地與建築
+
+- `settlement-buildings.png` 是以專案原創 settlement.png 為美術參考，使用 OpenAI imagegen 於 2026-12-13 產生的配套透明圖集。六個獨立框、錨點和檔案對照見 src/data/art.json。建築以同一組原始紋理做選單、預覽及完工顯示。
+- src/view/construction-art.ts 使用自製木構、石基、桁架與梯子搭配分階段牆面。木板圖示 plank.svg、建築工木槌與木板搬運動畫均為專案原創。沿用本專案素材的使用條件，未取用第三方遊戲資產。

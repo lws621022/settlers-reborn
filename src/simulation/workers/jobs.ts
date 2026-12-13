@@ -8,11 +8,14 @@ export type Task = { kind: 'move' | 'patrol'; cell: Cell }
   | { kind: 'return'; buildingId: number }
   | { kind: 'tree' | 'stone'; cell: Cell }
   | { kind: 'harvest'; cell: Cell; material: Material; node: Cell }
+  | { kind: 'grade' | 'build' | 'saw'; cell: Cell; buildingId: number }
   | { kind: 'pickup' | 'deliver' | 'approach'; cell: Cell; shipment: number }
 
 export function capable(w: Worker, task: Task) {
   if (task.kind === 'approach') return w.profession === 'porter'
   if (w.cargo) return w.profession === 'porter' && task.kind === 'deliver'
+  if (task.kind === 'grade' || task.kind === 'build') return w.profession === 'builder'
+  if (task.kind === 'saw') return w.profession === 'general'
   if (task.kind === 'harvest') return rules.materials[task.material].profession === w.profession
   if (task.kind === 'pickup') return w.profession === 'porter'
   return task.kind !== 'deliver'
@@ -54,6 +57,7 @@ export class JobManager {
     const { world } = this.policy.changes
     if (task.kind === 'return') return world.buildings.some(b => b.id === task.buildingId)
     if (!inBounds(world, task.cell)) return false
+    if ('buildingId' in task) return world.buildings.some(b => b.id === task.buildingId)
     if (task.kind === 'harvest') return world.resources.get(index(world, task.node))?.kind === rules.materials[task.material].source
     if (task.kind === 'tree' || task.kind === 'stone') {
       return world.resources.get(index(world, task.cell))?.kind === task.kind

@@ -1,9 +1,9 @@
 import { distance, inBounds, index, neighbors, type Cell } from './hex'
-import type { Building, Goods, Material, Pile, ResourceKind, World } from './model'
+import type { Building, Goods, Material, Pile, ResourceKind, Stage, World } from './model'
 import rules from '../data/logistics.json'
 import { biome, slopeAt } from './terrain'
 
-export type ChangeKind = 'terrain' | 'resource' | 'goods' | 'building' | 'owner' | 'barrier'
+export type ChangeKind = 'terrain' | 'resource' | 'goods' | 'building' | 'owner' | 'barrier' | 'appearance'
 export interface Change {
   kind: ChangeKind
   /** Linear tile indices, including neighbours whose slope may have changed. */
@@ -180,6 +180,29 @@ export class WorldChanges {
     this.world.buildings.push(copy)
     for (const id of ids) this.footprints.set(id, copy)
     this.emit('building', ids)
+  }
+
+  /** Visual construction stages never alter route costs. Activation changes service capabilities. */
+  stage(b: Building, stage: Stage | undefined, supplies: Material[] = []) {
+    if (!this.world.buildings.includes(b)) throw Error('Missing building')
+    b.stage = stage
+    b.supplies = supplies
+    this.emit(stage ? 'appearance' : 'building', b.footprint.map(p => this.id(p)))
+  }
+
+  /** One preflight, one settlement. The entire refund is visible to the first subscriber. */
+  refund(drops: { cell: Cell; amount: number; kind: Material }[], owner: number, settle: () => void) {
+    const ids = drops.map(d => this.id(d.cell))
+    if (new Set(ids).size !== ids.length || drops.some(d => !this.canStore(d.cell, d.kind, owner, d.amount))) return false
+    drops.forEach(({ cell, kind, amount }, i) => {
+      const p = this.world.goods.get(ids[i]) ?? { id: ++this.pileId, col: cell.col, row: cell.row,
+        owner, kind, amount: 0, reserved: 0, capacity: rules.pileLimit }
+      p.amount += amount
+      this.world.goods.set(ids[i], p)
+    })
+    settle()
+    if (ids.length) this.emit('goods', ids)
+    return true
   }
 
   removeBuilding(buildingId: number) {
