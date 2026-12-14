@@ -1,10 +1,13 @@
+import { loadMap, pick, ref } from '../../core/records'
+import type { Probe } from '../workers/routing'
+import type { Result } from '../../navigation/pathfinder'
 import rules from '../../data/logistics.json'
 import { distance, index, type Cell } from '../../world/hex'
 import type { Material, Pile } from '../../world/model'
 import type { WorkerSystem } from '../workers/system'
 import type { Worker } from '../workers/model'
 import { Gate } from './gate'
-import { materials, supported, type Ledger, type Warehouse } from './inventory'
+import { materials, supported, type Ledger, Warehouse } from './inventory'
 
 interface Supply extends Cell {
   id: number
@@ -73,7 +76,77 @@ export class Shipping {
   admissions = 0
   version = 0
 
-  constructor(private s: WorkerSystem, private stores: Warehouse[], private ledger: Ledger) { this.gate = new Gate(s) }
+  constructor(private s: WorkerSystem, private stores: Warehouse[], private ledger: Ledger) {
+    this.gate = new Gate(s)
+    s.routes.onProbe = (probe,result) => this.resolveProbe(probe,result)
+  }
+
+  private resolveProbe({shipment,purpose}:Probe, result:Result) {
+    const t = this.active.get(shipment)
+    if (!t) return
+    t.probe = undefined
+    if (!result.path) {
+      this.cancel(t.id, purpose==='check' ? '無載重路線' : '取貨前載重路線失效', true)
+      return
+    }
+    t.version=this.version
+    if (purpose==='check') {
+      t.phase=t.sourceReserved?'pickup':'carrying'
+      if (!t.sourceReserved) t.picked=this.s.tick
+    }
+  }
+
+  checkpoint() {
+    // A load can outlive its source. Preserve provenance without resurrecting any stock.
+    const source = (p:Source) => {
+      if ('inventory' in p) return { type:'port' as const, ...pick(p,'col','row','reserved'), port:p.inventory.id,
+        retired:this.stores.includes(p.inventory)?undefined:p.inventory.building }
+      return { type:'pile' as const, pile:p.id, gone:this.current(p)?undefined:p }
+    }
+    const live = (map: Map<number,Warehouse>) => [...map].filter(([,b])=>this.stores.includes(b))
+      .map(([id,b])=>[id,b.id] as const)
+    return {serial:this.serial, doorOrder:this.doorOrder,
+      ...pick(this,'priorities','service','completed','cancelled','failed','gateTicks','gateMax',
+        'admissions','loadedReassignments','version'),
+      retry:[...this.retry], retries:[...this.retries], waitingSince:[...this.waitingSince],
+      lastStore:live(this.lastStore),rejected:live(this.rejected),
+      origins:[...this.origins].map(([w,p])=>({worker:w.id,source:source(p)})),
+      pending:[...this.pending.values()].map(({source:p,...bid})=>({...bid,source:source(p)})),
+      active:[...this.active.values()].map(({source:p,worker,store,...t})=>({
+        ...t, job:t.job && this.s.jobs.all.has(t.job)?t.job:undefined,
+        source:p && source(p),worker:worker.id,store:store.id
+      })) }
+  }
+
+  resume(data:ReturnType<Shipping['checkpoint']>,ports:Map<number,Warehouse>,workers:Map<number,Worker>) {
+    const {retry,retries,waitingSince,lastStore,rejected,origins,pending,active,...state}=data
+    Object.assign(this,state)
+    const piles=new Map([...this.s.changes.world.goods.values()].map(p=>[p.id,p]))
+    const source=(p:typeof data.origins[number]['source']):Source=>{
+      if(p.type==='pile') return p.gone ?? ref(piles,p.pile)
+      const inventory=p.retired?new Warehouse(p.retired,0,p.port,'output'):ref(ports,p.port)
+      if(p.retired) inventory.active=false
+      return {inventory,id:-p.port,...pick(p,'col','row','reserved')}
+    }
+    loadMap(this.retry,retry)
+    loadMap(this.retries,retries)
+    loadMap(this.waitingSince,waitingSince)
+    for(const [id,b] of lastStore) this.lastStore.set(id,ref(ports,b))
+    for(const [id,b] of rejected) this.rejected.set(id,ref(ports,b))
+    for(const o of origins) this.origins.set(ref(workers,o.worker),source(o.source))
+    for(const b of pending) {
+      const pile=source(b.source)
+      if('inventory' in pile) throw Error('待運物資來源無效')
+      this.pending.set(pile.id,{...b,source:pile})
+    }
+    for(const v of active) {
+      const worker=ref(workers,v.worker)
+      const t={...v,worker,store:ref(ports,v.store),source:v.source && source(v.source)}
+      this.active.set(t.id,t)
+      this.assigned.set(worker,t)
+    }
+  }
+
   invalidate() { this.gate.reset(); this.version++ }
   unlink(b: Warehouse) {
     for (const t of this.active.values()) {
@@ -166,14 +239,8 @@ export class Shipping {
       if (!source) this.loadedReassignments++
       this.active.set(id, t)
       this.assigned.set(w, t)
-      t.probe = routes.probe({ start: from, target: entrance, profile: 'carrier' }, tick, result => {
-        if (!this.active.has(id)) return
-        t.probe = undefined
-        if (!result.path) { this.cancel(id, '無載重路線', true); return }
-        t.version = this.version
-        t.phase = source ? 'pickup' : 'carrying'
-        if (!source) t.picked = this.s.tick
-      })
+      t.probe = routes.probe({ start: pick(from,'col','row'), target: entrance, profile:'carrier' },
+        tick, {shipment:id,purpose:'check'})
       this.ledger.verify()
       return true
     }
@@ -288,11 +355,7 @@ export class Shipping {
       || w.cargo || distance(t.source, w.cell) !== 0 || w.state !== 'Working' || t.job !== w.jobId) return false
     if (t.version !== this.version) {
       if (!t.probe) t.probe = this.s.routes.probe({ start: w.cell, target: t.entrance, profile: 'carrier' },
-        this.s.tick, result => {
-          t.probe = undefined
-          if (result.path) t.version = this.version
-          else this.cancel(id, '取貨前載重路線失效', true)
-        })
+        this.s.tick, {shipment:id,purpose:'recheck'})
       return 'wait'
     }
     const transfer = () => {
@@ -350,6 +413,7 @@ export class Shipping {
 
   destroy() {
     for (const id of this.active.keys()) this.cancel(id, '切換世界')
+    this.s.routes.onProbe = undefined
     this.history.length = 0
     this.pending.clear()
     this.retry.clear()

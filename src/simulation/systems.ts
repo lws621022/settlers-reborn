@@ -13,6 +13,13 @@ export class Simulation {
   get alpha() { return this.clock.alpha }
   constructor(readonly world: World, private readonly systems: readonly SimulationSystem[] = []) {}
 
+  checkpoint() { return { ...this.clock.checkpoint(), speed:this.speed } }
+
+  resume(data: ReturnType<Simulation['checkpoint']>) {
+    this.clock.resume(data)
+    this.speed = data.speed
+  }
+
   advance(seconds: number) {
     this.clock.advance(seconds, (tick, dt) => {
       for (const system of this.systems) system.update(this.world, tick, dt)

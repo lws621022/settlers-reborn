@@ -1,3 +1,4 @@
+import { loadMap } from '../../core/records'
 import cfg from '../../data/economy.json'
 import { distance, index, neighbors, type Cell } from '../../world/hex'
 import type { Field } from '../../world/model'
@@ -19,6 +20,17 @@ export class Cultivation {
   }
 
   constructor(private l: Logistics) {}
+
+  checkpoint() {
+    return {trees:[...this.trees],claims:[...this.claims],yields:this.yields,retry:[...this.retry]}
+  }
+
+  resume(data:ReturnType<Cultivation['checkpoint']>) {
+    loadMap(this.trees,data.trees)
+    loadMap(this.claims,data.claims)
+    loadMap(this.retry,data.retry)
+    Object.assign(this.yields,data.yields)
+  }
 
   update() {
     const { tick, changes } = this.s

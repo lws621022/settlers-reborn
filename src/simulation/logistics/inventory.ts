@@ -1,3 +1,4 @@
+import { loadMap, pick, ref } from '../../core/records'
 import { entries, recipes, type Recipe } from '../economy/recipes'
 import rules from '../../data/logistics.json'
 import type { Building, Material, World } from '../../world/model'
@@ -68,6 +69,22 @@ export class Warehouse {
     if (!Number.isSafeInteger(capacity) || capacity < 0) throw new RangeError('Invalid capacity')
   }
 
+  checkpoint() {
+    return { ...pick(this,'id','capacity','stock','active','port','limit','priority','paused'),
+      building:this.building.id,accepted:[...this.accepted],receipts:[...this.receipts],withdrawals:[...this.withdrawals] }
+  }
+
+  static resume(data:ReturnType<Warehouse['checkpoint']>, buildings:Map<number,Building>) {
+    const {id,capacity,port,building,accepted,receipts,withdrawals,...state}=data
+    const p=new Warehouse(ref(buildings,building),capacity,id,port)
+    Object.assign(p,state)
+    loadMap(p.receipts,receipts)
+    loadMap(p.withdrawals,withdrawals)
+    p.accepted.clear()
+    for(const k of accepted) p.accepted.add(k)
+    return p
+  }
+
   book(id: number, kind: Material, amount: number) {
     if (!this.active || !this.accepted.has(kind) || this.receipts.has(id)
       || !Number.isSafeInteger(amount) || amount <= 0 || amount > this.needs(kind)) return false
@@ -105,6 +122,16 @@ export class Ledger {
 
   constructor(private world: World, private workers: Worker[], private stores: Warehouse[]) {
     for (const k of materials) this.initial[k] = this.balance(k).actual
+  }
+
+  checkpoint() {
+    return { ...pick(this,'initial','produced','extracted','consumed','delivered','processed','ingredients',
+      'built','salvaged','external','regenerated'),cycles:[...this.cycles] }
+  }
+
+  resume({cycles,...values}:ReturnType<Ledger['checkpoint']>) {
+    Object.assign(this,values)
+    loadMap(this.cycles,cycles)
   }
 
   balance(k: Material) {
@@ -156,8 +183,8 @@ export class Ledger {
     return true
   }
 
-  verify() {
-    this.checks++
+  verify(observe=true) {
+    if (observe) this.checks++
     const positive = (n: number) => Number.isSafeInteger(n) && n > 0
     let valid = true
     for (const k of materials) {
@@ -182,7 +209,7 @@ export class Ledger {
     }
     valid &&= materials.every(k => used[k] === this.ingredients[k] && made[k] === this.processed[k])
     if (!valid) {
-      this.errors++
+      if (observe) this.errors++
       throw new Error('Logistics conservation invariant failed')
     }
   }

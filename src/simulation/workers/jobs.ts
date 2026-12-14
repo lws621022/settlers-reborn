@@ -1,3 +1,4 @@
+import { pick, ref, loadMap } from '../../core/records'
 import type { MovementPolicy, Destination } from '../../navigation/policy'
 import { distance, inBounds, index, type Cell } from '../../world/hex'
 import type { Profession, Worker } from './model'
@@ -52,6 +53,19 @@ export class JobManager {
   requireTools = false
 
   constructor(readonly policy: MovementPolicy) {}
+
+  checkpoint() {
+    return { serial:this.serial, ...pick(this,'completed','cancelled','failed'),
+      jobs:[...this.all.values()], pending:[...this.pending].map(j=>j.id), spots:[...this.spots] }
+  }
+
+  resume(data:ReturnType<JobManager['checkpoint']>) {
+    const {jobs,pending,spots,...state}=data
+    Object.assign(this,state)
+    loadMap(this.all,jobs.map(j=>[j.id,j] as const))
+    for(const id of pending) this.pending.add(ref(this.all,id))
+    loadMap(this.spots,spots)
+  }
 
   add(task: Task, tick: number, priority = 0, owner = 1) {
     const job: Job = { id: ++this.serial, task: structuredClone(task), created: tick, priority,

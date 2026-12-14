@@ -41,6 +41,15 @@ export class WorldChanges {
     for (const b of world.buildings) for (const cell of b.footprint) this.footprints.set(this.id(cell), b)
   }
 
+  checkpoint() { return { revision:this.revision, pileId:this.pileId, fields:[...this.plots.values()] } }
+
+  resume({revision,pileId,fields}:ReturnType<WorldChanges['checkpoint']>) {
+    if (pileId < this.pileId) throw Error('物資流水號異常')
+    this.pileId=pileId
+    this.revision=revision
+    for (const f of fields) this.plots.set(this.id(f),f)
+  }
+
   subscribe(listener: Listener) {
     this.listeners.add(listener)
     return () => this.listeners.delete(listener)

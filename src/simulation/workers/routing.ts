@@ -1,13 +1,15 @@
+import { pick, ref } from '../../core/records'
 import { PathQueue, type Pathfinder, type Request, type Result } from '../../navigation/pathfinder'
 import type { Worker } from './model'
 
+export interface Probe { shipment:number; purpose:'check'|'recheck' }
 interface Pending { worker: Worker; tick: number; jobId: number }
 
 /** Timings are observations only. Decisions use the simulation tick and a fixed request budget. */
 export class WorkerRoutes {
   private readonly queue: PathQueue
   private readonly pending = new Map<number, Pending>()
-  private readonly probes = new Map<number, { tick: number; done: (r: Result) => void }>()
+  private readonly probes = new Map<number, Probe & {tick:number}>()
   requested = 0
   cancelled = 0
   processed = 0
@@ -22,6 +24,22 @@ export class WorkerRoutes {
     this.queue = new PathQueue(finder)
   }
 
+  onProbe?: (probe:Probe, result:Result)=>void
+
+  checkpoint() {
+    return { ...pick(this,'requested','cancelled','processed','totalWait','peak'),
+      queue:this.queue.checkpoint(), probes:[...this.probes],
+      pending:[...this.pending].map(([id,{worker,tick,jobId}])=>({id,worker:worker.id,tick,jobId})) }
+  }
+
+  resume(data: ReturnType<WorkerRoutes['checkpoint']>, workers:Map<number,Worker>) {
+    const {queue,probes,pending,...counters}=data
+    Object.assign(this,counters)
+    this.queue.resume(queue)
+    for(const [id,p] of probes) this.probes.set(id,p)
+    for(const {id,worker,tick,jobId} of pending) this.pending.set(id,{worker:ref(workers,worker),tick,jobId})
+  }
+
   get size() { return this.queue.size }
 
   submit(w: Worker, tick: number) {
@@ -34,9 +52,9 @@ export class WorkerRoutes {
     this.peak = Math.max(this.size, this.peak)
   }
 
-  probe(request: Request, tick: number, done: (r: Result) => void) {
+  probe(request: Request, tick: number, probe: Probe) {
     const id = this.queue.enqueue(request)
-    this.probes.set(id, { tick, done })
+    this.probes.set(id, { tick, ...probe })
     this.requested++
     this.peak = Math.max(this.size, this.peak)
     return id
@@ -67,7 +85,7 @@ export class WorkerRoutes {
         this.processed++
         this.totalWait += tick - probe.tick
         this.lastWaits.push(tick - probe.tick)
-        probe.done(result)
+        this.onProbe?.(probe, result)
         continue
       }
       const request = this.pending.get(id)

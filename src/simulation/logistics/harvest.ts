@@ -1,3 +1,4 @@
+import { loadMap, pick, ref } from '../../core/records'
 import defs from '../../data/buildings.json'
 import rules from '../../data/logistics.json'
 import { distance, index, neighbors, type Cell } from '../../world/hex'
@@ -27,6 +28,20 @@ export class Harvest {
     this.stop = s.changes.subscribe(({ kind, ids }) => {
       if (kind === 'owner' || kind === 'resource' || kind === 'terrain') for (const id of ids) refresh(id)
     })
+  }
+
+  checkpoint() {
+    return {...pick(this,'completed','cancelled','failed'),reserved:[...this.reserved],
+      retry:[...this.retry],nodes:[...this.nodes.keys()]}
+  }
+
+  resume({reserved,retry,nodes,...stats}:ReturnType<Harvest['checkpoint']>) {
+    Object.assign(this,stats)
+    loadMap(this.reserved,reserved)
+    loadMap(this.retry,retry)
+    // Map iteration order decides which free worker receives each node.
+    if(nodes.length!==this.nodes.size) throw Error('採集索引不完整')
+    loadMap(this.nodes,nodes.map(id=>[id,ref(this.nodes,id)] as const))
   }
 
   dispatch(free: Worker[]) {

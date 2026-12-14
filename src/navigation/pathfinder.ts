@@ -1,3 +1,4 @@
+import { loadMap } from '../core/records'
 import { cacheEntries } from '../data/navigation.json'
 import { distance, index, type Cell } from '../world/hex'
 import type { Change, WorldChanges } from '../world/changes'
@@ -101,6 +102,13 @@ export class PathQueue {
   private readonly pending = new Map<number, Request>()
   private serial = 0
   constructor(private readonly finder: Pathfinder) {}
+
+  checkpoint() { return {serial:this.serial, fifo:[...this.pending]} }
+
+  resume(data:ReturnType<PathQueue['checkpoint']>) {
+    this.serial=data.serial
+    loadMap(this.pending,data.fifo)
+  }
 
   enqueue(request: Request) {
     this.pending.set(++this.serial, structuredClone(request))

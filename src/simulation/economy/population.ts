@@ -1,3 +1,4 @@
+import { loadMap, ref } from '../../core/records'
 import config from '../../data/economy.json'
 import defs from '../../data/buildings.json'
 import { distance, index, neighbors } from '../../world/hex'
@@ -35,6 +36,22 @@ export class Population {
       if (w.profession !== 'general') this.targets[w.profession]++
     }
     this.verify()
+  }
+
+  checkpoint() {
+    return { serial:this.serial,initial:this.initial,added:this.added,removed:this.removed,
+      targets:this.targets,shortageSampleTicks:this.shortageSampleTicks,manual:[...this.manual],queued:[...this.queued],
+      homes:[...this.homes],retry:[...this.retry],transferring:[...this.transferring].map(([id,w])=>[id,w.id] as const) }
+  }
+
+  resume(data:ReturnType<Population['checkpoint']>,workers:Map<number,Worker>) {
+    const {homes,retry,manual,queued,transferring,...state}=data
+    Object.assign(this,state)
+    loadMap(this.homes,homes)
+    loadMap(this.retry,retry)
+    loadMap(this.queued,queued)
+    for(const r of manual) this.manual.add(r)
+    for(const [id,w] of transferring) this.transferring.set(id,ref(workers,w))
   }
 
   counts() {
@@ -236,8 +253,8 @@ export class Population {
     if (reason !== 'completed') this.retry.set(w.id, this.s.tick + config.transferRetry)
   }
 
-  verify() {
-    this.checks++
+  verify(observe=true) {
+    if (observe) this.checks++
     const workers = this.s.workers
     if (
       this.initial + this.added - this.removed !== workers.length ||
@@ -248,7 +265,7 @@ export class Population {
           this.s.traffic.occupants.get(index(this.s.changes.world, w.cell)) !== w
       )
     ) {
-      this.errors++
+      if (observe) this.errors++
       throw Error('Resident or tool mismatch')
     }
   }

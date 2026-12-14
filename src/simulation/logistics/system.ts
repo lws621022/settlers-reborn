@@ -1,3 +1,4 @@
+import { loadMap } from '../../core/records'
 import { survey } from '../economy/opening'
 import { ProductionSystem } from '../economy/production'
 import { Population } from '../economy/population'
@@ -35,7 +36,7 @@ export class Logistics {
   private readonly cancelIds = new Set<number>()
 
   constructor(readonly s: WorkerSystem, staff: Partial<Record<Profession, number>> = rules.staff,
-    modern = s.changes.world.generatorVersion === config.generatorVersion) {
+    modern = s.changes.world.generatorVersion === config.generatorVersion, restoring=false) {
     if (s.logistics) throw new Error('Duplicate logistics system')
     const roster = Object.entries(staff).flatMap(([role, count]) => Array<Profession>(count).fill(role as Profession))
     if (roster.length) s.workers.forEach((w, i) => { w.profession = roster[i % roster.length] })
@@ -43,8 +44,8 @@ export class Logistics {
     s.jobs.requireTools = modern
     this.construction = new Construction(this)
     this.production = new ProductionSystem(this)
-    this.sync()
-    if (this.modern) {
+    if (!restoring) this.sync()
+    if (!restoring && this.modern) {
       for (const w of s.workers) w.tool = toolFor(w.profession)
       const hall = this.stores[0]
       if (hall) {
@@ -79,6 +80,38 @@ export class Logistics {
       this.ledger.verify()
     })
     s.logistics = this
+  }
+
+  checkpoint() {
+    return { modern:this.modern,serial:this.serial,cancelIds:[...this.cancelIds],
+      ports:this.ports.map(b=>b.checkpoint()),construction:this.construction.checkpoint(),
+      production:this.production.checkpoint(),population:this.population?.checkpoint(),
+      cultivation:this.cultivation?.checkpoint(),ledger:this.ledger.checkpoint(),
+      shipping:this.shipping.checkpoint(),harvest:this.harvest.checkpoint() }
+  }
+
+  static resume(s:WorkerSystem,data:ReturnType<Logistics['checkpoint']>) {
+    const l=new Logistics(s,{},data.modern,true)
+    const people=loadMap(new Map<number,Worker>(),s.workers.map(w=>[w.id,w]))
+    const buildings=loadMap(new Map<number,Building>(),s.changes.world.buildings.map(b=>[b.id,b]))
+    const ports=new Map<number,Warehouse>()
+    l.serial=data.serial
+    for(const id of data.cancelIds) l.cancelIds.add(id)
+    for(const item of data.ports) {
+      const p=Warehouse.resume(item,buildings)
+      if(ports.has(p.id)) throw Error('重複的收發端')
+      ports.set(p.id,p)
+      l.ports.push(p)
+      if(p.port==='warehouse') l.stores.push(p)
+    }
+    l.construction.resume(data.construction,buildings,ports)
+    l.production.resume(data.production,ports)
+    l.cultivation?.resume(data.cultivation!)
+    l.population?.resume(data.population!,people)
+    l.ledger.resume(data.ledger)
+    l.shipping.resume(data.shipping,ports,people)
+    l.harvest.resume(data.harvest)
+    return l
   }
 
   open(b: Building, capacity: number, port: Port) {

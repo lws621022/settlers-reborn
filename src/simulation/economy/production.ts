@@ -1,3 +1,4 @@
+import { ref } from '../../core/records'
 import defs from '../../data/buildings.json'
 import { distance, index, neighbors } from '../../world/hex'
 import type { Building } from '../../world/model'
@@ -34,6 +35,18 @@ export class ProductionSystem {
   constructor(private l: Logistics) {}
   private get s() {
     return this.l.s
+  }
+
+  checkpoint() {
+    return {orders:this.orders,plants:[...this.plants.values()].map(({site,supply,product,recipe,...p})=>({
+      ...p, site:site.building.id, supply:supply.id, product:product.id, recipe:recipe.id
+    }))}
+  }
+
+  resume(data:ReturnType<ProductionSystem['checkpoint']>,ports:Map<number,Warehouse>) {
+    for (const order of data.orders) this.orders.push(order)
+    for (const v of data.plants) this.plants.set(v.site,{...v,site:ref(this.l.construction.sites,v.site),
+      supply:ref(ports,v.supply),product:ref(ports,v.product),recipe:recipes[v.recipe]})
   }
 
   open(b: Building) {

@@ -1,3 +1,4 @@
+import { pick, ref } from '../../core/records'
 import defs from '../../data/buildings.json'
 import type { Building, Stage } from '../../world/model'
 import { distance, index, neighbors, type Cell } from '../../world/hex'
@@ -44,6 +45,24 @@ export class Construction {
   }
 
   private get s() { return this.l.s }
+
+  checkpoint() {
+    return {serial:this.serial,...pick(this,'commands','last','completed','cancelled','demolished'),
+      sites:[...this.sites.values()].map(({building,materials,jobs,operators,...a})=>({
+        ...a, building:building.id, materials:materials.active?materials.id:null,
+        jobs:[...jobs], operators:[...operators]
+      })) }
+  }
+
+  resume({sites,...state}:ReturnType<Construction['checkpoint']>,buildings:Map<number,Building>,ports:Map<number,Warehouse>) {
+    Object.assign(this,state)
+    for (const v of sites) {
+      const b=ref(buildings,v.building)
+      const p=v.materials===null?new Warehouse(b,sum(v.cost),b.id,'site'):ref(ports,v.materials)
+      if(v.materials===null) p.active=false
+      this.sites.set(b.id,{...v,building:b,materials:p,jobs:new Set(v.jobs),operators:new Set(v.operators)})
+    }
+  }
 
   preview(kind: Plan, center: Cell) {
     const building = blueprint(kind, center, this.serial + 1)

@@ -1,3 +1,4 @@
+import { pick, ref } from '../../core/records'
 import defaults from '../../data/workers.json'
 import { random } from '../../core/random'
 import { affectsRoutes, Pathfinder } from '../../navigation/pathfinder'
@@ -53,6 +54,30 @@ export class WorkerSystem implements SimulationSystem {
         for (const j of this.jobs.all.values()) if (!this.jobs.exists(j.task)) this.removed.add(j.id)
       }
     })
+  }
+
+  checkpoint() {
+    return { config:this.config, dirty:this.dirty, removed:[...this.removed],
+      ...pick(this,'tick','arrived','blocked','shippingRetries','recoveries','recovered','autonomous'),
+      workers:this.workers.map(w=>pick(w,'id','owner','home','speed','state','profession','tool','cargo',
+        'jobId','requestId','target','path','cursor','direction','progress','next','passing','previous',
+        'wait','stuck','delay','lastJob','trips','detours','walk','cell')),
+      jobs:this.jobs.checkpoint(), routes:this.routes.checkpoint(),
+      traffic:pick(this.traffic,'passes','yields'),
+      orders:[...this.orders].map(([w,task])=>({worker:w.id,task})),
+      waiting:[...this.waiting].map(([w,j])=>({worker:w.id,job:j.id})) }
+  }
+
+  resume(data:ReturnType<WorkerSystem['checkpoint']>) {
+    const {config,workers,jobs,routes,traffic,orders,waiting,removed,...state}=data
+    Object.assign(this,state)
+    Object.assign(this.traffic,traffic)
+    for(const w of this.workers) if(w.next) this.traffic.inbound.set(index(this.changes.world,w.next),w)
+    this.jobs.resume(jobs)
+    this.routes.resume(routes,this.byId)
+    for(const {worker,task} of orders) this.orders.set(ref(this.byId,worker),task)
+    for(const {worker,job} of waiting) this.waiting.set(ref(this.byId,worker),ref(this.jobs.all,job))
+    for(const id of removed) this.removed.add(id)
   }
 
   admit(id: number, owner: number, cell: Cell) {
