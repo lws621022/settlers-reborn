@@ -1,5 +1,7 @@
 # V0.5 工地與建築驗收
 
+此頁保留 `v0.5.0` 的施工規則、歷史量測與驗收方法。本版請參閱 [V0.6 聚落經濟](ECONOMY.md)，包括新版操作、名額、工具及重播指令。
+
 [建造選單](construction.png) · [七座完工實景](constructed.png) · [建築定義](../src/data/buildings.json) · [物資與職業設定](../src/data/logistics.json)
 
 ![種子 240618，20 位工人在原始地圖上完成兩座倉庫及五座其他建築](constructed.png)

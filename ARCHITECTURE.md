@@ -14,7 +14,8 @@
 | `src/navigation/` | 可配置的通行政策、六方向成本、二元堆、A*、LRU 與請求佇列 |
 | `src/simulation/systems.ts` | 固定步長派送與建築、工人、經濟、軍事系統介面 |
 | `src/simulation/workers/` | Worker 與出生配置、JobManager、WorkerRoutes、Traffic 及固定 tick 狀態機 |
-| `src/simulation/construction/` | 放置預查、指令、工地狀態、職業與工作量、鋸木及原子退料 |
+| `src/simulation/construction/` | 放置預查、指令、工地狀態、職業與工作量及原子退料 |
+| `src/simulation/economy/` | 開局資源調查、人口與交接、林業及農田、通用配方工廠 |
 | `src/ui/construction-panel.ts`、`src/view/construction-art.ts` | 建造選單、預覽、建築檢視與施工圖集 |
 | `src/simulation/logistics/` | 產物交易、派送、倉庫收貨憑證、職業配置與實體帳本 |
 | `src/ui/logistics-panel.ts` | 倉庫、職業與地面物資讀取，調整優先度和送出取消要求 |
@@ -33,7 +34,7 @@
 
 `World.tiles` 以 `row * width + col` 索引，內容為地形、帶正負號的高程、可見表面高度、坡度、濕度和玩家 ID。`resources` 是以格點索引為鍵的稀疏 Map，每格最多一個資源節點。`buildings` 存放建築與占地，ID 在各自的集合內有效。若後續允許同格堆疊物資，應增加獨立物件索引，不改寫現有資源欄位語意。
 
-網址中的 `seed` 僅重建該版本的初始狀態。未來存檔需保存資料格式版本、生成器版本、種子、模擬 tick 和動態狀態，並處理 Map、Set 序列化及舊版遷移。V0.2 未提供 IndexedDB 或舊世界遷移。生成器仍為 1，新欄位 `entrances`、`goods`、`barriers` 未改變預設地形、占地、資源和起點。
+網址中的 `seed` 僅重建該版本的初始狀態。未來存檔需保存資料格式版本、生成器版本、種子、模擬 tick 和動態狀態，並處理 Map、Set 序列化及舊版遷移。正式遊戲選用生成器 2。`generateWorld(seed)` 保留版本 1，經濟高密度對照也用同一舊版土地。兩版共用地形、起點、資源及整平範圍。版本 2 只調整領土邊緣，開局再用 carrier 從入口反向搜尋，計算可達原木及石材的差額。沒有存讀檔或自動遷移。
 
 ## 格點與投影
 
@@ -94,10 +95,21 @@ PixiJS 每個畫面幀提供實際相隔時間，最多採用 250 毫秒再乘�
 - **放置路障**。從 [PathTool.select](src/ui/path-tool.ts) 進入 `WorldChanges.setBarrier`，檢查占用並發出事件。依訂閱順序，`MapSession` 將格點標為待刷新，`Pathfinder` 更新受影響的邊和快取，`PathTool` 重算已選路線。即使相機版本未改變，下一次 `present` 仍會更新場景和小地圖。
 - **切換種子**。[主程式](src/main.ts) 建立新的 `MapSession`，解除舊工具的訂閱、清空舊尋路服務並銷毀舊場景，再連接新工具。跨世界的查詢不會共用快取。單一世界的 `revision` 標示結果所依據的狀態，無關的領土或地面物資變動可保留既有路徑。
 
+## V0.6 聚落經濟
+
+- [Logistics](src/simulation/logistics/system.ts) 組裝每個世界的系統。先建收發端、配發初始裝備和備料，再建立資產快照。舊版基準不發裝備。人口上限、職業、工具與生長時間見 [經濟設定](src/data/economy.json) 和 [工人設定](src/data/workers.json)。
+- 固定步進先執行取消指令、施工、人口、栽培、配方控制、運單及採集驗證，再處理角色指令、抵達與工作。派工先續派運輸階段，每五個 tick 依序處理轉職、物流、栽培、施工及生產、採集。接著處理路徑佇列、動態互讓及移動。鏡頭不參與決策。
+- [Population](src/simulation/economy/population.ts) 以建築 ID 保管剩餘名額、下次入住 tick，成功加入角色後才扣名額。從門口沿合法邊找相鄰站位，避開田地、貨物、占用及預約。職業目標與實際人數分離。有工具的領還一次由一人到倉庫旁交接，抵達後重查需求、可用量及容量。無工具交換時可由待命居民直接轉職。
+- [Cultivation](src/simulation/economy/cultivation.ts) 分別保有作業格預約和地塊權利。農田狀態由 WorldChanges 發出外觀事件，田地可通行，禁止建築或堆貨。幼樹第一次種下即阻擋，成長中只換外觀，成熟經資源通知進入採集索引。樹苗位置周圍六條邊須同時支援兩種通行能力。
+- [ProductionSystem](src/simulation/economy/production.ts) 管理完工後的配方、操作員、工作量、優先度、暫停和收發端。保留有限的輸出容量。配方以輸入比例分配緩衝，避免單一原料占滿。工作完成才呼叫 Ledger.convert，交易檢查庫存與對應建築，以工作物件當一次性憑證。逐配方核對批次、投入與產出總和。工坊只接受相容的配方切換。
+- [Shipping](src/simulation/logistics/shipping.ts) 每輪依物資與玩家重用目的端排序分數，線性找最近搬運工。每三輪有一輪限制等待加分，另外兩輪保留無上限的等待加分。無工作時不自動巡遊，仍會處理每名居民的占用與互讓。
+- [地表快取](src/view/ground/chunks.ts) 用 Set 合併重複失效鍵。每幀最多替換一塊可見的失效舊圖，等待期間保留舊圖，鏡頭不動仍會繼續處理。冷啟或平移進入未快取區時可同步生成多塊。WorldChanges 通知與通行修正仍立即生效。
+- [經濟介面](src/ui/economy-panel.ts) 以模擬 tick 取樣，顯示最近最多 1,200 tick 的產出與投入速率。每次重建清空取樣與舊建築操作。基準測試以 structuredClone 固定最後一個 tick 的結果，避免取回報告期間數值繼續改變。[驗收與效能](docs/ECONOMY.md) 列出重播方法。
+
 ## V0.5 工地與收發
 
 - [Construction](src/simulation/construction/system.ts) 是 Logistics 持有的每世界系統。輸入排入命令，WorkerSystem 在下一個固定 tick 驗證。預覽和放置共用 [placement](src/simulation/construction/placement.ts)。檢查當前站位、動態進格、相鄰通行、地形與原有入口能否繼續接通。新建築沿用同一筆 Building，放置及啟用經 WorldChanges。階段切換使用 appearance 事件，保留 A* 與地表快取。
-- 所有工作共用 JobManager、Traffic 和 WorkerRoutes。建築工抵達合法相鄰格後，每個有效工作 tick 增加一單位整地或施工。多位工人依穩定順序工作。過門檻時終止同階段其他工作，防止重複完工。鋸木工作從分配給該廠的一般工人中選一人。達到加工量後，原料扣減與成品增加在同一次模擬更新完成。
+- 所有工作共用 JobManager、Traffic 和 WorkerRoutes。建築工抵達合法相鄰格後，每個有效工作 tick 增加一單位整地或施工。多位工人依穩定順序工作。過門檻時終止同階段其他工作，防止重複完工。舊版對照使用一般工人鋸木，V0.6 由配備鋸子的鋸木工接單。達到加工量後，原料扣減與成品增加在同一次模擬更新完成。
 - [物資定義](src/data/logistics.json) 衍生 Material 與數量表。Logistics.ports 包含一般倉庫、工地、輸入及輸出庫存。stores 只列一般倉庫。每個入口收發工作格只屬一個任務。Gate 在鄰近格短距排隊。地面來源以堆 ID、建築來源以庫存身分與運輸編號核對。兩種來源共用載重預查。容量憑證存放於目的端。
 - [Recovery](src/simulation/construction/recovery.ts) 先規劃可達堆放位置，確認全數容納後才取消工作及憑證。WorldChanges.refund 一次寫入所有地面堆並同步核帳，再釋放占地與退役庫存。受管理的工地與建築禁止用低階 removeBuilding 略過退料流程。舊版測試用城鎮中心仍有獨立移除測試。
 - [Ledger](src/simulation/logistics/inventory.ts) 分別累計自然產出、加工投入與產出、建築消耗、拆除回收及測試編輯器事件。Shipping.audit 核對任務、取貨權、容量與待補量，不把預約重複算成資產。完整公式及重播方式見 [施工文件](docs/CONSTRUCTION.md)。

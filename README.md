@@ -1,15 +1,17 @@
 # Settlers Reborn
 
-**V0.5 工地與建築** 是繁體中文的 2.5D 即時聚落模擬。選一塊空地，觀察建築工整地、搬運工交付材料，以及建築工完成屋架與屋頂。鋸木廠完工後可將原木加工成木板。保留 128 × 128 六鄰格地圖、尋路、工人及實體物流。
+**V0.6 聚落經濟** 是繁體中文的 2.5D 即時聚落模擬。從 20 位居民開始，安排造林、耕作、磨粉和烘焙。每一批成品都需要工人到崗，原料由搬運工實際運抵。
 
-![建造選單與開局，種子 240618](docs/construction.png)
+![種子 240618，長測結束時的 35 人聚落](docs/village.png)
 
-## V0.5 原始碼審查
+## V0.6 原始碼審查
 
-套件 `0.5.0` 待驗收。上個正式標籤為 `v0.4.0`。以 `git diff v0.4.0 HEAD` 查看變更。[工地驗證與物流比較](docs/CONSTRUCTION.md) 包含 A–M 情境、入口改善、長測與限制。[V0.4 物流](docs/LOGISTICS.md) 保留原版實測。
+套件 `0.6.0` 待驗收。正式標籤 `v0.5.0` 指向 `b715d1e`。用 `git diff v0.5.0 HEAD` 檢視本次修改。[聚落經濟與驗收紀錄](docs/ECONOMY.md) 收錄完整配方、A–N 情境、長測、開局空間和效能限制。另見 [V0.5 施工](docs/CONSTRUCTION.md) 與 [V0.4 物流](docs/LOGISTICS.md)。
 
 | 審查重點 | 實作入口 | 驗證依據 |
 | --- | --- | --- |
+| 林業、農田與配方 | [栽培](src/simulation/economy/cultivation.ts)、[生產](src/simulation/economy/production.ts)、[配方表](src/data/recipes.json) | [聚落測試](tests/unit/economy.test.ts) |
+| 人口、工具與職業 | [人口](src/simulation/economy/population.ts)、[經濟面板](src/ui/economy-panel.ts) | [實機互動自動化](tests/e2e/economy.spec.ts)、[長測](docs/economy.json) |
 | 放置、整地、工作量及退料 | [放置驗證](src/simulation/construction/placement.ts)、[工地狀態](src/simulation/construction/system.ts)、[拆除](src/simulation/construction/recovery.ts) | [施工單元測試](tests/unit/construction.test.ts) |
 | 工地操作、門口候位 | [建造介面](src/ui/construction-panel.ts)、[門口協調](src/simulation/logistics/gate.ts) | [瀏覽器驗收](tests/e2e/construction.spec.ts) |
 | 採集與實體物資 | [採集](src/simulation/logistics/harvest.ts)、[世界寫入](src/world/changes.ts) | [物流單元測試](tests/unit/logistics.test.ts) |
@@ -44,6 +46,7 @@ npm run dev
 | 回到聚落 | 按 Home、空白鍵或底部定位圖示 |
 | 格線、邊界 | G、B 或工具列按鈕 |
 | 尋路測試 | P 或底部的路線圖示，預設關閉 |
+| 聚落經濟 | E 或底部「經濟」。在人口頁設定目標，物資頁橫滑調整配送，產業頁安排職缺、優先度、配方與暫停 |
 | 建造 | C 或底部金色建造鍵，選建築後點綠色占地。金色表示入口，紅色會顯示原因。Esc、右鍵或叉號取消放置 |
 | 工地與建築 | 點地基，或按 C 後用清單切換。可調整優先度、暫停、取消、拆除或設定採集半徑 |
 | 倉庫與物流 | L 或點上方物資列。檢查待運、攜帶、庫存和預留容量，調整優先度或取消運輸 |
@@ -61,14 +64,23 @@ npm run dev
 
 1. 開啟 [種子 240618](http://localhost:5173/?seed=240618)，按 C 選「鋸木廠」，在主堡右側空地移動游標並依占地顏色選址。選定後可用 4× 加速。
 2. 查看工地面板的整地、在途、送達及施工。鋸木廠需要原木 6 和石材 4。待工地收到足額材料，建築工到達後才會施工。
-3. 再放置小型住宅或倉庫。一般工人在鋸木廠將原木鋸成木板，搬運工送至工地或倉庫。L 只把可用倉庫的實際存量列入上方資源列。
+3. 再放置小型住宅或倉庫。鋸木工領取鋸子後在鋸木廠將原木鋸成木板，搬運工送至工地或倉庫。L 只把可用倉庫的實際存量列入上方資源列。
 4. 工地清單可回到各建築。取消或拆除會退回未使用的材料，另按每種已投入材料回收一半並捨去小數。空間不足時整筆拒絕。城鎮中心固定保留。
+
+## 經營第一條麵包生產線
+
+1. 完成鋸木廠後，先建中型住宅讓居民陸續入住，再建造林場補充木材。C 可調整造林及農場半徑。保留入口和卸貨空地，避免把建築擠在一起。
+2. 建農場、水井、磨坊、麵包坊。水井要選在濕潤低地。農夫收割後，查看小麥從地面經搬運進入磨坊，再觀察麵粉及水送至麵包坊。
+3. 按 E 查看缺工、缺工具、缺料或輸出已滿。未手動設定的生產職業會依完工建築數調整。一般工人欄位代表最低保留人數。若人力不足，降低其他職業的目標或增建住宅。
+4. 需要第二名農夫時，建工具工坊，將預設斧頭切成鐮刀，製作後及時暫停以節省有限的鐵錠。缺倉位可增建雙入口倉庫。
+
+![經濟面板與職業目標](docs/economy.png)
 
 ## 驗收一次交付
 
-1. 開啟 [預設城鎮](http://localhost:5173/?seed=240618)，按 L。起始庫存為零。按 4× 可加速觀察。
+1. 開啟 [預設城鎮](http://localhost:5173/?seed=240618)，按 L。此種子起始倉庫有 12 鐵錠和 6 件備用工具，原木、石材及木板皆為零。按 4× 可加速觀察。
 2. 觀察樹木和石材附近的職業工人，待地面出現物資堆後，搬運工才會前往取貨。取貨時待運量減少，攜帶量增加。卸貨後入庫量增加。
-3. 在物流面板調整原木或石材的優先度。取消已取貨的運輸後，貨物仍由該工人持有並等待改派。展開「物資守恆除錯」核對三種差額均為 0。
+3. 在物流面板調整原木或石材的優先度。取消已取貨的運輸後，貨物仍由該工人持有並等待改派。展開「物資守恆除錯」核對各物資差額均為 0。
 4. J 的手動移動和檢查是 V0.3 測試工作。正式採集和運輸由各職業自動執行。
 
 ## 試走一條路
@@ -97,6 +109,10 @@ npm run dev
 | `npm run verify:logistics` | 在 Node 以每組實測 tick 數重播並比對數量和模擬事件 |
 | `npm run bench:construction` | 4842 埠，約 14 分鐘加上建置與載入。含 10 分鐘聚落、4× 取消重建及四種工人規模 |
 | `npm run verify:construction` | 依 [原始量測](docs/construction.json) 重播六組施工記錄，核對建築、帳本與所有收發庫存 |
+| `npm run verify:construction -- --redraw` | 重播 [地形重繪對照](docs/v06-construction.json)。物流預設重播 V0.5，若自行重測三組物流可用 `npm run verify:logistics -- --current` |
+| `npm run bench:openings` | 比較 32 個種子的兩版開局、可達資源與選址 |
+| `npm run bench:economy` | 4843 埠，30 分鐘聚落與四組高密度實測。加 `-- --crowd` 會保留相容的長測並重測短組 |
+| `npm run verify:economy` | 依 [聚落量測](docs/economy.json) 重播 5 組。加 `-- --metrics` 另存運輸重試與改派次數 |
 | `npm run trace:startup` | 4843 埠，另行量測啟動幀、主執行緒事件與垃圾回收 |
 
 瀏覽器測試會使用 Windows 預設安裝路徑的 Edge。其他環境請先執行 `npx playwright install chromium`，Linux CI 可使用 `npx playwright install --with-deps chromium`。測試中的桌機、格線及橫直式截圖位於 `test-results/`。
