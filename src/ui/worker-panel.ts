@@ -13,7 +13,7 @@ const names = {
   Working: '執行工作', Blocked: '等待讓路', Recovering: '重新規劃', Returning: '返回城鎮',
 }
 const tasks = { move: '移動', patrol: '巡遊', return: '返城', tree: '檢查樹木', stone: '檢查石材',
-  grade: '整地', build: '施工', saw: '鋸木', approach: '前往候位區', harvest: '採集', pickup: '取貨', deliver: '交貨' }
+  grade: '整地', build: '施工', craft: '加工', plant:'植樹', sow:'播種', prepare:'整田', reap:'收割', transfer:'領還工具', approach: '前往候位區', harvest: '採集', pickup: '取貨', deliver: '交貨' }
 const coords = (p?: Cell) => p ? p.col + ',' + p.row : '—'
 const text = (id: string, value: number | string) => {
   const el = byId(id)
@@ -146,11 +146,12 @@ export class WorkerPanel {
     text('worker-task', j ? tasks[j.task.kind] + ' #' + j.id +
       (j.task.kind === 'harvest' && j.task.baseId ? ' · 據點 #' + j.task.baseId : '') + (j.spot ? '' : ' · 等候工作格')
       : t?.phase === 'checking' ? '確認載重路線' : w.cargo ? '等待倉庫入口' : '—')
-    text('worker-cargo', w.cargo ? rules.materials[w.cargo.kind].name + ' × ' + w.cargo.amount : '空手')
+    text('worker-cargo', w.cargo ? rules.materials[w.cargo.kind].name + ' × ' + w.cargo.amount : w.tool ? rules.materials[w.tool].name : '空手')
     text('worker-goal', coords(w.cell) + ' → ' + coords(w.target))
   }
 
   update(ms: number) {
+    text('worker-count', this.session().crew.workers.length)
     if (this.panel.hidden || (this.elapsed += ms) < 100) return
     this.elapsed = 0
     const s = this.session().crew, r = s.routes

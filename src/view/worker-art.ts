@@ -1,3 +1,4 @@
+import { item } from './economy-art'
 import { Rectangle, Texture } from 'pixi.js'
 import type { Profession } from '../simulation/workers/model'
 import type { Material } from '../world/model'
@@ -6,6 +7,8 @@ import type { Material } from '../world/model'
 // Frames 0–7 walk, 8–11 idle, 12–17 inspect the ground.
 const size = 52, density = 3, frames = 18
 const cloth: Record<Profession, string> = {
+  farmer:'#bd823b', planter:'#557936', sawyer:'#9f5644', waterman:'#377f9d',
+  smith:'#64465d', baker:'#e8cd93', miller:'#54837b',
   general: '#2466ad', forester: '#287450', quarrier: '#aa4232', porter: '#895091', builder: '#be7222',
 }
 
@@ -64,14 +67,17 @@ function draw(c: CanvasRenderingContext2D, direction: number, frame: number, rol
     const d = 'M' + ax + ' -9 Q' + (ax - 2) + ' -5 ' + hx + ' ' + hy
     stroke(d, ink, 6.4); stroke(d, sign > 0 ? '#d6b78a' : '#92705c', 5)
     stroke('M' + (ax - 1) + ' -9 l-.3 3', '#fff1c3', 2.6)
-    if (sign > 0 && (role === 'forester' || role === 'quarrier' || role === 'builder')) {
+    if (sign > 0 && (role === 'forester' || role === 'quarrier' || role === 'builder' || role === 'smith' || role === 'planter' || role === 'farmer' || role === 'sawyer')) {
       c.save()
       c.translate(hx, hy)
       c.rotate(work ? -.38 + 1.8 * bend : .48 + .15 * stride)
       stroke('M0 4 V-12', ink, 3.4)
       stroke('M0 4 V-12', '#e6ac64', 1.7)
       const steel = shade(4, '#ffffff', '#c4d9e0', '#536175')
-      if (role === 'builder') {
+      if (role === 'farmer') shape('M-1 -11 Q13 -17 1 -22 Q9 -17 0 -14Z',steel,1.3)
+      else if (role === 'planter') shape('M-4 -12L-3 -18L0 -21L3 -18L4 -12Z',steel,1.2)
+      else if (role === 'sawyer') shape('M-2 -4L-3 -19L1 -18L0 -16L3 -15L1 -13L3 -12L1 -10L3 -9L1 -7L3 -6L2 -4Z',steel,1.3)
+      else if (role === 'builder' || role === 'smith') {
         shape('M-5 -15 H5 V-10 H-5 Z', shade(6, '#ffc976', '#986231', '#4e2e1b'), 1.7)
         stroke('M-3 -14V-11M3 -14V-11', '#d2dcea', 1.3)
       } else if (role === 'forester') shape('M-2 -14 L2 -14 Q4 -14 6 -16 L7 -9 L-2 -11Z', steel, 1.6)
@@ -84,7 +90,8 @@ function draw(c: CanvasRenderingContext2D, direction: number, frame: number, rol
     c.save()
     c.translate(6 * x, -9 + bend * 6 + y * 3)
     c.rotate(-.25 + .06 * stride)
-    if (cargo === 'plank') {
+    if (cargo && !['log','plank','stone'].includes(cargo)) item(c,cargo)
+    else if (cargo === 'plank') {
       for (const y of [-4,0]) {
         c.save()
         c.translate(0, y)
@@ -116,7 +123,8 @@ function draw(c: CanvasRenderingContext2D, direction: number, frame: number, rol
   stroke('M-5 -11l6 1', '#ff7450', 1.4)
   if (!back && cargo) bundle()
   arm(1)
-  c.translate(1 + bend * 2, -16)
+  c.translate(1 + bend * 2, -16.5)
+  c.scale(.90,.91)
   oval(0, 0, 7.4, 7.2, shade(7, '#a34c23', '#70301a', '#301b21'), 1.9)
   if (!back) {
     oval(side ? 4 : 2, 1, side ? 4.5 : 6.1, 5.9, shade(7, '#ffe5a6', '#f6ad6b', '#bd6033'), 1)

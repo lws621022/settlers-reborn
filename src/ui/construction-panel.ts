@@ -12,13 +12,16 @@ import atlas from '../data/art.json'
 const labels = { Planned: '已放置', Clearing: '整地中', WaitingMaterials: '等待材料', Ready: '備料完成',
   Building: '施工中', Completed: '已完工', Cancelled: '已取消' }
 const usage = {
+  nursery:'造林工持鏟子種樹，幼樹需 60 秒成熟。', farm:'農夫持鐮刀耕種，最多四塊田。',
+  well:'汲水工在濕潤低地取得地下水。', windmill:'磨坊工把小麥磨成麵粉。', bakery:'麵包師用麵粉及水烘焙麵包。',
+  smithy:'工具匠用鐵錠與木板製作工具。按 E 選擇種類。', villa:'提供 10 個入住名額。', manor:'提供 20 個入住名額。',
   hall: '城鎮中心提供初始倉儲。', lodge: '伐木工將在據點範圍內採集樹木。', quarry: '採石工將在據點範圍內採集石材。',
-  mill: '一般工人將 1 原木鋸成 1 木板。', house: '可建造與拆除，尚未開放人口功能。',
+  mill: '鋸木工持鋸子將 1 原木鋸成 1 木板。', house: '提供 5 個入住名額。',
   depot: '提供 300 單位倉儲與兩個入口。', tower: '可建造與拆除，尚未開放領土擴張。',
 }
-const stock = (q: Stock) => materials.filter(k => q[k]).map(k => rules.materials[k].name + ' ' + q[k]).join(' · ') || '空'
+const stock = (q: Partial<Stock>) => materials.filter(k => q[k]).map(k => rules.materials[k].name + ' ' + q[k]).join(' · ') || '空'
 const name = (a: Site) => defs[a.building.kind].name + ' #' + a.building.id
-function picture(kind: Plan) {
+export function picture(kind: Plan) {
   const { frame: [x,y,w,h], file } = atlas[kind]
   // A clipped viewport crops the same atlas coordinates used by Pixi without another asset copy.
   const ratio = Math.min(76 / w, 67 / h)
@@ -50,7 +53,7 @@ export class ConstructionPanel {
       button.dataset.plan = k
       button.title = usage[k]
       button.innerHTML = '<div>' + picture(k) + '</div><strong>' + d.name + '</strong><small>' + d.category +
-        '</small><span>' + stock(d.cost) + '</span>'
+        '</small><span>' + stock(d.cost).replace(/ (\d+)/g, '&nbsp;$1') + '</span>'
       button.onclick = () => {
         this.close()
         this.plan = k
@@ -62,7 +65,7 @@ export class ConstructionPanel {
       menu.append(button)
     }
     byId('build').onclick = () => this.plan || !this.panel.hidden ? this.close() : this.open()
-    for (const id of ['close-build','cancel-plan','workers','stock','paths']) byId(id).addEventListener('click', () => this.close())
+    for (const id of ['close-build','cancel-plan','economy','workers','stock','paths']) byId(id).addEventListener('click', () => this.close())
     byId('catalog-link').onclick = () => this.open()
     this.list.onchange = () => this.open(Number(this.list.value) || undefined)
     byId('center-site').onclick = () => {
@@ -110,13 +113,14 @@ export class ConstructionPanel {
     this.lastPreview = ''
   }
 
-  private open(id?: number) {
+  open(id?: number) {
     this.close()
     if (!byId('path-panel').hidden) byId('close-paths').click()
     byId('close-stock').click()
     byId('close-crew').click()
     this.selected = id
     this.panel.hidden = false
+    this.panel.scrollTop = 0
     byId('build').setAttribute('aria-pressed', 'true')
     byId('site-info').hidden = !id
     byId('catalog').hidden = !!id
@@ -210,10 +214,14 @@ export class ConstructionPanel {
         const label = p.port === 'warehouse' ? '庫存' : p.port === 'input' ? '輸入' : '輸出'
         lines.push(label + '　' + stock(p.stock) + '　' + sum(p.stock) + '/' + p.capacity + '　預留 ' + p.reserved)
       }
-      if (b.kind === 'mill') {
-        lines.push(a.operators.size ? '輪班人員　' + a.operators.size + ' 人' : '缺少一般工人，暫停進料')
-        lines.push('已鋸製 ' + a.batches + ' 批　加工 ' + Math.floor(100*a.sawTicks/rules.saw.ticks) + '%')
+      const {production,population}=crew.logistics!
+      const f = production.plants.get(b.id)
+      if (f) {
+        lines.push(f.recipe.name + ' · ' + production.status(f) + ' · ' + a.operators.size + ' 人')
+        lines.push('已完成 ' + a.batches + ' 批　加工 ' + Math.floor(100*f.progress/f.recipe.work) + '%　按 E 管理')
       }
+      const h=population?.homes.get(b.id)
+      if (h) lines.push('可入住 ' + h.remaining + ' / ' + d.housing + ' 人')
     }
     set('site-stock', lines.join('\n'))
   }

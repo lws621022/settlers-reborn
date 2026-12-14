@@ -1,6 +1,6 @@
 import { Container, Sprite } from 'pixi.js'
 import defs from '../data/buildings.json'
-import type { BuildingKind, Stage } from '../world/model'
+import type { BuildingKind, Material, Stage, Field } from '../world/model'
 import { constructionArt } from './construction-art'
 import art from '../data/art.json'
 import { field, random } from '../core/random'
@@ -9,7 +9,7 @@ import type { ArtKey, Textures } from './art'
 import type { Bounds, Projection } from './projection'
 
 interface Item extends Point {
-  key: ArtKey | 'flag' | 'barrier' | 'crate' | 'log' | 'plank' | 'stone-pile'
+  key: ArtKey | Material | Field['stage'] | 'flag' | 'barrier' | 'crate' | 'log' | 'plank' | 'stone-pile'
   stage?: Stage
   width: number
   tint: number
@@ -48,8 +48,10 @@ export class Scenery {
       if (t.terrain === 'water') continue
       const p = map.center(t), id = index(world, t), res = world.resources.get(id)
       if (world.barriers.has(id)) add('barrier', p.x, p.y, 43)
+      const crop = world.fields?.get(id)
+      if (crop) add(crop.stage,p.x,p.y+5,52)
       const pile = world.goods.get(id)
-      if (pile) add(pile.kind === 'plank' ? 'plank' : pile.kind === 'log' ? 'log' : pile.kind === 'stone' ? 'stone-pile' : 'crate',
+      if (pile) add(pile.kind === 'stone' ? 'stone-pile' : pile.kind === 'tree' || pile.kind === 'ore' ? 'crate' : pile.kind,
         p.x, p.y + 4, 25 + Math.min(10, pile.amount * 2))
       const rand = (n: number) => random(world.seed + n, t.col, t.row)
       const x = p.x + (rand(92) - 0.5) * 28, y = p.y + (rand(93) - 0.5) * 15
@@ -58,12 +60,13 @@ export class Scenery {
         const woodland = field(world.seed + 66, t.col, t.row, 8)
         const kind = rand(96) < 0.14 ? 'birch' : woodland + rand(95) * 0.48 > 0.73 ? 'fir' : 'oak'
         const width = (kind === 'fir' ? 60 : 69) * (0.68 + rand(97) * 0.58)
-        add(kind, x, y, width, greens[Math.floor(rand(98) * greens.length)], flip)
+        add(kind, x, y, res.growth==='seedling'?16:res.growth==='young'?33:width, greens[Math.floor(rand(98) * greens.length)], flip)
       } else if (res) {
         add(res.kind, x, y, 39 + rand(99) * 34, 0xffffff, flip)
       } else if (t.terrain === 'mountain') {
         if (rand(100) < 0.75) add('peak', x, y, 78 + rand(101) * 65, 0xffffff, flip)
       }
+      if (crop) continue
       const grass = t.terrain === 'forest' || t.terrain === 'grass'
       if (grass && rand(102) < (t.terrain === 'forest' ? 0.44 : 0.118)) {
         add('shrub', x + 17, y + 11, 13 + rand(103) * 24, greens[Math.floor(rand(105) * 5)], flip)
@@ -91,7 +94,11 @@ export class Scenery {
       const tex = this.textures[key]
       const h = width * tex.height / tex.width
       const s = this.sprite(key, x, y, mirror ? -width : width, h, key === 'flag' ? 0.16 : 0.5,
-        key === 'flag' ? 0.95 : key === 'barrier' || key === 'crate' || key === 'log' || key === 'plank' || key === 'stone-pile' ? 0.85 : art[key].anchor)
+        key === 'flag' ? 0.95 : key === 'barrier' || key === 'crate' || key === 'log' || key === 'plank' || key === 'stone-pile' || !(key in art) ? 0.85 : art[key as ArtKey].anchor)
+      if (['tilled','sown','growing','ripe','stubble'].includes(key)) {
+        s.zIndex=-1001
+        s.anchor.y=.62
+      }
       if (stage) s.texture = constructionArt(key as BuildingKind, stage, this.textures)
       s.tint = tint
     }

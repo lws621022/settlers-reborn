@@ -83,7 +83,7 @@ export class PathTool {
     const p = { col, row }, id = index(changes.world, p)
     if (this.tool === 'barrier') {
       const remove = changes.world.barriers.has(id)
-      if (!remove && (!this.finder.policy(this.profile).canStand(p) || changes.world.goods.has(id))) {
+      if (!remove && (!this.finder.policy(this.profile).canStand(p) || changes.world.goods.has(id) || changes.fields.has(id))) {
         notify('請選擇可站立的空地')
         return
       }

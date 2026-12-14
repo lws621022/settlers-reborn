@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#132327">
   <link rel="icon" type="image/svg+xml" href="./art/crest.svg">
-  <title>Settlers Reborn · 工地與建築</title>
+  <title>Settlers Reborn · 聚落經濟</title>
 </head>
 <body>
   <main id="game" aria-label="地圖引擎">
@@ -14,7 +14,7 @@
     <div class="hud" hidden>
       <header class="brand panel">
         <img src="./art/crest.svg" alt="">
-        <div><h1>Settlers Reborn</h1><div class="version">工地與建築 <span>v0.5</span></div></div>
+        <div><h1>Settlers Reborn</h1><div class="version">聚落經濟 <span>v0.6</span></div></div>
       </header>
       <div class="crew-bar panel">
         <button id="workers" aria-label="工人管理" aria-expanded="false" title="工人管理 (J)"><i data-icon="crew"></i>工人 <strong id="worker-count">0</strong></button>
@@ -43,7 +43,7 @@
         <div class="shipment-row"><select id="shipment" aria-label="運輸任務"></select><button id="cancel-shipment">取消運輸</button></div>
         <div id="shipment-info"></div>
         <details id="balance"><summary>物資守恆除錯</summary>
-          <div id="balance-detail"></div><div id="balance-state"></div>
+          <div id="balance-state"></div><div id="balance-detail"></div>
         </details>
       </section>
       <section id="crew-panel" class="panel" aria-label="工人管理面板" hidden>
@@ -114,6 +114,7 @@
         <button id="border" aria-label="領土邊界" aria-pressed="true" title="領土邊界 (B)" data-icon="flag"></button>
         <button id="grid" aria-label="六角格線" aria-pressed="false" title="六角格線 (G)" data-icon="grid"></button>
         <button id="build" aria-label="建造選單" aria-pressed="false" title="建造選單 (C)"><i data-icon="home"></i><b>建造</b></button>
+        <button id="economy" aria-label="聚落經濟" aria-expanded="false" title="聚落經濟 (E)"><i data-icon="wheat"></i><b>經濟</b></button>
         <button id="paths" aria-label="尋路測試" aria-pressed="false" title="尋路測試 (P)" data-icon="route"></button>
         <span class="desktop"></span>
         <button id="full" class="desktop" aria-label="全螢幕" title="全螢幕 (F)" data-icon="expand"></button>
@@ -122,14 +123,43 @@
         <div><strong id="placing"></strong><div id="place-hint"></div></div>
         <button id="cancel-plan" title="取消放置 (Esc)" aria-label="取消放置" data-icon="close"></button>
       </div>
+      <section class="panel" id="economy-panel" hidden aria-label="聚落經濟管理">
+        <header class="path-title"><i data-icon="wheat"></i><h2>聚落經濟</h2>
+          <span id="economy-speed"></span><button id="economy-close" data-icon="close" aria-label="關閉經濟"></button>
+        </header>
+        <div id="economy-totals">
+          <span>總人口<b id="eco-total"></b></span><span>已分配<b id="eco-assigned"></b></span>
+          <span>待命<b id="eco-idle"></b></span><span>可入住<b id="eco-homes"></b></span>
+          <span>缺工具<b id="eco-short"></b></span>
+        </div>
+        <nav aria-label="管理項目" id="economy-tabs">
+          <button data-eco="jobs">人口與職業</button><button data-eco="goods">物資流向</button><button data-eco="plants">產業管理</button>
+        </nav>
+        <div class="eco-page" id="eco-jobs">
+          <p>一般工人的目標是保留人數。降低專業人數可釋出人力，交付貨物及歸還工具後才能轉職。</p>
+          <div id="eco-jobs-list"></div>
+        </div>
+        <div class="eco-page" id="eco-goods" hidden>
+          <p>數量以單位計。預約是待取貨物，收貨預留另列。速率為每模擬分鐘的產出及投入。</p>
+          <div class="eco-scroll"><table><thead><tr>
+            <th>物資</th><th>倉庫</th><th>地面</th><th>攜帶</th><th>持有</th><th>工地</th><th>輸入</th><th>輸出</th><th>預約</th><th>預留</th><th>產出</th><th>投入</th><th>配送</th>
+          </tr></thead><tbody id="eco-items"></tbody></table></div>
+          <p id="eco-forest"></p>
+        </div>
+        <div class="eco-page" id="eco-plants" hidden>
+          <p>每座加工廠預設一個職缺。工廠的原料必須經搬運送達，產量取決於到崗時間與輸出空間。</p>
+          <div id="eco-industries"></div>
+        </div>
+        <footer id="eco-message" role="status"></footer>
+      </section>
       <section id="construction" class="panel" aria-label="建造與施工" hidden>
         <div class="path-title"><i data-icon="home"></i><h2 id="build-title">建造選單</h2>
           <button id="catalog-link" title="返回建造選單" data-icon="left" aria-label="返回建造選單"></button>
           <button id="close-build" aria-label="關閉建造選單" data-icon="close"></button>
         </div>
-        <select id="site-list" aria-label="工地與建築列表" hidden></select>
+        <select id="site-list" aria-label="聚落經濟列表" hidden></select>
         <div id="catalog"></div>
-        <p id="catalog-guide">鋸木廠供應木板。住宅與瞭望塔暫無人口或領土效果。</p>
+        <p id="catalog-guide">先蓋鋸木廠取得木板，再建住宅增加人口。按 E 分配工作與工具。</p>
         <section id="site-info" hidden>
           <div class="site-summary"><strong id="site-name"></strong><span id="site-state"></span>
             <button id="center-site" aria-label="定位建築" data-icon="focus"></button>
@@ -212,6 +242,7 @@
       <div><dt>倉庫與物流</dt><dd>L 或上方物資列</dd></div>
     </dl>
     <p>輸入 0 到 4294967295 的整數並按「重新生成」，可重現相同地圖。點骰子即可換一張隨機地圖。</p>
+    <p>按 E 管理人口、工具、配方及配送。調低專業目標可釋出一般工人。農場、磨坊、水井和麵包坊供應麵包。</p>
     <p>按 C 選建築，綠色占地可放置，金色格是入口。點地基或從選單切換工地。建築工會整地並等候備料，鋸木廠完工後才有木板。可按 Esc 取消放置。</p>
     <p>移動游標可查看地形格。游標離開時顯示畫面中心。藍旗標示初始領土，座標依序為欄、列。</p>
     <p>按 I 顯示地形資訊。伐木工和採石工會自動採集，搬運工實際送達才增加庫存。按 L 可調整運輸順序。取消已取貨的運輸會保留貨物並重新派送。</p>

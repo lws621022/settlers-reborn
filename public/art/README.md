@@ -30,3 +30,8 @@ These are individual isolated sprites, no ground planes, no platforms, no sky, N
 
 - `settlement-buildings.png` 是以專案原創 settlement.png 為美術參考，使用 OpenAI imagegen 於 2026-12-13 產生的配套透明圖集。六個獨立框、錨點和檔案對照見 src/data/art.json。建築以同一組原始紋理做選單、預覽及完工顯示。
 - src/view/construction-art.ts 使用自製木構、石基、桁架與梯子搭配分階段牆面。木板圖示 plank.svg、建築工木槌與木板搬運動畫均為專案原創。沿用本專案素材的使用條件，未取用第三方遊戲資產。
+
+## V0.6 聚落經濟
+
+- `economy.png` 於 2026-12-13 以專案自有的 settlement-buildings.png 為風格參照，透過 OpenAI imagegen 生成一張透明圖集。上排為造林場、農場、水井、磨坊，下排為麵包坊、工具工坊、中型住宅、大型住宅。獨立邊框與錨點在 src/data/art.json。
+- src/view/economy-art.ts、worker-art.ts 與 src/ui/icons.ts 的麥穗、耕地、物資、工具及人物動作為本專案程式繪製。幼樹按生長狀態重用原創樹種圖。沿用本專案素材的使用條件，未匯入其他遊戲的素材。

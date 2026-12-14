@@ -6,7 +6,10 @@ import { materials, sum, supported } from '../simulation/logistics/inventory'
 import defs from '../data/buildings.json'
 import rules from '../data/logistics.json'
 
-export const roles = { general: '一般工人', forester: '伐木工', quarrier: '採石工', porter: '搬運工', builder: '建築工' }
+import config from '../data/economy.json'
+import { roles as professions } from '../simulation/economy/recipes'
+export const roles = Object.fromEntries(Object.entries(config.roles).map(([k,r])=>[k,r.name]))
+const staple = ['log','stone','plank'] as const
 const phases = { checking: '確認路線', pickup: '取貨', carrying: '等待入口', deliver: '交付中',
   completed: '完成', cancelled: '取消', failed: '失敗' }
 const put = (id: string, value: number | string) => {
@@ -25,7 +28,11 @@ export class LogisticsPanel {
   constructor(private session: () => MapSession) {
     byId('stock').onclick = () => this.toggle(this.panel.hidden)
     byId('close-stock').onclick = () => this.toggle(false)
-    for (const k of materials) {
+    const balance = byId<HTMLDetailsElement>('balance')
+    balance.ontoggle = () => {
+      if (balance.open) byId('balance-state').scrollIntoView({ block: 'nearest' })
+    }
+    for (const k of staple) {
       const el = byId<HTMLSelectElement>(k + '-priority')
       for (const [n, label] of ['低', '普通', '高'].entries()) el.add(new Option(label, String(n + 1)))
       el.onchange = () => {
@@ -33,7 +40,7 @@ export class LogisticsPanel {
         el.blur()
       }
     }
-    for (const [key, title] of [['site','工地備料'],['input','鋸木補給'],['warehouse','倉庫收貨']] as const) {
+    for (const [key, title] of [['site','工地備料'],['input','工廠補給'],['warehouse','倉庫收貨']] as const) {
       const label = document.createElement('label')
       const el = document.createElement('select')
       el.id = 'priority-' + key
@@ -57,7 +64,7 @@ export class LogisticsPanel {
     this.select.replaceChildren()
     this.toggle(false)
     byId('stock').hidden = !this.l
-    if (this.l) for (const k of materials) {
+    if (this.l) for (const k of staple) {
       byId<HTMLSelectElement>(k + '-priority').value = String(this.l.shipping.priorities[k])
     }
     for (const key of ['site','input','warehouse'] as const) {
@@ -92,7 +99,7 @@ export class LogisticsPanel {
     const capacity = active.reduce((a, b) => a + b.capacity, 0)
     const booked = active.reduce((a, b) => a + b.reserved, 0)
     const stocked = active.reduce((a, b) => a + sum(b.stock), 0)
-    for (const k of materials) put(k + '-stock', active.reduce((n, b) => n + b.stock[k], 0))
+    for (const k of staple) put(k + '-stock', active.reduce((n, b) => n + b.stock[k], 0))
     if (this.panel.hidden) return
     put('capacity', stocked + ' / ' + capacity)
     put('reserved', booked)
@@ -101,16 +108,19 @@ export class LogisticsPanel {
     const detail = []
     for (const k of materials) {
       const b = ledger.balance(k)
-      put(k + '-ground', b.ground)
-      put(k + '-carried', b.carried)
-      put(k + '-stored', b.stored)
+      if (document.getElementById(k + '-ground')) {
+        put(k + '-ground', b.ground)
+        put(k + '-carried', b.carried)
+        put(k + '-stored', b.stored)
+      }
       detail.push(rules.materials[k].name + '　產出 ' + ledger.produced[k] + '　交付 ' + ledger.delivered[k]
         + '\n加工 ' + ledger.processed[k] + '　用料 ' + (ledger.ingredients[k] + ledger.built[k]) + '　回收 ' + ledger.salvaged[k]
-        + '\n應有 ' + b.expected + '　實有 ' + b.actual + '　差額 ' + b.difference)
+        + '\n工具持有 ' + b.equipped + '　應有 ' + b.expected + '　實有 ' + b.actual + '　差額 ' + b.difference)
     }
     const lines = []
-    for (const role of ['forester', 'quarrier', 'porter', 'builder', 'general'] as const) {
+    for (const role of professions) {
       const group = s.workers.filter(w => w.profession === role)
+      if (!group.length && config.roles[role].building) continue
       const working = group.filter(w => w.state === 'Working').length
       const moving = group.filter(w => w.next).length
       lines.push(roles[role] + ' ' + group.length + ' 人　工作 ' + working + '　移動 ' + moving + '　其他 ' + (group.length - working - moving))

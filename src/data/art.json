@@ -1,4 +1,12 @@
 {
+  "nursery": {"file":"economy.png","frame":[13,18,430,397],"anchor":0.85},
+  "farm": {"file":"economy.png","frame":[449,25,449,396],"anchor":0.86},
+  "well": {"file":"economy.png","frame":[942,25,329,406],"anchor":0.88},
+  "windmill": {"file":"economy.png","frame":[1372,0,357,440],"anchor":0.9},
+  "bakery": {"file":"economy.png","frame":[10,464,431,404],"anchor":0.85},
+  "smithy": {"file":"economy.png","frame":[451,445,430,435],"anchor":0.86},
+  "villa": {"file":"economy.png","frame":[893,444,403,438],"anchor":0.88},
+  "manor": {"file":"economy.png","frame":[1324,445,447,436],"anchor":0.88},
   "lodge": {"file":"settlement-buildings.png","frame":[40,80,448,390],"anchor":0.85},
   "quarry": {"file":"settlement-buildings.png","frame":[514,30,495,450],"anchor":0.85},
   "mill": {"file":"settlement-buildings.png","frame":[1030,76,490,395],"anchor":0.85},

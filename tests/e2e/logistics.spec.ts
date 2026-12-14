@@ -15,7 +15,11 @@ test('harvesting and building tools and all loads have separate animated six-dir
     const checks = await page.evaluate(async path => {
       const { workerAtlas, frameIndex } = await import(path) as typeof import('../../src/view/worker-art')
       const variants = [workerAtlas('forester'), workerAtlas('quarrier'), workerAtlas('porter'),
-        workerAtlas('porter', 'log'), workerAtlas('porter', 'stone'), workerAtlas('builder'), workerAtlas('porter', 'plank')]
+        workerAtlas('porter', 'log'), workerAtlas('porter', 'stone'), workerAtlas('builder'), workerAtlas('porter', 'plank'),
+        ...(['general','planter','farmer','sawyer','waterman','smith','baker','miller'] as const)
+          .map(role => workerAtlas(role)),
+        ...(['grain','flour','water','bread','iron','axe','pickaxe','shovel','hammer','sickle','saw'] as const)
+          .map(kind => workerAtlas('porter',kind))]
       const sheet = document.createElement('canvas')
       sheet.width = 12 * 86
       sheet.height = variants.length * 86
@@ -41,7 +45,7 @@ test('harvesting and building tools and all loads have separate animated six-dir
     }, '/src/view/worker-art.ts')
     await page.locator('canvas').screenshot({ path: info.outputPath('professions.png') })
     for (let i = 0; i < 6; i++) {
-      expect(new Set(checks.map(atlas => atlas[i][0])).size).toBe(7)
+      expect(new Set(checks.map(atlas => atlas[i][0])).size).toBe(26)
       for (const frames of checks) {
         expect(frames[i][0]).not.toBe(frames[i][1])
         expect(frames[i][2]).not.toBe(frames[i][3])
@@ -63,7 +67,7 @@ test('real harvest, reservation, cancellation and delivery are reflected in the 
   for (const label of ['一般工人 2 人', '伐木工 3 人', '採石工 3 人', '搬運工 8 人', '建築工 4 人']) {
     await expect(roster).toContainText(label)
   }
-  await expect(page.locator('#capacity')).toHaveText('0 / 600')
+  await expect(page.locator('#capacity')).toHaveText('18 / 600')
   await page.locator('#stone-priority').selectOption('3')
   await page.locator('[data-speed="4"]').click()
   await expect(page.locator('#reserved')).not.toHaveText('0')

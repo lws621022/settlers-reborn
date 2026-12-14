@@ -9,7 +9,7 @@
 .mini-art img { max-width: none; display: block }
 #catalog strong { font-size: 15px; justify-self: start; color: #ffdfa3 }
 #catalog small { color: #b8cab8; font-size: 11px }
-#catalog button>span { font-size: 12px; justify-self: start; color: var(--text); grid-column: span 2 }
+#catalog button>span { word-break: keep-all; font-size: 12px; justify-self: start; color: var(--text); grid-column: span 2 }
 #construction p { color: #d4c6a8; line-height: 1.65; margin: 10px 0 2px }
 #construction select { color: #fbe6b9; border: 1px solid #997949; border-radius: 4px; padding: 6px; background: #101c20; font: inherit }
 #site-list, #remove-site { width: 100% }
