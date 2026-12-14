@@ -1,0 +1,55 @@
+{
+  "source": "docs/economy.json",
+  "retrySamples": [
+    {
+      "scenario": "village",
+      "initial": 20,
+      "ticks": 71951,
+      "legRetries": 2286,
+      "loadedReassignments": 72,
+      "failed": 212,
+      "completed": 2315,
+      "cancelled": 3
+    },
+    {
+      "scenario": "crowd",
+      "initial": 20,
+      "ticks": 3180,
+      "legRetries": 65,
+      "loadedReassignments": 4,
+      "failed": 8,
+      "completed": 84,
+      "cancelled": 0
+    },
+    {
+      "scenario": "crowd",
+      "initial": 100,
+      "ticks": 3181,
+      "legRetries": 149,
+      "loadedReassignments": 7,
+      "failed": 13,
+      "completed": 110,
+      "cancelled": 0
+    },
+    {
+      "scenario": "crowd",
+      "initial": 500,
+      "ticks": 3180,
+      "legRetries": 112,
+      "loadedReassignments": 6,
+      "failed": 7,
+      "completed": 102,
+      "cancelled": 1
+    },
+    {
+      "scenario": "crowd",
+      "initial": 1000,
+      "ticks": 3180,
+      "legRetries": 95,
+      "loadedReassignments": 4,
+      "failed": 6,
+      "completed": 82,
+      "cancelled": 0
+    }
+  ]
+}

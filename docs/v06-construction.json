@@ -1,0 +1,4351 @@
+{
+  "os": "win32 10.0.26200 x64",
+  "cpu": "Intel(R) Core(TM) i5-9500 CPU @ 3.00GHz",
+  "cores": 6,
+  "ram": 34202669056,
+  "node": "v22.15.0",
+  "startedUTC": "2026-12-14T11:46:14.076Z",
+  "browser": "Edge 159.0.4402.55",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scale": 1,
+  "samples": [
+    {
+      "construction": {
+        "completed": 7,
+        "cancelled": 0,
+        "demolished": 0,
+        "buildings": [
+          {
+            "id": 2,
+            "kind": "mill",
+            "state": "Completed",
+            "work": 320,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 6,
+              "stone": 4,
+              "plank": 0
+            },
+            "batches": 36
+          },
+          {
+            "id": 3,
+            "kind": "depot",
+            "state": "Completed",
+            "work": 380,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 6,
+              "plank": 8
+            },
+            "batches": 0
+          },
+          {
+            "id": 4,
+            "kind": "house",
+            "state": "Completed",
+            "work": 260,
+            "level": 60,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 4,
+              "plank": 6
+            },
+            "batches": 0
+          },
+          {
+            "id": 5,
+            "kind": "tower",
+            "state": "Completed",
+            "work": 360,
+            "level": 60,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 8,
+              "plank": 8
+            },
+            "batches": 0
+          },
+          {
+            "id": 6,
+            "kind": "depot",
+            "state": "Completed",
+            "work": 380,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 6,
+              "plank": 8
+            },
+            "batches": 0
+          },
+          {
+            "id": 7,
+            "kind": "lodge",
+            "state": "Completed",
+            "work": 220,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 4,
+              "stone": 2,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 8,
+            "kind": "quarry",
+            "state": "Completed",
+            "work": 240,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 4,
+              "stone": 2,
+              "plank": 0
+            },
+            "batches": 0
+          }
+        ],
+        "ports": [
+          {
+            "id": 1,
+            "port": "warehouse",
+            "stock": {
+              "log": 1,
+              "stone": 50,
+              "plank": 3
+            },
+            "booked": 4,
+            "outgoing": 0
+          },
+          {
+            "id": 9,
+            "port": "input",
+            "stock": {
+              "log": 2,
+              "stone": 0,
+              "plank": 0
+            },
+            "booked": 2,
+            "outgoing": 0
+          },
+          {
+            "id": 10,
+            "port": "output",
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 11,
+            "port": "warehouse",
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 12,
+            "port": "warehouse",
+            "stock": {
+              "log": 0,
+              "stone": 11,
+              "plank": 0
+            },
+            "booked": 1,
+            "outgoing": 0
+          }
+        ],
+        "consumed": {
+          "log": 36,
+          "stone": 0,
+          "plank": 0
+        },
+        "products": {
+          "log": 0,
+          "stone": 0,
+          "plank": 36
+        },
+        "built": {
+          "log": 14,
+          "stone": 32,
+          "plank": 30
+        },
+        "salvage": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "plank": {
+          "ground": 0,
+          "carried": 3,
+          "stored": 3,
+          "site": 0,
+          "input": 0,
+          "output": 0,
+          "reserved": 0,
+          "actual": 6,
+          "expected": 6,
+          "difference": 0
+        },
+        "maxSites": 7,
+        "maxBuilders": 4,
+        "maxShipments": 8,
+        "maxCouriers": 8
+      },
+      "terrain": {
+        "chunks": 62,
+        "rasterMs": 1020.4999999888241
+      },
+      "warmup": {
+        "chunks": 15,
+        "rasterMs": 234.39999999850988
+      },
+      "spikes": [
+        {
+          "frame": 377,
+          "atMs": 7567.60000000149,
+          "gapMs": 153.30000000074506,
+          "sim": 1.9000000022351742,
+          "routing": 0,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 23615944,
+          "lastHeap": 23444348
+        },
+        {
+          "frame": 995,
+          "atMs": 18135.400000002235,
+          "gapMs": 144.90000000223517,
+          "sim": 0.8000000007450581,
+          "routing": 0.09999999776482582,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 19210417,
+          "lastHeap": 40093342
+        },
+        {
+          "frame": 7973,
+          "atMs": 134746.30000000075,
+          "gapMs": 140.10000000149012,
+          "sim": 0.19999999925494194,
+          "routing": 0,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 19958472,
+          "lastHeap": 32105592
+        }
+      ],
+      "scenario": "town",
+      "speed": 1,
+      "wallMs": 600002.6999999993,
+      "targetMs": 600000,
+      "seed": 240618,
+      "ticks": 11989,
+      "count": 20,
+      "moved": 20,
+      "initialDistances": [],
+      "heapStart": 28458613,
+      "heapEnd": 22025389,
+      "fps": 59.84478119851855,
+      "frameMs": {
+        "n": 35847,
+        "total": 598999.5999999978,
+        "mean": 16.709894830808654,
+        "p50": 16.699999999254942,
+        "p95": 17.400000002235174,
+        "p99": 22.300000000745058,
+        "max": 153.30000000074506
+      },
+      "tickMs": {
+        "n": 11989,
+        "total": 2514.7000001706183,
+        "mean": 0.20975060473522547,
+        "p50": 0.10000000149011612,
+        "p95": 0.5,
+        "p99": 1.3999999985098839,
+        "max": 10.200000002980232
+      },
+      "pathsMs": {
+        "n": 11989,
+        "total": 147.89999992772937,
+        "mean": 0.012336308276564298,
+        "p50": 0,
+        "p95": 0.10000000149011612,
+        "p99": 0.10000000149011612,
+        "max": 7
+      },
+      "requests": {
+        "n": 11989,
+        "total": 2964,
+        "mean": 0.24722662440570523,
+        "p50": 0,
+        "p95": 1,
+        "p99": 3,
+        "max": 7
+      },
+      "waitTicks": {
+        "n": 2964,
+        "total": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "queue": {
+        "n": 11989,
+        "total": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "peakBeforeProcessing": 7,
+      "cancelledRequests": 0,
+      "pileCounts": {
+        "n": 11989,
+        "total": 41219,
+        "mean": 3.4380682292101095,
+        "p50": 1,
+        "p95": 10,
+        "p99": 11,
+        "max": 11
+      },
+      "ledger": {
+        "initial": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "produced": {
+          "log": 55,
+          "stone": 96,
+          "plank": 0
+        },
+        "extracted": {
+          "log": 55,
+          "stone": 96,
+          "plank": 0
+        },
+        "delivered": {
+          "log": 84,
+          "stone": 94,
+          "plank": 33
+        },
+        "consumed": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "external": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "log": {
+          "ground": 0,
+          "carried": 2,
+          "stored": 1,
+          "site": 0,
+          "input": 2,
+          "output": 0,
+          "reserved": 0,
+          "actual": 5,
+          "expected": 5,
+          "difference": 0
+        },
+        "stone": {
+          "ground": 2,
+          "carried": 1,
+          "stored": 61,
+          "site": 0,
+          "input": 0,
+          "output": 0,
+          "reserved": 1,
+          "actual": 64,
+          "expected": 64,
+          "difference": 0
+        },
+        "checks": 1613,
+        "errors": 0
+      },
+      "harvestPerMinute": 15.099932050305792,
+      "deliveryPerMinute": 21.0999050504273,
+      "stockGain": 54,
+      "stock": {
+        "log": 1,
+        "stone": 50,
+        "plank": 3
+      },
+      "booked": 4,
+      "active": 7,
+      "harvest": {
+        "completed": 151,
+        "failed": 7,
+        "cancelled": 0
+      },
+      "transport": {
+        "completed": 211,
+        "failed": 4,
+        "cancelled": 0
+      },
+      "allJobs": {
+        "completed": 2439,
+        "failed": 11,
+        "cancelled": 20
+      },
+      "gate": {
+        "admissions": 211,
+        "meanTicks": 127.45971563981043,
+        "maxTicks": 371
+      },
+      "blocked": 2550,
+      "recoveries": 224,
+      "recovered": 135,
+      "checkpoints": [
+        {
+          "wallMs": 60015.199999999255,
+          "tick": 1190,
+          "heap": 36721166,
+          "produced": {
+            "log": 20,
+            "stone": 21,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 6,
+            "stone": 14,
+            "plank": 0
+          },
+          "piles": 8,
+          "inTransit": 2,
+          "errors": 0,
+          "failed": 2
+        },
+        {
+          "wallMs": 120008.80000000075,
+          "tick": 2390,
+          "heap": 27972135,
+          "produced": {
+            "log": 42,
+            "stone": 38,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 19,
+            "stone": 32,
+            "plank": 0
+          },
+          "piles": 10,
+          "inTransit": 3,
+          "errors": 0,
+          "failed": 4
+        },
+        {
+          "wallMs": 180001.1000000015,
+          "tick": 3589,
+          "heap": 32712992,
+          "produced": {
+            "log": 55,
+            "stone": 47,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 36,
+            "stone": 38,
+            "plank": 2
+          },
+          "piles": 7,
+          "inTransit": 6,
+          "errors": 0,
+          "failed": 4
+        },
+        {
+          "wallMs": 240011.30000000075,
+          "tick": 4790,
+          "heap": 24343773,
+          "produced": {
+            "log": 55,
+            "stone": 55,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 55,
+            "stone": 45,
+            "plank": 7
+          },
+          "piles": 3,
+          "inTransit": 5,
+          "errors": 0,
+          "failed": 4
+        },
+        {
+          "wallMs": 300004.1000000015,
+          "tick": 5989,
+          "heap": 38477694,
+          "produced": {
+            "log": 55,
+            "stone": 62,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 60,
+            "stone": 59,
+            "plank": 10
+          },
+          "piles": 1,
+          "inTransit": 5,
+          "errors": 0,
+          "failed": 4
+        },
+        {
+          "wallMs": 360014.30000000075,
+          "tick": 7190,
+          "heap": 32431856,
+          "produced": {
+            "log": 55,
+            "stone": 70,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 66,
+            "stone": 69,
+            "plank": 16
+          },
+          "piles": 1,
+          "inTransit": 1,
+          "errors": 0,
+          "failed": 4
+        },
+        {
+          "wallMs": 420006.90000000224,
+          "tick": 8390,
+          "heap": 25873748,
+          "produced": {
+            "log": 55,
+            "stone": 76,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 70,
+            "stone": 75,
+            "plank": 20
+          },
+          "piles": 1,
+          "inTransit": 1,
+          "errors": 0,
+          "failed": 4
+        },
+        {
+          "wallMs": 480016.69999999925,
+          "tick": 9590,
+          "heap": 27171843,
+          "produced": {
+            "log": 55,
+            "stone": 82,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 74,
+            "stone": 81,
+            "plank": 24
+          },
+          "piles": 1,
+          "inTransit": 1,
+          "errors": 0,
+          "failed": 4
+        },
+        {
+          "wallMs": 540010,
+          "tick": 10790,
+          "heap": 23476846,
+          "produced": {
+            "log": 55,
+            "stone": 88,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 79,
+            "stone": 87,
+            "plank": 30
+          },
+          "piles": 1,
+          "inTransit": 3,
+          "errors": 0,
+          "failed": 4
+        },
+        {
+          "wallMs": 600002.6999999993,
+          "tick": 11989,
+          "heap": 22047953,
+          "produced": {
+            "log": 55,
+            "stone": 96,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 84,
+            "stone": 94,
+            "plank": 33
+          },
+          "piles": 1,
+          "inTransit": 6,
+          "errors": 0,
+          "failed": 4
+        }
+      ]
+    },
+    {
+      "construction": {
+        "completed": 4,
+        "cancelled": 1,
+        "demolished": 0,
+        "buildings": [
+          {
+            "id": 3,
+            "kind": "quarry",
+            "state": "Completed",
+            "work": 240,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 4,
+              "stone": 2,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 4,
+            "kind": "mill",
+            "state": "Completed",
+            "work": 320,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 6,
+              "stone": 4,
+              "plank": 0
+            },
+            "batches": 11
+          },
+          {
+            "id": 5,
+            "kind": "lodge",
+            "state": "Completed",
+            "work": 220,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 4,
+              "stone": 2,
+              "plank": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 6,
+            "kind": "house",
+            "state": "Completed",
+            "work": 260,
+            "level": 60,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 4,
+              "plank": 6
+            },
+            "batches": 0
+          }
+        ],
+        "ports": [
+          {
+            "id": 1,
+            "port": "warehouse",
+            "stock": {
+              "log": 42,
+              "stone": 8,
+              "plank": 1
+            },
+            "booked": 9,
+            "outgoing": 0
+          },
+          {
+            "id": 7,
+            "port": "input",
+            "stock": {
+              "log": 4,
+              "stone": 0,
+              "plank": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 8,
+            "port": "output",
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 4
+            },
+            "booked": 0,
+            "outgoing": 1
+          }
+        ],
+        "consumed": {
+          "log": 11,
+          "stone": 0,
+          "plank": 0
+        },
+        "products": {
+          "log": 0,
+          "stone": 0,
+          "plank": 11
+        },
+        "built": {
+          "log": 14,
+          "stone": 12,
+          "plank": 6
+        },
+        "salvage": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "plank": {
+          "ground": 0,
+          "carried": 0,
+          "stored": 1,
+          "site": 0,
+          "input": 0,
+          "output": 4,
+          "reserved": 0,
+          "actual": 5,
+          "expected": 5,
+          "difference": 0
+        },
+        "maxSites": 5,
+        "maxBuilders": 3,
+        "maxShipments": 18,
+        "maxCouriers": 12
+      },
+      "terrain": {
+        "chunks": 47,
+        "rasterMs": 801.7999999895692
+      },
+      "warmup": {
+        "chunks": 15,
+        "rasterMs": 249.9999999962747
+      },
+      "spikes": [
+        {
+          "frame": 128,
+          "atMs": 3459.900000002235,
+          "gapMs": 154,
+          "sim": 9.300000000745058,
+          "routing": 0.19999999925494194,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 49559495,
+          "lastHeap": 39205401
+        },
+        {
+          "frame": 222,
+          "atMs": 5159.60000000149,
+          "gapMs": 131.10000000149012,
+          "sim": 1.8999999985098839,
+          "routing": 0.10000000149011612,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 55118088,
+          "lastHeap": 50100583
+        },
+        {
+          "frame": 2115,
+          "atMs": 37037.60000000149,
+          "gapMs": 193.80000000074506,
+          "sim": 8.200000002980232,
+          "routing": 0.30000000447034836,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 29518970,
+          "lastHeap": 26539137
+        }
+      ],
+      "scenario": "rebuild",
+      "speed": 4,
+      "wallMs": 90013.10000000149,
+      "targetMs": 90000,
+      "seed": 240618,
+      "ticks": 7181,
+      "count": 100,
+      "moved": 100,
+      "initialDistances": [],
+      "heapStart": 29008889,
+      "heapEnd": 22798719,
+      "fps": 59.22932433991351,
+      "frameMs": {
+        "n": 5288,
+        "total": 89280.10000000149,
+        "mean": 16.88352874432706,
+        "p50": 16.699999999254942,
+        "p95": 21.900000002235174,
+        "p99": 30.600000001490116,
+        "max": 193.80000000074506
+      },
+      "tickMs": {
+        "n": 7181,
+        "total": 3412.8999999538064,
+        "mean": 0.47526806850770176,
+        "p50": 0.30000000074505806,
+        "p95": 1.300000000745058,
+        "p99": 3.800000000745058,
+        "max": 25.100000001490116
+      },
+      "pathsMs": {
+        "n": 7181,
+        "total": 188.80000007525086,
+        "mean": 0.02629160285130913,
+        "p50": 0,
+        "p95": 0.10000000149011612,
+        "p99": 0.20000000298023224,
+        "max": 4.700000002980232
+      },
+      "requests": {
+        "n": 7181,
+        "total": 8032,
+        "mean": 1.1185071717031054,
+        "p50": 0,
+        "p95": 5,
+        "p99": 8,
+        "max": 20
+      },
+      "waitTicks": {
+        "n": 8032,
+        "total": 23,
+        "mean": 0.002863545816733068,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 1
+      },
+      "queue": {
+        "n": 7181,
+        "total": 23,
+        "mean": 0.003202896532516363,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 10
+      },
+      "peakBeforeProcessing": 30,
+      "cancelledRequests": 0,
+      "pileCounts": {
+        "n": 7181,
+        "total": 70787,
+        "mean": 9.857540732488511,
+        "p50": 11,
+        "p95": 12,
+        "p99": 13,
+        "max": 13
+      },
+      "ledger": {
+        "initial": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "produced": {
+          "log": 90,
+          "stone": 32,
+          "plank": 0
+        },
+        "extracted": {
+          "log": 90,
+          "stone": 32,
+          "plank": 0
+        },
+        "delivered": {
+          "log": 75,
+          "stone": 22,
+          "plank": 7
+        },
+        "consumed": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "external": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0
+        },
+        "log": {
+          "ground": 17,
+          "carried": 2,
+          "stored": 42,
+          "site": 0,
+          "input": 4,
+          "output": 0,
+          "reserved": 2,
+          "actual": 65,
+          "expected": 65,
+          "difference": 0
+        },
+        "stone": {
+          "ground": 9,
+          "carried": 3,
+          "stored": 8,
+          "site": 0,
+          "input": 0,
+          "output": 0,
+          "reserved": 1,
+          "actual": 20,
+          "expected": 20,
+          "difference": 0
+        },
+        "checks": 1050,
+        "errors": 0
+      },
+      "harvestPerMinute": 81.32149653772483,
+      "deliveryPerMinute": 69.32324295019166,
+      "stockGain": 51,
+      "stock": {
+        "log": 42,
+        "stone": 8,
+        "plank": 1
+      },
+      "booked": 9,
+      "active": 9,
+      "harvest": {
+        "completed": 122,
+        "failed": 14,
+        "cancelled": 0
+      },
+      "transport": {
+        "completed": 104,
+        "failed": 43,
+        "cancelled": 0
+      },
+      "allJobs": {
+        "completed": 6305,
+        "failed": 108,
+        "cancelled": 14
+      },
+      "gate": {
+        "admissions": 111,
+        "meanTicks": 275.97297297297297,
+        "maxTicks": 974
+      },
+      "blocked": 9749,
+      "recoveries": 1433,
+      "recovered": 685,
+      "checkpoints": [
+        {
+          "wallMs": 60000.20000000298,
+          "tick": 4780,
+          "heap": 33490772,
+          "produced": {
+            "log": 90,
+            "stone": 24,
+            "plank": 0
+          },
+          "delivered": {
+            "log": 49,
+            "stone": 18,
+            "plank": 4
+          },
+          "piles": 11,
+          "inTransit": 9,
+          "errors": 0,
+          "failed": 24
+        }
+      ]
+    },
+    {
+      "construction": {
+        "completed": 3,
+        "cancelled": 0,
+        "demolished": 0,
+        "buildings": [
+          {
+            "id": 2,
+            "kind": "mill",
+            "state": "Completed",
+            "work": 320,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 6,
+              "stone": 4,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 2
+          },
+          {
+            "id": 3,
+            "kind": "depot",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 6,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 4,
+            "kind": "house",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 60,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 4,
+              "plank": 1,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 5,
+            "kind": "tower",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 60,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 8,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 6,
+            "kind": "depot",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 6,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 7,
+            "kind": "lodge",
+            "state": "Completed",
+            "work": 220,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 4,
+              "stone": 2,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 8,
+            "kind": "quarry",
+            "state": "Completed",
+            "work": 240,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 4,
+              "stone": 2,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          }
+        ],
+        "ports": [
+          {
+            "id": 1,
+            "port": "warehouse",
+            "stock": {
+              "log": 10,
+              "stone": 5,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 5,
+            "outgoing": 1
+          },
+          {
+            "id": 3,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 6,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 4,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 4,
+              "plank": 1,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 1,
+            "outgoing": 0
+          },
+          {
+            "id": 5,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 8,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 6,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 6,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 9,
+            "port": "input",
+            "stock": {
+              "log": 3,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 1,
+            "outgoing": 0
+          },
+          {
+            "id": 10,
+            "port": "output",
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 1,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 0,
+            "outgoing": 1
+          }
+        ],
+        "consumed": {
+          "log": 2,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "products": {
+          "log": 0,
+          "stone": 0,
+          "plank": 2,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "built": {
+          "log": 14,
+          "stone": 8,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "salvage": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "plank": {
+          "equipped": 0,
+          "ground": 0,
+          "carried": 0,
+          "stored": 0,
+          "site": 1,
+          "input": 0,
+          "output": 1,
+          "reserved": 0,
+          "actual": 2,
+          "expected": 2,
+          "difference": 0
+        },
+        "maxSites": 7,
+        "maxBuilders": 4,
+        "maxShipments": 8,
+        "maxCouriers": 7
+      },
+      "terrain": {
+        "chunks": 49,
+        "rasterMs": 809.3999999999069
+      },
+      "warmup": {
+        "chunks": 15,
+        "rasterMs": 212.4000000008382
+      },
+      "spikes": [
+        {
+          "frame": 67,
+          "atMs": 2582.100000000093,
+          "gapMs": 186.89999999990687,
+          "sim": 17.90000000037253,
+          "routing": 0.10000000009313226,
+          "chunks": 1,
+          "rasterMs": 13.699999999720603,
+          "heap": 23392977,
+          "lastHeap": 40697070
+        },
+        {
+          "frame": 210,
+          "atMs": 5149.700000000186,
+          "gapMs": 140.5,
+          "sim": 4.899999999906868,
+          "routing": 2.5,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 44394625,
+          "lastHeap": 38644672
+        },
+        {
+          "frame": 1947,
+          "atMs": 34284.39999999991,
+          "gapMs": 129.59999999962747,
+          "sim": 0.5,
+          "routing": 0,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 36317897,
+          "lastHeap": 34155727
+        }
+      ],
+      "scenario": "district",
+      "speed": 4,
+      "wallMs": 40011.10000000009,
+      "targetMs": 40000,
+      "seed": 240618,
+      "ticks": 3152,
+      "count": 20,
+      "moved": 20,
+      "initialDistances": [],
+      "heapStart": 30267035,
+      "heapEnd": 38644221,
+      "fps": 58.864790838572475,
+      "frameMs": {
+        "n": 2291,
+        "total": 38919.700000000186,
+        "mean": 16.988083806198247,
+        "p50": 16.699999999720603,
+        "p95": 22.299999999813735,
+        "p99": 30.5,
+        "max": 186.89999999990687
+      },
+      "tickMs": {
+        "n": 3152,
+        "total": 644.6000000000931,
+        "mean": 0.20450507614216154,
+        "p50": 0.10000000009313226,
+        "p95": 0.5,
+        "p99": 1.2000000001862645,
+        "max": 13.199999999720603
+      },
+      "pathsMs": {
+        "n": 3152,
+        "total": 42.000000005587935,
+        "mean": 0.013324873098219522,
+        "p50": 0,
+        "p95": 0.10000000009313226,
+        "p99": 0.10000000009313226,
+        "max": 3.6999999997206032
+      },
+      "requests": {
+        "n": 3152,
+        "total": 797,
+        "mean": 0.2528553299492386,
+        "p50": 0,
+        "p95": 1,
+        "p99": 2,
+        "max": 7
+      },
+      "waitTicks": {
+        "n": 797,
+        "total": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "queue": {
+        "n": 3152,
+        "total": 0,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "peakBeforeProcessing": 7,
+      "cancelledRequests": 0,
+      "pileCounts": {
+        "n": 3152,
+        "total": 23085,
+        "mean": 7.323921319796955,
+        "p50": 9,
+        "p95": 11,
+        "p99": 11,
+        "max": 11
+      },
+      "ledger": {
+        "initial": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "produced": {
+          "log": 54,
+          "stone": 44,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "extracted": {
+          "log": 54,
+          "stone": 44,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "delivered": {
+          "log": 29,
+          "stone": 38,
+          "plank": 1,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "consumed": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "external": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "log": {
+          "equipped": 0,
+          "ground": 22,
+          "carried": 3,
+          "stored": 10,
+          "site": 0,
+          "input": 3,
+          "output": 0,
+          "reserved": 2,
+          "actual": 38,
+          "expected": 38,
+          "difference": 0
+        },
+        "stone": {
+          "equipped": 0,
+          "ground": 7,
+          "carried": 0,
+          "stored": 5,
+          "site": 24,
+          "input": 0,
+          "output": 0,
+          "reserved": 0,
+          "actual": 36,
+          "expected": 36,
+          "difference": 0
+        },
+        "checks": 591,
+        "errors": 0
+      },
+      "harvestPerMinute": 146.959218816778,
+      "deliveryPerMinute": 101.97170285245821,
+      "stockGain": 15,
+      "stock": {
+        "log": 10,
+        "stone": 5,
+        "plank": 0,
+        "grain": 0,
+        "flour": 0,
+        "water": 0,
+        "bread": 0,
+        "iron": 0,
+        "axe": 0,
+        "pickaxe": 0,
+        "shovel": 0,
+        "hammer": 0,
+        "sickle": 0,
+        "saw": 0
+      },
+      "booked": 5,
+      "active": 7,
+      "harvest": {
+        "completed": 98,
+        "failed": 7,
+        "cancelled": 0
+      },
+      "transport": {
+        "completed": 68,
+        "failed": 4,
+        "cancelled": 0
+      },
+      "allJobs": {
+        "completed": 542,
+        "failed": 11,
+        "cancelled": 14
+      },
+      "gate": {
+        "admissions": 69,
+        "meanTicks": 118.73913043478261,
+        "maxTicks": 339
+      },
+      "blocked": 791,
+      "recoveries": 118,
+      "recovered": 49,
+      "checkpoints": []
+    },
+    {
+      "construction": {
+        "completed": 3,
+        "cancelled": 0,
+        "demolished": 0,
+        "buildings": [
+          {
+            "id": 2,
+            "kind": "mill",
+            "state": "Completed",
+            "work": 320,
+            "level": 100,
+            "jobs": 1,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 6,
+              "stone": 4,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 3,
+            "kind": "depot",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 1,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 4,
+            "kind": "house",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 60,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 5,
+            "kind": "tower",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 60,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 5,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 6,
+            "kind": "depot",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 6,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 7,
+            "kind": "lodge",
+            "state": "Completed",
+            "work": 220,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 4,
+              "stone": 2,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 8,
+            "kind": "quarry",
+            "state": "Completed",
+            "work": 240,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 4,
+              "stone": 2,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          }
+        ],
+        "ports": [
+          {
+            "id": 1,
+            "port": "warehouse",
+            "stock": {
+              "log": 18,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 9,
+            "outgoing": 0
+          },
+          {
+            "id": 3,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 1,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 1,
+            "outgoing": 0
+          },
+          {
+            "id": 4,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 5,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 5,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 1,
+            "outgoing": 0
+          },
+          {
+            "id": 6,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 6,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 9,
+            "port": "input",
+            "stock": {
+              "log": 4,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 10,
+            "port": "output",
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          }
+        ],
+        "consumed": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "products": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "built": {
+          "log": 14,
+          "stone": 8,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "salvage": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "plank": {
+          "equipped": 0,
+          "ground": 0,
+          "carried": 0,
+          "stored": 0,
+          "site": 0,
+          "input": 0,
+          "output": 0,
+          "reserved": 0,
+          "actual": 0,
+          "expected": 0,
+          "difference": 0
+        },
+        "maxSites": 7,
+        "maxBuilders": 3,
+        "maxShipments": 19,
+        "maxCouriers": 11
+      },
+      "terrain": {
+        "chunks": 54,
+        "rasterMs": 852.3999999980442
+      },
+      "warmup": {
+        "chunks": 15,
+        "rasterMs": 210.50000000046566
+      },
+      "spikes": [
+        {
+          "frame": 129,
+          "atMs": 3117.1999999997206,
+          "gapMs": 129.29999999981374,
+          "sim": 2.3999999994412065,
+          "routing": 0.2999999998137355,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 36988497,
+          "lastHeap": 40591128
+        },
+        {
+          "frame": 239,
+          "atMs": 5135.199999999721,
+          "gapMs": 161.89999999990687,
+          "sim": 6.699999999720603,
+          "routing": 0.39999999990686774,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 49484061,
+          "lastHeap": 45259194
+        }
+      ],
+      "scenario": "district",
+      "speed": 4,
+      "wallMs": 40008.5,
+      "targetMs": 40000,
+      "seed": 240618,
+      "ticks": 3180,
+      "count": 100,
+      "moved": 100,
+      "initialDistances": [],
+      "heapStart": 29836521,
+      "heapEnd": 33109648,
+      "fps": 59.19118957990541,
+      "frameMs": {
+        "n": 2324,
+        "total": 39262.60000000009,
+        "mean": 16.894406196213467,
+        "p50": 16.699999999720603,
+        "p95": 21.899999999906868,
+        "p99": 29.700000000186265,
+        "max": 161.89999999990687
+      },
+      "tickMs": {
+        "n": 3180,
+        "total": 1252.699999990873,
+        "mean": 0.3939308176071928,
+        "p50": 0.3000000002793968,
+        "p95": 0.8000000002793968,
+        "p99": 1.5,
+        "max": 17.899999999906868
+      },
+      "pathsMs": {
+        "n": 3180,
+        "total": 63.09999999310821,
+        "mean": 0.019842767293430257,
+        "p50": 0,
+        "p95": 0.10000000009313226,
+        "p99": 0.20000000018626451,
+        "max": 0.8000000002793968
+      },
+      "requests": {
+        "n": 3180,
+        "total": 3600,
+        "mean": 1.1320754716981132,
+        "p50": 0,
+        "p95": 5,
+        "p99": 8,
+        "max": 20
+      },
+      "waitTicks": {
+        "n": 3600,
+        "total": 22,
+        "mean": 0.006111111111111111,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 1
+      },
+      "queue": {
+        "n": 3180,
+        "total": 22,
+        "mean": 0.006918238993710692,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 10
+      },
+      "peakBeforeProcessing": 30,
+      "cancelledRequests": 0,
+      "pileCounts": {
+        "n": 3180,
+        "total": 25618,
+        "mean": 8.055974842767295,
+        "p50": 8,
+        "p95": 12,
+        "p99": 12,
+        "max": 12
+      },
+      "ledger": {
+        "initial": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "produced": {
+          "log": 65,
+          "stone": 22,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "extracted": {
+          "log": 65,
+          "stone": 22,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "delivered": {
+          "log": 37,
+          "stone": 22,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "consumed": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "external": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "log": {
+          "equipped": 0,
+          "ground": 21,
+          "carried": 8,
+          "stored": 18,
+          "site": 0,
+          "input": 4,
+          "output": 0,
+          "reserved": 1,
+          "actual": 51,
+          "expected": 51,
+          "difference": 0
+        },
+        "stone": {
+          "equipped": 0,
+          "ground": 0,
+          "carried": 2,
+          "stored": 0,
+          "site": 12,
+          "input": 0,
+          "output": 0,
+          "reserved": 0,
+          "actual": 14,
+          "expected": 14,
+          "difference": 0
+        },
+        "checks": 596,
+        "errors": 0
+      },
+      "harvestPerMinute": 130.47227464163865,
+      "deliveryPerMinute": 88.48119774547908,
+      "stockGain": 18,
+      "stock": {
+        "log": 18,
+        "stone": 0,
+        "plank": 0,
+        "grain": 0,
+        "flour": 0,
+        "water": 0,
+        "bread": 0,
+        "iron": 0,
+        "axe": 0,
+        "pickaxe": 0,
+        "shovel": 0,
+        "hammer": 0,
+        "sickle": 0,
+        "saw": 0
+      },
+      "booked": 9,
+      "active": 11,
+      "harvest": {
+        "completed": 87,
+        "failed": 9,
+        "cancelled": 1
+      },
+      "transport": {
+        "completed": 59,
+        "failed": 24,
+        "cancelled": 0
+      },
+      "allJobs": {
+        "completed": 2765,
+        "failed": 36,
+        "cancelled": 16
+      },
+      "gate": {
+        "admissions": 62,
+        "meanTicks": 161.2741935483871,
+        "maxTicks": 650
+      },
+      "blocked": 4401,
+      "recoveries": 606,
+      "recovered": 306,
+      "checkpoints": []
+    },
+    {
+      "construction": {
+        "completed": 0,
+        "cancelled": 0,
+        "demolished": 0,
+        "buildings": [
+          {
+            "id": 2,
+            "kind": "mill",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 6,
+              "stone": 2,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 3,
+            "kind": "depot",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 2,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 4,
+            "kind": "house",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 60,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 5,
+            "kind": "tower",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 60,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 6,
+            "kind": "depot",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 3,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 7,
+            "kind": "lodge",
+            "state": "Ready",
+            "work": 0,
+            "level": 100,
+            "jobs": 2,
+            "stock": {
+              "log": 4,
+              "stone": 2,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 8,
+            "kind": "quarry",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 4,
+              "stone": 1,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          }
+        ],
+        "ports": [
+          {
+            "id": 1,
+            "port": "warehouse",
+            "stock": {
+              "log": 11,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 9,
+            "outgoing": 0
+          },
+          {
+            "id": 2,
+            "port": "site",
+            "stock": {
+              "log": 6,
+              "stone": 2,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 1,
+            "outgoing": 0
+          },
+          {
+            "id": 3,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 2,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 4,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 5,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 6,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 3,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 7,
+            "port": "site",
+            "stock": {
+              "log": 4,
+              "stone": 2,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 8,
+            "port": "site",
+            "stock": {
+              "log": 4,
+              "stone": 1,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 1,
+            "outgoing": 0
+          }
+        ],
+        "consumed": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "products": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "built": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "salvage": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "plank": {
+          "equipped": 0,
+          "ground": 0,
+          "carried": 0,
+          "stored": 0,
+          "site": 0,
+          "input": 0,
+          "output": 0,
+          "reserved": 0,
+          "actual": 0,
+          "expected": 0,
+          "difference": 0
+        },
+        "maxSites": 7,
+        "maxBuilders": 0,
+        "maxShipments": 14,
+        "maxCouriers": 7
+      },
+      "terrain": {
+        "chunks": 38,
+        "rasterMs": 574.9999999995343
+      },
+      "warmup": {
+        "chunks": 15,
+        "rasterMs": 201
+      },
+      "spikes": [
+        {
+          "frame": 262,
+          "atMs": 5451.199999999721,
+          "gapMs": 163,
+          "sim": 17.799999999813735,
+          "routing": 0.5,
+          "chunks": 1,
+          "rasterMs": 11.300000000279397,
+          "heap": 55586610,
+          "lastHeap": 54706616
+        },
+        {
+          "frame": 390,
+          "atMs": 7714.0999999996275,
+          "gapMs": 141.6999999997206,
+          "sim": 13.399999999906868,
+          "routing": 0.599999999627471,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 51056972,
+          "lastHeap": 58072853
+        }
+      ],
+      "scenario": "district",
+      "speed": 4,
+      "wallMs": 40005.89999999991,
+      "targetMs": 40000,
+      "seed": 240618,
+      "ticks": 3179,
+      "count": 500,
+      "moved": 500,
+      "initialDistances": [],
+      "heapStart": 32396355,
+      "heapEnd": 51300998,
+      "fps": 59.23400872841766,
+      "frameMs": {
+        "n": 2325,
+        "total": 39251.10000000009,
+        "mean": 16.882193548387136,
+        "p50": 16.600000000093132,
+        "p95": 22.5,
+        "p99": 27.300000000279397,
+        "max": 163
+      },
+      "tickMs": {
+        "n": 3179,
+        "total": 4248.599999994505,
+        "mean": 1.3364580056604294,
+        "p50": 1,
+        "p95": 3.5,
+        "p99": 6.100000000093132,
+        "max": 14.299999999813735
+      },
+      "pathsMs": {
+        "n": 3179,
+        "total": 251.79999999282882,
+        "mean": 0.0792072978901632,
+        "p50": 0,
+        "p95": 0.2999999998137355,
+        "p99": 0.7000000001862645,
+        "max": 9.5
+      },
+      "requests": {
+        "n": 3179,
+        "total": 16906,
+        "mean": 5.3180245360176155,
+        "p50": 1,
+        "p95": 20,
+        "p99": 20,
+        "max": 20
+      },
+      "waitTicks": {
+        "n": 16906,
+        "total": 2859,
+        "mean": 0.16911155802673608,
+        "p50": 0,
+        "p95": 1,
+        "p99": 2,
+        "max": 4
+      },
+      "queue": {
+        "n": 3179,
+        "total": 2859,
+        "mean": 0.8993394149103492,
+        "p50": 0,
+        "p95": 6,
+        "p99": 12,
+        "max": 75
+      },
+      "peakBeforeProcessing": 95,
+      "cancelledRequests": 0,
+      "pileCounts": {
+        "n": 3179,
+        "total": 20413,
+        "mean": 6.421201635734508,
+        "p50": 7,
+        "p95": 10,
+        "p99": 11,
+        "max": 11
+      },
+      "ledger": {
+        "initial": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "produced": {
+          "log": 47,
+          "stone": 14,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "extracted": {
+          "log": 47,
+          "stone": 14,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "delivered": {
+          "log": 27,
+          "stone": 10,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "consumed": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "external": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "log": {
+          "equipped": 0,
+          "ground": 16,
+          "carried": 6,
+          "stored": 11,
+          "site": 14,
+          "input": 0,
+          "output": 0,
+          "reserved": 4,
+          "actual": 47,
+          "expected": 47,
+          "difference": 0
+        },
+        "stone": {
+          "equipped": 0,
+          "ground": 4,
+          "carried": 0,
+          "stored": 0,
+          "site": 10,
+          "input": 0,
+          "output": 0,
+          "reserved": 2,
+          "actual": 14,
+          "expected": 14,
+          "difference": 0
+        },
+        "checks": 438,
+        "errors": 0
+      },
+      "harvestPerMinute": 91.4865057404035,
+      "deliveryPerMinute": 55.491814957293926,
+      "stockGain": 11,
+      "stock": {
+        "log": 11,
+        "stone": 0,
+        "plank": 0,
+        "grain": 0,
+        "flour": 0,
+        "water": 0,
+        "bread": 0,
+        "iron": 0,
+        "axe": 0,
+        "pickaxe": 0,
+        "shovel": 0,
+        "hammer": 0,
+        "sickle": 0,
+        "saw": 0
+      },
+      "booked": 9,
+      "active": 11,
+      "harvest": {
+        "completed": 61,
+        "failed": 11,
+        "cancelled": 2
+      },
+      "transport": {
+        "completed": 37,
+        "failed": 8,
+        "cancelled": 0
+      },
+      "allJobs": {
+        "completed": 15047,
+        "failed": 30,
+        "cancelled": 10
+      },
+      "gate": {
+        "admissions": 38,
+        "meanTicks": 135.71052631578948,
+        "maxTicks": 322
+      },
+      "blocked": 18194,
+      "recoveries": 1364,
+      "recovered": 968,
+      "checkpoints": []
+    },
+    {
+      "construction": {
+        "completed": 0,
+        "cancelled": 0,
+        "demolished": 0,
+        "buildings": [
+          {
+            "id": 2,
+            "kind": "mill",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 5,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 3,
+            "kind": "depot",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 2,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 4,
+            "kind": "house",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 60,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 5,
+            "kind": "tower",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 60,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 3,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 6,
+            "kind": "depot",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 0,
+              "stone": 3,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 7,
+            "kind": "lodge",
+            "state": "Ready",
+            "work": 0,
+            "level": 100,
+            "jobs": 2,
+            "stock": {
+              "log": 4,
+              "stone": 2,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          },
+          {
+            "id": 8,
+            "kind": "quarry",
+            "state": "WaitingMaterials",
+            "work": 0,
+            "level": 100,
+            "jobs": 0,
+            "stock": {
+              "log": 3,
+              "stone": 1,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "paid": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "batches": 0
+          }
+        ],
+        "ports": [
+          {
+            "id": 1,
+            "port": "warehouse",
+            "stock": {
+              "log": 9,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 9,
+            "outgoing": 2
+          },
+          {
+            "id": 2,
+            "port": "site",
+            "stock": {
+              "log": 5,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 1,
+            "outgoing": 0
+          },
+          {
+            "id": 3,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 2,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 4,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 0,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 5,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 3,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 2,
+            "outgoing": 0
+          },
+          {
+            "id": 6,
+            "port": "site",
+            "stock": {
+              "log": 0,
+              "stone": 3,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 1,
+            "outgoing": 0
+          },
+          {
+            "id": 7,
+            "port": "site",
+            "stock": {
+              "log": 4,
+              "stone": 2,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 0,
+            "outgoing": 0
+          },
+          {
+            "id": 8,
+            "port": "site",
+            "stock": {
+              "log": 3,
+              "stone": 1,
+              "plank": 0,
+              "grain": 0,
+              "flour": 0,
+              "water": 0,
+              "bread": 0,
+              "iron": 0,
+              "axe": 0,
+              "pickaxe": 0,
+              "shovel": 0,
+              "hammer": 0,
+              "sickle": 0,
+              "saw": 0
+            },
+            "booked": 1,
+            "outgoing": 0
+          }
+        ],
+        "consumed": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "products": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "built": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "salvage": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "plank": {
+          "equipped": 0,
+          "ground": 0,
+          "carried": 0,
+          "stored": 0,
+          "site": 0,
+          "input": 0,
+          "output": 0,
+          "reserved": 0,
+          "actual": 0,
+          "expected": 0,
+          "difference": 0
+        },
+        "maxSites": 7,
+        "maxBuilders": 0,
+        "maxShipments": 14,
+        "maxCouriers": 7
+      },
+      "terrain": {
+        "chunks": 42,
+        "rasterMs": 593.8999999989755
+      },
+      "warmup": {
+        "chunks": 15,
+        "rasterMs": 209.30000000074506
+      },
+      "spikes": [
+        {
+          "frame": 424,
+          "atMs": 8319.80000000028,
+          "gapMs": 146,
+          "sim": 23.99999999953434,
+          "routing": 1.3000000002793968,
+          "chunks": 1,
+          "rasterMs": 11.899999999906868,
+          "heap": 61951908,
+          "lastHeap": 61816448
+        },
+        {
+          "frame": 448,
+          "atMs": 8849.30000000028,
+          "gapMs": 146.39999999990687,
+          "sim": 23.399999999441206,
+          "routing": 1.400000000372529,
+          "chunks": 0,
+          "rasterMs": 0,
+          "heap": 67953750,
+          "lastHeap": 65787392
+        }
+      ],
+      "scenario": "district",
+      "speed": 4,
+      "wallMs": 40004.90000000037,
+      "targetMs": 40000,
+      "seed": 240618,
+      "ticks": 3179,
+      "count": 1000,
+      "moved": 1000,
+      "initialDistances": [],
+      "heapStart": 33149914,
+      "heapEnd": 62719308,
+      "fps": 58.99780159314415,
+      "frameMs": {
+        "n": 2316,
+        "total": 39255.700000000186,
+        "mean": 16.949784110535486,
+        "p50": 16.699999999720603,
+        "p95": 22.899999999906868,
+        "p99": 27.600000000093132,
+        "max": 146.39999999990687
+      },
+      "tickMs": {
+        "n": 3179,
+        "total": 7514.999999983236,
+        "mean": 2.3639509279594955,
+        "p50": 1.8999999999068677,
+        "p95": 5.100000000093132,
+        "p99": 7.5,
+        "max": 20.799999999813735
+      },
+      "pathsMs": {
+        "n": 3179,
+        "total": 529.5000000051223,
+        "mean": 0.1665618118921429,
+        "p50": 0.10000000009313226,
+        "p95": 0.5,
+        "p99": 2.1000000000931323,
+        "max": 7.800000000279397
+      },
+      "requests": {
+        "n": 3179,
+        "total": 33514,
+        "mean": 10.542308902170493,
+        "p50": 9,
+        "p95": 20,
+        "p99": 20,
+        "max": 20
+      },
+      "waitTicks": {
+        "n": 33514,
+        "total": 21110,
+        "mean": 0.6298860177836129,
+        "p50": 1,
+        "p95": 2,
+        "p99": 3,
+        "max": 4
+      },
+      "queue": {
+        "n": 3179,
+        "total": 21110,
+        "mean": 6.640452972632904,
+        "p50": 0,
+        "p95": 29,
+        "p99": 39,
+        "max": 80
+      },
+      "peakBeforeProcessing": 100,
+      "cancelledRequests": 0,
+      "pileCounts": {
+        "n": 3179,
+        "total": 21594,
+        "mean": 6.792702107581,
+        "p50": 8,
+        "p95": 11,
+        "p99": 12,
+        "max": 12
+      },
+      "ledger": {
+        "initial": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "produced": {
+          "log": 38,
+          "stone": 14,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "extracted": {
+          "log": 38,
+          "stone": 14,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "delivered": {
+          "log": 21,
+          "stone": 11,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "consumed": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "external": {
+          "log": 0,
+          "stone": 0,
+          "plank": 0,
+          "grain": 0,
+          "flour": 0,
+          "water": 0,
+          "bread": 0,
+          "iron": 0,
+          "axe": 0,
+          "pickaxe": 0,
+          "shovel": 0,
+          "hammer": 0,
+          "sickle": 0,
+          "saw": 0
+        },
+        "log": {
+          "equipped": 0,
+          "ground": 11,
+          "carried": 6,
+          "stored": 9,
+          "site": 12,
+          "input": 0,
+          "output": 0,
+          "reserved": 3,
+          "actual": 38,
+          "expected": 38,
+          "difference": 0
+        },
+        "stone": {
+          "equipped": 0,
+          "ground": 2,
+          "carried": 1,
+          "stored": 0,
+          "site": 11,
+          "input": 0,
+          "output": 0,
+          "reserved": 2,
+          "actual": 14,
+          "expected": 14,
+          "difference": 0
+        },
+        "checks": 471,
+        "errors": 0
+      },
+      "harvestPerMinute": 77.9904461703434,
+      "deliveryPerMinute": 47.99412072021133,
+      "stockGain": 9,
+      "stock": {
+        "log": 9,
+        "stone": 0,
+        "plank": 0,
+        "grain": 0,
+        "flour": 0,
+        "water": 0,
+        "bread": 0,
+        "iron": 0,
+        "axe": 0,
+        "pickaxe": 0,
+        "shovel": 0,
+        "hammer": 0,
+        "sickle": 0,
+        "saw": 0
+      },
+      "booked": 9,
+      "active": 14,
+      "harvest": {
+        "completed": 52,
+        "failed": 75,
+        "cancelled": 2
+      },
+      "transport": {
+        "completed": 32,
+        "failed": 7,
+        "cancelled": 0
+      },
+      "allJobs": {
+        "completed": 29307,
+        "failed": 124,
+        "cancelled": 13
+      },
+      "gate": {
+        "admissions": 32,
+        "meanTicks": 100.15625,
+        "maxTicks": 377
+      },
+      "blocked": 38424,
+      "recoveries": 3284,
+      "recovered": 2208,
+      "checkpoints": []
+    }
+  ],
+  "townStartedUTC": "2026-12-13T08:38:20.330Z",
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00003E92) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}
