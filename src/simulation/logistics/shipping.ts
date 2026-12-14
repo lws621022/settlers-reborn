@@ -67,6 +67,7 @@ export class Shipping {
   completed = 0
   failed = 0
   cancelled = 0
+  loadedReassignments = 0
   gateTicks = 0
   gateMax = 0
   admissions = 0
@@ -162,6 +163,7 @@ export class Shipping {
       const t: Shipment = { id, worker: w, owner: w.owner, kind, amount, source: source ?? this.origins.get(w),
         store, entrance, sourceReserved: !!source, capacityReserved: true, phase: 'checking',
         version: this.version, priority: this.priorities[kind] }
+      if (!source) this.loadedReassignments++
       this.active.set(id, t)
       this.assigned.set(w, t)
       t.probe = routes.probe({ start: from, target: entrance, profile: 'carrier' }, tick, result => {
@@ -200,9 +202,20 @@ export class Shipping {
       waiting.push(bid)
     }
     const destinations = this.stores.filter(b => b.active && !b.paused && b.available > 0)
-    const rank = (k: Material, owner: number) => Math.max(-100, ...destinations
-      .filter(b => b.owner === owner && b.needs(k)).map(b => this.rank(b)))
-    const score = (bid: Demand) => bid.priority + rank(bid.kind, bid.owner) + (tick - bid.created) / rules.priorityAgeTicks
+    const ranks = new Map<string,number>()
+    const rank = (k: Material, owner: number) => {
+      const key = k+':'+owner
+      let score = ranks.get(key)
+      if (score===undefined) {
+        score = Math.max(-100,...destinations.filter(b => b.owner===owner && b.needs(k)).map(b=>this.rank(b)))
+        ranks.set(key,score)
+      }
+      return score
+    }
+    // Reserve regular dispatch windows for current demand. Other windows still age without a cap.
+    const urgent = this.s.logistics?.modern && Math.floor(tick / rules.dispatchTicks) % rules.urgentInterval === 0
+    const age = (since:number) => (tick-since)/rules.priorityAgeTicks
+    const score = (bid: Demand) => bid.priority + rank(bid.kind, bid.owner) + (urgent ? Math.min(1,age(bid.created)) : age(bid.created))
     waiting.sort((a, b) => score(b) - score(a) || a.source.id - b.source.id)
     const requests: { source: Source; kind: Material; owner: number; score: number; to?: Warehouse; key?: string }[] =
       waiting.map(d => ({ ...d, score: score(d) }))
@@ -223,12 +236,17 @@ export class Shipping {
         const p = doors[(Math.floor(tick / rules.dispatchTicks) + b.id) % doors.length]
         const source = { ...p, id: -b.id, reserved: 1, inventory: b }
         requests.push({ source, kind, owner: b.owner, to, key,
-          score: this.priorities[kind] + this.rank(to) + (tick - since) / rules.priorityAgeTicks })
+          score: this.priorities[kind] + this.rank(to) + (urgent ? Math.min(1,age(since)) : age(since)) })
       }
     }
     for (const { source: pile, kind, owner, to, key } of requests.sort((a, b) => b.score - a.score)) {
-      const w = porters.filter(p => !p.cargo && !this.assigned.has(p) && p.owner === owner)
-        .sort((a, b) => distance(a.cell, pile) - distance(b.cell, pile) || a.lastJob - b.lastJob)[0]
+      let w:Worker|undefined, nearest=Infinity
+      for (const p of porters) {
+        if (p.cargo || this.assigned.has(p) || p.owner!==owner) continue
+        const d=distance(p.cell,pile)
+        if (d<nearest || (d===nearest && w && p.lastJob<w.lastJob)) { w=p; nearest=d }
+      }
+      if (!w && this.s.logistics?.modern && !porters.some(x=>!x.cargo && !this.assigned.has(x))) break
       if (w && this.start(w, kind, 1, pile, to)) {
         if (key) this.waitingSince.delete(key)
         this.pending.delete(pile.id)
@@ -326,7 +344,7 @@ export class Shipping {
         const t = this.active.get(id)
         if (!t?.sourceReserved || !t.source || inventory(t.source) !== b) throw Error('Orphaned withdrawal')
       }
-      if (b.port === 'site' && materials.some(k => b.stock[k] + b.incoming(k) > b.limit[k])) throw Error('Excess construction delivery')
+      if ((b.port === 'site' || b.port === 'input') && materials.some(k => b.stock[k] + b.incoming(k) > b.limit[k])) throw Error('Excess construction delivery')
     }
   }
 

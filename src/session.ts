@@ -1,3 +1,4 @@
+import economy from './data/economy.json'
 import { generateWorld } from './world/generate'
 import { WorldChanges } from './world/changes'
 import { Simulation } from './simulation/systems'
@@ -29,7 +30,9 @@ export class MapSession {
   private previousCursor?: Point
 
   constructor(seed: number, textures: Textures, viewport: Size, count = settings.count) {
-    const world = generateWorld(seed)
+    const regression = ['logistics-bench', 'worker-bench', 'construction-bench'].includes(import.meta.env.MODE)
+    const crowd = import.meta.env.MODE === 'economy-bench' && new URL(location.href).searchParams.get('scenario')==='crowd'
+    const world = generateWorld(seed, regression || crowd ? undefined : economy.generatorVersion)
     this.spawn = world.buildings[0]
     this.changes = new WorldChanges(world)
     this.map = new Projection(world)
@@ -42,7 +45,7 @@ export class MapSession {
     })
     this.crew = new WorkerSystem(this.changes, { count })
     if (import.meta.env.MODE === 'logistics-bench') fixture(this.crew)
-    if (import.meta.env.MODE !== 'worker-bench') new Logistics(this.crew, import.meta.env.MODE === 'logistics-bench' ? legacyStaff : undefined)
+    if (import.meta.env.MODE !== 'worker-bench') new Logistics(this.crew, import.meta.env.MODE === 'logistics-bench' ? legacyStaff : undefined, !regression)
     this.simulation = new Simulation(world, [this.crew])
     this.home()
   }

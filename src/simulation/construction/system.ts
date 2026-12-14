@@ -1,6 +1,5 @@
 import defs from '../../data/buildings.json'
-import rules from '../../data/logistics.json'
-import type { Building, Material, Stage } from '../../world/model'
+import type { Building, Stage } from '../../world/model'
 import { distance, index, neighbors, type Cell } from '../../world/hex'
 import type { Worker } from '../workers/model'
 import type { Job } from '../workers/jobs'
@@ -24,12 +23,9 @@ export interface Site {
   range: number
   jobs: Set<number>
   batches: number
-  sawTicks: number
   operators: Set<number>
 }
 
-const recipe = rules.saw
-const input = recipe.input as Material, output = recipe.output as Material
 type Action = 'pause' | 'remove' | 'priority' | 'range'
 type Command = { type: 'plan'; kind: Plan; center: Cell } | { type: Action; id: number; value: number }
 
@@ -71,7 +67,7 @@ export class Construction {
     const port = this.l.open(b, sum(cost), 'site')
     Object.assign(port.limit, cost)
     port.paused = true
-    this.sites.set(b.id, { building: b, level: 0, work: 0, batches: 0, sawTicks: 0, operators: new Set(), cost, paid: quantities(),
+    this.sites.set(b.id, { building: b, level: 0, work: 0, batches: 0, operators: new Set(), cost, paid: quantities(),
       materials: port, paused: false, priority: 0, range: defs[kind].range, jobs: new Set(), state: 'Planned' })
     this.message = defs[kind].name + '已放置'
   }
@@ -96,7 +92,9 @@ export class Construction {
       this.sites.delete(b.id)
       this.s.changes.removeBuilding(b.id)
       this.l.retire(b)
-      if (defs[b.kind].production === 'saw') this.staff(b.owner)
+      this.l.production.remove(b.id)
+      this.l.cultivation?.remove(b.id)
+      this.l.population?.changed()
       this.message = defs[b.kind].name + '已移除，剩餘材料已放回地面'
     } else if (order.type === 'range' && defs[b.kind].range && Number.isInteger(order.value)) {
       a.range = Math.min(12, Math.max(1, order.value))
@@ -128,43 +126,18 @@ export class Construction {
     this.commands.length = 0
   }
 
-  /** Assign separate shifts before issuing input orders. Only the on-duty worker can process a batch. */
-  private staff(owner: number) {
-    const mills = [...this.sites.values()].filter(a => a.state === 'Completed' &&
-      a.building.owner === owner && defs[a.building.kind].production === 'saw')
-    if (!mills.length) return
-    for (const mill of mills) mill.operators.clear()
-    const workers = this.s.workers.filter(w => w.owner === owner && w.profession === 'general')
-    workers.forEach((w, i) => mills[i % mills.length].operators.add(w.id))
-    for (const a of mills) {
-      for (const id of a.jobs) {
-        // Activation runs inside the final builder's completion. Only transfer saw shifts.
-        const task = this.s.jobs.all.get(id)
-        if (task?.task.kind === 'saw' && task.workerId && !a.operators.has(task.workerId)) this.s.cancel(id)
-      }
-      this.mill(a).supply.paused = !a.operators.size
-    }
-  }
-
-  private mill(a: Site) {
-    const ports = this.l.ports.filter(p => p.building === a.building && p.active)
-    const supply = ports.find(p => p.port === 'input')!
-    const product = ports.find(p => p.port === 'output')!
-    return { supply, product, ready: supply.stock[input] >= recipe.cost && product.available >= recipe.yield }
-  }
-
   dispatch(free: Worker[]) {
     if (!this.sites.size) return
     const { jobs, tick, changes: { world } } = this.s
     for (const a of [...this.sites.values()].sort((a, b) => b.priority - a.priority || a.building.id - b.building.id)) {
       const b = a.building, def = defs[b.kind]
-      const mill = a.state === 'Completed' && def.production === 'saw'
-      if (a.paused || (mill ? !this.mill(a).ready : !['Clearing','Ready','Building'].includes(a.state))) continue
-      const role = mill ? 'general' : 'builder'
-      const limit = mill ? 1 : def.builders
-      if (a.jobs.size >= limit) continue
-      const eligible = free.filter(w => !w.jobId && w.profession === role && w.owner === b.owner &&
-        (!mill || a.operators.has(w.id)))
+      if (a.state === 'Completed') {
+        this.l.production.dispatch(a,free)
+        continue
+      }
+      const limit = def.builders
+      if (a.paused || !['Clearing','Ready','Building'].includes(a.state) || a.jobs.size >= limit) continue
+      const eligible = free.filter(w => !w.jobId && w.profession === 'builder' && w.owner === b.owner)
         .sort((x, y) => distance(b, x.cell) - distance(b, y.cell) || x.id - y.id)
       const cells = b.footprint.flatMap(p => neighbors(world, p)).filter(p =>
         !this.l.entrance(p) && jobs.policy.canStand(p) && !world.goods.has(index(world, p)))
@@ -173,7 +146,7 @@ export class Construction {
         const cell = cells.filter(p => !jobs.spots.has(index(world, p)))
           .sort((x, y) => distance(w.cell, x) - distance(w.cell, y))[0]
         if (!cell) break
-        const kind = mill ? 'saw' : a.state === 'Clearing' ? 'grade' : 'build'
+        const kind = a.state === 'Clearing' ? 'grade' : 'build'
         const j = jobs.add({ kind, buildingId: b.id, cell }, tick, 5 + a.priority, b.owner)
         if (jobs.claim(j, w, tick)) a.jobs.add(j.id)
         else jobs.close(j, 'cancelled')
@@ -202,21 +175,6 @@ export class Construction {
     if (!a || !a.jobs.has(job.id) || a.paused || w.state !== 'Working' || job.workerId !== w.id
       || distance(t.cell, w.cell) || !a.building.footprint.some(n => distance(n, w.cell) === 1)) return false
     const b = a.building, def = defs[b.kind], { changes } = this.s, { ledger } = this.l
-    if (t.kind === 'saw') {
-      if (!a.operators.has(w.id)) return false
-      const { supply, product, ready } = this.mill(a)
-      if (!ready) return false
-      a.sawTicks++
-      if (a.sawTicks < recipe.ticks) return 'again' as const
-      supply.stock[input] -= recipe.cost
-      product.stock[output] += recipe.yield
-      ledger.ingredients[input] += recipe.cost
-      ledger.processed[output] += recipe.yield
-      a.sawTicks = 0
-      a.batches++
-      ledger.verify()
-      return true
-    }
     if (t.kind === 'grade') {
       if (a.state !== 'Clearing') return false
       if (++a.level < def.level) return 'again' as const
@@ -250,7 +208,7 @@ export class Construction {
     a.materials.active = false
     this.l.retire(b)
     changes.stage(b, undefined)
-    if (def.production === 'saw') this.staff(b.owner)
+    this.l.population?.changed()
     ledger.verify()
     return true
   }

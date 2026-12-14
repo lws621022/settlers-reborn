@@ -1,5 +1,5 @@
 import { distance, inBounds, index, neighbors, type Cell } from './hex'
-import type { Building, Goods, Material, Pile, ResourceKind, Stage, World } from './model'
+import type { Building, Field, Goods, Material, Pile, ResourceKind, Stage, World } from './model'
 import rules from '../data/logistics.json'
 import { biome, slopeAt } from './terrain'
 
@@ -17,12 +17,26 @@ type Listener = (change: Change) => void
 export class WorldChanges {
   private readonly listeners = new Set<Listener>()
   private readonly footprints = new Map<number, Building>()
+  private readonly plots = new Map<number, Field>()
+  get fields(): ReadonlyMap<number, Field> { return this.plots }
+
+  setField(p: Cell, next?: Field) {
+    const id = this.id(p)
+    if (next) {
+      if (!this.plots.has(id)) this.requireFree(id)
+      if (this.id(next) !== id) throw Error('Invalid field')
+      this.plots.set(id, { ...next })
+    } else this.plots.delete(id)
+    this.emit('appearance',[id])
+  }
+
   revision = 0
   private pileId = 0
   private readonly managed = new Set<(building: Building) => boolean>()
   private readonly edits = new Set<(old?: Pile, next?: Pile) => void>()
 
   constructor(readonly world: World) {
+    world.fields = this.plots
     for (const p of world.goods.values()) this.pileId = Math.max(this.pileId, p.id)
     for (const b of world.buildings) for (const cell of b.footprint) this.footprints.set(this.id(cell), b)
   }
@@ -49,7 +63,7 @@ export class WorldChanges {
     const id = this.id(p), t = this.world.tiles[id]
     if (t.elevation === elevation) return
     const terrain = biome(elevation, t.moisture)
-    if (terrain === 'water' && (this.footprints.has(id) || this.world.goods.has(id)
+    if (terrain === 'water' && (this.plots.has(id) || this.footprints.has(id) || this.world.goods.has(id)
       || this.world.resources.has(id) || this.world.barriers.has(id))) {
       throw new Error('Clear occupants before flooding')
     }
@@ -70,8 +84,19 @@ export class WorldChanges {
 
   private requireFree(id: number) {
     const w = this.world
-    if (w.tiles[id].terrain === 'water' || this.footprints.has(id) || w.barriers.has(id)
+    if (this.plots.has(id) || w.tiles[id].terrain === 'water' || this.footprints.has(id) || w.barriers.has(id)
       || w.resources.has(id) || w.goods.has(id)) throw new Error('Occupied or submerged cell')
+  }
+
+  grow(p: Cell, growth: 'seedling' | 'young' | 'mature', amount: number) {
+    const id = this.id(p), old = this.world.resources.get(id)
+    if (growth === 'seedling') this.requireFree(id)
+    else if (!old || old.growth !== (growth === 'young' ? 'seedling' : 'young')) return false
+    if (!Number.isSafeInteger(amount) || amount < 1) throw Error('Invalid timber')
+    this.world.resources.set(id, { id, col:p.col, row:p.row, kind:'tree', amount:growth === 'mature' ? amount : 0,
+      growth:growth === 'mature' ? undefined : growth })
+    this.emit(growth === 'young' ? 'appearance' : 'resource', [id])
+    return true
   }
 
   setResource(p: Cell, resource: { kind: ResourceKind; amount: number } | null) {
@@ -114,7 +139,7 @@ export class WorldChanges {
     if (!Number.isSafeInteger(amount) || amount <= 0) return false
     if (existing) return existing.kind === kind && existing.owner === owner && existing.amount + amount <= existing.capacity
     return amount <= rules.pileLimit && this.world.tiles[id].terrain !== 'water'
-      && !this.world.barriers.has(id) && !this.footprints.has(id) && !this.world.resources.has(id)
+      && !this.plots.has(id) && !this.world.barriers.has(id) && !this.footprints.has(id) && !this.world.resources.has(id)
   }
 
   /** Validate both sides before changing either. Subscribers see the entire exchange. */

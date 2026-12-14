@@ -20,7 +20,7 @@ export class Harvest {
     const { world } = s.changes
     const refresh = (id: number) => {
       const r = world.resources.get(id)
-      if (r && world.tiles[id].owner !== null && r.kind !== 'ore') this.nodes.set(id, r)
+      if (r && !r.growth && world.tiles[id].owner !== null && r.kind !== 'ore') this.nodes.set(id, r)
       else this.nodes.delete(id)
     }
     for (const id of world.resources.keys()) refresh(id)
@@ -45,7 +45,7 @@ export class Harvest {
       const spec = rules.materials[material]
       const owner = world.tiles[id].owner!
       if (node.amount < spec.yield || this.reserved.has(id) || tick < (this.retry.get(id) ?? 0)) continue
-      const eligible = free.filter(w => !used.has(w.id) && w.profession === spec.profession && w.owner === owner)
+      const eligible = free.filter(w => !w.jobId && !used.has(w.id) && w.profession === spec.profession && w.owner === owner)
       if (!eligible.length) continue
       const worker = eligible.sort((a, b) => distance(a.cell, node) - distance(b.cell, node) || a.lastJob - b.lastJob)[0]
       const spot = jobs.policy.goals({ resource: node })

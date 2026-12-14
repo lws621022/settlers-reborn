@@ -1,13 +1,13 @@
 import defaults from '../../data/workers.json'
 import { random } from '../../core/random'
 import { affectsRoutes, Pathfinder } from '../../navigation/pathfinder'
-import { distance, index, neighbor, neighbors } from '../../world/hex'
+import { type Cell, distance, index, neighbor, neighbors } from '../../world/hex'
 import type { WorldChanges } from '../../world/changes'
 import type { World } from '../../world/model'
 import type { SimulationSystem } from '../systems'
 import { JobManager, type Job, type Task } from './jobs'
 import { WorkerRoutes } from './routing'
-import { spawn, type Settings, type Worker } from './model'
+import { spawn, type Settings, Worker } from './model'
 import { facing, Traffic } from './traffic'
 import type { Logistics } from '../logistics/system'
 
@@ -28,6 +28,7 @@ export class WorkerSystem implements SimulationSystem {
   tick = 0
   arrived = 0
   blocked = 0
+  shippingRetries = 0
   recoveries = 0
   recovered = 0
   autonomous = true
@@ -52,6 +53,17 @@ export class WorkerSystem implements SimulationSystem {
         for (const j of this.jobs.all.values()) if (!this.jobs.exists(j.task)) this.removed.add(j.id)
       }
     })
+  }
+
+  admit(id: number, owner: number, cell: Cell) {
+    const key = index(this.changes.world, cell)
+    if (!this.jobs.policy.canStand(cell) || this.byId.has(id) || !this.traffic.free(cell)
+      || this.jobs.spots.has(key) || this.changes.world.tiles[key].owner !== owner) return false
+    const w = new Worker(id, owner, cell, this.config.speed)
+    this.workers.push(w)
+    this.byId.set(id, w)
+    this.traffic.occupants.set(key, w)
+    return true
   }
 
   get active() { return this.jobs.spots.size }
@@ -113,6 +125,7 @@ export class WorkerSystem implements SimulationSystem {
       this.end(job, 'failed')
       return
     }
+    if (job && 'shipment' in job.task) this.shippingRetries++
     if (job && unreachable) this.jobs.alternative(job, w)
     w.state = 'Recovering'
     w.delay = this.config.retryTicks + (w.id % 4)

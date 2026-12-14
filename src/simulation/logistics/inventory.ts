@@ -1,3 +1,4 @@
+import { entries, recipes, type Recipe } from '../economy/recipes'
 import rules from '../../data/logistics.json'
 import type { Building, Material, World } from '../../world/model'
 import type { Worker } from '../workers/model'
@@ -96,6 +97,9 @@ export class Ledger {
   readonly built = quantities()
   readonly salvaged = quantities()
   readonly external = quantities()
+  readonly cycles = new Map<string, { count: number; used: Stock; made: Stock }>()
+  readonly regenerated = quantities()
+  private readonly sealed = new WeakSet<object>()
   errors = 0
   checks = 0
 
@@ -117,10 +121,39 @@ export class Ledger {
       else if (s.port === 'output') output += s.stock[k]
       else stored += s.stock[k]
     }
-    const actual = ground + carried + stored + site + input + output
+    let equipped = 0
+    for (const w of this.workers) if (w.tool === k) equipped++
+    const actual = ground + carried + stored + site + input + output + equipped
     const expected = this.initial[k] + this.external[k] + this.produced[k] - this.consumed[k]
       + this.processed[k] + this.salvaged[k] - this.ingredients[k] - this.built[k]
-    return { ground, carried, stored, site, input, output, reserved, actual, expected, difference: actual - expected }
+    return { equipped, ground, carried, stored, site, input, output, reserved, actual, expected, difference: actual - expected }
+  }
+
+  /** A single-use work ticket commits all ports and both sides of the recipe journal together. */
+  convert(ticket: object, r: Recipe, supply: Warehouse, product: Warehouse) {
+    const inputs = entries(r.inputs), outputs = entries(r.outputs)
+    if (recipes[r.id] !== r || this.sealed.has(ticket) || !supply.active || !product.active ||
+        supply.port !== 'input' || product.port !== 'output' || supply.building !== product.building ||
+        supply.building.kind !== r.building || supply.paused || !outputs.length ||
+        !this.stores.includes(supply) || !this.stores.includes(product) ||
+        ![...inputs,...outputs].every(([k,n]) => supported(k) && Number.isSafeInteger(n) && n > 0) ||
+        inputs.some(([k,n]) => supply.free(k) < n) || product.available < outputs.reduce((a,[,n]) => a+n,0)) return false
+    const line = this.cycles.get(r.id) ?? { count: 0, used: quantities(), made: quantities() }
+    this.sealed.add(ticket)
+    for (const [k,n] of inputs) {
+      supply.stock[k] -= n
+      line.used[k] += n
+      this.ingredients[k] += n
+    }
+    for (const [k,n] of outputs) {
+      product.stock[k] += n
+      line.made[k] += n
+      this.processed[k] += n
+    }
+    line.count++
+    this.cycles.set(r.id, line)
+    this.verify()
+    return true
   }
 
   verify() {
@@ -137,8 +170,17 @@ export class Ledger {
     for (const w of this.workers) if (w.cargo) valid &&= positive(w.cargo.amount)
     for (const store of this.stores) valid &&= store.available >= 0
       && materials.every(k => Number.isSafeInteger(store.stock[k]) && store.stock[k] >= 0 && store.free(k) >= 0)
-    const recipe = rules.saw
-    valid &&= this.ingredients[recipe.input as Material] * recipe.yield === this.processed[recipe.output as Material] * recipe.cost
+    const used = quantities(), made = quantities()
+    for (const [id, line] of this.cycles) {
+      const r = recipes[id]
+      valid &&= !!r && positive(line.count)
+      for (const k of materials) {
+        valid &&= line.used[k] === (r.inputs[k] ?? 0) * line.count && line.made[k] === (r.outputs[k] ?? 0) * line.count
+        used[k] += line.used[k]
+        made[k] += line.made[k]
+      }
+    }
+    valid &&= materials.every(k => used[k] === this.ingredients[k] && made[k] === this.processed[k])
     if (!valid) {
       this.errors++
       throw new Error('Logistics conservation invariant failed')

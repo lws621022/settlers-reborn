@@ -1,3 +1,4 @@
+import { aquifer } from '../economy/recipes'
 import definitions from '../../data/buildings.json'
 import { axial, distance, inBounds, index, neighbors, type Cell } from '../../world/hex'
 import type { Building, BuildingKind } from '../../world/model'
@@ -30,6 +31,7 @@ export function placement(s: WorkerSystem, b: Building): string {
     if (changes.buildingAt(p)) return '與建築或工地重疊'
     if (entries.some(e => !distance(e, p))) return '必須保留既有入口'
     if (world.barriers.has(id)) return '有臨時路障'
+    if (changes.fields.has(id)) return '與農田重疊'
     if (world.resources.has(id)) return '請先採完樹木或石材'
     if (world.goods.has(id)) return '請等搬運工取走地面物資'
     if (t.slope > def.slope) return '坡度過陡'
@@ -38,6 +40,7 @@ export function placement(s: WorkerSystem, b: Building): string {
       heights.push(t.height)
     } else if (!policy.canStand(p)) return '搬運工無法使用入口'
   }
+  if (b.kind === 'well' && !aquifer(world,b)) return '水井需要濕潤低地'
   if (Math.max(...heights) - Math.min(...heights) > def.rise) return '地基高差過大'
   const level = heights.reduce((a, v) => a + v, 0) / heights.length
   for (const p of b.footprint) for (const n of neighbors(world, p)) {

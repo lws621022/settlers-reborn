@@ -162,7 +162,7 @@
     "warehouse": 0,
     "production": "",
     "range": 0,
-    "housing": 0,
+    "housing": 5,
     "territory": 0,
     "military": 0
   },
@@ -228,6 +228,266 @@
     "production": "",
     "range": 0,
     "housing": 0,
+    "territory": 0,
+    "military": 0
+  },
+  "nursery": {
+    "id": "nursery",
+    "name": "造林場",
+    "category": "農林",
+    "footprint": [
+      [0,0]
+    ],
+    "entrances": [
+      [0,1]
+    ],
+    "terrain": ["grass", "forest", "sand"],
+    "slope": 18,
+    "rise": 1,
+    "cost": {
+      "log": 3,
+      "stone": 2,
+      "plank": 0
+    },
+    "level": 60,
+    "work": 240,
+    "builders": 2,
+    "art": "nursery",
+    "width": 102,
+    "stages": ["foundation", "frame", "walls", "roof"],
+    "warehouse": 0,
+    "production": "plant",
+    "range": 6,
+    "housing": 0,
+    "territory": 0,
+    "military": 0
+  },
+  "farm": {
+    "id": "farm",
+    "name": "農場",
+    "category": "農林",
+    "footprint": [
+      [0,0],
+      [0,-1],
+      [1,-1]
+    ],
+    "entrances": [
+      [0,1]
+    ],
+    "terrain": ["grass", "forest", "sand"],
+    "slope": 18,
+    "rise": 1,
+    "cost": {
+      "log": 4,
+      "stone": 2,
+      "plank": 0
+    },
+    "level": 100,
+    "work": 240,
+    "builders": 2,
+    "art": "farm",
+    "width": 116,
+    "stages": ["foundation", "frame", "walls", "roof"],
+    "warehouse": 0,
+    "production": "grain",
+    "range": 5,
+    "housing": 0,
+    "territory": 0,
+    "military": 0
+  },
+  "well": {
+    "id": "well",
+    "name": "水井",
+    "category": "加工",
+    "footprint": [
+      [0,0]
+    ],
+    "entrances": [
+      [0,1]
+    ],
+    "terrain": ["grass", "forest", "sand"],
+    "slope": 18,
+    "rise": 1,
+    "cost": {
+      "log": 2,
+      "stone": 3,
+      "plank": 0
+    },
+    "level": 60,
+    "work": 240,
+    "builders": 2,
+    "art": "well",
+    "width": 63,
+    "stages": ["foundation", "frame", "walls", "roof"],
+    "warehouse": 0,
+    "production": "draw",
+    "range": 0,
+    "housing": 0,
+    "territory": 0,
+    "military": 0
+  },
+  "windmill": {
+    "id": "windmill",
+    "name": "磨坊",
+    "category": "加工",
+    "footprint": [
+      [0,0],
+      [0,-1],
+      [1,-1]
+    ],
+    "entrances": [
+      [0,1]
+    ],
+    "terrain": ["grass", "forest", "sand"],
+    "slope": 18,
+    "rise": 1,
+    "cost": {
+      "log": 2,
+      "stone": 3,
+      "plank": 3
+    },
+    "level": 100,
+    "work": 240,
+    "builders": 2,
+    "art": "windmill",
+    "width": 122,
+    "stages": ["foundation", "frame", "walls", "roof"],
+    "warehouse": 0,
+    "production": "grind",
+    "range": 0,
+    "housing": 0,
+    "territory": 0,
+    "military": 0
+  },
+  "bakery": {
+    "id": "bakery",
+    "name": "麵包坊",
+    "category": "加工",
+    "footprint": [
+      [0,0],
+      [0,-1],
+      [1,-1]
+    ],
+    "entrances": [
+      [0,1]
+    ],
+    "terrain": ["grass", "forest", "sand"],
+    "slope": 18,
+    "rise": 1,
+    "cost": {
+      "log": 2,
+      "stone": 3,
+      "plank": 3
+    },
+    "level": 100,
+    "work": 240,
+    "builders": 2,
+    "art": "bakery",
+    "width": 109,
+    "stages": ["foundation", "frame", "walls", "roof"],
+    "warehouse": 0,
+    "production": "bake",
+    "range": 0,
+    "housing": 0,
+    "territory": 0,
+    "military": 0
+  },
+  "smithy": {
+    "id": "smithy",
+    "name": "工具工坊",
+    "category": "加工",
+    "footprint": [
+      [0,0],
+      [0,-1],
+      [1,-1]
+    ],
+    "entrances": [
+      [0,1]
+    ],
+    "terrain": ["grass", "forest", "sand"],
+    "slope": 18,
+    "rise": 1,
+    "cost": {
+      "log": 3,
+      "stone": 4,
+      "plank": 2
+    },
+    "level": 100,
+    "work": 240,
+    "builders": 2,
+    "art": "smithy",
+    "width": 120,
+    "stages": ["foundation", "frame", "walls", "roof"],
+    "warehouse": 0,
+    "production": "axe",
+    "range": 0,
+    "housing": 0,
+    "territory": 0,
+    "military": 0
+  },
+  "villa": {
+    "id": "villa",
+    "name": "中型住宅",
+    "category": "民居",
+    "footprint": [
+      [0,0],
+      [0,-1],
+      [1,-1]
+    ],
+    "entrances": [
+      [0,1]
+    ],
+    "terrain": ["grass", "forest", "sand"],
+    "slope": 18,
+    "rise": 1,
+    "cost": {
+      "log": 0,
+      "stone": 6,
+      "plank": 9
+    },
+    "level": 100,
+    "work": 350,
+    "builders": 2,
+    "art": "villa",
+    "width": 113,
+    "stages": ["foundation", "frame", "walls", "roof"],
+    "warehouse": 0,
+    "production": "",
+    "range": 0,
+    "housing": 10,
+    "territory": 0,
+    "military": 0
+  },
+  "manor": {
+    "id": "manor",
+    "name": "大型住宅",
+    "category": "民居",
+    "footprint": [
+      [0,0],
+      [0,-1],
+      [1,-1]
+    ],
+    "entrances": [
+      [0,1]
+    ],
+    "terrain": ["grass", "forest", "sand"],
+    "slope": 18,
+    "rise": 1,
+    "cost": {
+      "log": 0,
+      "stone": 9,
+      "plank": 14
+    },
+    "level": 100,
+    "work": 470,
+    "builders": 2,
+    "art": "manor",
+    "width": 140,
+    "stages": ["foundation", "frame", "walls", "roof"],
+    "warehouse": 0,
+    "production": "",
+    "range": 0,
+    "housing": 20,
     "territory": 0,
     "military": 0
   }

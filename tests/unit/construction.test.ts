@@ -5,7 +5,7 @@ import { index, neighbors } from '../../src/world/hex'
 import { WorkerSystem } from '../../src/simulation/workers/system'
 import { Worker, type Profession } from '../../src/simulation/workers/model'
 import { Logistics } from '../../src/simulation/logistics/system'
-import { materials, sum } from '../../src/simulation/logistics/inventory'
+import { quantities, materials, sum } from '../../src/simulation/logistics/inventory'
 import { type Plan } from '../../src/simulation/construction/placement'
 import { Simulation } from '../../src/simulation/systems'
 import { scenario, schedule } from '../../scripts/construction-scenario'
@@ -49,7 +49,7 @@ function until(l: Logistics, predicate: () => boolean, limit = 4000) {
   expect(predicate()).toBe(true)
 }
 function give(l: Logistics) {
-  for (const [i,kind] of materials.entries()) l.s.changes.setGoods(cell(6, 3+i), {kind, amount: 8})
+  for (const [i,kind] of (['log','stone','plank'] as const).entries()) l.s.changes.setGoods(cell(6, 3+i), {kind, amount: 8})
 }
 function plan(l: Logistics, kind: Plan = 'lodge') {
   l.construction.place(kind, point)
@@ -68,7 +68,7 @@ test('A: first logging camp, real grading, timed work and a configurable harvest
   until(l, () => { states.add(a.state); stages.add(a.building.stage); return a.state === 'Completed' })
   expect([...states]).toEqual(['Planned','Clearing','WaitingMaterials','Ready','Building','Completed'])
   expect([...stages]).toEqual(['foundation','frame','walls','roof',undefined])
-  expect(l.ledger.built).toEqual(defs.lodge.cost)
+  expect(l.ledger.built).toEqual(quantities(defs.lodge.cost))
   expect(l.ledger.external.log).toBe(0)
   expect(l.stores).toHaveLength(1)
   l.construction.request(2, 'range', 3)

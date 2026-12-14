@@ -1,21 +1,27 @@
 import type { MovementPolicy, Destination } from '../../navigation/policy'
 import { distance, inBounds, index, type Cell } from '../../world/hex'
-import type { Worker } from './model'
+import type { Profession, Worker } from './model'
 import type { Material } from '../../world/model'
+import { toolFor } from '../economy/recipes'
 import rules from '../../data/logistics.json'
 
 export type Task = { kind: 'move' | 'patrol'; cell: Cell }
   | { kind: 'return'; buildingId: number }
   | { kind: 'tree' | 'stone'; cell: Cell }
   | { kind: 'harvest'; cell: Cell; material: Material; node: Cell; baseId?: number }
-  | { kind: 'grade' | 'build' | 'saw'; cell: Cell; buildingId: number }
+  | { kind: 'grade' | 'build'; cell: Cell; buildingId: number }
+  | { kind: 'craft'; cell: Cell; buildingId: number; role: Profession; tool: Material | null }
+  | { kind: 'transfer'; cell: Cell; buildingId: number; role: Profession }
+  | { kind: 'plant' | 'prepare' | 'sow' | 'reap'; cell: Cell; buildingId: number; plot: Cell }
   | { kind: 'pickup' | 'deliver' | 'approach'; cell: Cell; shipment: number }
 
 export function capable(w: Worker, task: Task) {
   if (task.kind === 'approach') return w.profession === 'porter'
   if (w.cargo) return w.profession === 'porter' && task.kind === 'deliver'
   if (task.kind === 'grade' || task.kind === 'build') return w.profession === 'builder'
-  if (task.kind === 'saw') return w.profession === 'general'
+  if (task.kind === 'craft') return w.profession === task.role && w.tool === task.tool
+  if (task.kind === 'plant') return w.profession === 'planter' && w.tool === 'shovel'
+  if (['prepare','sow','reap'].includes(task.kind)) return w.profession === 'farmer' && w.tool === 'sickle'
   if (task.kind === 'harvest') return rules.materials[task.material].profession === w.profession
   if (task.kind === 'pickup') return w.profession === 'porter'
   return task.kind !== 'deliver'
@@ -42,6 +48,8 @@ export class JobManager {
   completed = 0
   failed = 0
   cancelled = 0
+
+  requireTools = false
 
   constructor(readonly policy: MovementPolicy) {}
 
@@ -72,6 +80,7 @@ export class JobManager {
   }
 
   claim(job: Job, w: Worker, tick: number) {
+    if (this.requireTools && w.tool !== toolFor(w.profession)) return false
     if (w.state !== 'SeekingJob' || w.jobId || w.owner !== job.owner || !this.pending.has(job)
       || job.ready > tick || !capable(w, job.task) || !this.exists(job.task)) return false
     const { world } = this.policy.changes

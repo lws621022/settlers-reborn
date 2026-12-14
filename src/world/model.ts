@@ -15,7 +15,15 @@ export interface Tile extends Cell {
   moisture: number
   owner: number | null
 }
+export interface Field extends Cell {
+  farm: number
+  stage: 'tilled' | 'sown' | 'growing' | 'ripe' | 'stubble'
+  since: number
+  crop: 'grain'
+  fertility: number
+}
 export interface Resource extends Cell {
+  growth?: 'seedling' | 'young'
   id: number
   kind: ResourceKind
   amount: number
@@ -47,6 +55,7 @@ export interface World extends Size {
   tiles: Tile[]
   resources: Map<number, Resource>
   buildings: Building[]
+  fields?: ReadonlyMap<number, Field>
   goods: Map<number, Pile>
   barriers: Set<number>
 }

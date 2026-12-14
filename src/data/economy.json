@@ -1,0 +1,30 @@
+{
+  "generatorVersion": 2,
+  "territoryRadius": 9.6,
+  "openingMinimum": {"log":9,"stone":31},
+  "opening": {"iron":12,"axe":1,"pickaxe":1,"hammer":1,"saw":1,"shovel":1,"sickle":1},
+  "homeRadius": {"house":1,"villa":2,"manor":3},
+  "moveInTicks": 110,
+  "transferTicks": 16,
+  "transferRetry": 90,
+  "wellMoisture": 0.3,
+  "wellElevation": 5,
+  "plotLimit": 4,
+  "saplingLimit": 4,
+  "tree": {"plant":80,"grow":540,"mature":1200,"amount":6},
+  "grain": {"prepare":42,"sow":65,"grow":160,"mature":340,"reap":74,"yield":2,"rest":45},
+  "roles": {
+    "general": {"name":"一般工人","tool":"","building":""},
+    "forester": {"name":"伐木工","tool":"axe","building":""},
+    "quarrier": {"name":"採石工","tool":"pickaxe","building":""},
+    "porter": {"name":"搬運工","tool":"","building":""},
+    "builder": {"name":"建築工","tool":"hammer","building":""},
+    "sawyer": {"name":"鋸木工","tool":"saw","building":"mill"},
+    "planter": {"name":"造林工","tool":"shovel","building":"nursery"},
+    "farmer": {"name":"農夫","tool":"sickle","building":"farm"},
+    "waterman": {"name":"汲水工","tool":"","building":"well"},
+    "miller": {"name":"磨坊工","tool":"","building":"windmill"},
+    "baker": {"name":"麵包師","tool":"","building":"bakery"},
+    "smith": {"name":"工具匠","tool":"","building":"smithy"}
+  }
+}

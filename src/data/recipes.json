@@ -1,0 +1,12 @@
+{
+  "saw": {"id":"saw","name":"鋸木","building":"mill","role":"sawyer","tool":"saw","inputs":{"log":1},"outputs":{"plank":1},"work":85,"maxWorkers":1,"inputCapacity":4,"outputCapacity":4,"priority":0,"paused":false,"condition":"staffed"},
+  "makeSaw": {"id":"makeSaw","name":"製作鋸子","building":"smithy","role":"smith","tool":"","inputs":{"iron":1,"plank":1},"outputs":{"saw":1},"work":160,"maxWorkers":1,"inputCapacity":2,"outputCapacity":4,"priority":0,"paused":false,"condition":"staffed"},
+  "draw": {"id":"draw","name":"汲水","building":"well","role":"waterman","tool":"","inputs":{},"outputs":{"water":1},"work":140,"maxWorkers":1,"inputCapacity":0,"outputCapacity":4,"priority":0,"paused":false,"condition":"aquifer"},
+  "grind": {"id":"grind","name":"磨粉","building":"windmill","role":"miller","tool":"","inputs":{"grain":1},"outputs":{"flour":1},"work":100,"maxWorkers":1,"inputCapacity":3,"outputCapacity":4,"priority":0,"paused":false,"condition":"staffed"},
+  "bake": {"id":"bake","name":"烘焙","building":"bakery","role":"baker","tool":"","inputs":{"flour":1,"water":1},"outputs":{"bread":1},"work":120,"maxWorkers":1,"inputCapacity":6,"outputCapacity":4,"priority":0,"paused":false,"condition":"staffed"},
+  "axe": {"id":"axe","name":"製作斧頭","building":"smithy","role":"smith","tool":"","inputs":{"iron":1,"plank":1},"outputs":{"axe":1},"work":160,"maxWorkers":1,"inputCapacity":2,"outputCapacity":4,"priority":0,"paused":false,"condition":"staffed"},
+  "pickaxe": {"id":"pickaxe","name":"製作鎬","building":"smithy","role":"smith","tool":"","inputs":{"iron":1,"plank":1},"outputs":{"pickaxe":1},"work":160,"maxWorkers":1,"inputCapacity":2,"outputCapacity":4,"priority":0,"paused":false,"condition":"staffed"},
+  "shovel": {"id":"shovel","name":"製作鏟子","building":"smithy","role":"smith","tool":"","inputs":{"iron":1,"plank":1},"outputs":{"shovel":1},"work":160,"maxWorkers":1,"inputCapacity":2,"outputCapacity":4,"priority":0,"paused":false,"condition":"staffed"},
+  "hammer": {"id":"hammer","name":"製作木槌","building":"smithy","role":"smith","tool":"","inputs":{"iron":1,"plank":1},"outputs":{"hammer":1},"work":160,"maxWorkers":1,"inputCapacity":2,"outputCapacity":4,"priority":0,"paused":false,"condition":"staffed"},
+  "sickle": {"id":"sickle","name":"製作鐮刀","building":"smithy","role":"smith","tool":"","inputs":{"iron":1,"plank":1},"outputs":{"sickle":1},"work":160,"maxWorkers":1,"inputCapacity":2,"outputCapacity":4,"priority":0,"paused":false,"condition":"staffed"}
+}

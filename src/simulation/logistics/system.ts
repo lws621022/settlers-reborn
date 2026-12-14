@@ -1,3 +1,9 @@
+import { survey } from '../economy/opening'
+import { ProductionSystem } from '../economy/production'
+import { Population } from '../economy/population'
+import { Cultivation } from '../economy/cultivation'
+import config from '../../data/economy.json'
+import { toolFor } from '../economy/recipes'
 import rules from '../../data/logistics.json'
 import { distance, index, type Cell } from '../../world/hex'
 import type { WorkerSystem } from '../workers/system'
@@ -5,13 +11,17 @@ import type { Job } from '../workers/jobs'
 import type { Profession, Worker } from '../workers/model'
 import { facing } from '../workers/traffic'
 import { Construction } from '../construction/system'
-import type { Building, Material } from '../../world/model'
+import type { Building } from '../../world/model'
 import defs from '../../data/buildings.json'
 import { Ledger, supported, Warehouse, type Port } from './inventory'
 import { Shipping } from './shipping'
 import { Harvest } from './harvest'
 
 export class Logistics {
+  readonly modern: boolean
+  readonly production: ProductionSystem
+  readonly population?: Population
+  readonly cultivation?: Cultivation
   readonly construction: Construction
   readonly ports: Warehouse[] = []
   readonly stores: Warehouse[] = []
@@ -24,15 +34,35 @@ export class Logistics {
   private readonly stopEdits: () => void
   private readonly cancelIds = new Set<number>()
 
-  constructor(readonly s: WorkerSystem, staff: Partial<Record<Profession, number>> = rules.staff) {
+  constructor(readonly s: WorkerSystem, staff: Partial<Record<Profession, number>> = rules.staff,
+    modern = s.changes.world.generatorVersion === config.generatorVersion) {
     if (s.logistics) throw new Error('Duplicate logistics system')
     const roster = Object.entries(staff).flatMap(([role, count]) => Array<Profession>(count).fill(role as Profession))
     if (roster.length) s.workers.forEach((w, i) => { w.profession = roster[i % roster.length] })
+    this.modern = modern
+    s.jobs.requireTools = modern
+    this.construction = new Construction(this)
+    this.production = new ProductionSystem(this)
     this.sync()
+    if (this.modern) {
+      for (const w of s.workers) w.tool = toolFor(w.profession)
+      const hall = this.stores[0]
+      if (hall) {
+        Object.assign(hall.stock, config.opening)
+        if (s.changes.world.generatorVersion === config.generatorVersion) {
+          const supply = survey(s)
+          hall.stock.log += Math.max(0, config.openingMinimum.log - supply.timber)
+          hall.stock.stone += Math.max(0, config.openingMinimum.stone - supply.stone)
+        }
+      }
+    }
     this.ledger = new Ledger(s.changes.world, s.workers, this.ports)
     this.shipping = new Shipping(s, this.ports, this.ledger)
     this.harvest = new Harvest(s, this.ledger)
-    this.construction = new Construction(this)
+    if (this.modern) {
+      this.population = new Population(this)
+      this.cultivation = new Cultivation(this)
+    }
     // An editor removal must not bypass a managed site's refunds.
     this.stopRemove = s.changes.preventRemoval(b => this.construction.sites.has(b.id))
     this.stop = s.changes.subscribe(({ kind }) => {
@@ -75,11 +105,7 @@ export class Logistics {
       if (b.stage || this.ports.some(p => p.active && p.building === b)) continue
       const def = defs[b.kind]
       if (def.warehouse) this.open(b, def.warehouse, 'warehouse')
-      if (def.production === 'saw') {
-        const input = this.open(b, rules.saw.buffer, 'input')
-        input.limit[rules.saw.input as Material] = rules.saw.buffer
-        this.open(b, rules.saw.buffer, 'output')
-      }
+      this.production.open(b)
     }
   }
 
@@ -93,6 +119,9 @@ export class Logistics {
     for (const id of this.cancelIds) this.shipping.cancel(id)
     this.cancelIds.clear()
     this.construction.update()
+    this.population?.update()
+    this.cultivation?.update()
+    this.production.update()
     this.shipping.validate()
     const { changes: { world } } = this.s
     for (const j of this.s.jobs.all.values()) {
@@ -108,17 +137,21 @@ export class Logistics {
     this.shipping.assignLegs()
     if ((this.s.tick - 1) % rules.dispatchTicks) return
     const free = this.s.workers.filter(w => w.state === 'SeekingJob' && !w.jobId && !this.s.pending(w) && !this.shipping.get(w))
-    this.shipping.dispatch(free)
-    this.construction.dispatch(free)
+    this.population?.dispatch(free)
+    this.shipping.dispatch(free.filter(w=>!w.jobId))
+    this.cultivation?.dispatch(free)
+    this.construction.dispatch(free.filter(w=>!this.shipping.get(w)))
     this.harvest.dispatch(free)
   }
 
   hold(w: Worker) {
-    return !!w.cargo || !!this.shipping.get(w) || (w.profession !== 'general' && (this.s.tick - 1) % rules.dispatchTicks !== 0)
+    return this.modern || !!w.cargo || !!this.shipping.get(w) || (w.profession !== 'general' && (this.s.tick - 1) % rules.dispatchTicks !== 0)
   }
 
   arrive(w: Worker, j: Job) {
     this.construction.arrive(w, j)
+    this.cultivation?.arrive(w,j)
+    if (j.task.kind === 'transfer') w.delay = config.transferTicks
     const t = j.task
     if (t.kind === 'harvest') {
       w.delay = rules.materials[t.material].workTicks
@@ -130,8 +163,12 @@ export class Logistics {
   }
 
   finish(w: Worker, job: Job) {
+    if (this.modern && w.tool !== toolFor(w.profession)) return false
     const t = job.task
-    if (t.kind === 'grade' || t.kind === 'build' || t.kind === 'saw') return this.construction.work(w, job)
+    if (t.kind === 'transfer') return this.population?.finish(w,job) ?? false
+    if (t.kind === 'craft') return this.production.work(w,job)
+    if ('plot' in t) return this.cultivation?.finish(w,job) ?? false
+    if (t.kind === 'grade' || t.kind === 'build') return this.construction.work(w, job)
     if (t.kind === 'harvest') return this.harvest.finish(w, job)
     if (t.kind === 'pickup') return this.shipping.pickup(t.shipment, w)
     if (t.kind === 'deliver') return this.shipping.deliver(t.shipment, w)
@@ -141,6 +178,12 @@ export class Logistics {
   release(job: Job, reason: 'completed' | 'failed' | 'cancelled') {
     const t = job.task
     this.construction.releaseJob(job)
+    this.population?.release(job,reason)
+    this.cultivation?.release(job,reason)
+    if (this.modern && t.kind === 'craft' && reason === 'failed') {
+      const p = this.production.plants.get(t.buildingId)
+      if (p) p.retry = this.s.tick + rules.retryTicks
+    }
     if (t.kind === 'harvest') this.harvest.release(job, reason)
     if (reason !== 'completed' && (t.kind === 'pickup' || t.kind === 'deliver' || t.kind === 'approach')) this.shipping.release(t.shipment, reason)
   }
@@ -150,11 +193,15 @@ export class Logistics {
     this.stopEdits()
     this.stopRemove()
     this.construction.destroy()
+    this.production.plants.clear()
+    this.population?.destroy()
+    this.cultivation?.destroy()
     this.shipping.destroy()
     this.ports.length = 0
     this.harvest.destroy()
     this.cancelIds.clear()
     this.stores.length = 0
+    this.s.jobs.requireTools = false
     this.s.logistics = undefined
   }
 }

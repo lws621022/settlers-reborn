@@ -1,10 +1,11 @@
+import economy from '../data/economy.json'
 import settings from '../data/world.json'
 import { clamp, field, mix, random, smooth } from '../core/random'
 import { distance, index, neighbors, planar, type Cell } from './hex'
 import { type Tile, type World, type ResourceKind, tileAt } from './model'
 import { biome, slopeAt } from './terrain'
 
-const { width, height, generatorVersion, territoryRadius } = settings
+const { width, height, territoryRadius } = settings
 
 function createTile(seed: number, col: number, row: number): Tile {
   const { x, y } = planar({ col, row })
@@ -57,7 +58,7 @@ function settle(world: World, start: Cell) {
     const { x, y } = planar(t)
     const radius = Math.hypot(x - center.x, y - center.y)
     if (radius > territoryRadius + 3) continue
-    const edge = territoryRadius + (field(world.seed + 88, x, y, 5) - 0.5) * 3.5
+    const edge = (world.generatorVersion === economy.generatorVersion ? economy.territoryRadius : territoryRadius) + (field(world.seed + 88, x, y, 5) - 0.5) * 3.5
     const influence = smooth(clamp((radius - 2.6) / 5.4))
     t.elevation = mix(3, t.elevation, influence)
     t.moisture = mix(0.38, t.moisture, smooth(clamp((radius - 2.2) / 2.8)))
@@ -91,7 +92,8 @@ function resourceAt(seed: number, tile: Tile): ResourceKind | undefined {
   }
 }
 
-export function generateWorld(seed: number): World {
+export function generateWorld(seed: number, generatorVersion = settings.generatorVersion): World {
+  if (![settings.generatorVersion, economy.generatorVersion].includes(generatorVersion)) throw Error('Unknown generator version')
   if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new RangeError('Invalid uint32 seed')
   const world: World = { width, height, seed, generatorVersion, tiles: [], resources: new Map(),
     buildings: [], goods: new Map(), barriers: new Set() }

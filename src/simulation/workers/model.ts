@@ -2,12 +2,12 @@ import { random } from '../../core/random'
 import defaults from '../../data/workers.json'
 import type { MovementPolicy } from '../../navigation/policy'
 import { index, neighbors, type Cell } from '../../world/hex'
-import type { Cargo } from '../../world/model'
+import type { Cargo, Material } from '../../world/model'
 
 export type Settings = typeof defaults
 export type State = 'Idle' | 'SeekingJob' | 'WaitingPath' | 'Moving' | 'Working'
   | 'Blocked' | 'Returning' | 'Recovering'
-export type Profession = 'general' | 'forester' | 'quarrier' | 'porter' | 'builder'
+export type Profession = keyof typeof import('../../data/economy.json').roles
 
 export interface Pose {
   cell: Cell
@@ -19,7 +19,7 @@ export interface Pose {
 export class Worker implements Pose {
   state: State = 'Idle'
   profession: Profession = 'general'
-  tool: string | null = null
+  tool: Material | null = null
   cargo: Cargo | null = null
   get profile() { return this.cargo ? 'carrier' as const : 'walker' as const }
   jobId?: number
