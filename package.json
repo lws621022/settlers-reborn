@@ -1,6 +1,6 @@
 {
   "name": "settlers-reborn",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "engines": { "node": "^20.19.0 || >=22.12.0" },
@@ -10,6 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "verify:saves": "vite-node scripts/verify-saves.ts",
+    "bench:saves": "node scripts/bench-saves.mjs",
     "bench:paths": "vite-node scripts/benchmark.ts",
     "bench:workers": "node scripts/bench-workers.mjs",
     "bench:logistics": "node scripts/bench-logistics.mjs",
@@ -23,7 +25,8 @@
     "check": "npm run test && npm run build && npm run test:e2e"
   },
   "dependencies": {
-    "pixi.js": "^8.23.0"
+    "pixi.js": "^8.23.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",

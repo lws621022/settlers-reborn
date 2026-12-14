@@ -1,0 +1,389 @@
+import { z } from 'zod'
+import defs from '../data/buildings.json'
+import { plans } from '../simulation/construction/placement'
+import { roles, recipes } from '../simulation/economy/recipes'
+import { materials } from '../simulation/logistics/inventory'
+import type { SimulationState } from './schema'
+
+const n = z.int().nonnegative(),
+  id = z.int().positive(),
+  b = z.boolean(),
+  owner = z.literal(1)
+const seed = n.max(4294967295),
+  gen = z.union([z.literal(1), z.literal(2)])
+const cell = z.strictObject({ col: n.max(127), row: n.max(127) }),
+  tile = n.max(16383)
+const pos = z.number().nonnegative(),
+  fraction = pos.max(1)
+const mat = z.enum(materials),
+  role = z.enum(roles),
+  stock = z.record(mat, n)
+const counts = { completed: n, failed: n, cancelled: n },
+  priority = z.int().min(-2).max(2)
+const pair = <K extends z.ZodType, V extends z.ZodType>(k: K, v: V) => z.array(z.tuple([k, v]))
+const ids = z.array(id),
+  key = z.string().regex(/^-\d+:[a-zA-Z]+(:\d+)?$/)
+const building = cell.extend({
+  id,
+  kind: z.enum(Object.keys(defs) as (keyof typeof defs)[]),
+  owner,
+  stage: z.enum(['foundation', 'frame', 'walls', 'roof']).optional(),
+  supplies: z.array(mat).optional(),
+  footprint: z.array(cell).min(1).max(20),
+  entrances: z.array(cell).min(1).max(6),
+})
+const pile = cell.extend({ id, owner, kind: mat, reserved: n, capacity: id, amount: n })
+const field = cell.extend({
+  farm: id,
+  stage: z.enum(['tilled', 'sown', 'growing', 'ripe', 'stubble']),
+  since: n,
+  crop: z.literal('grain'),
+  fertility: pos,
+})
+const resource = cell.extend({
+  id: tile,
+  kind: z.enum(['tree', 'stone', 'ore']),
+  amount: n,
+  growth: z.enum(['seedling', 'young']).optional(),
+})
+const world = z.strictObject({
+  width: z.literal(128),
+  height: z.literal(128),
+  seed,
+  generatorVersion: gen,
+  tiles: z
+    .array(
+      z.tuple([
+        z.enum(['grass', 'forest', 'water', 'rock', 'mountain', 'sand']),
+        z.number().min(-100).max(100),
+        pos.max(100),
+        pos.max(90),
+        fraction,
+        owner.nullable(),
+      ])
+    )
+    .length(16384),
+  resources: z.array(resource).max(16384),
+  goods: z.array(pile).max(16384),
+  buildings: z.array(building).min(1).max(16384),
+  barriers: z.array(tile).max(16384),
+  changes: z.strictObject({ revision: n, pileId: n, fields: z.array(field).max(16384) }),
+})
+
+const instruction = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('return'), buildingId: id }),
+  z.strictObject({ kind: z.enum(['tree', 'stone', 'move', 'patrol']), cell }),
+])
+const task = z.discriminatedUnion('kind', [
+  ...instruction.options,
+  z.strictObject({
+    kind: z.literal('harvest'),
+    cell,
+    material: z.enum(['log', 'stone']),
+    node: cell,
+    baseId: id.optional(),
+  }),
+  z.strictObject({ kind: z.enum(['grade', 'build']), cell, buildingId: id }),
+  z.strictObject({ kind: z.literal('craft'), cell, buildingId: id, role, tool: mat.nullable() }),
+  z.strictObject({ kind: z.literal('transfer'), cell, buildingId: id, role }),
+  z.strictObject({ kind: z.enum(['plant', 'prepare', 'sow', 'reap']), cell, buildingId: id, plot: cell }),
+  z.strictObject({ kind: z.enum(['pickup', 'deliver', 'approach']), cell, shipment: id }),
+])
+const job = z.strictObject({
+  id,
+  owner,
+  priority: z.int(),
+  task,
+  created: n,
+  workerId: id.optional(),
+  assignee: id.optional(),
+  spot: cell.optional(),
+  retries: n,
+  ready: n,
+})
+const pose = z.strictObject({ cell, next: cell.optional(), progress: fraction, passing: b })
+const worker = pose.extend({
+  id,
+  owner,
+  home: cell,
+  speed: pos.positive().max(100),
+  state: z.enum(['Idle', 'SeekingJob', 'WaitingPath', 'Moving', 'Working', 'Blocked', 'Returning', 'Recovering']),
+  profession: role,
+  tool: mat.nullable(),
+  cargo: z.strictObject({ kind: mat, amount: z.literal(1) }).nullable(),
+  jobId: id.optional(),
+  requestId: id.optional(),
+  target: cell.optional(),
+  path: z.array(cell).max(16386),
+  cursor: n,
+  direction: n.max(5),
+  previous: pose,
+  wait: n,
+  stuck: n,
+  delay: z.int(),
+  lastJob: n,
+  trips: n,
+  detours: n,
+  walk: pos,
+})
+const routes = z.strictObject({
+  requested: n,
+  processed: n,
+  cancelled: n,
+  totalWait: n,
+  peak: n,
+  queue: z.strictObject({
+    serial: n,
+    fifo: pair(id, z.strictObject({ start: cell, target: cell, profile: z.enum(['walker', 'carrier']) })),
+  }),
+  pending: z.array(z.strictObject({ id, worker: id, tick: n, jobId: id })),
+  probes: pair(id, z.strictObject({ tick: n, shipment: id, purpose: z.enum(['check', 'recheck']) })),
+})
+const crew = z.strictObject({
+  tick: n,
+  arrived: n,
+  blocked: n,
+  shippingRetries: n,
+  recoveries: n,
+  recovered: n,
+  autonomous: b,
+  config: z.strictObject({
+    count: n.max(1000),
+    maxCount: id.max(1000),
+    spawnCellsPerWorker: id,
+    spawnStaggerTicks: id,
+    speed: pos.positive().max(100),
+    patrolRadius: id,
+    pathBudget: id.max(1000),
+    workTicks: id,
+    idleTicks: n,
+    yieldTicks: n,
+    blockedTicks: id,
+    retryTicks: id,
+    maxRetries: n,
+  }),
+  dirty: b,
+  removed: ids,
+  workers: z.array(worker).min(1).max(16384),
+  traffic: z.strictObject({ passes: n, yields: n }),
+  routes,
+  jobs: z.strictObject({ serial: n, ...counts, jobs: z.array(job), pending: ids, spots: pair(tile, id) }),
+  orders: z.array(z.strictObject({ worker: id, task: instruction.nullable() })),
+  waiting: z.array(z.strictObject({ worker: id, job: id })),
+})
+
+const port = z.strictObject({
+  id,
+  building: id,
+  capacity: n,
+  port: z.enum(['warehouse', 'site', 'input', 'output']),
+  stock,
+  limit: stock,
+  accepted: z.array(mat),
+  active: b,
+  priority,
+  paused: b,
+  receipts: pair(id, z.strictObject({ kind: mat, amount: id })),
+  withdrawals: pair(id, mat),
+})
+const source = z.discriminatedUnion('type', [
+  z.strictObject({ type: z.literal('pile'), pile: id, gone: pile.optional() }),
+  cell.extend({ type: z.literal('port'), port: id, reserved: n, retired: building.optional() }),
+])
+const shipment = z.strictObject({
+  id,
+  owner,
+  kind: mat,
+  amount: z.literal(1),
+  worker: id,
+  near: n.optional(),
+  stalled: n.optional(),
+  source: source.optional(),
+  store: id,
+  entrance: cell,
+  priority: n,
+  phase: z.enum(['checking', 'pickup', 'carrying', 'deliver']),
+  probe: id.optional(),
+  sourceReserved: b,
+  capacityReserved: b,
+  picked: n.optional(),
+  job: id.optional(),
+  version: n,
+})
+const shipping = z.strictObject({
+  serial: n,
+  doorOrder: n,
+  priorities: z.record(mat, id.max(3)),
+  service: z.strictObject({ site: n, input: n, output: n, warehouse: n }),
+  ...counts,
+  gateTicks: n,
+  gateMax: n,
+  admissions: n,
+  loadedReassignments: n,
+  version: n,
+  retry: pair(id, n),
+  retries: pair(key, n),
+  waitingSince: pair(key, n),
+  lastStore: pair(id, id),
+  rejected: pair(id, id),
+  origins: z.array(z.strictObject({ worker: id, source })),
+  pending: z.array(
+    z.strictObject({
+      id,
+      phase: z.literal('waiting'),
+      owner,
+      source,
+      kind: mat,
+      amount: id,
+      priority: n,
+      created: n,
+    })
+  ),
+  active: z.array(shipment),
+})
+const recipe = z.enum(Object.keys(recipes))
+const ledger = z.strictObject({
+  initial: stock,
+  produced: stock,
+  extracted: stock,
+  consumed: stock,
+  delivered: stock,
+  processed: stock,
+  ingredients: stock,
+  built: stock,
+  salvaged: stock,
+  external: stock,
+  regenerated: stock,
+  cycles: pair(recipe, z.strictObject({ count: id, used: stock, made: stock })),
+})
+const site = z.strictObject({
+  building: id,
+  materials: id.nullable(),
+  level: n,
+  work: n,
+  paid: stock,
+  cost: stock,
+  state: z.enum(['Planned', 'Clearing', 'WaitingMaterials', 'Ready', 'Building', 'Completed']),
+  paused: b,
+  priority,
+  range: n.max(12),
+  jobs: ids,
+  batches: n,
+  operators: ids,
+})
+const construction = z.strictObject({
+  serial: id,
+  completed: n,
+  cancelled: n,
+  demolished: n,
+  last: n,
+  sites: z.array(site),
+  commands: z.array(
+    z.discriminatedUnion('type', [
+      z.strictObject({ type: z.literal('plan'), kind: z.enum(plans), center: cell }),
+      z.strictObject({ type: z.enum(['pause', 'priority', 'range', 'remove']), id, value: z.int() }),
+    ])
+  ),
+})
+const plant = z.strictObject({
+  site: id,
+  supply: id,
+  product: id,
+  recipe,
+  paused: b,
+  priority,
+  slots: n,
+  progress: n,
+  started: n,
+  activeTicks: n,
+  missingInputs: n,
+  missingStaff: n,
+  blocked: n,
+  lastTick: z.int().min(-1),
+  retry: n,
+})
+const production = z.strictObject({
+  plants: z.array(plant),
+  orders: z.array(
+    z.discriminatedUnion('key', [
+      z.strictObject({ id, key: z.enum(['priority', 'slots', 'pause']), value: z.int() }),
+      z.strictObject({ id, key: z.literal('recipe'), value: recipe }),
+    ])
+  ),
+})
+const population = z.strictObject({
+  serial: n,
+  initial: n,
+  added: n,
+  removed: z.literal(0),
+  targets: z.record(role, n),
+  shortageSampleTicks: z.record(role, n),
+  manual: z.array(role),
+  queued: pair(role, n),
+  homes: pair(id, z.strictObject({ remaining: n, next: n })),
+  retry: pair(id, n),
+  transferring: pair(id, id),
+})
+const cultivation = z.strictObject({
+  trees: pair(tile, z.strictObject({ since: n, nursery: id })),
+  claims: pair(tile, id),
+  yields: z.strictObject({ planted: n, grown: n, reaped: n }),
+  retry: pair(id, n),
+})
+const logistics = z.strictObject({
+  modern: b,
+  serial: id,
+  cancelIds: ids,
+  ports: z.array(port),
+  construction,
+  production,
+  population: population.optional(),
+  cultivation: cultivation.optional(),
+  ledger,
+  shipping,
+  harvest: z.strictObject({ ...counts, reserved: pair(tile, id), retry: pair(tile, n), nodes: z.array(tile) }),
+})
+export const stateSchema = z.strictObject({
+  player: z.strictObject({ id: owner }),
+  world,
+  crew,
+  logistics,
+  clock: z.strictObject({ tick: n, remainder: z.number().min(-1e-9).lt(0.05), speed: z.literal([0, 1, 2, 4]) }),
+})
+
+export const headerSchema = z.strictObject({
+  id: z.uuid(),
+  name: z
+    .string()
+    .min(1)
+    .max(60)
+    .refine((s) => !!s.trim()),
+  slot: z.enum(['manual', 'auto', 'quick']),
+  createdAt: n.max(8640000000000000),
+  modifiedAt: n.max(8640000000000000),
+  gameVersion: z.string().regex(/^\d+\.\d+\.\d+$/),
+  schemaVersion: z.literal(1),
+  generatorVersion: gen,
+  seed,
+  tick: n,
+  seconds: pos,
+  population: n,
+  buildings: id,
+  thumbnail: z
+    .string()
+    .max(100000)
+    .regex(/^data:image\/jpeg;base64,[a-zA-Z0-9+/]+=*$/)
+    .optional(),
+  view: z
+    .strictObject({
+      x: z.number(),
+      y: z.number(),
+      zoom: pos.positive(),
+      grid: b,
+      borders: b,
+      worker: id.optional(),
+      building: id.optional(),
+    })
+    .optional(),
+  state: z.custom<SimulationState>((x) => x !== null && typeof x === 'object'),
+})

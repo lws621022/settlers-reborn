@@ -1,0 +1,52 @@
+import { WorldChanges } from '../world/changes'
+import { index } from '../world/hex'
+import type { World } from '../world/model'
+import { loadMap } from '../core/records'
+import { Worker } from '../simulation/workers/model'
+import { WorkerSystem } from '../simulation/workers/system'
+import { Logistics } from '../simulation/logistics/system'
+import { Simulation } from '../simulation/systems'
+import type { Game, SimulationState } from './schema'
+import { validateState, audit } from './validation'
+
+/** Build new objects in dependency order. The caller swaps sessions only after all checks pass. */
+export function restore(input: SimulationState): Game {
+  const { world: v, crew: data, clock, logistics } = validateState(input)
+  const { width, height, seed, generatorVersion, buildings } = v
+  const world: World = {
+    width,
+    height,
+    seed,
+    generatorVersion,
+    buildings,
+    tiles: v.tiles.map(([terrain, elevation, h, slope, moisture, owner], i) => ({
+      col: i % width,
+      row: Math.floor(i / width),
+      terrain,
+      elevation,
+      height: h,
+      slope,
+      moisture,
+      owner,
+    })),
+    resources: loadMap(
+      new Map(),
+      v.resources.map((r) => [r.id, r] as const)
+    ),
+    goods: loadMap(
+      new Map(),
+      v.goods.map((p) => [index(v, p), p] as const)
+    ),
+    barriers: new Set(v.barriers),
+  }
+  const changes = new WorldChanges(world)
+  changes.resume(v.changes)
+  const workers = data.workers.map((w) => Object.assign(new Worker(w.id, w.owner, w.home, w.speed), w))
+  const crew = new WorkerSystem(changes, data.config, workers)
+  crew.resume(data)
+  Logistics.resume(crew, logistics)
+  const simulation = new Simulation(world, [crew])
+  simulation.resume(clock)
+  audit(crew)
+  return { crew, simulation }
+}
