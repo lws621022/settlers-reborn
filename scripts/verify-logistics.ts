@@ -16,7 +16,8 @@ const economics = process.argv.includes('economy')
 const building = economics || process.argv.includes('construction')
 for (const suite of building ? ['construction'] : ['endurance', 'scale', 'scenarios']) {
   const path = economics ? 'docs/economy.json' : building
-    ? (process.argv.includes('--redraw') ? 'docs/v06-construction.json' : 'docs/construction.json')
+    ? (process.argv.includes('--current') ? 'docs/v07-construction.json'
+      : process.argv.includes('--redraw') ? 'docs/v06-construction.json' : 'docs/construction.json')
     : (process.argv.includes('--current') ? 'docs/v06-logistics-' : 'docs/v05-logistics-') + suite + '.json'
   const report = JSON.parse(readFileSync(path, 'utf8'))
   if (building) assert.equal(report.samples.length, economics ? 5 : 6)
