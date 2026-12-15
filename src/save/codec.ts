@@ -13,7 +13,7 @@ export async function seal(draft: Draft): Promise<SaveSnapshot> {
   return { ...draft, checksum: await digest(draft) }
 }
 
-export async function decode(text: string): Promise<SaveSnapshot> {
+export async function decode(text: string, expectedChecksum?: string): Promise<SaveSnapshot> {
   if (text.length > fileLimit || new TextEncoder().encode(text).length > fileLimit) throw Error('存檔超過 16 MiB')
   let raw
   try {
@@ -25,6 +25,8 @@ export async function decode(text: string): Promise<SaveSnapshot> {
   if (raw.schemaVersion > schemaVersion) throw Error('此存檔來自較新的版本，請更新遊戲')
   const { checksum, ...payload } = raw
   if (typeof checksum !== 'string' || checksum !== (await digest(payload))) throw Error('存檔校驗失敗，請改用備份')
+  // Compare the stored bytes with the slot before migration gives our in-memory copy a new digest.
+  if (expectedChecksum !== undefined && checksum !== expectedChecksum) throw Error('存檔已變更，請重新確認')
   const draft = migrate(payload, validateHeader)
   return raw.schemaVersion === schemaVersion ? { ...draft, checksum } : seal(draft)
 }

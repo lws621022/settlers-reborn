@@ -86,10 +86,10 @@ export class SaveManager {
     const start = performance.now(),
       json = await this.storage.read(entry.id)
     const read = performance.now(),
-      save = await decode(json)
+      save = await decode(json, entry.checksum)
     metrics.read = read - start
     metrics.decode = performance.now() - read
-    if (save.id !== entry.id || save.checksum !== entry.checksum) throw Error('存檔已變更，請重新確認')
+    if (save.id !== entry.id) throw Error('存檔已變更，請重新確認')
     return { save, json }
   }
 

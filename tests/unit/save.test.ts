@@ -123,6 +123,31 @@ describe('schema 1 · 世界切換', () => {
     a.crew.destroy()
   }, 30000)
 
+  test('帶貨取消、舊來源與新預約跨讀檔後不重發、不抹除貨物', async () => {
+    const a = startGame()
+    run(a, 388)
+    const shipping = a.crew.logistics!.shipping
+    const load = [...shipping.active.values()].find(t => t.worker.cargo && t.phase !== 'checking')!
+    const cargo = { ...load.worker.cargo! }
+    a.crew.logistics!.cancel(load.id)
+    let b = await roundTrip(restore(capture(a)))
+    for (const game of [a, b]) {
+      run(game, 1)
+      const l = game.crew.logistics!
+      expect(l.shipping.active.has(load.id)).toBe(false)
+      expect(game.crew.workers.find(w => w.id === load.worker.id)?.cargo).toEqual(cargo)
+      l.shipping.audit()
+    }
+    b = await roundTrip(b)
+    await compare(a, b)
+    run(a, 1200)
+    run(b, 1200)
+    await compare(a, b)
+    expect(b.crew.logistics!.shipping.completed).toBeGreaterThan(0)
+    a.crew.destroy()
+    b.crew.destroy()
+  }, 30000)
+
   test('連續世界對照，重建後再下指令追蹤 10000 tick', async () => {
     const result = await replay()
     expect(result.checks.map((r) => r.offset)).toEqual([0, 1, 100, 1000, 10000])
@@ -156,6 +181,7 @@ describe('安全匯入', () => {
     expect(await digest({ a: 1, b: 2 })).toBe(await digest({ b: 2, a: 1 }))
     expect(await digest([1, 2])).not.toBe(await digest([2, 1]))
     await expect(decode(serialize({ ...file, name: '破損' }))).rejects.toThrow('校驗')
+    await expect(decode(serialize(file), '0'.repeat(64))).rejects.toThrow('已變更')
     await expect(decode('[')).rejects.toThrow('JSON')
     await expect(decode('{"schemaVersion":100}')).rejects.toThrow('較新')
     await expect(decode(serialize(await seal({ ...d, population: 42 })))).rejects.toThrow('摘要')

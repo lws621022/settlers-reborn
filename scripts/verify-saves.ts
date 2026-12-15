@@ -1,5 +1,6 @@
-import { writeFile } from 'node:fs/promises'
-import { replay } from './save-replay'
+import { readFile, writeFile } from 'node:fs/promises'
+import { strict as assert } from 'node:assert'
+import { compare, replay, roundTrip } from './save-replay'
 import { startGame, run } from './save-scenario'
 import { snapshot, capture } from '../src/save/snapshot'
 import { seal, serialize, decode } from '../src/save/codec'
@@ -22,7 +23,43 @@ if ((await digest(capture(g))) !== (await digest(capture(test)))) throw Error('ç
 if (process.argv.includes('--write')) {
   await writeFile('docs/save-replay.json', JSON.stringify(report, null, 2) + '\n')
   await writeFile('docs/demo.settlers.json', file + '\n')
+} else {
+  const demo = restore((await decode(await readFile('docs/demo.settlers.json', 'utf8'))).state)
+  await compare(g, demo)
+  demo.crew.destroy()
+  assert.deepEqual(report, JSON.parse(await readFile('docs/save-replay.json', 'utf8')))
 }
 console.log('demo', draft.population, draft.buildings, test.crew.logistics!.ledger.processed.bread)
 g.crew.destroy()
 test.crew.destroy()
+
+// Recorded frames may span more than one tick. Replay the actual sample ticks, not the target thresholds.
+// The two Node worlds share a fixed 50 ms cadence. The browser's sub-tick remainder can differ.
+if (process.argv.includes('--samples')) {
+  const path = process.argv.includes('--scale') ? 'docs/saves-scale.json' : 'docs/saves.json'
+  const data = JSON.parse(await readFile(path, 'utf8'))
+  for (const sample of data.samples) {
+    assert.equal(sample.seed, 240618)
+    const count = sample.long ? 20 : sample.rows[0].count
+    const continuous = startGame(count)
+    let resumed = startGame(count)
+    for (const row of sample.rows) {
+      assert.ok(row.tick > continuous.crew.tick)
+      for (const world of [continuous, resumed]) {
+        if (sample.long) run(world, row.tick - world.crew.tick)
+        else while (world.crew.tick < row.tick) world.simulation.advance(0.05)
+      }
+      resumed = await roundTrip(resumed)
+      const result = await compare(continuous, resumed)
+      assert.equal(result.population, row.count)
+      assert.equal(result.buildings, row.buildings)
+      assert.equal(result.bread, row.food)
+      assert.equal(result.deliveries, row.deliveries)
+      assert.deepEqual(resumed.crew.logistics!.cultivation!.yields, row.crops)
+      assert.equal(row.balances + row.populationErrors, 0)
+    }
+    console.log('Verified', sample.long ? 'settlement' : 'scale', count, sample.rows.length, 'checkpoints')
+    continuous.crew.destroy()
+    resumed.crew.destroy()
+  }
+}
