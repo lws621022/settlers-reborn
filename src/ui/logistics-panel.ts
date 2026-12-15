@@ -68,7 +68,7 @@ export class LogisticsPanel {
       byId<HTMLSelectElement>(k + '-priority').value = String(this.l.shipping.priorities[k])
     }
     for (const key of ['site','input','warehouse'] as const) {
-      byId<HTMLSelectElement>('priority-' + key).value = String(rules.service[key])
+      byId<HTMLSelectElement>('priority-' + key).value = String(this.l?.shipping.service[key] ?? rules.service[key])
     }
     this.update(200)
   }

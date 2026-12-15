@@ -126,6 +126,7 @@ export class Scene {
 
   destroy() {
     this.ground.destroy()
-    this.root.destroy({ children: true })
+    // The vector layers own their graphics contexts. Shared sprite atlases outlive this scene.
+    this.root.destroy({ children: true, context: true })
   }
 }

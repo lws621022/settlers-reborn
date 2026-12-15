@@ -37,6 +37,7 @@ function set(id: string, value: string) {
 export class ConstructionPanel {
   private panel = byId('construction')
   private list = byId<HTMLSelectElement>('site-list')
+  get selection() { return this.selected }
   private selected?: number
   private plan?: Plan
   private lastPreview = ''
@@ -101,7 +102,7 @@ export class ConstructionPanel {
     this.close()
     this.list.replaceChildren()
     this.keys = ''
-    this.last = 0
+    this.last = this.c?.last ?? 0
     byId('build').hidden = !this.c
   }
 

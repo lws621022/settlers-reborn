@@ -1,0 +1,61 @@
+import { existsSync } from 'node:fs'
+import { writeFile } from 'node:fs/promises'
+import { preview } from 'vite'
+import { chromium, expect } from '@playwright/test'
+
+// Run against an already built production dist, with a new, disposable browser profile.
+// Forced GC is confined to this diagnostic and never used during timing measurements.
+const port = 4845
+const server = await preview({ preview: { host: '127.0.0.1', port, strictPort: true } })
+const edge = existsSync('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe')
+let browser
+try {
+  browser = await chromium.launch({
+    channel: edge ? 'msedge' : undefined,
+    args: ['--enable-unsafe-swiftshader'],
+  })
+  const viewport = { width: 1280, height: 800 }
+  const page = await browser.newPage({ viewport })
+  const cdp = await page.context().newCDPSession(page)
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  page.on('dialog', dialog => dialog.accept())
+  await page.goto('http://127.0.0.1:' + port + '/?seed=42')
+  const menu = async () => {
+    await page.locator('#menu').click()
+    await expect(page.locator('#save-message')).toContainText('遊戲已暫停', { timeout: 15000 })
+  }
+  await menu()
+  await page.locator('#save-file').setInputFiles('docs/demo.settlers.json')
+  await expect(page.locator('#save-message')).toContainText('已匯入', { timeout: 15000 })
+  const samples = []
+  for (let cycle = 1; cycle <= 12; cycle++) {
+    if (cycle > 1) {
+      await page.locator('#seed').fill('42')
+      await page.locator('#seed').press('Enter')
+      await expect(page.locator('#world')).toHaveAttribute('data-seed', '42')
+      await menu()
+    }
+    await page.locator('#load-game').click()
+    await expect(page.locator('#world')).toHaveAttribute('data-seed', '240618', { timeout: 15000 })
+    await page.locator('[data-speed="0"]').click()
+    await expect(page.locator('#worker-count')).toHaveText('30')
+    await page.waitForTimeout(250)
+    await cdp.send('HeapProfiler.collectGarbage')
+    const { usedSize, embedderHeapUsedSize } = await cdp.send('Runtime.getHeapUsage')
+    const { documents, nodes, jsEventListeners } = await cdp.send('Memory.getDOMCounters')
+    samples.push({ cycle, usedSize, embedderHeapUsedSize, documents, nodes, jsEventListeners })
+    console.log(cycle, usedSize, nodes, jsEventListeners)
+  }
+  expect(errors).toEqual([])
+  const report = { browser: (edge ? 'Edge ' : 'Chromium ') + browser.version(), viewport, samples }
+  await writeFile('docs/save-lifecycle.json', JSON.stringify(report, null, 2) + '\n')
+  // Compare warm samples so JIT compilation and the first atlas upload do not mask a trend.
+  const warm = samples.slice(2)
+  expect(new Set(warm.map(s => s.jsEventListeners)).size).toBe(1)
+  const average = group => group.reduce((sum, s) => sum + s.usedSize, 0) / group.length
+  expect(average(warm.slice(-3)) - average(warm.slice(0, 3))).toBeLessThan(4 * 1024 * 1024)
+} finally {
+  await browser?.close()
+  await server.close()
+}

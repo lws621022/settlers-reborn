@@ -1,3 +1,4 @@
+import type { Game } from './save/schema'
 import economy from './data/economy.json'
 import { generateWorld } from './world/generate'
 import { WorldChanges } from './world/changes'
@@ -29,12 +30,12 @@ export class MapSession {
   private cameraRevision = -1
   private previousCursor?: Point
 
-  constructor(seed: number, textures: Textures, viewport: Size, count = settings.count) {
+  constructor(seed: number, textures: Textures, viewport: Size, count = settings.count, restored?:Game) {
     const regression = ['logistics-bench', 'worker-bench', 'construction-bench'].includes(import.meta.env.MODE)
     const crowd = import.meta.env.MODE === 'economy-bench' && new URL(location.href).searchParams.get('scenario')==='crowd'
-    const world = generateWorld(seed, regression || crowd ? undefined : economy.generatorVersion)
+    const world = restored?.simulation.world ?? generateWorld(seed, regression || crowd ? undefined : economy.generatorVersion)
     this.spawn = world.buildings[0]
-    this.changes = new WorldChanges(world)
+    this.changes = restored?.crew.changes ?? new WorldChanges(world)
     this.map = new Projection(world)
     this.camera = new Camera(this.map, viewport)
     this.scene = new Scene(this.map, textures)
@@ -43,10 +44,10 @@ export class MapSession {
       this.scene.invalidate(change)
       for (const id of change.ids) this.dirty.add(id)
     })
-    this.crew = new WorkerSystem(this.changes, { count })
-    if (import.meta.env.MODE === 'logistics-bench') fixture(this.crew)
-    if (import.meta.env.MODE !== 'worker-bench') new Logistics(this.crew, import.meta.env.MODE === 'logistics-bench' ? legacyStaff : undefined, !regression)
-    this.simulation = new Simulation(world, [this.crew])
+    this.crew = restored?.crew ?? new WorkerSystem(this.changes, { count })
+    if (!restored && import.meta.env.MODE === 'logistics-bench') fixture(this.crew)
+    if (!restored && import.meta.env.MODE !== 'worker-bench') new Logistics(this.crew, import.meta.env.MODE === 'logistics-bench' ? legacyStaff : undefined, !regression)
+    this.simulation = restored?.simulation ?? new Simulation(world, [this.crew])
     this.home()
   }
 

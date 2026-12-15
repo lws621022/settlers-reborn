@@ -1,4 +1,6 @@
+import type { Game, ViewState } from './save/schema'
 import './ui/main.css'
+import { SaveMenu } from './ui/save-menu'
 import { Application } from 'pixi.js'
 import settings from './data/world.json'
 import { MapSession } from './session'
@@ -21,49 +23,119 @@ async function start() {
   const canvas = byId<HTMLCanvasElement>('world')
   const app = new Application()
   await app.init({
-    canvas, ...viewport(), autoStart: false,
+    canvas,
+    ...viewport(),
+    autoStart: false,
     resolution: Math.min(devicePixelRatio, 2),
-    preference: ['webgl', 'canvas'], antialias: true, background: '#165587',
+    preference: ['webgl', 'canvas'],
+    antialias: true,
+    background: '#165587',
   })
   const textures = await loadArt()
   const url = new URL(location.href)
   const raw = url.searchParams.get('seed')
   const seed = raw && /^\d{1,10}$/.test(raw) && Number(raw) <= 0xffffffff ? Number(raw) : settings.defaultSeed
   const requested = Number(url.searchParams.get('workers'))
-  let count = Number.isInteger(requested) && requested > 0 && requested <= workers.maxCount ? requested : workers.count
+  let count =
+    Number.isInteger(requested) && requested > 0 && requested <= workers.maxCount ? requested : workers.count
   let session = new MapSession(seed, textures, viewport(), count)
   let paths = new PathTool(session)
   const stock = new LogisticsPanel(() => session)
-  const panel = new WorkerPanel(() => session, n => {
-    count = n
-    url.searchParams.set('workers', String(n))
-    regenerate(session.map.world.seed)
-  })
+  const panel = new WorkerPanel(
+    () => session,
+    (n) => {
+      count = n
+      url.searchParams.set('workers', String(n))
+      regenerate(session.map.world.seed)
+    }
+  )
   const build = new ConstructionPanel(() => session)
-  const economy = new EconomyPanel(() => session, id => build.open(id))
+  const economy = new EconomyPanel(
+    () => session,
+    (id) => build.open(id)
+  )
   app.stage.addChild(session.scene.root)
-  let frames = 0, elapsed = 0
+  let frames = 0,
+    elapsed = 0
   let sampling = false
+  let frozen = false
   function regenerate(seed: number) {
+    const next = new MapSession(seed, textures, viewport(), count)
+    next.simulation.speed = session.simulation.speed
+    install(next)
+    notify('已生成地圖 · 種子 ' + seed + ' · 工人 ' + session.crew.workers.length)
+  }
+  function install(next: MapSession, view?: ViewState) {
+    saves?.reset()
+    controls.release()
     const previous = session
-    session = new MapSession(seed, textures, viewport(), count)
-    session.simulation.speed = previous.simulation.speed
+    session = next
     paths.destroy()
     previous.destroy()
+    byId('path-panel').hidden = true
     paths = new PathTool(session)
     panel.reset()
     stock.reset()
     build.reset()
     economy.reset()
     app.stage.addChild(session.scene.root)
-    url.searchParams.set('seed', String(seed))
+    count = session.crew.config.count
+    if (view) {
+      if (view.grid !== controls.showGrid) byId('grid').click()
+      if (view.borders !== controls.showTerritory) byId('border').click()
+      if (view.worker) panel.restoreSelection(view.worker)
+      if (view.building && session.crew.logistics?.construction.sites.has(view.building)) build.open(view.building)
+    }
+    url.searchParams.set('seed', String(session.map.world.seed))
+    if (url.searchParams.has('workers') || count !== workers.count) url.searchParams.set('workers', String(count))
     history.replaceState(null, '', url)
-    notify('已生成地圖 · 種子 ' + seed + ' · 工人 ' + session.crew.workers.length)
+  }
+  const gameAccess = {
+    current: () => session,
+    freeze: (value: boolean) => {
+      frozen = value
+    },
+    view: (): ViewState => ({
+      x: session.camera.x,
+      y: session.camera.y,
+      zoom: session.camera.zoom,
+      grid: controls.showGrid,
+      borders: controls.showTerritory,
+      worker: session.scene.workers.selected?.id,
+      building: build.selection,
+    }),
+    thumbnail: () => {
+      app.render()
+      const image = document.createElement('canvas')
+      image.width = 240
+      image.height = 144
+      const ctx = image.getContext('2d')
+      if (!ctx) return
+      const scale = Math.max(image.width / canvas.width, image.height / canvas.height)
+      const w = canvas.width * scale,
+        h = canvas.height * scale
+      ctx.drawImage(canvas, (image.width - w) / 2, (image.height - h) / 2, w, h)
+      return image.toDataURL('image/jpeg', 0.78)
+    },
+    load: (game: Game, view?: ViewState) => {
+      const next = new MapSession(game.simulation.world.seed, textures, viewport(), game.crew.config.count, game)
+      if (view) {
+        next.camera.zoomTo(view.zoom)
+        next.camera.move(view.x, view.y)
+      }
+      install(next, view)
+    },
+    newGame: () => {
+      count = workers.count
+      regenerate(crypto.getRandomValues(new Uint32Array(1))[0])
+    },
   }
   const controls = new Controls({
-    get camera() { return session.camera },
+    get camera() {
+      return session.camera
+    },
     home: () => session.home(),
-    select: p => {
+    select: (p) => {
       economy.close()
       if (!byId('path-panel').hidden) paths.select(p)
       else if (panel.choosing) panel.select(p)
@@ -71,14 +143,18 @@ async function start() {
     },
     regenerate,
   })
+  const saves = import.meta.env.MODE.endsWith('-bench')
+    ? undefined
+    : new SaveMenu(gameAccess, () => controls.release())
   window.addEventListener('resize', () => {
     app.renderer.resize(innerWidth, innerHeight)
     session.camera.resize(viewport())
   })
-  app.ticker.add(ticker => {
+  app.ticker.add((ticker) => {
     const seconds = ticker.elapsedMS / 1000
-    session.simulation.advance(seconds)
-    controls.advance(seconds)
+    if (!frozen) session.simulation.advance(seconds)
+    if (!frozen) controls.advance(seconds)
+    saves?.advance(ticker.elapsedMS)
     session.present(canvas, controls.showGrid, controls.showTerritory, controls.cursor)
     paths.update(seconds)
     panel.update(ticker.elapsedMS)
@@ -103,7 +179,16 @@ async function start() {
   app.render()
   document.querySelector<HTMLElement>('.hud')!.hidden = false
   byId('loading').hidden = true
-  if (import.meta.env.MODE === 'logistics-bench' || import.meta.env.MODE === 'construction-bench' || import.meta.env.MODE === 'economy-bench') measureLogistics(app, session)
+  if (
+    import.meta.env.MODE === 'logistics-bench' ||
+    import.meta.env.MODE === 'construction-bench' ||
+    import.meta.env.MODE === 'economy-bench'
+  )
+    measureLogistics(app, session)
+  if (import.meta.env.MODE === 'save-bench') {
+    const { benchmark } = await import('../scripts/save-sample')
+    benchmark(gameAccess)
+  }
   app.start()
   if (import.meta.env.MODE === 'worker-bench') {
     const { measure } = await import('../scripts/worker-sample')
@@ -111,7 +196,7 @@ async function start() {
   }
 }
 
-start().catch(error => {
+start().catch((error) => {
   console.error(error)
   byId('loading').textContent = '地圖載入失敗，請檢查瀏覽器主控台並重新整理。'
 })

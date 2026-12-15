@@ -1,0 +1,82 @@
+#save-menu {
+  width: 824px; max-width: calc(100vw - 26px); max-height: calc(100dvh - 26px);
+  overflow: auto; padding: 20px 25px 16px; scrollbar-width: thin; scrollbar-color: #99794b #102126;
+  background: radial-gradient(ellipse at 12% -25%, #42565a, transparent 55%), linear-gradient(130deg, #213237, #101e22);
+  font-variant-numeric: tabular-nums;
+}
+#save-menu::backdrop { background: #04121096; backdrop-filter: blur(4px) }
+#save-menu header, #save-form, .save-actions, .save-heading {
+  display: flex; align-items: center; gap: 10px
+}
+#save-menu header { padding-bottom: 14px; border-bottom: 1px solid #caa05b60 }
+#save-menu header img { width: 62px; margin-left: -5px; filter: drop-shadow(1px 3px 3px #0007) }
+#menu-title { letter-spacing: 3px; margin: 0 0 4px; font-size: 24px }
+#save-menu button { position: static; font-size: 14px; white-space: nowrap; width: auto; height: 38px; justify-content: center }
+#save-menu button:not(.gold, .save-row, #back-game) { border: 1px solid #c6a56954; background-color: #e0d39808 }
+#save-menu button:not(:disabled, .gold):hover { background-color: #fdd89416; border-color: #e5c180aa }
+#save-menu #back-game { margin-left: auto; width: 38px }
+.save-layout { display: grid; grid-template-columns: 198px minmax(0,1fr); gap: 24px; padding-block: 18px }
+#save-menu aside { display: grid; align-content: start; gap: 10px; padding-right: 22px; border-right: 1px solid #caa05b42 }
+#save-menu aside button { display: flex; align-items:center; gap: 10px }
+#save-menu kbd { color: #c6c1ac; font: 12px Georgia, serif; letter-spacing: .5px }
+#save-menu aside label { margin-top: 14px }
+#save-menu aside small { text-wrap: balance }
+#save-menu small, #current-game { font-size: 13px; color: #c7c8b9; line-height: 1.6 }
+#auto-save, #save-name { min-width: 0; color: var(--text); background: #0d1a1f; border: 1px solid #c6a56963; border-radius: 4px; padding: 7px 10px; font: inherit; font-size: 14px; height: 38px }
+#save-name { flex: 1 }
+#save-menu #save-game { padding-inline: 18px }
+.save-heading { margin: 13px 0 8px }
+.save-heading b { letter-spacing: 2px; color: var(--gold) }
+#save-menu #import-save { margin-left: auto; padding-inline: 12px; height: 30px; font-size: 13px }
+#save-list {
+  display: flex; flex-direction: column; gap: 6px; overflow: auto; padding: 5px; background: #0003; border-radius: 4px;
+  height: clamp(145px, 36vh, 306px); scrollbar-width: thin; color: #c5c1ae; font-size: 14px
+}
+#save-list:not(:has(button)) { justify-content: center; text-align: center }
+#save-menu .save-row {
+  display: grid; grid-template-columns: 128px minmax(0,1fr); text-align: left; gap: 14px; align-items: center;
+  justify-items: stretch; flex: none; height: auto; padding: 6px; color: #efe5ce; background: #233439;
+  border: 1px solid #dac79627; line-height: 1.65; font-size: 13px
+}
+#save-menu .save-row[aria-pressed=true] { background: linear-gradient(95deg,#524830,#39382e); border-color: var(--gold) }
+.save-row img { width: 100%; aspect-ratio: 5/3; object-fit: cover; border-radius: 2px }
+.save-row img[src$="svg"] { object-fit: contain }
+.save-row span, .save-row small, .save-row strong { display: block; overflow: hidden; text-overflow: ellipsis }
+.save-row strong { color: #fff3d2; font-size: 16px }
+.save-row em { color: #f3d48d; font: 12px "Microsoft JhengHei",sans-serif; margin-right: 9px; border: 1px solid #e0b4626b; border-radius: 3px; padding: 1px 4px; vertical-align: 1px }
+.save-actions { display: grid; grid-template-columns: 1.4fr 1fr 1.3fr .85fr; margin-top: 12px }
+#save-menu #delete-save { color: #f5af95 }
+#save-message { padding-top: 12px; border-top: 1px solid #caa05b60; color: #e8d1a6; font-size: 13px; overflow-wrap: anywhere }
+#save-message.save-error { color: #ffb39c }
+@media(max-width: 1280px) { #generate label { display: none } }
+@media(max-width: 750px) {
+  #save-menu { padding: 14px 16px }
+  .save-layout { grid-template-columns: minmax(0,1fr); padding-block: 12px; gap: 14px }
+  #save-menu aside { grid-template-columns: 1fr 1fr; gap: 6px; border: 0; padding: 0; align-items: center }
+  #save-menu aside label { margin: 0; text-align: center }
+  #save-menu aside small { display: none }
+  #save-menu .save-row { grid-template-columns: 27% minmax(0,1fr); gap: 8px; line-height: 1.5; font-size: 12px }
+  #save-menu .save-row small { font-size: 11px; white-space: normal }
+  #save-menu .save-row strong { font-size: 14px }
+  #save-list { height: clamp(108px, calc(100dvh - 477px), 285px) }
+  #menu-title { font-size: 20px }
+  #save-menu header { padding-bottom: 10px }
+  #save-menu header img { width: 48px }
+  #save-menu kbd { font-size: 11px }
+  .save-actions { gap: 5px }
+  #save-menu button { font-size: 13px; height: 35px; padding: 0 }
+  #current-game { font-size: 12px }
+}
+@media(max-width: 422px) {
+  .brand { display: none }
+  #generate { flex: 1; justify-content: space-around; padding-inline: 4px }
+  .top { left: var(--gap); gap: 6px }
+  #seed { width: 78px }
+  #generate i { display: none }
+}
+@media(max-width: 359px) {
+  #save-menu kbd, #save-menu header img { display: none }
+  .top .help { width: 38px }
+  #save-menu { padding: 12px }
+  #generate .gold { padding: 0 4px }
+}

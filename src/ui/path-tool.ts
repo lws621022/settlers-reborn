@@ -47,22 +47,22 @@ export class PathTool {
       this.profileInput.blur()
     }
     this.approach.onchange = () => this.search()
-    this.toggle(!this.panel.hidden)
+    this.toggle(!this.panel.hidden, true)
   }
 
-  private toggle(open: boolean) {
+  private toggle(open: boolean, initializing=false) {
     if (open && !byId('crew-panel').hidden) byId('close-crew').click()
     if (open && !byId('logistics').hidden) byId('close-stock').click()
     this.panel.hidden = !open
     byId('paths').setAttribute('aria-pressed', String(open))
     byId('game').classList.toggle('testing', open)
     this.overlay.root.visible = open
-    this.reset()
+    this.reset(initializing || open)
   }
 
-  private reset() {
+  private reset(preserve=false) {
     this.start = this.end = undefined
-    this.session.changes.clearBarriers()
+    if (!preserve) this.session.changes.clearBarriers()
     this.mode('start')
     this.search()
   }

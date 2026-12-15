@@ -1,4 +1,5 @@
 const shapes = {
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/><path stroke-width="3" d="M4 6h.1M4 12h.1M4 18h.1"/>',
   wheat: '<path d="M5 21 18 8M14 12Q8 12 10 5q5 2 4 7ZM10 16Q4 16 6 9q5 2 4 7Zm0 0q6-1 7 4-6 2-7-4Zm4-4q6-1 7 4-6 2-7-4Zm2-3q0-6 5-6 0 6-5 6Z"/>',
   crew: '<path d="M6 9q0-6 6-6t6 6M3 9h18M7 10c0 8 10 8 10 0M3 21q1-5 6-5l3 3 3-3q5 0 6 5Z"/>',
   pause: '<path stroke-width="4" d="M8 5v14M16 5v14"/>',

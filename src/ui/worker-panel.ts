@@ -64,6 +64,14 @@ export class WorkerPanel {
     this.reset()
   }
 
+  restoreSelection(id:number) {
+    const w=this.session().crew.workers.find(w=>w.id===id)
+    if(w) {
+      this.toggle(true)
+      this.layer.selected=w
+    }
+  }
+
   reset() {
     const s = this.session().crew
     this.count.value = String(s.config.count)

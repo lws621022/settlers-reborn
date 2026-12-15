@@ -108,7 +108,7 @@ export class Controls {
     byId('random').onclick = () => {
       this.actions.regenerate(crypto.getRandomValues(new Uint32Array(1))[0])
     }
-    byId('help').onclick = () => { this.keys.clear(); guide.showModal() }
+    byId('help').onclick = () => { this.release(); guide.showModal() }
     byId('home').onclick = () => this.actions.home()
     byId('zoom').onclick = () => this.actions.camera.zoomTo(1)
     byId('out').onclick = () => this.actions.camera.zoomTo(this.actions.camera.zoom / 1.2)
@@ -131,7 +131,7 @@ export class Controls {
     }
     input.onfocus = () => { this.keys.clear(); input.select() }
     window.addEventListener('keydown', e => {
-      if (e.ctrlKey || e.metaKey || e.altKey || guide.open || e.target instanceof HTMLInputElement && e.target.type !== 'checkbox') return
+      if (e.ctrlKey || e.metaKey || e.altKey || guide.open || byId<HTMLDialogElement>('save-menu').open || e.target instanceof HTMLInputElement && e.target.type !== 'checkbox') return
       if (e.target instanceof HTMLSelectElement && (e.key.startsWith('Arrow') || e.key === ' ')) return
       const key = e.key.toLowerCase()
       if (movements.has(key)) {
@@ -147,6 +147,15 @@ export class Controls {
     })
     window.addEventListener('keyup', e => { this.keys.delete(e.key.toLowerCase()) })
     window.addEventListener('blur', () => { this.keys.clear(); this.cursor = undefined })
+  }
+
+  release() {
+    this.keys.clear()
+    this.tap = this.cursor = undefined
+    const canvas = byId('world')
+    for (const id of this.pointers.keys()) if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id)
+    this.pointers.clear()
+    canvas.classList.remove('drag')
   }
 
   advance(seconds: number) {

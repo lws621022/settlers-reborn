@@ -14,7 +14,7 @@
     <div class="hud" hidden>
       <header class="brand panel">
         <img src="./art/crest.svg" alt="">
-        <div><h1>Settlers Reborn</h1><div class="version">聚落經濟 <span>v0.6</span></div></div>
+        <div><h1>Settlers Reborn</h1><div class="version">聚落經濟 <span>v0.7</span></div></div>
       </header>
       <div class="crew-bar panel">
         <button id="workers" aria-label="工人管理" aria-expanded="false" title="工人管理 (J)"><i data-icon="crew"></i>工人 <strong id="worker-count">0</strong></button>
@@ -99,6 +99,7 @@
           <button class="gold" type="submit"><i data-icon="refresh"></i>重新生成</button>
         </form>
         <button class="panel help" id="help" title="操作說明 (?)" aria-label="操作說明" data-icon="help"></button>
+        <button class="panel help" id="menu" aria-label="遊戲選單" aria-haspopup="dialog" data-icon="menu" title="遊戲選單與存讀檔 (M)"></button>
       </div>
       <div id="map-frame" class="panel">
         <canvas id="minimap" aria-label="小地圖"></canvas>
@@ -226,10 +227,51 @@
     </div>
     <div id="loading"><img src="./art/crest.svg" alt=""><span>正在繪製地圖…</span></div>
   </main>
+  <dialog id="save-menu" class="panel" aria-labelledby="menu-title">
+    <header>
+      <img src="./art/crest.svg" alt="">
+      <div><h2 id="menu-title">遊戲選單</h2><span id="current-game"></span></div>
+      <button id="back-game" data-icon="close" aria-label="返回遊戲" title="返回遊戲 (Esc)" autofocus></button>
+    </header>
+    <div class="save-layout">
+      <aside>
+        <button id="continue-game" class="gold">繼續遊戲</button>
+        <button id="new-game">開始新遊戲</button>
+        <button id="quick-save">快速存檔 <kbd>Shift + S</kbd></button>
+        <button id="quick-load">快速讀檔 <kbd>Shift + L</kbd></button>
+        <label for="auto-save">自動存檔</label>
+        <select id="auto-save">
+          <option value="0">關閉</option><option value="1">每 1 分鐘</option><option value="5" selected>每 5 分鐘</option>
+          <option value="10">每 10 分鐘</option><option value="15">每 15 分鐘</option>
+        </select>
+        <small>暫停時不計時。保留最近 5 份自動存檔。</small>
+      </aside>
+      <section aria-label="本機存檔">
+        <form id="save-form">
+          <input id="save-name" aria-label="存檔名稱" placeholder="輸入存檔名稱" maxlength="60" required autocomplete="off">
+          <button class="gold" type="submit" id="save-game">儲存遊戲</button>
+        </form>
+        <div class="save-heading"><b>本機存檔</b><small id="save-limit"></small>
+          <button id="import-save">匯入存檔</button>
+          <input type="file" id="save-file" accept=".json,application/json" hidden>
+        </div>
+        <div id="save-list" role="group" aria-label="存檔清單"></div>
+        <div class="save-actions">
+          <button class="gold" id="load-game">讀取遊戲</button>
+          <button id="overwrite-save" title="使用上方名稱覆蓋選取的手動存檔">覆蓋</button>
+          <button id="export-save">匯出存檔</button>
+          <button id="delete-save">刪除</button>
+        </div>
+      </section>
+    </div>
+    <footer id="save-message" role="status" aria-live="polite"></footer>
+  </dialog>
   <dialog class="panel" id="guide">
     <form method="dialog"><button aria-label="關閉" data-icon="close" autofocus></button></form>
     <h2>地圖操作</h2>
     <dl>
+      <div><dt>遊戲選單 / 返回遊戲</dt><dd>M / Esc</dd></div>
+      <div><dt>快速存檔 / 讀檔</dt><dd>Shift + S / L</dd></div>
       <div><dt>移動視角</dt><dd>拖曳、WASD 或方向鍵</dd></div>
       <div><dt>縮放</dt><dd>滾輪、雙指或 ＋ / －</dd></div>
       <div><dt>快速定位</dt><dd>點擊或拖曳小地圖</dd></div>
