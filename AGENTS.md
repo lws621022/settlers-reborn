@@ -2,7 +2,7 @@
 
 ## 版本邊界
 
-- 目前為 V0.7 存讀檔，先讀[存檔系統](docs/SAVE_SYSTEM.md)、[聚落經濟](docs/ECONOMY.md)、[施工規則](docs/CONSTRUCTION.md)、使用者指定的里程碑、[設計規格](GAME_DESIGN.md)、[架構](ARCHITECTURE.md)、[工人實測](docs/WORKERS.md)、[物流驗證](docs/LOGISTICS.md)及[開發路線](ROADMAP.md)。未獲指示時不要自動推進下一版。
+- 目前為 V0.8 產業擴充，先讀[產業與驗收](docs/INDUSTRY.md)、[存檔系統](docs/SAVE_SYSTEM.md)、[聚落經濟](docs/ECONOMY.md)、[施工規則](docs/CONSTRUCTION.md)、使用者指定的里程碑、[設計規格](GAME_DESIGN.md)、[架構](ARCHITECTURE.md)、[工人實測](docs/WORKERS.md)、[物流驗證](docs/LOGISTICS.md)及[開發路線](ROADMAP.md)。未獲指示時不要自動推進下一版。
 - 使用繁體中文介面與文件。使用 TypeScript 嚴格型別、PixiJS、Vite、Vitest 與 Playwright，保留 npm 鎖定檔。
 - 維護原創作品。只採用原創或有明確授權的素材，記錄來源與使用條件。勿擷取其他遊戲的圖像、音效、地圖或程式。正式場景不使用 Emoji。
 
@@ -23,12 +23,15 @@
 - 建造和拆除須經 Construction 的固定 tick 指令和 WorldChanges。不可繞過占地、既有入口、移動預約、所有權或全額退料檢查。工地與工廠收發庫存不列為一般倉儲。經由 Gate 接近入口後才鎖定服務格。變更配方與回收時分別驗證實體守恆與收發憑證。
 - 配方與職業設定分別維護於 recipes.json 與 economy.json。由 ProductionSystem 核驗到崗與工具，Ledger.convert 以單次工作憑證整批結算。自然再生只增加可採節點。居民持有工具計入守恆。入住、轉職及拆屋須維持 ID、站位、剩餘名額及貨物正確。
 - 新開局採生成器 2，測試保留版本 1。修改配置須檢查 `npm run bench:openings`。修改經濟流程須跑 `npm run verify:economy`，需要新量測時用 `npm run bench:economy`。長測與分級量測分開執行，記錄共用裝置負載。不要覆寫歷史版本的原始資料。
-- 執行 `npm run bench:construction`、`npm run verify:construction`。重播 V0.7 的施工量測使用 `npm run verify:construction -- --current`，V0.6 重繪對照使用 `npm run verify:construction -- --redraw`。以 `npm run verify:logistics` 驗證 V0.5 的舊配置對照。保留 V0.4 原始 JSON。重播若不一致，查出第一處差異並重跑有改變的情境。純計時差異不影響模擬判定。
+- 執行 `npm run bench:construction`、`npm run verify:construction`。重播 V0.7 使用 `npm run verify:construction -- --v07`，V0.8 的施工量測使用 `npm run verify:construction -- --current`，V0.6 重繪對照使用 `npm run verify:construction -- --redraw`。以 `npm run verify:logistics` 驗證 V0.5 的舊配置對照。保留 V0.4 原始 JSON。重播若不一致，查出第一處差異並重跑有改變的情境。純計時差異不影響模擬判定。
 - 工人排程或效能變更需以 `npm run bench:workers -- --regression` 分級回歸壓測，記錄裝置、瀏覽器、解析度、種子、負載、取樣區間、更新耗時及幀時間分布。不要與 Playwright 測試並行，兩者共用 test-results。不可從靜態地圖 FPS 推論千人效能。
 
 - 涉及遊戲狀態的欄位須同時檢查 checkpoint、resume、格式與跨系統驗證器。只在 tick 結束後擷取。保留 FIFO 及影響決策的迭代順序，跨系統關聯使用 ID。不可複製回呼、場景或效能統計。
 - 讀檔與匯入先驗證校驗值、型別、引用、預約及人口和資產守恆。候選世界驗證通過才可切換。不得重發初始資源，或先刪舊檔才寫新檔。格式演進需在副本逐版遷移並保留測試樣本。
 - 變更存檔或決定性狀態時跑 `npm run verify:saves`，至少核對 0、1、100、1000、10000 tick。確認原因後才用 `-- --write` 更新無個資範例與重播記錄。瀏覽器量測用 `npm run bench:saves`，保留原始 JSON。用 `npm run verify:saves -- --samples` 再核對實際取樣時點。換圖或場景釋放有變動時，正式建置後執行 `node scripts/check-save-lifecycle.mjs`。不要提交個人的實際遊戲存檔或瀏覽器資料。
+
+- 一般新局沿用生成器 2。只在驗收圖使用生成器 3。礦脈與魚群獨立於地表資源，扣量須與配方結算同時完成。取消釋放預約，換線保留在途貨物、原料及舊成品。調整分配須保留工具鐵錠底線。
+- 保留格式 1 登錄表和 `docs/demo.settlers.json`。格式 2 實測用 `npm run verify:industry -- --long --scale --district` 與 `npm run verify:saves -- --samples --current`。修改產業決策後確認首次差異，重新量測受影響組別。避免把總人口當成同時工作人數。
 
 ## 驗證與交付
 

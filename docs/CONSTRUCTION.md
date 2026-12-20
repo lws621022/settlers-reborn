@@ -1,6 +1,8 @@
 # V0.5 工地與建築驗收
 
-此頁保留 `v0.5.0` 的施工規則、歷史量測與驗收方法。新增建築、名額與工具見 [V0.6 聚落經濟](ECONOMY.md)。暫停工地與在途材料的還原規則見 [V0.7 存讀檔](SAVE_SYSTEM.md)。使用 `npm run verify:construction -- --current` 重播 [V0.7 施工回歸](v07-construction.json)，使用 `npm run verify:construction -- --redraw` 核對 V0.6。
+V0.8 加入[九座產業建築與岸邊、礦脈放置規則](INDUSTRY.md)。用 `npm run verify:construction -- --current` 重播[本版六組回歸](v08-construction.json)。聚落、重建及 20／100／500／1000 人分區組完工數分別為 7、4、3、3、0、0。六組物資守恆錯誤均為 0。
+
+此頁保留 `v0.5.0` 的施工規則、歷史量測與驗收方法。新增建築、名額與工具見 [V0.6 聚落經濟](ECONOMY.md)。暫停工地與在途材料的還原規則見 [V0.7 存讀檔](SAVE_SYSTEM.md)。使用 `npm run verify:construction -- --v07` 重播 [V0.7 施工回歸](v07-construction.json)，使用 `npm run verify:construction -- --redraw` 核對 V0.6。
 
 [建造選單](construction.png) · [七座完工實景](constructed.png) · [建築定義](../src/data/buildings.json) · [物資與職業設定](../src/data/logistics.json)
 

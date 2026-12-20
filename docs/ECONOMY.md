@@ -1,5 +1,7 @@
 # V0.6 聚落經濟驗收
 
+[V0.8 產業與完整配方](INDUSTRY.md)已開放金屬冶煉，並保留一般地圖與獨立河谷地圖。V0.8 重跑 32 種子開局對照，與 [V0.6 原始資料](openings.json) 逐位元組相同。新量測寫入 `tmp/openings-v08.json`。
+
 已實機驗收，標籤 `v0.6.0` 指向 `5a40265`。V0.7 使用相同供應鏈測試[存讀檔](SAVE_SYSTEM.md)，以下數據保留 V0.6 原始條件。
 
 [開局調查](openings.json) · [經濟量測](economy.json) · [重播補測](economy-retries.json) · [施工重繪對照](v06-construction.json) · [純巡遊回歸](workers-v06-regression.json)
