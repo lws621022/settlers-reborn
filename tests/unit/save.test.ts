@@ -10,7 +10,7 @@ import { restore } from '../../src/save/restore'
 import { run, startGame } from '../../scripts/save-scenario'
 import { compare, roundTrip, replay } from '../../scripts/save-replay'
 
-describe('schema 1 · 世界切換', () => {
+describe('schema 2 · 世界切換', () => {
   test.each([1, 2])(
     'A 新地圖與生成器 %i，恢復不重發開局物資',
     async (version) => {

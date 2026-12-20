@@ -1,0 +1,56 @@
+{
+  "seed": 240618,
+  "initialTick": 5530,
+  "checks": [
+    {
+      "offset": 0,
+      "tick": 5530,
+      "continuous": "ce8fd1bc4a6cb25cc95567e57e4831542a6c797d24564ce5a4e58cf17d497f8f",
+      "restored": "ce8fd1bc4a6cb25cc95567e57e4831542a6c797d24564ce5a4e58cf17d497f8f",
+      "population": 24,
+      "buildings": 10,
+      "deliveries": 94,
+      "bread": 0
+    },
+    {
+      "offset": 1,
+      "tick": 5531,
+      "continuous": "ed1f064cebbe04a8043003303f1c040ac1f7c2393068e4ad67fc906523439bfa",
+      "restored": "ed1f064cebbe04a8043003303f1c040ac1f7c2393068e4ad67fc906523439bfa",
+      "population": 24,
+      "buildings": 10,
+      "deliveries": 94,
+      "bread": 0
+    },
+    {
+      "offset": 100,
+      "tick": 5630,
+      "continuous": "f4972d6a371b95432a162b98f5c1ee24dd9faac9975cce516575e0fa3741ebfa",
+      "restored": "f4972d6a371b95432a162b98f5c1ee24dd9faac9975cce516575e0fa3741ebfa",
+      "population": 25,
+      "buildings": 10,
+      "deliveries": 97,
+      "bread": 0
+    },
+    {
+      "offset": 1000,
+      "tick": 6530,
+      "continuous": "b4215bb8dd4cebed3bec59fbbad95c3f50e60eb1c16fe248b923deec5d96686a",
+      "restored": "b4215bb8dd4cebed3bec59fbbad95c3f50e60eb1c16fe248b923deec5d96686a",
+      "population": 30,
+      "buildings": 11,
+      "deliveries": 118,
+      "bread": 0
+    },
+    {
+      "offset": 10000,
+      "tick": 15530,
+      "continuous": "efe4587f8117c9d2558b27f3c3239b5ecaf0edf5d899afc99e4b66cf704661ab",
+      "restored": "efe4587f8117c9d2558b27f3c3239b5ecaf0edf5d899afc99e4b66cf704661ab",
+      "population": 35,
+      "buildings": 17,
+      "deliveries": 348,
+      "bread": 5
+    }
+  ]
+}

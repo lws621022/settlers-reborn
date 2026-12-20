@@ -49,7 +49,7 @@ try {
   }
   expect(errors).toEqual([])
   const report = { browser: (edge ? 'Edge ' : 'Chromium ') + browser.version(), viewport, samples }
-  await writeFile('docs/save-lifecycle.json', JSON.stringify(report, null, 2) + '\n')
+  await writeFile('docs/v08-save-lifecycle.json', JSON.stringify(report, null, 2) + '\n')
   // Compare warm samples so JIT compilation and the first atlas upload do not mask a trend.
   const warm = samples.slice(2)
   expect(new Set(warm.map(s => s.jsEventListeners)).size).toBe(1)

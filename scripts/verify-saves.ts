@@ -21,13 +21,19 @@ const file = serialize(await seal({ ...draft, createdAt: stamp, modifiedAt: stam
 const test = restore((await decode(file)).state)
 if ((await digest(capture(g))) !== (await digest(capture(test)))) throw Error('示範檔不一致')
 if (process.argv.includes('--write')) {
-  await writeFile('docs/save-replay.json', JSON.stringify(report, null, 2) + '\n')
-  await writeFile('docs/demo.settlers.json', file + '\n')
+  await writeFile('docs/v08-save-replay.json', JSON.stringify(report, null, 2) + '\n')
+  // Keep the released V0.7 demo immutable. V0.8 ships a separate industrial example.
 } else {
   const demo = restore((await decode(await readFile('docs/demo.settlers.json', 'utf8'))).state)
-  await compare(g, demo)
+  // A newly migrated fish stock starts full, independent of past recreation intervals.
+  // Test continuity of all original fields without conflating either natural-resource clock.
+  const current=capture(g), migrated=capture(demo)
+  assert.deepEqual({...current.logistics.industry,nodes:[]},{...migrated.logistics.industry,nodes:[]})
+  assert.deepEqual(migrated.logistics.industry.nodes.map(({next,...d})=>d),current.logistics.industry.nodes.map(({next,...d})=>d))
+  migrated.logistics.industry=current.logistics.industry
+  assert.equal(await digest(migrated),await digest(current))
   demo.crew.destroy()
-  assert.deepEqual(report, JSON.parse(await readFile('docs/save-replay.json', 'utf8')))
+  assert.deepEqual(report, JSON.parse(await readFile('docs/v08-save-replay.json', 'utf8')))
 }
 console.log('demo', draft.population, draft.buildings, test.crew.logistics!.ledger.processed.bread)
 g.crew.destroy()
@@ -36,7 +42,7 @@ test.crew.destroy()
 // Recorded frames may span more than one tick. Replay the actual sample ticks, not the target thresholds.
 // The two Node worlds share a fixed 50 ms cadence. The browser's sub-tick remainder can differ.
 if (process.argv.includes('--samples')) {
-  const path = process.argv.includes('--scale') ? 'docs/saves-scale.json' : 'docs/saves.json'
+  const path = process.argv.includes('--current')?'docs/v08-saves-scale.json':process.argv.includes('--scale') ? 'docs/saves-scale.json' : 'docs/saves.json'
   const data = JSON.parse(await readFile(path, 'utf8'))
   for (const sample of data.samples) {
     assert.equal(sample.seed, 240618)

@@ -43,7 +43,7 @@ try {
     const districtOnly = construction && process.argv[3]==='--district'
     if (districtOnly) {
       const { readFile } = await import('node:fs/promises')
-      const old=JSON.parse(await readFile('docs/v07-construction.json','utf8'))
+      const old=JSON.parse(await readFile('docs/v08-construction.json','utf8'))
       if (old.samples[0].scenario!=='town' || old.samples[1].scenario!=='rebuild' ||
         old.browser!==report.browser || old.cpu!==report.cpu) throw Error('Missing compatible construction control')
       report.samples.push(...old.samples.slice(0,2))
@@ -81,7 +81,7 @@ try {
         }
       }
       if (scenario === 'town') await page.screenshot({ path: 'tmp/constructed.png' })
-      if (construction) await writeFile('docs/v07-construction.json', JSON.stringify(report, null, 2) + '\n')
+      if (construction) await writeFile('docs/v08-construction.json', JSON.stringify(report, null, 2) + '\n')
       await page.close()
     }
     if (!construction && !economics) await writeFile('docs/v06-logistics-' + suite + '.json', JSON.stringify(report, null, 2) + '\n')

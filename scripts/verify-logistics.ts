@@ -1,3 +1,4 @@
+import { roles } from '../src/simulation/economy/recipes'
 import { economicOrders, economySummary } from './economy-scenario'
 import { quantities, type Stock } from '../src/simulation/logistics/inventory'
 import { strict as assert } from 'node:assert'
@@ -16,7 +17,8 @@ const economics = process.argv.includes('economy')
 const building = economics || process.argv.includes('construction')
 for (const suite of building ? ['construction'] : ['endurance', 'scale', 'scenarios']) {
   const path = economics ? 'docs/economy.json' : building
-    ? (process.argv.includes('--current') ? 'docs/v07-construction.json'
+    ? (process.argv.includes('--current') ? 'docs/v08-construction.json'
+      : process.argv.includes('--v07') ? 'docs/v07-construction.json'
       : process.argv.includes('--redraw') ? 'docs/v06-construction.json' : 'docs/construction.json')
     : (process.argv.includes('--current') ? 'docs/v06-logistics-' : 'docs/v05-logistics-') + suite + '.json'
   const report = JSON.parse(readFileSync(path, 'utf8'))
@@ -32,7 +34,7 @@ for (const suite of building ? ['construction'] : ['endurance', 'scale', 'scenar
   const retrySamples = []
   for (const row of report.samples) {
     // The redraw control spans both journal formats. Only extend legacy rows in memory.
-    if (!economics && !('equipped' in row.ledger.log) && !('iron' in row.stock)) upgrade(row)
+    if (!('fish' in row.stock)) upgrade(row)
     const changes = new WorldChanges(generateWorld(row.seed,row.economy?.generator))
     const s = new WorkerSystem(changes, { count: row.economy?.initial ?? row.count })
     fixture(s, row.scenario)
@@ -75,7 +77,13 @@ for (const suite of building ? ['construction'] : ['endurance', 'scale', 'scenar
       assert.equal(row.count,s.workers.length)
       assert.equal(maxWorking,workingPeak)
       assert.equal(maxProducing,producingPeak)
-      assert.deepEqual(state,economySummary(l))
+      const actual=economySummary(l)
+      for(const r of roles){
+        state.roles[r]??=0
+        state.targets[r]??=0
+      }
+      for(const k of Object.keys(actual.balances))state.balances[k]??=Object.fromEntries(Object.keys(actual.balances.log).map(x=>[x,0]))
+      assert.deepEqual(state,actual)
       if (row.scenario==='village') assert.ok(row.wallMs>=1800000 && row.economy.finalSpeed===4)
     }
     if (building) {

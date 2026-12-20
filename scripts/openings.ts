@@ -1,4 +1,4 @@
-import { writeFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync } from 'node:fs'
 import { generateWorld } from '../src/world/generate'
 import { WorldChanges } from '../src/world/changes'
 import { WorkerSystem } from '../src/simulation/workers/system'
@@ -56,4 +56,5 @@ for (const version of [1, 2]) {
     missing: rows.filter((r) => !r.stone || r.timber < 9).map((r) => r.seed),
   })
 }
-writeFileSync('docs/openings.json', JSON.stringify({ order, cases }, null, 2) + '\n')
+mkdirSync('tmp', { recursive: true })
+writeFileSync('tmp/openings-v08.json', JSON.stringify({ order, cases }, null, 2) + '\n')

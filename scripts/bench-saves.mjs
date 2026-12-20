@@ -27,7 +27,7 @@ try {
   const mode = process.argv[2]
   if (mode && !['--scale', '--long'].includes(mode)) throw Error('Use --scale or --long')
   // A partial repeat has its own hardware, date and renderer metadata. Keep the full report intact.
-  const path = mode ? 'docs/saves-' + mode.slice(2) + '.json' : 'docs/saves.json'
+  const path = mode ? 'docs/v08-saves-' + mode.slice(2) + '.json' : 'docs/v08-saves.json'
   const cases =
     mode === '--scale' ? [20, 100, 500, 1000] : mode === '--long' ? ['long'] : ['long', 20, 100, 500, 1000]
   for (const n of cases) {
