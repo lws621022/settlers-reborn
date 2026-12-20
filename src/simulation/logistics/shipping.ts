@@ -1,3 +1,5 @@
+import cfg from '../../data/industry.json'
+import {Allocation} from './allocation'
 import { loadMap, pick, ref } from '../../core/records'
 import type { Probe } from '../workers/routing'
 import type { Result } from '../../navigation/pathfinder'
@@ -52,6 +54,7 @@ export interface Shipment {
 }
 
 export class Shipping {
+  readonly allocation:Allocation
   private serial = 0
   private readonly retry = new Map<number, number>()
   readonly pending = new Map<number, Demand>()
@@ -77,6 +80,8 @@ export class Shipping {
   version = 0
 
   constructor(private s: WorkerSystem, private stores: Warehouse[], private ledger: Ledger) {
+    this.allocation=new Allocation(stores)
+    this.allocation.state.enabled=s.changes.world.generatorVersion===3
     this.gate = new Gate(s)
     s.routes.onProbe = (probe,result) => this.resolveProbe(probe,result)
   }
@@ -105,7 +110,7 @@ export class Shipping {
     }
     const live = (map: Map<number,Warehouse>) => [...map].filter(([,b])=>this.stores.includes(b))
       .map(([id,b])=>[id,b.id] as const)
-    return {serial:this.serial, doorOrder:this.doorOrder,
+    return {allocation:this.allocation.state,serial:this.serial, doorOrder:this.doorOrder,
       ...pick(this,'priorities','service','completed','cancelled','failed','gateTicks','gateMax',
         'admissions','loadedReassignments','version'),
       retry:[...this.retry], retries:[...this.retries], waitingSince:[...this.waitingSince],
@@ -119,7 +124,8 @@ export class Shipping {
   }
 
   resume(data:ReturnType<Shipping['checkpoint']>,ports:Map<number,Warehouse>,workers:Map<number,Worker>) {
-    const {retry,retries,waitingSince,lastStore,rejected,origins,pending,active,...state}=data
+    const {allocation,retry,retries,waitingSince,lastStore,rejected,origins,pending,active,...state}=data
+    this.allocation.state=allocation
     Object.assign(this,state)
     const piles=new Map([...this.s.changes.world.goods.values()].map(p=>[p.id,p]))
     const source=(p:typeof data.origins[number]['source']):Source=>{
@@ -177,10 +183,11 @@ export class Shipping {
     t.capacityReserved = t.sourceReserved = false
     t.phase = phase
     t.reason = reason
+    if(phase==='completed'&&this.allocation.state.enabled&&t.store.port==='input')this.allocation.share(t.store.id,t.kind).sent+=t.amount
     if (phase !== 'completed') {
       this.lastStore.set(t.worker.id, t.store)
       if (t.source && 'inventory' in t.source) {
-        this.retries.set(t.source.id + ':' + t.kind + ':' + t.store.id, this.s.tick + rules.retryTicks)
+        this.retries.set(t.source.id + ':' + t.kind + ':' + t.store.id, this.s.tick + (this.allocation.state.enabled&&phase==='failed'?cfg.cooldown:rules.retryTicks))
       } else if (t.source) {
         this.retry.set(t.source.id, this.s.tick + rules.retryTicks)
         this.rejected.set(t.source.id, t.store)
@@ -221,9 +228,9 @@ export class Shipping {
     const from = source ?? w.cell
     if (!carrier.canStand(from)) return false
     const previous = source ? this.rejected.get(source.id) : this.lastStore.get(w.id)
-    const options = this.stores.filter(b => (!target || target === b) && b.owner === w.owner && b.needs(kind) >= amount)
+    const options = this.stores.filter(b => (!target || target === b) && b.owner === w.owner && b.needs(kind) >= amount && this.allocation.allowed(b,kind))
       .sort((a, b) => Number(a === previous) - Number(b === previous)
-        || this.rank(b) - this.rank(a)
+        || this.rank(b) - this.rank(a) || this.allocation.compare(a,b,kind)
         || distance(from, a.building) - distance(from, b.building))
     for (const store of options) {
       if (store.receipts.size >= rules.inboundPerDoor * store.building.entrances.length) continue
@@ -293,17 +300,17 @@ export class Shipping {
       for (const kind of materials) {
         if (!b.free(kind)) continue
         const key = -b.id + ':' + kind
-        const to = destinations.filter(d => d.owner === b.owner && d.building !== b.building && d.needs(kind)
+        const to = destinations.filter(d => d.owner === b.owner && d.building !== b.building && d.needs(kind) && this.allocation.allowed(d,kind)
           && (b.port === 'output' || d.port !== 'warehouse')
           && tick >= (this.retries.get(key + ':' + d.id) ?? 0))
-          .sort((x, y) => this.rank(y) - this.rank(x) || distance(x.building, b.building) - distance(y.building, b.building))[0]
+          .sort((x, y) => this.rank(y) - this.rank(x) || this.allocation.compare(x,y,kind) || distance(x.building, b.building) - distance(y.building, b.building))[0]
         if (!to) continue
         const since = this.waitingSince.get(key) ?? tick
         this.waitingSince.set(key, since)
         const p = doors[(Math.floor(tick / rules.dispatchTicks) + b.id) % doors.length]
         const source = { ...p, id: -b.id, reserved: 1, inventory: b }
         requests.push({ source, kind, owner: b.owner, to, key,
-          score: this.priorities[kind] + this.rank(to) + (urgent ? Math.min(1,age(since)) : age(since)) })
+          score: this.priorities[kind] + this.rank(to) + this.allocation.bonus(b) + (urgent ? Math.min(1,age(since)) : age(since)) })
       }
     }
     for (const { source: pile, kind, owner, to, key } of requests.sort((a, b) => b.score - a.score)) {

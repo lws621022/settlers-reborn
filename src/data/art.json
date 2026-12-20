@@ -1,4 +1,13 @@
 {
+  "fishery": {"file":"industry.png","frame":[4,0,405,409],"anchor":0.86},
+  "piggery": {"file":"industry.png","frame":[420,0,406,409],"anchor":0.86},
+  "butchery": {"file":"industry.png","frame":[840,0,412,409],"anchor":0.86},
+  "coalMine": {"file":"industry.png","frame":[3,419,403,396],"anchor":0.86},
+  "ironMine": {"file":"industry.png","frame":[409,412,416,405],"anchor":0.86},
+  "goldMine": {"file":"industry.png","frame":[836,421,414,398],"anchor":0.86},
+  "ironWorks": {"file":"industry.png","frame":[3,829,404,420],"anchor":0.86},
+  "goldWorks": {"file":"industry.png","frame":[410,829,417,420],"anchor":0.86},
+  "armoury": {"file":"industry.png","frame":[831,827,418,422],"anchor":0.86},
   "nursery": {"file":"economy.png","frame":[13,18,430,397],"anchor":0.85},
   "farm": {"file":"economy.png","frame":[449,25,449,396],"anchor":0.86},
   "well": {"file":"economy.png","frame":[942,25,329,406],"anchor":0.88},

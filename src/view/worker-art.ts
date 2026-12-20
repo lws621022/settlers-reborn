@@ -7,6 +7,7 @@ import type { Material } from '../world/model'
 // Frames 0–7 walk, 8–11 idle, 12–17 inspect the ground.
 const size = 52, density = 3, frames = 18
 const cloth: Record<Profession, string> = {
+  miner:'#764636',smelter:'#b94c2d',armourer:'#35486f',keeper:'#a46072',butcher:'#dcc9ac',fisher:'#258596',geologist:'#4b6773',
   farmer:'#bd823b', planter:'#557936', sawyer:'#9f5644', waterman:'#377f9d',
   smith:'#64465d', baker:'#e8cd93', miller:'#54837b',
   general: '#2466ad', forester: '#287450', quarrier: '#aa4232', porter: '#895091', builder: '#be7222',
@@ -67,7 +68,38 @@ function draw(c: CanvasRenderingContext2D, direction: number, frame: number, rol
     const d = 'M' + ax + ' -9 Q' + (ax - 2) + ' -5 ' + hx + ' ' + hy
     stroke(d, ink, 6.4); stroke(d, sign > 0 ? '#d6b78a' : '#92705c', 5)
     stroke('M' + (ax - 1) + ' -9 l-.3 3', '#fff1c3', 2.6)
-    if (sign > 0 && (role === 'forester' || role === 'quarrier' || role === 'builder' || role === 'smith' || role === 'planter' || role === 'farmer' || role === 'sawyer')) {
+    if(sign>0 && role==='fisher'){
+      const tip=Math.min(21,hx+11), top=hy-10+bend*6
+      stroke('M'+hx+' '+hy+' Q'+(hx+3)+' '+(hy-13)+' '+tip+' '+top,ink,2.6)
+      stroke('M'+hx+' '+hy+' Q'+(hx+3)+' '+(hy-13)+' '+tip+' '+top,'#eab765',1.3)
+      if(work){
+        stroke('M'+tip+' '+top+'L20 8','#fff1c6',.9)
+        oval(20,8,1.6,2,'#e6532b',.7)
+      }
+    }
+    if (sign > 0 && work && (role === 'keeper' || role === 'butcher' || role === 'smelter')) {
+      c.save()
+      c.translate(hx, hy)
+      c.rotate(-.65 + bend * 1.3)
+      if (role === 'keeper') {
+        // Tilt a little grain scoop as the worker leans over the trough.
+        stroke('M0 0L6 -3', ink, 3)
+        shape('M4 -4L13 -5L12 0Q6 3 4 -4Z', '#bd7736', 1.1)
+        oval(8.5, -4, 4.5, 1.7, '#ffda72', .7)
+        if (bend > .35) for (let i = 0; i < 3; i++)
+          oval(12 + i, -4 + bend * (4 + 3 * i), .85, 1.3, '#ffe282')
+      } else if (role === 'butcher') {
+        stroke('M0 0L1 -9', ink, 3.2)
+        shape('M0 -7L0 -15L6 -14L7 -7Z', '#bfced4', 1)
+        stroke('M5 -13L6 -8', '#f0fbfa', 1.2)
+      } else {
+        stroke('M-1 2L10 -8L13 -6M1 2L9 -4L13 -5', ink, 2.4)
+        oval(12, -6, 2.7, 2.4, '#f5691e', .8)
+        oval(12, -7, 1.5, 1, '#ffda69')
+      }
+      c.restore()
+    }
+    if (sign > 0 && (role==='armourer'||role==='miner'||role==='geologist'||role === 'forester' || role === 'quarrier' || role === 'builder' || role === 'smith' || role === 'planter' || role === 'farmer' || role === 'sawyer')) {
       c.save()
       c.translate(hx, hy)
       c.rotate(work ? -.38 + 1.8 * bend : .48 + .15 * stride)
@@ -77,7 +109,7 @@ function draw(c: CanvasRenderingContext2D, direction: number, frame: number, rol
       if (role === 'farmer') shape('M-1 -11 Q13 -17 1 -22 Q9 -17 0 -14Z',steel,1.3)
       else if (role === 'planter') shape('M-4 -12L-3 -18L0 -21L3 -18L4 -12Z',steel,1.2)
       else if (role === 'sawyer') shape('M-2 -4L-3 -19L1 -18L0 -16L3 -15L1 -13L3 -12L1 -10L3 -9L1 -7L3 -6L2 -4Z',steel,1.3)
-      else if (role === 'builder' || role === 'smith') {
+      else if (role === 'builder' || role === 'smith'||role==='armourer') {
         shape('M-5 -15 H5 V-10 H-5 Z', shade(6, '#ffc976', '#986231', '#4e2e1b'), 1.7)
         stroke('M-3 -14V-11M3 -14V-11', '#d2dcea', 1.3)
       } else if (role === 'forester') shape('M-2 -14 L2 -14 Q4 -14 6 -16 L7 -9 L-2 -11Z', steel, 1.6)

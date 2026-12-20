@@ -33,7 +33,34 @@ export function item(c: CanvasRenderingContext2D, kind: Material) {
   }
   c.lineJoin = 'round'
   const metal = tint('#546875', '#f5ffff', '#7d8b9b')
-  if (kind === 'water') {
+  if (kind === 'fish') {
+    block('M-10 0Q-4 -8 5 -2L10 -6L9 0L10 5L5 2Q-4 8 -10 0Z',tint('#537a9a','#e4ffff','#4099ac'))
+    path('M-5 -3Q-2 0 -5 3M0 -2L3 -6L4 -2','#71bac7')
+    path('M-7 -1h1','',ink,1.8)
+  } else if(kind==='meat'){
+    path('M3 0L10 -6L11 -2L6 2Z','#fff5c7')
+    block('M-9 1Q-7 -7 3 -5Q10 -1 2 5Q-7 9 -9 1Z',tint('#923326','#e2784d','#9a3020'))
+    path('M-7 0Q-4 -5 1 -2Q4 3 -4 5Q-8 4 -7 0','#fc8a76','#ffddad')
+  } else if(kind==='livestock'){
+    path('M-6 0V7H-4L-3 2M4 0V7H6V0','#b97554')
+    block('M-8 1Q-9 -6 0 -6Q8 -6 8 0Q8 6 -1 5Q-8 5 -8 1',tint('#d47655','#ffd5a3','#cf7053'))
+    path('M1 -4L0 -8L5 -5M6 -4L8 -7L9 -3','#ed9e83')
+    path('M4 2Q4 -1 9 -1Q12 3 7 4Q4 4 4 2','#fa9b88')
+    path('M3 -2h1M6 1h1M8 1h1','',ink,1.2)
+  } else if(kind==='sword'){
+    block('M-5 2L6 -9L10 -9L9 -5L-2 5Z',metal)
+    path('M-9 9L-4 4M-8 0L0 8','',ink,4)
+    path('M-9 9L-4 4M-8 0L0 8','','#ffc048',2)
+  } else if(kind==='bow'){
+    path('M-10 6L10 -6','','#fbeabd',1)
+    path('M-10 6Q-8 -10 10 -6','',ink,4)
+    path('M-10 6Q-8 -10 10 -6','','#fcb855',2)
+  } else if(kind==='coal'||kind==='ironOre'||kind==='goldOre'){
+    const [dark,light]={coal:['#142136','#56667e'],ironOre:['#702e24','#f17847'],goldOre:['#9a4e14','#ffcc29']}[kind]
+    block('M-10 1L-7 -5L-1 -7L5 -4L9 2L4 6L-4 6Z',tint(dark,light,dark))
+    path('M-7 -4L0 -1L6 -3L1 1L-2 5Z',dark)
+    path('M-5 -4L-2 -5L1 -4','',kind==='goldOre'?'#fff7a3':'#ebd9b6',1)
+  } else if (kind === 'water') {
     block('M-7 -5H7L5 6Q0 9 -5 6Z', tint('#ab5932', '#eeb965', '#693a20'))
     path('M-7 -4C-8 -10 8 -10 7 -4C6 0 -6 0 -7 -4', '#60d9f6')
     path('M-6 2Q0 5 6 2 M-7 -4 Q0 -15 7 -4', '', '#454953', 1.6)
@@ -55,9 +82,9 @@ export function item(c: CanvasRenderingContext2D, kind: Material) {
   } else if (kind === 'bread') {
     block('M-10 1Q-8 -6 1 -6Q10 -6 10 1Q10 6 0 6Q-10 6 -10 1Z', tint('#ad541e', '#ffc352', '#b15a23'))
     path('M-5 -3l3 4M-1 -4l3 4M3 -4l3 4', '', '#fff4af', 1.6)
-  } else if (kind === 'iron') {
-    block('M-10 0L3 -5L9 -3L10 2L-3 7L-10 5Z', metal)
-    path('M-10 0L-3 2L9 -3L3 -5Z', '#ebf6ff')
+  } else if (kind === 'iron'||kind==='gold') {
+    block('M-10 0L3 -5L9 -3L10 2L-3 7L-10 5Z', kind==='gold'?tint('#9e480d','#ffe35a','#bd6f0f'):metal)
+    path('M-10 0L-3 2L9 -3L3 -5Z', kind==='gold'?'#fff086':'#ebf6ff')
     path('M-3 2L-3 7', '', '#53687b')
   } else {
     const heads: Partial<Record<Material, string>> = {

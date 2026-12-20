@@ -8,6 +8,7 @@ import type { Profession } from '../simulation/workers/model'
 import type { Logistics } from '../simulation/logistics/system'
 import type { MapSession } from '../session'
 import { picture } from './construction-panel'
+import { SurveyPanel, category } from './survey-panel'
 import { index } from '../world/hex'
 import { byId } from './hud'
 
@@ -27,7 +28,7 @@ const select = (id: string, value: number | string) => {
   const el = byId<HTMLSelectElement>(id)
   if (el !== document.activeElement && el.value !== String(value)) el.value = String(value)
 }
-const tabs = ['jobs', 'goods', 'plants']
+const tabs = ['jobs', 'goods', 'plants', 'survey']
 
 export class EconomyPanel {
   private readonly panel = byId('economy-panel')
@@ -35,6 +36,7 @@ export class EconomyPanel {
   private get l() {
     return this.session().crew.logistics
   }
+  readonly survey: SurveyPanel
   private tab = 'jobs'
   private roster = ''
   private elapsed = 0
@@ -45,6 +47,14 @@ export class EconomyPanel {
     private session: () => MapSession,
     private visit: (id: number) => void
   ) {
+    this.survey = new SurveyPanel(session, () => this.close())
+    byId('industry-filter').onchange = () => this.update(500)
+    const drain = byId<HTMLSelectElement>('drain-priority')
+    drain.onchange = () => {
+      this.l?.shipping.allocation.request('log', -1, Number(drain.value))
+      drain.blur()
+      this.queued()
+    }
     this.toggle.onclick = () => {
       if (!this.panel.hidden) {
         this.close()
@@ -56,7 +66,8 @@ export class EconomyPanel {
       this.show(this.tab)
     }
     byId('economy-close').onclick = () => this.close()
-    for (const id of ['workers', 'stock', 'build', 'paths']) byId(id).addEventListener('click', () => this.close())
+    for (const id of ['workers', 'stock', 'build', 'paths'])
+      byId(id).addEventListener('click', () => this.close())
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') this.close()
     })
@@ -75,7 +86,8 @@ export class EconomyPanel {
       const input = byId<HTMLInputElement>('target-' + r)
       const apply = (n: number) => {
         if (!this.l?.population) return
-        if (!Number.isSafeInteger(n) || n < 0 || n > this.l.s.config.maxCount) n = this.l.population.targets[r]
+        if (!Number.isSafeInteger(n) || n < 0 || n > this.l.s.config.maxCount)
+          n = this.l.population.targets[r]
         input.value = String(n)
         this.l.population.target(r, n)
         this.queued()
@@ -103,10 +115,22 @@ export class EconomyPanel {
           mat[k].name +
           '配送">' +
           options(['低', '普通', '高'], 1) +
-          '</select></td></tr>'
+          '</select></td><td><input class="reserve" type="number" min="' +
+          (k === 'iron' ? 1 : 0) +
+          '" max="99" id="reserve-' +
+          k +
+          '" aria-label="' +
+          mat[k].name +
+          '最低保留"></td></tr>'
       )
       .join('')
     for (const k of materials) {
+      const keep = byId<HTMLInputElement>('reserve-' + k)
+      keep.onchange = () => {
+        this.l?.shipping.allocation.request(k, 0, keep.valueAsNumber)
+        keep.blur()
+        this.queued()
+      }
       const el = byId<HTMLSelectElement>('flow-' + k)
       el.onchange = () => {
         if (!this.l) return
@@ -136,8 +160,10 @@ export class EconomyPanel {
       tab === 'jobs'
         ? '左側為現有人數，右側為目標。缺人時請先增建住宅或調低其他職業目標。'
         : tab === 'plants'
-          ? '工具工坊可切換配方。切換會重置未完成工時，原料保留。'
-          : '向右滑動可調整各物資配送優先度。'
+          ? '配方切換會重置工時，異種原料交由搬運工退回。同優先的工廠按各項權重分料。'
+          : tab === 'survey'
+            ? '黑色為煤炭，紅色為鐵礦，金色為金礦，叉號表示空區或耗盡。'
+            : '保留量限制工廠領料。工地仍可取材，工具工坊可使用保留的鐵錠。'
     )
     this.update(500)
   }
@@ -150,6 +176,8 @@ export class EconomyPanel {
   reset() {
     this.close()
     this.tab = 'jobs'
+    this.survey.cancel()
+    byId<HTMLSelectElement>('industry-filter').value = ''
     this.samples = []
     this.last = -20
     this.roster = ''
@@ -175,9 +203,7 @@ export class EconomyPanel {
       if (input !== document.activeElement && !pop.pending(role)) input.value = String(pop.targets[role])
       const tool = toolFor(role),
         place = cfg.roles[role].building
-      const missing =
-        place &&
-        ![...l.construction.sites.values()].some((a) => a.building.kind === place && a.state === 'Completed')
+      const missing = place && !pop.places(role)
       const reason =
         role === 'general'
           ? '最低保留'
@@ -225,6 +251,10 @@ export class EconomyPanel {
       ]
       row.forEach((x, i) => put('flow-' + k + i, x))
       select('flow-' + k, l.shipping.priorities[k])
+      const keep = byId<HTMLInputElement>('reserve-' + k)
+      const policy = l.shipping.allocation.state
+      if (document.activeElement !== keep && !policy.orders.some((o) => o.port === 0 && o.kind === k))
+        keep.value = String(policy.reserve[k])
     }
     const yields = l.cultivation!.yields
     const { world } = l.s.changes
@@ -253,10 +283,23 @@ export class EconomyPanel {
   }
 
   private plants(l: Logistics) {
+    const filter = byId<HTMLSelectElement>('industry-filter').value
+    const policy = l.shipping.allocation
+    if (!policy.state.orders.some((o) => o.port === -1)) select('drain-priority', policy.state.drain)
+    const full = [...l.production.plants.values()].filter((p) => l.production.status(p) === '輸出已滿').length
+    const blocked = l.stores.filter((s) => s.active && s.available === 0).length
+    put('plant-alerts', '滿載工廠 ' + full + '　滿倉 ' + blocked)
     const active = [...l.construction.sites.values()].filter(
-      (a) => a.state === 'Completed' && defs[a.building.kind].production
+      (a) =>
+        a.state === 'Completed' &&
+        defs[a.building.kind].production &&
+        (!filter || category(a.building.kind) === filter)
     )
-    const key = active.map((a) => a.building.id).join(',') + '|'
+    const key =
+      filter +
+      '|' +
+      active.map((a) => a.building.id + '-' + l.production.plants.get(a.building.id)?.recipe.id).join(',') +
+      '|'
     if (key !== this.roster) {
       this.roster = key
       const list = byId('eco-industries')
@@ -268,13 +311,27 @@ export class EconomyPanel {
             const p = l.production.plants.get(id)
             const choices = Object.values(recipes).filter((r) => r.building === kind)
             return `<article><div class="industry-art">${picture(kind)}</div><div class="industry-info"><strong>${defs[kind].name} #${id}</strong>
-          <b id="status-${id}"></b><small id="recipe-${id}"></small><small id="output-${id}"></small></div>
+          <b id="status-${id}"></b><small id="recipe-${id}"></small><small id="output-${id}"></small><small id="eff-${id}"></small></div>
           <div class="industry-orders">${
             p
               ? `
-          ${choices.length > 1 ? '<select aria-label="工具配方" id="select-' + id + '">' + choices.map((r) => '<option value="' + r.id + '">' + r.name + '</option>').join('') + '</select>' : ''}
+          ${choices.length > 1 ? '<select aria-label="' + (kind === 'armoury' ? '武器' : '工具') + '配方" id="select-' + id + '">' + choices.map((r) => '<option value="' + r.id + '">' + r.name + '</option>').join('') + '</select>' : ''}
           <label>職缺 <select id="slots-${id}">${options(Array.from({ length: p.recipe.maxWorkers + 1 }, (_, n) => String(n)))}</select></label>
           <label>優先 <select id="rank-${id}">${options(['最低', '低', '普通', '高', '最高'], -2)}</select></label>
+          ${entries(p.recipe.inputs)
+            .map(
+              ([k]) =>
+                '<label>' +
+                mat[k].name +
+                '權重 <select id="share-' +
+                id +
+                '-' +
+                k +
+                '">' +
+                options(['1', '2', '3', '4', '5', '6', '7', '8', '9'], 1) +
+                '</select></label>'
+            )
+            .join('')}
           <button id="stop-${id}"></button>`
               : '<button id="visit-' + id + '">管理據點</button>'
           }</div></article>`
@@ -305,6 +362,14 @@ export class EconomyPanel {
               this.queued()
             }
         }
+        for (const [k] of entries(p.recipe.inputs)) {
+          const share = byId<HTMLSelectElement>('share-' + id + '-' + k)
+          share.onchange = () => {
+            policy.request(k, p.supply.id, Number(share.value))
+            share.blur()
+            this.queued()
+          }
+        }
         byId('stop-' + id).onclick = () => {
           l.production.request(id, 'pause')
           this.queued()
@@ -319,7 +384,7 @@ export class EconomyPanel {
         put('status-' + id, l.production.status(p))
         put(
           'recipe-' + id,
-          (label(r.inputs) || '地下水') +
+          (label(r.inputs) || (r.condition === 'shore' ? '魚群' : '地下水')) +
             ' → ' +
             label(r.outputs) +
             '　' +
@@ -341,15 +406,43 @@ export class EconomyPanel {
         put('stop-' + id, p.paused ? '恢復' : '暫停')
         select('slots-' + id, p.slots)
         select('rank-' + id, p.priority)
-        if (kind === 'smithy') select('select-' + id, r.id)
+        for (const [k] of entries(r.inputs))
+          if (!policy.state.orders.some((o) => o.kind === k && o.port === p.supply.id))
+            select('share-' + id + '-' + k, policy.value(p.supply, k).weight)
+        if (kind === 'smithy' || kind === 'armoury') select('select-' + id, p.switching ?? r.id)
+        const natural = r.condition === 'vein' || r.condition === 'shore'
+        const extra = natural
+          ? '　餘量 ' + l.industry.near(a.building, a.range).reduce((n, d) => n + d.left, 0)
+          : kind === 'piggery'
+            ? '　幼豬 ' + Number(p.progress > 0) + '／1　成熟 ' + p.product.stock.livestock
+            : ''
+        put(
+          'eff-' + id,
+          '利用率 ' +
+            ((100 * p.activeTicks) / Math.max(1, l.s.tick - p.started)).toFixed(1) +
+            '%　空位 ' +
+            p.product.available +
+            '／每批需 ' +
+            entries(r.outputs).reduce((n, [, units]) => n + units, 0) +
+            extra
+        )
       } else {
         const role: Profession =
-          kind === 'lodge' ? 'forester' : kind === 'quarry' ? 'quarrier' : kind === 'farm' ? 'farmer' : 'planter'
+          kind === 'lodge'
+            ? 'forester'
+            : kind === 'quarry'
+              ? 'quarrier'
+              : kind === 'farm'
+                ? 'farmer'
+                : 'planter'
         const count = l.s.workers.filter((w) => w.profession === role).length
         const n = [...l.s.jobs.all.values()].filter((j) =>
           'baseId' in j.task ? j.task.baseId === id : 'plot' in j.task && j.task.buildingId === id
         ).length
-        put('status-' + id, !count ? (l.population!.shortage(role) ? '缺工具' : '缺工') : n ? '作業中' : '待命')
+        put(
+          'status-' + id,
+          !count ? (l.population!.shortage(role) ? '缺工具' : '缺工') : n ? '作業中' : '待命'
+        )
         put('recipe-' + id, '半徑 ' + a.range + ' 格　' + cfg.roles[role].name + ' ' + count + ' 人共用')
         put('output-' + id, '目前派工 ' + n + ' 人')
       }
@@ -378,6 +471,7 @@ export class EconomyPanel {
     put('economy-speed', speed ? speed + '× 運行中' : '暫停中')
     this.people(l)
     if (this.tab === 'goods') this.goods(l)
+    if (this.tab === 'survey') this.survey.update(l)
     if (this.tab === 'plants') this.plants(l)
   }
 }

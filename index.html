@@ -14,7 +14,7 @@
     <div class="hud" hidden>
       <header class="brand panel">
         <img src="./art/crest.svg" alt="">
-        <div><h1>Settlers Reborn</h1><div class="version">聚落經濟 <span>v0.7</span></div></div>
+        <div><h1>Settlers Reborn</h1><div class="version">聚落產業 <span>v0.8</span></div></div>
       </header>
       <div class="crew-bar panel">
         <button id="workers" aria-label="工人管理" aria-expanded="false" title="工人管理 (J)"><i data-icon="crew"></i>工人 <strong id="worker-count">0</strong></button>
@@ -134,7 +134,7 @@
           <span>缺工具<b id="eco-short"></b></span>
         </div>
         <nav aria-label="管理項目" id="economy-tabs">
-          <button data-eco="jobs">人口與職業</button><button data-eco="goods">物資流向</button><button data-eco="plants">產業管理</button>
+          <button data-eco="jobs">人口與職業</button><button data-eco="goods">物資流向</button><button data-eco="plants">產業管理</button><button data-eco="survey">地質探勘</button>
         </nav>
         <div class="eco-page" id="eco-jobs">
           <p>一般工人的目標是保留人數。降低專業人數可釋出人力，交付貨物及歸還工具後才能轉職。</p>
@@ -143,16 +143,30 @@
         <div class="eco-page" id="eco-goods" hidden>
           <p>數量以單位計。預約是待取貨物，收貨預留另列。速率為每模擬分鐘的產出及投入。</p>
           <div class="eco-scroll"><table><thead><tr>
-            <th>物資</th><th>倉庫</th><th>地面</th><th>攜帶</th><th>持有</th><th>工地</th><th>輸入</th><th>輸出</th><th>預約</th><th>預留</th><th>產出</th><th>投入</th><th>配送</th>
+            <th>物資</th><th>倉庫</th><th>地面</th><th>攜帶</th><th>持有</th><th>工地</th><th>輸入</th><th>輸出</th><th>預約</th><th>預留</th><th>產出</th><th>投入</th><th>配送</th><th>最低保留</th>
           </tr></thead><tbody id="eco-items"></tbody></table></div>
           <p id="eco-forest"></p>
         </div>
         <div class="eco-page" id="eco-plants" hidden>
-          <p>每座加工廠預設一個職缺。工廠的原料必須經搬運送達，產量取決於到崗時間與輸出空間。</p>
+          <div class="industry-filters">
+            <label>分類 <select id="industry-filter"><option value="">全部產業</option><option>林業</option><option>農業</option><option>畜牧</option><option>漁業</option><option>礦業</option><option>冶煉</option><option>工具</option><option>武器</option><option>石材</option></select></label>
+            <label>清運優先 <select id="drain-priority"><option value="0">一般</option><option value="2">較高</option><option value="4">優先</option><option value="8">緊急</option></select></label>
+            <span id="plant-alerts"></span>
+          </div>
           <div id="eco-industries"></div>
+        </div>
+        <div class="eco-page" id="eco-survey" hidden>
+          <div class="survey-banner"><div><strong id="basin-name"></strong><p id="coast"></p></div>
+            <button id="start-survey">指定探勘區域</button></div>
+          <p>點選領內可步行的空地。探勘員抵達並工作後，才會標記周圍 5 格的煤、鐵與金。若無可用居民，請先降低其他職業目標或增建住宅。</p>
+          <div id="survey-results"></div>
+          <div class="survey-banner"><div><strong>河谷試煉 · 產業驗收圖</strong>
+            <p>固定地圖 808。北側有山脊，西側有漁場。一般地圖未必有可達的礦藏或海岸。</p></div>
+            <button id="start-basin">開始試煉</button></div>
         </div>
         <footer id="eco-message" role="status"></footer>
       </section>
+      <div class="panel" id="survey-hint" hidden>選擇領內空地 · 探勘半徑 5 格 <button id="survey-cancel">取消</button></div>
       <section id="construction" class="panel" aria-label="建造與施工" hidden>
         <div class="path-title"><i data-icon="home"></i><h2 id="build-title">建造選單</h2>
           <button id="catalog-link" title="返回建造選單" data-icon="left" aria-label="返回建造選單"></button>

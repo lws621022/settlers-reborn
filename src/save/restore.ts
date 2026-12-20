@@ -48,5 +48,6 @@ export function restore(input: SimulationState): Game {
   const simulation = new Simulation(world, [crew])
   simulation.resume(clock)
   audit(crew)
+  crew.logistics!.industry.audit()
   return { crew, simulation }
 }

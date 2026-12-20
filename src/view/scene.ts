@@ -10,10 +10,12 @@ import { drawTerritory } from './territory'
 import type { Camera } from './camera'
 import type { Projection } from './projection'
 import { Scenery } from './objects'
+import {IndustryLayer} from './industry'
 import { WorkerLayer } from './workers'
 
 export class Scene {
   readonly root = new Container()
+  readonly industry:IndustryLayer
   readonly workers: WorkerLayer
   readonly ground: Ground
   private readonly scenery: Scenery
@@ -32,6 +34,7 @@ export class Scene {
     this.ground = new Ground(map)
     this.scenery = new Scenery(map, textures)
     this.scenery.layer.sortableChildren = true
+    this.industry=new IndustryLayer(map,this.scenery.layer)
     this.workers = new WorkerLayer(map, this.scenery.layer, textures.shadow)
     map.world.tiles.forEach((t, id) => { if (t.owner === 1) this.claimed.add(id) })
     this.border = drawTerritory(map, this.claimed)

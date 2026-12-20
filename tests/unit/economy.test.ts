@@ -93,7 +93,7 @@ test('version 2 opens more land without touching v1 relief, resource samples or 
 })
 
 test('each recipe matches a completed workplace, legal tools, integer batches and a viable input buffer', () => {
-  expect(Object.keys(recipes)).toHaveLength(10)
+  expect(Object.keys(recipes)).toHaveLength(20)
   for (const [key, r] of Object.entries(recipes)) {
     expect(r.id).toBe(key)
     expect(defs[r.building]).toBeDefined()
@@ -106,7 +106,7 @@ test('each recipe matches a completed workplace, legal tools, integer batches an
     }
     expect(sum(quantities(r.inputs))).toBeLessThanOrEqual(r.inputCapacity)
     expect(sum(quantities(r.outputs))).toBeLessThanOrEqual(r.outputCapacity)
-    if (!Object.keys(r.inputs).length) expect(r.condition).toBe('aquifer')
+    if (!Object.keys(r.inputs).length) expect(['aquifer','shore']).toContain(r.condition)
   }
 })
 

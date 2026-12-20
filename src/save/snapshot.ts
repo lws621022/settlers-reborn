@@ -17,6 +17,7 @@ export function capture({ simulation, crew }: Game): SimulationState {
   logistics.ledger.verify(false)
   logistics.population?.verify(false)
   logistics.shipping.audit()
+  logistics.industry.audit()
   // Select only simulation records. No references escape the synchronous boundary.
   const data: SimulationState = {
     player: { id: 1 },

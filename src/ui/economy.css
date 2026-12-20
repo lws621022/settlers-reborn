@@ -1,5 +1,18 @@
 #economy { display:flex; gap:5px; width:74px; justify-content:center; border:1px solid #ab844b; background:linear-gradient(#3b4a41,#172723); color:#ffdb86; font-size:14px }
 #economy[aria-expanded=true] { box-shadow:inset 0 0 12px #ffd58250 }
+.industry-filters,.survey-banner { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:12px 0; color:#f9da9c }
+.survey-banner { justify-content:space-between; border-bottom:1px solid #94765077 }
+.survey-banner>div { flex:1; min-width:185px }
+#eco-survey button,#survey-cancel { width:auto; height:auto; min-height:34px; padding:6px 10px; font-size:14px; color:#ffdf9c; border:1px solid #af884b; border-radius:5px; background:linear-gradient(#405143,#20322e) }
+#eco-survey button:hover,#survey-cancel:hover { background:#624f2f }
+#survey-results { display:flex;flex-wrap:wrap;gap:6px;padding:12px 0;color:#c1d6c9 }
+#plant-alerts { color:#efb48a; margin-left:auto; font-size:13px }
+#survey-hint { position:absolute; left:50%; transform:translateX(-50%); bottom:92px; white-space:nowrap; padding:8px 14px; color:#f6dc9d }
+#survey-cancel { margin-left:12px }
+.reserve { width:50px; padding:5px; background:#0e1e20; border:1px solid #94765088; border-radius:4px; text-align:center; color:#ffdd9b }
+#eco-goods .eco-scroll td:nth-last-child(4){color:#a5deb0}
+#eco-goods .eco-scroll td:nth-last-child(3){color:#efc19e}
+#economy-tabs button {white-space:nowrap;min-width:0;padding:0 2px}
 #economy-panel { top:calc(var(--gap) + 121px); left:50%; transform:translateX(-50%); width:min(760px,96vw); max-height:calc(100% - 228px); z-index:5; padding:14px 21px; display:flex; flex-direction:column; font-size:14px; font-variant-numeric:tabular-nums; background:linear-gradient(145deg,#293f3e 0%,#132328 48%,#152627); color:#f2ead2 }
 #economy-panel .path-title { margin:0; gap:10px; padding:0 0 7px; border:none }
 #economy-panel h2 { letter-spacing:2px; font-size:20px }

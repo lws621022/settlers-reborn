@@ -8,7 +8,7 @@ import { materials, quantities, sum } from '../simulation/logistics/inventory'
 import { blueprint } from '../simulation/construction/placement'
 import { ref } from '../core/records'
 import { capable } from '../simulation/workers/jobs'
-import { recipes } from '../simulation/economy/recipes'
+import { entries, recipes } from '../simulation/economy/recipes'
 
 function check(ok: unknown, reason: string): asserts ok {
   if (!ok) throw Error('存檔資料異常 · ' + reason)
@@ -56,7 +56,7 @@ export function validateState(input: unknown): SimulationState {
   }
   const parsed = stateSchema.safeParse(input)
   if (!parsed.success) throw Error('存檔欄位異常 · ' + parsed.error.issues[0].path.join('.'))
-  const data = parsed.data as SimulationState
+  const data = parsed.data as unknown as SimulationState
   const { world: w, crew: s, logistics: l, clock } = data
   check(clock.tick === s.tick && l.modern === !!l.population && l.modern === !!l.cultivation, '世界版本或時間不符')
   check(s.config.count <= s.config.maxCount && s.workers.length > 0, '居民上限')
@@ -156,6 +156,13 @@ export function audit(s: WorkerSystem) {
   const people = l.population?.checkpoint(),
     c = l.construction,
     ships = l.shipping
+  const { allocation } = l.shipping
+  const inputs = new Set(l.ports.filter((p) => p.port === 'input').map((p) => p.id))
+  unique(allocation.state.shares.map((v) => v.port + ':' + v.kind))
+  for (const v of allocation.state.shares) check(inputs.has(v.port), '配送比例')
+  for (const v of allocation.state.orders) check(v.port <= 0 || inputs.has(v.port), '待分配收貨端')
+  check(allocation.state.reserve.iron >= 1, '鐵錠保留')
+  unique([...l.industry.state.orders,...l.industry.state.surveys].map(p=>index(w,p)))
   const jdata = jobs.checkpoint(),
     pending = new Set(jdata.pending)
   const q = routes.checkpoint(),
@@ -257,6 +264,12 @@ export function audit(s: WorkerSystem) {
         '工人與任務引用'
       )
       check(capable(a, j.task), '職業或負重能力')
+      if (j.task.kind === 'craft') {
+        const p = ref(l.production.plants, j.task.buildingId)
+        check(p.site.operators.has(a.id) && !distance(j.spot,j.task.cell) &&
+          j.task.role === (l.modern ? p.recipe.role : 'general') &&
+          j.task.tool === (l.modern ? p.recipe.tool || null : null), '配方與到崗人員')
+      }
       if ('shipment' in j.task) check(ref(ships.active, j.task.shipment).job === j.id, '運輸工作')
       if ('buildingId' in j.task && !['transfer', 'return'].includes(j.task.kind))
         check(ref(c.sites, j.task.buildingId).jobs.has(j.id), '生產工作')
@@ -323,10 +336,18 @@ export function audit(s: WorkerSystem) {
       check(ref(l.production.plants, p.building.id)[p.port === 'input' ? 'supply' : 'product'] === p, '生產庫存')
   }
   for (const p of l.production.plants.values()) {
+    const inputs = entries(p.recipe.inputs).reduce((n,[,quantity])=>n+quantity,0)
+    const batches = inputs ? Math.floor(p.recipe.inputCapacity / inputs) : 0
     check(
+      (!p.switching || (p.supply.paused && recipes[p.switching]?.building===p.site.building.kind &&
+        p.switching!==p.recipe.id && p.site.building.kind==='armoury')) &&
       p.recipe.building === p.site.building.kind &&
         p.supply.port === 'input' &&
         p.product.port === 'output' &&
+        p.supply.capacity === p.recipe.inputCapacity &&
+        p.product.capacity === p.recipe.outputCapacity &&
+        materials.every(k => p.supply.limit[k] === batches * (p.recipe.inputs[k] ?? 0) &&
+          p.supply.stock[k] + p.supply.incoming(k) <= p.supply.limit[k]) &&
         p.supply.building === p.site.building &&
         p.product.building === p.site.building &&
         p.progress < p.recipe.work &&

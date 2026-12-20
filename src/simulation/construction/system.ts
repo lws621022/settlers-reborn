@@ -116,7 +116,9 @@ export class Construction {
       this.l.population?.changed()
       this.message = defs[b.kind].name + '已移除，剩餘材料已放回地面'
     } else if (order.type === 'range' && defs[b.kind].range && Number.isInteger(order.value)) {
-      a.range = Math.min(12, Math.max(1, order.value))
+      const range = Math.min(12, Math.max(1, order.value))
+      if (a.state==='Completed' && range<a.range && defs[b.kind].production) this.release(a)
+      a.range = range
     } else if (order.type === 'priority' && Number.isInteger(order.value)) {
       a.materials.priority = a.priority = Math.max(-2, Math.min(2, order.value))
     } else if (order.type === 'pause' && a.state !== 'Completed') {

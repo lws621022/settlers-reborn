@@ -40,6 +40,8 @@ export function placement(s: WorkerSystem, b: Building): string {
       heights.push(t.height)
     } else if (!policy.canStand(p)) return '搬運工無法使用入口'
   }
+  const special = s.logistics?.industry.placement(b,blocked)
+  if(special)return special
   if (b.kind === 'well' && !aquifer(world,b)) return '水井需要濕潤低地'
   if (Math.max(...heights) - Math.min(...heights) > def.rise) return '地基高差過大'
   const level = heights.reduce((a, v) => a + v, 0) / heights.length

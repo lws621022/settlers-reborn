@@ -6,7 +6,8 @@ import type { Material } from '../../world/model'
 import { toolFor } from '../economy/recipes'
 import rules from '../../data/logistics.json'
 
-export type Task = { kind: 'move' | 'patrol'; cell: Cell }
+export type Task = { kind: 'survey'; cell: Cell; order: number }
+  | { kind: 'move' | 'patrol'; cell: Cell }
   | { kind: 'return'; buildingId: number }
   | { kind: 'tree' | 'stone'; cell: Cell }
   | { kind: 'harvest'; cell: Cell; material: Material; node: Cell; baseId?: number }
@@ -19,6 +20,7 @@ export type Task = { kind: 'move' | 'patrol'; cell: Cell }
 export function capable(w: Worker, task: Task) {
   if (task.kind === 'approach') return w.profession === 'porter'
   if (w.cargo) return w.profession === 'porter' && task.kind === 'deliver'
+  if (task.kind === 'survey') return w.profession === 'geologist'
   if (task.kind === 'grade' || task.kind === 'build') return w.profession === 'builder'
   if (task.kind === 'craft') return w.profession === task.role && w.tool === task.tool
   if (task.kind === 'plant') return w.profession === 'planter' && w.tool === 'shovel'

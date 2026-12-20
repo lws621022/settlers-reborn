@@ -1,3 +1,4 @@
+import {restore} from './restore'
 import { canonical, digest } from './checksum'
 import { migrate } from './migration'
 import { fileLimit, schemaVersion, type Draft, type SaveSnapshot } from './schema'
@@ -28,5 +29,7 @@ export async function decode(text: string, expectedChecksum?: string): Promise<S
   // Compare the stored bytes with the slot before migration gives our in-memory copy a new digest.
   if (expectedChecksum !== undefined && checksum !== expectedChecksum) throw Error('存檔已變更，請重新確認')
   const draft = migrate(payload, validateHeader)
-  return raw.schemaVersion === schemaVersion ? { ...draft, checksum } : seal(draft)
+  if(raw.schemaVersion===schemaVersion)return {...draft,checksum}
+  restore(draft.state).crew.destroy()
+  return seal(draft)
 }

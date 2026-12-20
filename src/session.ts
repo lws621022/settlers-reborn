@@ -1,4 +1,5 @@
 import type { Game } from './save/schema'
+import industry from './data/industry.json'
 import economy from './data/economy.json'
 import { generateWorld } from './world/generate'
 import { WorldChanges } from './world/changes'
@@ -7,6 +8,7 @@ import { WorkerSystem } from './simulation/workers/system'
 import { legacyStaff } from './data/logistics.json'
 import { Logistics } from './simulation/logistics/system'
 import { fixture } from '../scripts/logistics-sample'
+import { districtCrew } from '../scripts/district-crew'
 import settings from './data/workers.json'
 import { Camera } from './view/camera'
 import { Projection } from './view/projection'
@@ -33,7 +35,8 @@ export class MapSession {
   constructor(seed: number, textures: Textures, viewport: Size, count = settings.count, restored?:Game) {
     const regression = ['logistics-bench', 'worker-bench', 'construction-bench'].includes(import.meta.env.MODE)
     const crowd = import.meta.env.MODE === 'economy-bench' && new URL(location.href).searchParams.get('scenario')==='crowd'
-    const world = restored?.simulation.world ?? generateWorld(seed, regression || crowd ? undefined : economy.generatorVersion)
+    const basin = seed===industry.seed && new URL(location.href).searchParams.has('industry')
+    const world = restored?.simulation.world ?? generateWorld(seed, regression || crowd ? undefined : basin ? 3 : economy.generatorVersion)
     this.spawn = world.buildings[0]
     this.changes = restored?.crew.changes ?? new WorldChanges(world)
     this.map = new Projection(world)
@@ -46,7 +49,11 @@ export class MapSession {
     })
     this.crew = restored?.crew ?? new WorkerSystem(this.changes, { count })
     if (!restored && import.meta.env.MODE === 'logistics-bench') fixture(this.crew)
-    if (!restored && import.meta.env.MODE !== 'worker-bench') new Logistics(this.crew, import.meta.env.MODE === 'logistics-bench' ? legacyStaff : undefined, !regression)
+    if (!restored && import.meta.env.MODE !== 'worker-bench') {
+      const district = import.meta.env.MODE === 'industry-bench' && new URL(location.href).searchParams.has('district')
+      const staff = district ? districtCrew(count) : import.meta.env.MODE === 'logistics-bench' ? legacyStaff : undefined
+      new Logistics(this.crew, staff, !regression)
+    }
     this.simulation = restored?.simulation ?? new Simulation(world, [this.crew])
     this.home()
   }
@@ -70,6 +77,7 @@ export class MapSession {
       canvas.dataset.revision = String(this.changes.revision)
       this.cameraRevision = camera.revision
     } else if (scene.ground.pending) scene.ground.update(camera.bounds)
+    scene.industry.update(this.crew,camera)
     scene.workers.update(this.crew, camera, this.simulation.alpha)
     if (refresh || this.previousCursor !== cursor) {
       const t = map.pick(cursor ? camera.worldAt(cursor) : camera)

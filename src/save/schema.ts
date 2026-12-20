@@ -6,7 +6,7 @@ import type { Building, Pile, Resource, Terrain } from '../world/model'
 import { version } from '../../package.json'
 
 export const gameVersion = version
-export const schemaVersion = 1
+export const schemaVersion = 2
 export const fileLimit = 16 * 1024 * 1024
 export type SlotKind = 'manual' | 'quick' | 'auto'
 export interface SaveInfo {

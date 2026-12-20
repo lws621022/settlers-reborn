@@ -128,7 +128,8 @@ export class SaveStorage {
             if (staged !== json) return fail(Error('存檔寫入驗證失敗'))
             slots.put(listing)
             if (save.slot === 'auto')
-              for (const v of same.slice(4)) {
+              // Rotation never discards the original bytes of an older format.
+              for (const v of same.filter((x) => x.schemaVersion === save.schemaVersion).slice(4)) {
                 slots.delete(v.id)
                 files.delete(v.id)
               }

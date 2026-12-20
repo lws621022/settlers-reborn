@@ -25,6 +25,13 @@
     "waterman": {"name":"汲水工","tool":"","building":"well"},
     "miller": {"name":"磨坊工","tool":"","building":"windmill"},
     "baker": {"name":"麵包師","tool":"","building":"bakery"},
-    "smith": {"name":"工具匠","tool":"","building":"smithy"}
+    "smith": {"name":"工具匠","tool":"","building":"smithy"},
+    "geologist": {"name":"地質探勘員","tool":"","building":""},
+    "fisher": {"name":"漁夫","tool":"","building":"fishery"},
+    "keeper": {"name":"飼養員","tool":"","building":"piggery"},
+    "butcher": {"name":"肉類加工工","tool":"","building":"butchery"},
+    "miner": {"name":"礦工","tool":"pickaxe","building":"coalMine"},
+    "smelter": {"name":"冶煉工","tool":"","building":"ironWorks"},
+    "armourer": {"name":"武器工匠","tool":"","building":"armoury"}
   }
 }

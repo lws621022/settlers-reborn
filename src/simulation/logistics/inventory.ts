@@ -157,7 +157,7 @@ export class Ledger {
   }
 
   /** A single-use work ticket commits all ports and both sides of the recipe journal together. */
-  convert(ticket: object, r: Recipe, supply: Warehouse, product: Warehouse) {
+  convert(ticket: object, r: Recipe, supply: Warehouse, product: Warehouse, extract?:()=>boolean) {
     const inputs = entries(r.inputs), outputs = entries(r.outputs)
     if (recipes[r.id] !== r || this.sealed.has(ticket) || !supply.active || !product.active ||
         supply.port !== 'input' || product.port !== 'output' || supply.building !== product.building ||
@@ -166,6 +166,7 @@ export class Ledger {
         ![...inputs,...outputs].every(([k,n]) => supported(k) && Number.isSafeInteger(n) && n > 0) ||
         inputs.some(([k,n]) => supply.free(k) < n) || product.available < outputs.reduce((a,[,n]) => a+n,0)) return false
     const line = this.cycles.get(r.id) ?? { count: 0, used: quantities(), made: quantities() }
+    if((r.condition==='shore'||r.condition==='vein')&&!extract?.())return false
     this.sealed.add(ticket)
     for (const [k,n] of inputs) {
       supply.stock[k] -= n

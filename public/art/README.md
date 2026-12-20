@@ -35,3 +35,8 @@ These are individual isolated sprites, no ground planes, no platforms, no sky, N
 
 - `economy.png` 於 2026-12-13 以專案自有的 settlement-buildings.png 為風格參照，透過 OpenAI imagegen 生成一張透明圖集。上排為造林場、農場、水井、磨坊，下排為麵包坊、工具工坊、中型住宅、大型住宅。獨立邊框與錨點在 src/data/art.json。
 - src/view/economy-art.ts、worker-art.ts 與 src/ui/icons.ts 的麥穗、耕地、物資、工具及人物動作為本專案程式繪製。幼樹按生長狀態重用原創樹種圖。沿用本專案素材的使用條件，未匯入其他遊戲的素材。
+
+## V0.8 產業擴充
+
+- `industry.png` 為本專案使用 OpenAI imagegen 生成的原創透明圖集。第一排是漁夫小屋、養豬場、屠宰場，第二排是煤、鐵、金礦場，第三排是鐵礦及黃金冶煉廠、武器工坊。各自的框及錨點收錄於 src/data/art.json，選單、施工預覽、分階段建造及完工圖共用。
+- 礦脈標誌、魚群與漣漪、養豬進度、爐火與煙霧由 src/view/industry.ts 原創繪製。物資、工作與搬運動態見 economy-art.ts 和 worker-art.ts。沿用本專案素材的使用條件，未擷取其他遊戲的圖像。

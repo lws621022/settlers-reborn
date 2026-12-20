@@ -75,11 +75,11 @@ export class Population {
       this.queued.set(role, n)
   }
 
-  private places(role: Profession) {
+  places(role: Profession) {
     const kind = config.roles[role].building
     if (!kind) return Infinity
     return [...this.l.construction.sites.values()].filter(
-      (a) => a.state === 'Completed' && a.building.kind === kind
+      (a) => a.state === 'Completed' && (role==='miner' ? a.building.kind.endsWith('Mine') : role==='smelter' ? a.building.kind.endsWith('Works') : a.building.kind === kind)
     ).length
   }
 

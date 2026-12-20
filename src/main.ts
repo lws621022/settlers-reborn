@@ -2,6 +2,7 @@ import type { Game, ViewState } from './save/schema'
 import './ui/main.css'
 import { SaveMenu } from './ui/save-menu'
 import { Application } from 'pixi.js'
+import industrial from './data/industry.json'
 import settings from './data/world.json'
 import { MapSession } from './session'
 import { loadArt } from './view/art'
@@ -34,7 +35,7 @@ async function start() {
   const textures = await loadArt()
   const url = new URL(location.href)
   const raw = url.searchParams.get('seed')
-  const seed = raw && /^\d{1,10}$/.test(raw) && Number(raw) <= 0xffffffff ? Number(raw) : settings.defaultSeed
+  const seed = url.searchParams.has('industry') ? industrial.seed : raw && /^\d{1,10}$/.test(raw) && Number(raw) <= 0xffffffff ? Number(raw) : settings.defaultSeed
   const requested = Number(url.searchParams.get('workers'))
   let count =
     Number.isInteger(requested) && requested > 0 && requested <= workers.maxCount ? requested : workers.count
@@ -86,6 +87,8 @@ async function start() {
       if (view.worker) panel.restoreSelection(view.worker)
       if (view.building && session.crew.logistics?.construction.sites.has(view.building)) build.open(view.building)
     }
+    if(session.map.world.generatorVersion===3)url.searchParams.set('industry','1')
+    else url.searchParams.delete('industry')
     url.searchParams.set('seed', String(session.map.world.seed))
     if (url.searchParams.has('workers') || count !== workers.count) url.searchParams.set('workers', String(count))
     history.replaceState(null, '', url)
@@ -136,6 +139,7 @@ async function start() {
     },
     home: () => session.home(),
     select: (p) => {
+      if(economy.survey.pick(p))return
       economy.close()
       if (!byId('path-panel').hidden) paths.select(p)
       else if (panel.choosing) panel.select(p)
@@ -188,6 +192,10 @@ async function start() {
   if (import.meta.env.MODE === 'save-bench') {
     const { benchmark } = await import('../scripts/save-sample')
     benchmark(gameAccess)
+  }
+  if(import.meta.env.MODE==='industry-bench'){
+    const {measureIndustry}=await import('../scripts/industry-sample')
+    measureIndustry(session,gameAccess.freeze)
   }
   app.start()
   if (import.meta.env.MODE === 'worker-bench') {

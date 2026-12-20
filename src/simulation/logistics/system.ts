@@ -1,3 +1,5 @@
+import { Industry } from '../economy/industry'
+import industryConfig from '../../data/industry.json'
 import { loadMap } from '../../core/records'
 import { survey } from '../economy/opening'
 import { ProductionSystem } from '../economy/production'
@@ -19,6 +21,7 @@ import { Shipping } from './shipping'
 import { Harvest } from './harvest'
 
 export class Logistics {
+  readonly industry: Industry
   readonly modern: boolean
   readonly production: ProductionSystem
   readonly population?: Population
@@ -36,12 +39,13 @@ export class Logistics {
   private readonly cancelIds = new Set<number>()
 
   constructor(readonly s: WorkerSystem, staff: Partial<Record<Profession, number>> = rules.staff,
-    modern = s.changes.world.generatorVersion === config.generatorVersion, restoring=false) {
+    modern = s.changes.world.generatorVersion >= config.generatorVersion, restoring=false) {
     if (s.logistics) throw new Error('Duplicate logistics system')
     const roster = Object.entries(staff).flatMap(([role, count]) => Array<Profession>(count).fill(role as Profession))
     if (roster.length) s.workers.forEach((w, i) => { w.profession = roster[i % roster.length] })
     this.modern = modern
     s.jobs.requireTools = modern
+    this.industry = new Industry(this, restoring)
     this.construction = new Construction(this)
     this.production = new ProductionSystem(this)
     if (!restoring) this.sync()
@@ -50,6 +54,7 @@ export class Logistics {
       const hall = this.stores[0]
       if (hall) {
         Object.assign(hall.stock, config.opening)
+        if (s.changes.world.generatorVersion === 3) Object.assign(hall.stock, industryConfig.opening)
         if (s.changes.world.generatorVersion === config.generatorVersion) {
           const supply = survey(s)
           hall.stock.log += Math.max(0, config.openingMinimum.log - supply.timber)
@@ -83,7 +88,7 @@ export class Logistics {
   }
 
   checkpoint() {
-    return { modern:this.modern,serial:this.serial,cancelIds:[...this.cancelIds],
+    return { industry:this.industry.state,modern:this.modern,serial:this.serial,cancelIds:[...this.cancelIds],
       ports:this.ports.map(b=>b.checkpoint()),construction:this.construction.checkpoint(),
       production:this.production.checkpoint(),population:this.population?.checkpoint(),
       cultivation:this.cultivation?.checkpoint(),ledger:this.ledger.checkpoint(),
@@ -111,6 +116,7 @@ export class Logistics {
     l.ledger.resume(data.ledger)
     l.shipping.resume(data.shipping,ports,people)
     l.harvest.resume(data.harvest)
+    l.industry.resume(data.industry)
     return l
   }
 
@@ -123,6 +129,9 @@ export class Logistics {
   }
 
   retire(b: Building) {
+    const policy = this.shipping.allocation.state
+    policy.shares = policy.shares.filter(row =>
+      !this.ports.some(p => p.id === row.port && p.building === b && !p.active))
     for (const items of [this.ports, this.stores]) {
       for (let i = items.length - 1; i >= 0; i--) {
         const p = items[i]
@@ -152,6 +161,8 @@ export class Logistics {
     for (const id of this.cancelIds) this.shipping.cancel(id)
     this.cancelIds.clear()
     this.construction.update()
+    this.shipping.allocation.update()
+    this.industry.update()
     this.population?.update()
     this.cultivation?.update()
     this.production.update()
@@ -172,6 +183,7 @@ export class Logistics {
     const free = this.s.workers.filter(w => w.state === 'SeekingJob' && !w.jobId && !this.s.pending(w) && !this.shipping.get(w))
     this.population?.dispatch(free)
     this.shipping.dispatch(free.filter(w=>!w.jobId))
+    this.industry.dispatch(free)
     this.cultivation?.dispatch(free)
     this.construction.dispatch(free.filter(w=>!this.shipping.get(w)))
     this.harvest.dispatch(free)
@@ -183,6 +195,7 @@ export class Logistics {
 
   arrive(w: Worker, j: Job) {
     this.construction.arrive(w, j)
+    this.industry.arrive(w, j)
     this.cultivation?.arrive(w,j)
     if (j.task.kind === 'transfer') w.delay = config.transferTicks
     const t = j.task
@@ -198,6 +211,7 @@ export class Logistics {
   finish(w: Worker, job: Job) {
     if (this.modern && w.tool !== toolFor(w.profession)) return false
     const t = job.task
+    if (t.kind === 'survey') return this.industry.finish(w, job)
     if (t.kind === 'transfer') return this.population?.finish(w,job) ?? false
     if (t.kind === 'craft') return this.production.work(w,job)
     if ('plot' in t) return this.cultivation?.finish(w,job) ?? false
@@ -210,6 +224,7 @@ export class Logistics {
 
   release(job: Job, reason: 'completed' | 'failed' | 'cancelled') {
     const t = job.task
+    this.industry.release(job)
     this.construction.releaseJob(job)
     this.population?.release(job,reason)
     this.cultivation?.release(job,reason)

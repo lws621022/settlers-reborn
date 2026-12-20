@@ -1,0 +1,61 @@
+{
+  "materials": [
+    "log",
+    "stone",
+    "plank",
+    "grain",
+    "flour",
+    "water",
+    "bread",
+    "iron",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hammer",
+    "sickle",
+    "saw"
+  ],
+  "roles": [
+    "general",
+    "forester",
+    "quarrier",
+    "porter",
+    "builder",
+    "sawyer",
+    "planter",
+    "farmer",
+    "waterman",
+    "miller",
+    "baker",
+    "smith"
+  ],
+  "recipes": [
+    "saw",
+    "makeSaw",
+    "draw",
+    "grind",
+    "bake",
+    "axe",
+    "pickaxe",
+    "shovel",
+    "hammer",
+    "sickle"
+  ],
+  "buildings": [
+    "hall",
+    "lodge",
+    "quarry",
+    "mill",
+    "house",
+    "depot",
+    "tower",
+    "nursery",
+    "farm",
+    "well",
+    "windmill",
+    "bakery",
+    "smithy",
+    "villa",
+    "manor"
+  ]
+}

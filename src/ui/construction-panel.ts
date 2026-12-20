@@ -12,6 +12,9 @@ import atlas from '../data/art.json'
 const labels = { Planned: '已放置', Clearing: '整地中', WaitingMaterials: '等待材料', Ready: '備料完成',
   Building: '施工中', Completed: '已完工', Cancelled: '已取消' }
 const usage = {
+  fishery:'漁夫在六格內的魚群岸邊工作。',piggery:'小麥和水飼育家畜。',butchery:'每頭家畜供應兩份肉。',
+  coalMine:'已探明煤脈五格內。礦工需鎬和麵包。',ironMine:'已探明鐵脈五格內。礦工需鎬和肉類。',goldMine:'已探明金脈五格內。礦工需鎬和魚肉。',
+  ironWorks:'鐵礦石與煤炭煉成鐵錠。',goldWorks:'金礦石與煤炭煉成金錠。',armoury:'生產劍或弓。按 E 切換配方。',
   nursery:'造林工持鏟子種樹，幼樹需 60 秒成熟。', farm:'農夫持鐮刀耕種，最多四塊田。',
   well:'汲水工在濕潤低地取得地下水。', windmill:'磨坊工把小麥磨成麵粉。', bakery:'麵包師用麵粉及水烘焙麵包。',
   smithy:'工具匠用鐵錠與木板製作工具。按 E 選擇種類。', villa:'提供 10 個入住名額。', manor:'提供 20 個入住名額。',

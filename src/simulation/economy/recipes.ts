@@ -19,7 +19,7 @@ export interface Recipe {
   outputCapacity: number
   priority: number
   paused: boolean
-  condition: 'aquifer' | 'staffed'
+  condition: 'aquifer' | 'staffed' | 'vein' | 'shore'
 }
 export const recipes: Record<string, Recipe> = raw as Record<string, Recipe>
 export const entries = (q: Partial<Stock>) => Object.entries(q) as [Material, number][]

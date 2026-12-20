@@ -1,3 +1,4 @@
+import { market, valley, valleyResource } from './valley'
 import economy from '../data/economy.json'
 import settings from '../data/world.json'
 import { clamp, field, mix, random, smooth } from '../core/random'
@@ -93,19 +94,21 @@ function resourceAt(seed: number, tile: Tile): ResourceKind | undefined {
 }
 
 export function generateWorld(seed: number, generatorVersion = settings.generatorVersion): World {
-  if (![settings.generatorVersion, economy.generatorVersion].includes(generatorVersion)) throw Error('Unknown generator version')
+  if (![settings.generatorVersion, economy.generatorVersion, 3].includes(generatorVersion)) throw Error('Unknown generator version')
   if (!Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) throw new RangeError('Invalid uint32 seed')
   const world: World = { width, height, seed, generatorVersion, tiles: [], resources: new Map(),
     buildings: [], goods: new Map(), barriers: new Set() }
   for (let row = 0; row < height; row++) {
     for (let col = 0; col < width; col++) world.tiles.push(createTile(seed, col, row))
   }
-  const start = chooseStart(world)
+  if(generatorVersion===3)for(const tile of world.tiles)valley(tile,seed)
+  const start = generatorVersion===3 ? market : chooseStart(world)
   settle(world, start)
   for (const t of world.tiles) {
     t.slope = slopeAt(world, t)
     if (distance(t, start) <= 2) continue
-    const kind = resourceAt(seed, t)
+    const original = resourceAt(seed,t)
+    const kind = generatorVersion===3 ? valleyResource(t,original) : original
     if (!kind) continue
     const id = index(world, t)
     world.resources.set(id, { id, col: t.col, row: t.row, kind, amount: settings.resources[kind].amount })

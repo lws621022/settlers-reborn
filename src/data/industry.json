@@ -1,0 +1,20 @@
+{
+  "seed": 808,
+  "probeRadius": 5,
+  "surveyTicks": 90,
+  "fishCapacity": 9,
+  "fishTicks": 240,
+  "veinBatches": 72,
+  "mineRange": 5,
+  "opening": {
+    "log": 8,
+    "stone": 14,
+    "iron": 2,
+    "pickaxe": 3
+  },
+  "reserve": {
+    "iron": 1
+  },
+  "cooldown": 160,
+  "drain": 4
+}
