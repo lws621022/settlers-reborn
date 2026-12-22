@@ -19,6 +19,7 @@ export function restore(input: SimulationState): Game {
     seed,
     generatorVersion,
     buildings,
+    ...(v.atlas ? { atlas: v.atlas } : {}),
     tiles: v.tiles.map(([terrain, elevation, h, slope, moisture, owner], i) => ({
       col: i % width,
       row: Math.floor(i / width),

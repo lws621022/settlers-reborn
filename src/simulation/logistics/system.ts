@@ -1,3 +1,4 @@
+import { refill } from './sandbox'
 import { Industry } from '../economy/industry'
 import industryConfig from '../../data/industry.json'
 import { loadMap } from '../../core/records'
@@ -39,7 +40,7 @@ export class Logistics {
   private readonly cancelIds = new Set<number>()
 
   constructor(readonly s: WorkerSystem, staff: Partial<Record<Profession, number>> = rules.staff,
-    modern = s.changes.world.generatorVersion >= config.generatorVersion, restoring=false) {
+    modern = s.changes.world.generatorVersion >= config.generatorVersion, restoring=false, initial?: import('../../world/atlas').Allowance) {
     if (s.logistics) throw new Error('Duplicate logistics system')
     const roster = Object.entries(staff).flatMap(([role, count]) => Array<Profession>(count).fill(role as Profession))
     if (roster.length) s.workers.forEach((w, i) => { w.profession = roster[i % roster.length] })
@@ -53,7 +54,7 @@ export class Logistics {
       for (const w of s.workers) w.tool = toolFor(w.profession)
       const hall = this.stores[0]
       if (hall) {
-        Object.assign(hall.stock, config.opening)
+        Object.assign(hall.stock, initial ?? config.opening)
         if (s.changes.world.generatorVersion === 3) Object.assign(hall.stock, industryConfig.opening)
         if (s.changes.world.generatorVersion === config.generatorVersion) {
           const supply = survey(s)
@@ -158,6 +159,7 @@ export class Logistics {
   cancel(id: number) { this.cancelIds.add(id) }
 
   validate() {
+    refill(this)
     for (const id of this.cancelIds) this.shipping.cancel(id)
     this.cancelIds.clear()
     this.construction.update()

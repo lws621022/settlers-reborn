@@ -6,7 +6,7 @@ import { validateHeader } from './validation'
 
 export function serialize(save: SaveSnapshot) {
   const json = canonical(save)
-  if (new TextEncoder().encode(json).length > fileLimit) throw Error('存檔超過 16 MiB')
+  if (new TextEncoder().encode(json).length > fileLimit) throw Error('存檔超過 64 MiB')
   return json
 }
 
@@ -15,7 +15,7 @@ export async function seal(draft: Draft): Promise<SaveSnapshot> {
 }
 
 export async function decode(text: string, expectedChecksum?: string): Promise<SaveSnapshot> {
-  if (text.length > fileLimit || new TextEncoder().encode(text).length > fileLimit) throw Error('存檔超過 16 MiB')
+  if (text.length > fileLimit || new TextEncoder().encode(text).length > fileLimit) throw Error('存檔超過 64 MiB')
   let raw
   try {
     raw = JSON.parse(text)

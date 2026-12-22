@@ -1,3 +1,4 @@
+import atlas from '../../data/atlas.json'
 import { pick, ref } from '../../core/records'
 import defs from '../../data/buildings.json'
 import type { Building, Stage } from '../../world/model'
@@ -198,7 +199,8 @@ export class Construction {
     const b = a.building, def = defs[b.kind], { changes } = this.s, { ledger } = this.l
     if (t.kind === 'grade') {
       if (a.state !== 'Clearing') return false
-      if (++a.level < def.level) return 'again' as const
+      a.level = Math.min(def.level, a.level + (changes.world.atlas?.mode.fast ? atlas.fastFactor : 1))
+      if (a.level < def.level) return 'again' as const
       this.release(a, job.id)
       const height = b.footprint.reduce((n, p) => n + changes.world.tiles[index(changes.world, p)].height, 0) / b.footprint.length
       for (const p of b.footprint) changes.setElevation(p, height)
@@ -217,7 +219,7 @@ export class Construction {
       ledger.verify()
     }
     if (a.state !== 'Building') return false
-    a.work++
+    a.work = Math.min(def.work, a.work + (changes.world.atlas?.mode.fast ? atlas.fastFactor : 1))
     if (a.work < def.work) {
       const stage = def.stages[1 + Math.floor(3 * a.work / def.work)] as Stage
       if (stage !== b.stage) changes.stage(b, stage, materials.filter(k => a.paid[k] > 0))

@@ -24,6 +24,7 @@ export function capture({ simulation, crew }: Game): SimulationState {
     clock,
     world: {
       ...pick(world, 'width', 'height', 'seed', 'generatorVersion', 'buildings'),
+      ...(world.atlas ? { atlas: world.atlas } : {}),
       tiles: world.tiles.map((t) => [t.terrain, t.elevation, t.height, t.slope, t.moisture, t.owner]),
       resources: [...world.resources.values()],
       goods: [...world.goods.values()],

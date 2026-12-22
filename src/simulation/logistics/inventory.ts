@@ -92,6 +92,20 @@ export class Warehouse {
     return true
   }
 
+  /** Free building has its own source. Preserve space already promised to porters. */
+  grant(kind: Material, target: number, world: World) {
+    const atlas = world.atlas
+    if (!atlas?.mode.free || !atlas.mode.unlimited || this.building !== world.buildings[0]
+      || this.port !== 'warehouse' || !this.active || !Number.isSafeInteger(target)) return false
+    const qty = Math.min(this.available, target - this.stock[kind])
+    if (qty <= 0) return false
+    const total = (atlas.grants[kind] ?? 0) + qty
+    if (!Number.isSafeInteger(total)) throw Error('自由補給超出可記錄範圍')
+    atlas.grants[kind] = total
+    this.stock[kind] += qty
+    return true
+  }
+
   receive(id: number, kind: Material, amount: number) {
     const receipt = this.receipts.get(id)
     if (!this.active || !this.accepted.has(kind) || !receipt || receipt.kind !== kind || receipt.amount !== amount
@@ -151,7 +165,7 @@ export class Ledger {
     let equipped = 0
     for (const w of this.workers) if (w.tool === k) equipped++
     const actual = ground + carried + stored + site + input + output + equipped
-    const expected = this.initial[k] + this.external[k] + this.produced[k] - this.consumed[k]
+    const expected = this.initial[k] + (this.world.atlas?.grants[k] ?? 0) + this.external[k] + this.produced[k] - this.consumed[k]
       + this.processed[k] + this.salvaged[k] - this.ingredients[k] - this.built[k]
     return { equipped, ground, carried, stored, site, input, output, reserved, actual, expected, difference: actual - expected }
   }

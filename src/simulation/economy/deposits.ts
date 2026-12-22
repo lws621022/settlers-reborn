@@ -24,10 +24,15 @@ export interface Deposit extends Cell {
 
 /** Only reads the stored terrain. Independent coordinate streams never consume map RNG. */
 export function deposits(
-  world: Size & { seed: number; generatorVersion: number },
+  world: Size & { seed: number; generatorVersion: number; atlas?: import('../../world/atlas').Atlas },
   terrain: (i: number) => Terrain,
   tick: number
 ) {
+  if (world.atlas) return world.atlas.sites.map(({id,kind,capacity}): Deposit => ({
+    id, kind, capacity, col:id % world.width, row:Math.floor(id/world.width),
+    owner:1, radius:kind==='fish'?1:cfg.mineRange, left:capacity, extracted:0, renewed:0,
+    next:kind==='fish'?tick+cfg.fishTicks:0, known:kind==='fish', claims:[]
+  }))
   const nodes: Deposit[] = []
   const { seed, width, height } = world
   for (let id = 0; id < width * height; id++) {

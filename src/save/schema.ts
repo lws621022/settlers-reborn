@@ -6,8 +6,8 @@ import type { Building, Pile, Resource, Terrain } from '../world/model'
 import { version } from '../../package.json'
 
 export const gameVersion = version
-export const schemaVersion = 2
-export const fileLimit = 16 * 1024 * 1024
+export const schemaVersion = 3
+export const fileLimit = 64 * 1024 * 1024
 export type SlotKind = 'manual' | 'quick' | 'auto'
 export interface SaveInfo {
   id: string
@@ -50,6 +50,7 @@ export interface SimulationState {
     height: number
     seed: number
     generatorVersion: number
+    atlas?: import('../world/atlas').Atlas
     tiles: TileRecord[]
     resources: Resource[]
     goods: Pile[]

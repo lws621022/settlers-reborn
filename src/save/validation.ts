@@ -1,3 +1,4 @@
+import { sizes, base } from '../world/atlas'
 import { headerSchema, stateSchema } from './format'
 import type { Draft, SimulationState } from './schema'
 import type { WorkerSystem } from '../simulation/workers/system'
@@ -37,7 +38,8 @@ export function validateState(input: unknown): SimulationState {
   // Short circuit oversized tables before a validator can allocate an issue per entry.
   const dataIn = input as Partial<SimulationState> | null
   check(
-    dataIn?.world?.tiles?.length === 16384 && (dataIn?.crew?.workers?.length ?? Infinity) <= 16384,
+    dataIn?.world && sizes.some(size => size === dataIn.world?.width) &&
+      dataIn.world.height === dataIn.world.width && dataIn.world.tiles?.length === dataIn.world.width ** 2 && (dataIn?.crew?.workers?.length ?? Infinity) <= 16384,
     '地圖或人口規模'
   )
   for (const group of [
@@ -51,13 +53,26 @@ export function validateState(input: unknown): SimulationState {
   ]) {
     if (group && typeof group === 'object')
       for (const table of Object.values(group)) {
-        if (Array.isArray(table)) check(table.length <= 65536, '資料表過大')
+        if (Array.isArray(table)) check(table.length <= (group === dataIn.world ? dataIn.world.tiles.length : 65536), '資料表過大')
       }
   }
-  const parsed = stateSchema.safeParse(input)
+  const parsed = stateSchema(dataIn.world.width).safeParse(input)
   if (!parsed.success) throw Error('存檔欄位異常 · ' + parsed.error.issues[0].path.join('.'))
   const data = parsed.data as unknown as SimulationState
   const { world: w, crew: s, logistics: l, clock } = data
+  const a = w.atlas
+  if (w.generatorVersion === 4) {
+    check(a && a.settings.size === w.width && a.settings.seed === w.seed && l.modern &&
+      a.settings.players === a.starts.length && distance(a.starts[0],w.buildings[0]) === 0, '地圖設定')
+    check(a.mode.free || !(a.mode.unlimited || a.mode.fast || a.mode.outside), '自由建設規則')
+    check(a.mode.unlimited || !Object.keys(a.grants).length, '額外補給來源')
+    unique(a.landmarks)
+    unique(a.sites.map(o=>o.id))
+    for (const [i,t] of w.tiles.entries()) check(base[a.cover[i]]===t[0] &&
+      (t[0]==='water'?t[5]===null:t[1]>0),'地貌與地形不符')
+    for (const o of a.sites) check(o.kind==='fish' ? w.tiles[o.id][0]==='water':
+      ['rock','mountain'].includes(w.tiles[o.id][0]), '天然資源地形')
+  } else check(w.width===128 && !a, '舊版世界尺寸')
   check(clock.tick === s.tick && l.modern === !!l.population && l.modern === !!l.cultivation, '世界版本或時間不符')
   check(s.config.count <= s.config.maxCount && s.workers.length > 0, '居民上限')
   unique(w.buildings.map((b) => b.id))

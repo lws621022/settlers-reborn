@@ -1,4 +1,4 @@
-import { legacySchema } from './format'
+import { legacySchema, previousSchema } from './format'
 import { defaultPolicy } from '../simulation/logistics/allocation'
 import { initialIndustry } from '../simulation/economy/industry'
 import { deposits } from '../simulation/economy/deposits'
@@ -39,7 +39,12 @@ function upgradeV1(source: Versioned): Draft {
   l.industry = initialIndustry(deposits(w, (i) => w.tiles[i][0], data.clock.tick))
   return { ...header, state: data, gameVersion, schemaVersion: 2 }
 }
-export const migrations: ReadonlyMap<number, Migration> = new Map([[1, upgradeV1]])
+function upgradeV2(source: Versioned): Draft {
+  const header = previousSchema.headerSchema.parse(source)
+  const state = previousSchema.stateSchema.parse(header.state) as unknown as Draft['state']
+  return { ...header, state, gameVersion, schemaVersion: 3 }
+}
+export const migrations: ReadonlyMap<number, Migration> = new Map([[1, upgradeV1], [2, upgradeV2]])
 
 /** Inputs have already passed the checksum check. Never upgrade a slot in place. */
 export function migrate<T>(

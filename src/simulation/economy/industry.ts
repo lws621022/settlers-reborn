@@ -231,13 +231,16 @@ export class Industry {
   audit() {
     const ids = new Set<number>(),
       taken: Partial<Record<Material, number>> = {}
-    for (const d of this.state.nodes) {
+    const sites = this.world.atlas?.sites
+    if (sites && sites.length !== this.state.nodes.length) throw Error('資源節點數量異常')
+    for (const [i, d] of this.state.nodes.entries()) {
+      if (sites && (sites[i].kind !== d.kind || sites[i].id !== d.id)) throw Error('節點對照錯誤')
       if (
         ids.has(d.id) ||
         !inBounds(this.world, d) ||
         index(this.world, d) !== d.id ||
         d.left + d.extracted !== d.capacity + d.renewed ||
-        d.capacity !== (d.kind === 'fish' ? cfg.fishCapacity : cfg.veinBatches * amount(d)) ||
+        d.capacity !== (sites ? sites[i].capacity : d.kind === 'fish' ? cfg.fishCapacity : cfg.veinBatches * amount(d)) ||
         d.radius !== (d.kind === 'fish' ? 1 : cfg.mineRange) ||
         (d.kind !== 'fish' &&
           d.known &&

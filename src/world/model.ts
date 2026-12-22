@@ -50,6 +50,7 @@ export interface Pile extends Goods, Cell {
 }
 export interface Cargo { kind: Material; amount: number }
 export interface World extends Size {
+  atlas?: import('./atlas').Atlas
   seed: number
   generatorVersion: number
   tiles: Tile[]

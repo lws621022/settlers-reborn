@@ -1,3 +1,5 @@
+import type {BrushCell} from './editor'
+import {tile} from './atlas'
 import { distance, inBounds, index, neighbors, type Cell } from './hex'
 import type { Building, Field, Goods, Material, Pile, ResourceKind, Stage, World } from './model'
 import rules from '../data/logistics.json'
@@ -67,15 +69,54 @@ export class WorldChanges {
 
   buildingAt(p: Cell) { return this.footprints.get(this.id(p)) }
 
+  /** One coherent brush update, including the ring whose edge costs depend on slope. */
+  editDraft(patches: ReadonlyMap<number, BrushCell>, starts?: Cell[]) {
+    const {world:w}=this, a=w.atlas
+    if(!a||w.buildings.length||w.goods.size)throw Error('只能編輯獨立地圖')
+    const dirty=new Set<number>()
+    if(starts){
+      for(const c of [...a.starts,...starts])dirty.add(this.id(c))
+      a.starts=starts.map(({col,row})=>({col,row}))
+      a.settings.players=starts.length
+    }
+    let deposits=a.sites.some(s=>patches.has(s.id))
+    let decor=a.landmarks.some(i=>patches.has(i))
+    for(const [id,p] of patches){
+      const t=w.tiles[id]
+      a.cover[id]=p.cover
+      Object.assign(t, tile(id,w.width,p.cover,p.elevation,p.moisture,p.owned))
+      if(p.resource)w.resources.set(id,{...p.resource})
+      else w.resources.delete(id)
+      deposits ||= !!p.site
+      decor ||= p.landmark
+      dirty.add(id)
+      for(const c of neighbors(w,t))dirty.add(this.id(c))
+    }
+    if(deposits){
+      const rest=a.sites.filter(s=>!patches.has(s.id))
+      for(const p of patches.values())if(p.site)rest.push({...p.site})
+      a.sites=rest.sort((a,b)=>a.id-b.id)
+    }
+    if(decor){
+      const rest=a.landmarks.filter(id=>!patches.has(id))
+      for(const [id,p] of patches)if(p.landmark)rest.push(id)
+      a.landmarks=rest.sort((a,b)=>a-b)
+    }
+    for(const i of dirty)w.tiles[i].slope=slopeAt(w,w.tiles[i])
+    if(dirty.size)this.emit('terrain',[...dirty])
+  }
+
   setElevation(p: Cell, elevation: number) {
     if (!Number.isFinite(elevation)) throw new RangeError('Invalid elevation')
     const id = this.id(p), t = this.world.tiles[id]
     if (t.elevation === elevation) return
-    const terrain = biome(elevation, t.moisture)
+    const terrain = this.world.atlas && elevation > 0 && t.terrain !== 'water' ? t.terrain : biome(elevation, t.moisture)
     if (terrain === 'water' && (this.plots.has(id) || this.footprints.has(id) || this.world.goods.has(id)
       || this.world.resources.has(id) || this.world.barriers.has(id))) {
       throw new Error('Clear occupants before flooding')
     }
+    if (this.world.atlas && terrain !== t.terrain)
+      this.world.atlas.cover[id] = terrain === 'water' ? 'shallow' : terrain
     Object.assign(t, { elevation, terrain, height: Math.max(0, elevation) })
     if (terrain === 'water') t.owner = null
     const ids = [id, ...neighbors(this.world, p).map(n => this.id(n))]

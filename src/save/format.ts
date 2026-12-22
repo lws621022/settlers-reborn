@@ -1,3 +1,4 @@
+import { mapLists, coverSchema, settingsSchema } from '../world/map-schema'
 import v1 from './v1.json'
 import { z } from 'zod'
 import defs from '../data/buildings.json'
@@ -10,11 +11,12 @@ const n = z.int().nonnegative(),
   id = z.int().positive(),
   b = z.boolean(),
   owner = z.literal(1)
-function format(legacy: boolean) {
+function format(version: 1 | 2 | 3, size = 128) {
+  const legacy = version === 1, area = size * size
   const seed = n.max(4294967295),
-    gen = legacy ? z.literal([1, 2]) : z.literal([1, 2, 3])
-  const cell = z.strictObject({ col: n.max(127), row: n.max(127) }),
-    tile = n.max(16383)
+    gen = legacy ? z.literal([1, 2]) : version === 2 ? z.literal([1, 2, 3]) : z.literal([1, 2, 3, 4])
+  const cell = z.strictObject({ col: n.max(size - 1), row: n.max(size - 1) }),
+    tile = n.max(area - 1)
   const pos = z.number().nonnegative(),
     fraction = pos.max(1)
 
@@ -50,8 +52,13 @@ function format(legacy: boolean) {
     growth: z.enum(['seedling', 'young']).optional(),
   })
   const world = z.strictObject({
-    width: z.literal(128),
-    height: z.literal(128),
+    ...(version === 3 ? { atlas: z.strictObject({
+      settings: settingsSchema, ...mapLists(size), cover: z.array(coverSchema).length(area),
+      mode: z.strictObject({free:b,fast:b,unlimited:b,outside:b}),
+      grants: z.partialRecord(mat, n)
+    }).optional() } : {}),
+    width: z.literal(size),
+    height: z.literal(size),
     seed,
     generatorVersion: gen,
     tiles: z
@@ -65,12 +72,12 @@ function format(legacy: boolean) {
           owner.nullable(),
         ])
       )
-      .length(16384),
-    resources: z.array(resource).max(16384),
-    goods: z.array(pile).max(16384),
-    buildings: z.array(building).min(1).max(16384),
-    barriers: z.array(tile).max(16384),
-    changes: z.strictObject({ revision: n, pileId: n, fields: z.array(field).max(16384) }),
+      .length(area),
+    resources: z.array(resource).max(area),
+    goods: z.array(pile).max(area),
+    buildings: z.array(building).min(1).max(area),
+    barriers: z.array(tile).max(area),
+    changes: z.strictObject({ revision: n, pileId: n, fields: z.array(field).max(area) }),
   })
 
   const instruction = z.discriminatedUnion('kind', [
@@ -127,7 +134,7 @@ function format(legacy: boolean) {
     jobId: id.optional(),
     requestId: id.optional(),
     target: cell.optional(),
-    path: z.array(cell).max(16386),
+    path: z.array(cell).max(area + 2),
     cursor: n,
     direction: n.max(5),
     previous: pose,
@@ -177,7 +184,7 @@ function format(legacy: boolean) {
     }),
     dirty: b,
     removed: ids,
-    workers: z.array(worker).min(1).max(16384),
+    workers: z.array(worker).min(1).max(area),
     traffic: z.strictObject({ passes: n, yields: n }),
     routes,
     jobs: z.strictObject({ serial: n, ...counts, jobs: z.array(job), pending: ids, spots: pair(tile, id) }),
@@ -380,10 +387,10 @@ function format(legacy: boolean) {
                   claims: ids,
                 })
               )
-              .max(16384),
+              .max(area),
             serial: n,
             orders: z.array(cell),
-            surveys: z.array(cell.extend({ id, done: b, job: id.optional(), retry: n })).max(16384),
+            surveys: z.array(cell.extend({ id, done: b, job: id.optional(), retry: n })).max(area),
           }),
         }),
     modern: b,
@@ -426,7 +433,7 @@ function format(legacy: boolean) {
     createdAt: n.max(8640000000000000),
     modifiedAt: n.max(8640000000000000),
     gameVersion: z.string().regex(/^\d+\.\d+\.\d+$/),
-    schemaVersion: z.literal(legacy ? 1 : 2),
+    schemaVersion: z.literal(version),
     generatorVersion: gen,
     seed,
     tick: n,
@@ -453,5 +460,12 @@ function format(legacy: boolean) {
   })
   return { stateSchema, headerSchema }
 }
-export const { stateSchema, headerSchema } = format(false)
-export const legacySchema = format(true)
+export const legacySchema = format(1)
+export const previousSchema = format(2)
+const standard = format(3)
+export const headerSchema = standard.headerSchema
+const schemas = new Map([[128, standard.stateSchema]])
+export function stateSchema(size: number) {
+  if (!schemas.has(size)) schemas.set(size, format(3,size).stateSchema)
+  return schemas.get(size)!
+}

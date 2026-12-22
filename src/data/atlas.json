@@ -1,0 +1,32 @@
+{
+  "defaults": {
+    "size": 128,
+    "type": "valley",
+    "seed": 240618,
+    "forest": 52,
+    "richness": 55,
+    "mountains": 48,
+    "water": 36,
+    "players": 1
+  },
+  "opening": {
+    "log": 12,
+    "stone": 16,
+    "iron": 12,
+    "axe": 1,
+    "pickaxe": 3,
+    "hammer": 1,
+    "saw": 1,
+    "shovel": 1,
+    "sickle": 1
+  },
+  "startRadius": 11,
+  "separation": 12,
+  "tree": 6,
+  "stone": 120,
+  "batches": 72,
+  "fish": 9,
+  "fastFactor": 12,
+  "refill": 8,
+  "refillInterval": 20
+}

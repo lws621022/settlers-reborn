@@ -185,7 +185,7 @@ describe('安全匯入', () => {
     await expect(decode('[')).rejects.toThrow('JSON')
     await expect(decode('{"schemaVersion":100}')).rejects.toThrow('較新')
     await expect(decode(serialize(await seal({ ...d, population: 42 })))).rejects.toThrow('摘要')
-    await expect(new SaveManager().import({ size: fileLimit + 1 } as File)).rejects.toThrow('16 MiB')
+    await expect(new SaveManager().import({ size: fileLimit + 1 } as File)).rejects.toThrow('64 MiB')
     expect(() => canonical({ a: Infinity })).toThrow()
     a.crew.destroy()
   }, 20000)

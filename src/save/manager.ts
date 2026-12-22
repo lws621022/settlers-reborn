@@ -108,7 +108,7 @@ export class SaveManager {
   }
 
   async import(file: File) {
-    if (file.size > fileLimit) throw Error('存檔超過 16 MiB')
+    if (file.size > fileLimit) throw Error('存檔超過 64 MiB')
     const save = await decode(await file.text())
     const { checksum, ...draft } = save
     return this.persist(

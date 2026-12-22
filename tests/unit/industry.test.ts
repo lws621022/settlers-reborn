@@ -29,7 +29,7 @@ test('O · 匯入真實格式 1，維持世界、任務、舊數量、人口與�
     v1 = JSON.parse(text),
     m = await decode(text)
   expect(v1.schemaVersion).toBe(1)
-  expect(m.schemaVersion).toBe(2)
+  expect(m.schemaVersion).toBe(3)
   const { checksum, ...payload } = m
   expect(checksum).toBe(await digest(payload))
   for (const key of ['world', 'clock', 'crew'] as const)

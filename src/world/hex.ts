@@ -8,6 +8,11 @@ export function axial(p: Cell) {
   return { q: p.col - Math.floor(p.row / 2), r: p.row }
 }
 
+export function offset(center: Cell, [dq,dr]: number[]):Cell {
+  const row=center.row+dr
+  return {col:axial(center).q+dq+Math.floor(row/2),row}
+}
+
 export function neighbor(p: Cell, direction: number): Cell {
   const { q, r } = axial(p)
   const [dq, dr] = axialSteps[direction]
