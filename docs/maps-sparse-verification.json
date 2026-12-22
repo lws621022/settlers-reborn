@@ -1,0 +1,36 @@
+[
+  {
+    "group": "sparse",
+    "placement": {
+      "工人正在使用此格": 77,
+      "水域、岩地或山脈無法建造": 6,
+      "請先採完樹木或石材": 2,
+      "與建築或工地重疊": 3
+    },
+    "count": 1000,
+    "ticks": 7209,
+    "deliveries": 176,
+    "lastDelivery": 7198,
+    "available": [
+      107,
+      239
+    ],
+    "reserved": [
+      9,
+      17
+    ],
+    "plants": [
+      [
+        "mill",
+        24,
+        "缺原料"
+      ],
+      [
+        "well",
+        29,
+        "生產中"
+      ]
+    ],
+    "balanceErrors": 0
+  }
+]

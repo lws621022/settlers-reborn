@@ -2,7 +2,7 @@
 
 ## 版本邊界
 
-- 目前為 V0.8 產業擴充，先讀[產業與驗收](docs/INDUSTRY.md)、[存檔系統](docs/SAVE_SYSTEM.md)、[聚落經濟](docs/ECONOMY.md)、[施工規則](docs/CONSTRUCTION.md)、使用者指定的里程碑、[設計規格](GAME_DESIGN.md)、[架構](ARCHITECTURE.md)、[工人實測](docs/WORKERS.md)、[物流驗證](docs/LOGISTICS.md)及[開發路線](ROADMAP.md)。未獲指示時不要自動推進下一版。
+- 目前為 V0.9 世界生成與地圖編輯器，先讀[地圖設計與驗收](docs/MAP_EDITOR.md)、[產業與驗收](docs/INDUSTRY.md)、[存檔系統](docs/SAVE_SYSTEM.md)、[聚落經濟](docs/ECONOMY.md)、[施工規則](docs/CONSTRUCTION.md)、使用者指定的里程碑、[設計規格](GAME_DESIGN.md)、[架構](ARCHITECTURE.md)、[工人實測](docs/WORKERS.md)、[物流驗證](docs/LOGISTICS.md)及[開發路線](ROADMAP.md)。未獲指示時不要自動推進下一版。
 - 使用繁體中文介面與文件。使用 TypeScript 嚴格型別、PixiJS、Vite、Vitest 與 Playwright，保留 npm 鎖定檔。
 - 維護原創作品。只採用原創或有明確授權的素材，記錄來源與使用條件。勿擷取其他遊戲的圖像、音效、地圖或程式。正式場景不使用 Emoji。
 
@@ -30,8 +30,11 @@
 - 讀檔與匯入先驗證校驗值、型別、引用、預約及人口和資產守恆。候選世界驗證通過才可切換。不得重發初始資源，或先刪舊檔才寫新檔。格式演進需在副本逐版遷移並保留測試樣本。
 - 變更存檔或決定性狀態時跑 `npm run verify:saves`，至少核對 0、1、100、1000、10000 tick。確認原因後才用 `-- --write` 更新無個資範例與重播記錄。瀏覽器量測用 `npm run bench:saves`，保留原始 JSON。用 `npm run verify:saves -- --samples` 再核對實際取樣時點。換圖或場景釋放有變動時，正式建置後執行 `node scripts/check-save-lifecycle.mjs`。不要提交個人的實際遊戲存檔或瀏覽器資料。
 
-- 一般新局沿用生成器 2。只在驗收圖使用生成器 3。礦脈與魚群獨立於地表資源，扣量須與配方結算同時完成。取消釋放預約，換線保留在途貨物、原料及舊成品。調整分配須保留工具鐵錠底線。
+- 快速新局沿用生成器 2。只在驗收圖使用生成器 3。礦脈與魚群獨立於地表資源，扣量須與配方結算同時完成。取消釋放預約，換線保留在途貨物、原料及舊成品。調整分配須保留工具鐵錠底線。
 - 保留格式 1 登錄表和 `docs/demo.settlers.json`。格式 2 實測用 `npm run verify:industry -- --long --scale --district` 與 `npm run verify:saves -- --samples --current`。修改產業決策後確認首次差異，重新量測受影響組別。避免把總人口當成同時工作人數。
+
+- 地圖設定與編輯器使用生成器 4。地圖格式 1 與遊戲格式 3 分離。保留遊戲格式 1、2 原始驗證和示範檔。所有地圖編輯經 WorldChanges.editDraft，編輯器只操作獨立草稿。開局前核驗入口、可達性與資源，額外補給須列入獨立來源並驗證守恆。
+- 調整生成、存檔或視圖時執行 `npm run verify:maps -- --files` 及切換測試。用 `npm run bench:maps -- --sizes`、`--scale`、`--long` 分開量測，再以 `npm run verify:maps` 核對重播。V0.9 施工記錄使用 `npm run verify:construction -- --maps`。更新範例或原始記錄前先核對差異，勿覆寫歷史版本。
 
 ## 驗證與交付
 

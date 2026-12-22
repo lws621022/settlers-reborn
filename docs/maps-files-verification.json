@@ -1,0 +1,38 @@
+[
+  {
+    "size": 64,
+    "mapBytes": 84697,
+    "saveBytes": 308356,
+    "warnings": 1,
+    "comparedAt": 220,
+    "live": "cd3cdcee38ff49f907423b8fd89ff46219d7dc43a58004d529a4d9074ca48595",
+    "copy": "cd3cdcee38ff49f907423b8fd89ff46219d7dc43a58004d529a4d9074ca48595"
+  },
+  {
+    "size": 128,
+    "mapBytes": 332620,
+    "saveBytes": 1143047,
+    "warnings": 1,
+    "comparedAt": 220,
+    "live": "e700643366285f6452b2e47a842074dc1e7e2d740e6a7bf49739a4748df3f148",
+    "copy": "e700643366285f6452b2e47a842074dc1e7e2d740e6a7bf49739a4748df3f148"
+  },
+  {
+    "size": 256,
+    "mapBytes": 1311834,
+    "saveBytes": 4406987,
+    "warnings": 1,
+    "comparedAt": 220,
+    "live": "9934d8c27930b668ca3b73ed45f6b9f6bb328dcf02824c711103867e0d5b6d99",
+    "copy": "9934d8c27930b668ca3b73ed45f6b9f6bb328dcf02824c711103867e0d5b6d99"
+  },
+  {
+    "size": 512,
+    "mapBytes": 5237058,
+    "saveBytes": 17406811,
+    "warnings": 1,
+    "comparedAt": 220,
+    "live": "f238b56b2554439f947696e3ce677b321fe064e6f6aca79d5cd1a0b5fc17d3ce",
+    "copy": "f238b56b2554439f947696e3ce677b321fe064e6f6aca79d5cd1a0b5fc17d3ce"
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "group": "long",
+    "placement": {},
+    "count": 20,
+    "ticks": 144010,
+    "deliveries": 943,
+    "lastDelivery": 41618,
+    "available": [
+      0,
+      0,
+      0
+    ],
+    "reserved": [
+      0,
+      0,
+      0
+    ],
+    "plants": [
+      [
+        "mill",
+        39,
+        "輸出已滿"
+      ],
+      [
+        "well",
+        36,
+        "輸出已滿"
+      ],
+      [
+        "bakery",
+        0,
+        "缺工"
+      ],
+      [
+        "windmill",
+        0,
+        "缺工"
+      ],
+      [
+        "well",
+        0,
+        "缺工"
+      ],
+      [
+        "mill",
+        0,
+        "缺工"
+      ]
+    ],
+    "balanceErrors": 0
+  }
+]

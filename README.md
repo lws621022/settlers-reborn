@@ -1,12 +1,24 @@
 # Settlers Reborn
 
-**Settlers Reborn V0.8** 是繁體中文的 2.5D 即時聚落模擬。從 20 位居民開始，安排造林、耕作、磨粉和烘焙。每一批成品都需要工人到崗，原料由搬運工實際運抵。
+**Settlers Reborn V0.9** 是繁體中文的 2.5D 即時聚落模擬。從 20 位居民開始，安排造林、耕作、磨粉和烘焙。每一批成品都需要工人到崗，原料由搬運工實際運抵。
 
-![河谷試煉，三座礦場的供應與停工原因](docs/industry.png)
+![世界地圖編輯器中的群島、六鄰接地貌與畫筆工具](docs/atlas-editor.png)
+
+## V0.9 世界生成與地圖編輯器
+
+按 **M** 打開遊戲選單。選「新遊戲設定」調整世界，或選「地圖編輯器」在獨立草稿上繪製。可從「生成」分頁直接選取蘆溪渡、潮汐諸島、雪鷹隘口或琥珀泉。取消後原局會繼續，確認「開始遊戲」才會替換原局。「開始新遊戲」仍提供舊版 128 × 128 的隨機快速開局。
+
+「開局」可選正常經濟或自由建設，調整人口、物資、快速施工和領土限制。分享地圖請用「分享」匯出 `.settlersmap.json`。要保留聚落進度請在正式遊戲中存檔，格式 3 相容舊格式 1 與 2。512 × 512 為實驗尺寸，建議先用 128 或 256。
+
+[編輯器圖解、範例檔與實測](docs/MAP_EDITOR.md) · [桌機](docs/atlas-editor.png) · [窄螢幕](docs/atlas-mobile.png) · [實際聚落](docs/atlas-desert.png)
+
+套件 `0.9.0` 待實機驗收。[v0.8.0](https://github.com/lws621022/settlers-reborn/tree/v0.8.0) 已驗收，指向 `f414311`。用 `git diff v0.8.0 HEAD` 檢視差異。
 
 ## V0.8 產業擴充驗收
 
-套件 `0.8.0` 待實機驗收。[v0.7.0](https://github.com/lws621022/settlers-reborn/tree/v0.7.0) 已驗收，指向 `6c42d28`。用 `git diff v0.7.0 HEAD` 檢視差異。[產業指南、完整配方與實測](docs/INDUSTRY.md)涵蓋探勘、漁畜、糧食、三礦、冶煉、工具及武器。
+![河谷試煉，三座礦場的供應與停工原因](docs/industry.png)
+
+[產業指南、完整配方與實測](docs/INDUSTRY.md)涵蓋探勘、漁畜、糧食、三礦、冶煉、工具及武器。
 
 1. 啟動後直接開啟[河谷試煉](http://localhost:5173/?industry=1)，或按 **E → 地質探勘** 切換到驗收圖。切換前請先存檔。單獨指定 `?seed=808` 仍是一般地圖。
 2. 按「指定探勘」後點北側山腳空地。在第 58 列分別探查第 59、64、69 欄附近。等探勘員抵達並完成工作，再按 **C** 施工。一般地圖可能缺少合法海岸或可用礦床。
@@ -52,7 +64,7 @@ npm run dev
 - 在上方輸入名稱，按「儲存遊戲」新增手動存檔。點清單選擇，按「覆蓋」可更新原有手動檔。清單以最後修改時間排序，最多 20 份手動、1 份快速、5 份當前格式的自動備份。舊格式的自動備份另行保留。
 - **Shift + S** 快速存檔，**Shift + L** 讀取快速檔。覆蓋、刪除、讀取和開始新遊戲會先確認。關閉選單用 Esc、右上角叉號或「繼續遊戲」。
 - 自動存檔預設每 5 分鐘，可改為 1、10、15 分鐘或關閉。依實際遊玩時間計算，暫停、選單、分頁隱藏期間停止計時，4× 不加快頻率。離開前請先手動儲存，等候成功訊息。
-- 存檔位於瀏覽器的 IndexedDB，使用 localhost 或 HTTPS。不同主機名、埠、瀏覽器或使用者設定檔各自獨立。更換裝置或清除瀏覽器資料前先「匯出存檔」。選「匯入存檔」可把最高 16 MiB 的 `.settlers.json` 複製成新手動檔，驗證失敗會保留原世界。
+- 存檔位於瀏覽器的 IndexedDB，使用 localhost 或 HTTPS。不同主機名、埠、瀏覽器或使用者設定檔各自獨立。更換裝置或清除瀏覽器資料前先「匯出存檔」。選「匯入存檔」可把最高 64 MiB 的 `.settlers.json` 複製成新手動檔，驗證失敗會保留原世界。
 
 ## 地圖操作
 
@@ -77,7 +89,7 @@ npm run dev
 | 地形資訊、全螢幕、說明 | I、F、? |
 | 檢視地形 | 按 I 再移動游標，右下方顯示地形、歸屬、欄列、高度、坡度及 FPS |
 
-地圖種子是 0 至 4294967295 的整數。輸入後按 Enter 或「重新生成」，骰子按鈕會直接生成隨機地圖。也能用 [種子 240618，100 位工人](http://localhost:5173/?seed=240618&workers=100) 啟動。同一生成版本和種子會重現初始地圖。重新生成會重設鏡頭、角色與任務。網址僅記錄開局設定，進度請另行存檔。
+地圖種子是 0 至 4294967295 的整數。輸入後按 Enter 或「重新生成」，骰子按鈕會直接生成隨機地圖。也能用 [種子 240618，100 位工人](http://localhost:5173/?seed=240618&workers=100) 啟動。同一生成版本和種子會重現初始地圖。重新生成會重設鏡頭、角色與任務。網址只保留快速開局的種子與人數，無法重現手繪地圖或新版地貌設定，進度請另行存檔。
 
 ## 試建第一座生產建築
 
@@ -124,14 +136,17 @@ npm run dev
 | `npm run check` | 依序執行單元測試、建置和瀏覽器測試 |
 | `npm run bench:industry` | 4848 埠，30 分鐘實時完整生產線及四組 90 秒分級測試。可選 `-- --long` 或 `-- --scale`，另用 `-- --district` 量測不同分工 |
 | `npm run verify:industry -- --long --scale --district` | 重播示範檔、五個完整狀態摘要及所有產業量測的實際結束 tick |
-| `npm run verify:saves` | 對照連續模擬與重新載入的完整狀態，檢查範例與已記錄摘要。加 `-- --samples` 重播原始量測的 32 個時點，加 `-- --samples --scale` 重播[場景回收修正後的 12 個時點](docs/saves-scale.json)。加 `-- --samples --current` 重播 V0.8 分級樣本。加 `-- --write` 僅更新本版摘要 |
+| `npm run verify:saves` | 對照連續模擬與重新載入的完整狀態，檢查範例與已記錄摘要。加 `-- --samples` 重播原始量測的 32 個時點，加 `-- --samples --scale` 重播[場景回收修正後的 12 個時點](docs/saves-scale.json)。加 `-- --samples --current` 重播 V0.8 分級樣本。加 `-- --samples --maps` 重播 V0.9 分級樣本 |
 | `npm run bench:saves` | 4844 埠的 30 分鐘混合存讀檔及 20 至 1000 人量測。分別以 `-- --long`、`-- --scale` 選擇單一類別 |
 | `node scripts/check-save-lifecycle.mjs` | 正式建置後在 4845 埠進行 12 輪示範檔讀取與地圖切換，檢查釋放後的記憶體和監聽器數量 |
+| `npm run samples:maps` | 依固定種子重建四張原創地圖，驗證匯入匯出 |
+| `npm run bench:maps -- --sizes` | 4849 埠，四種地圖規模，另有 `--scale` 分散聚落與 `--long` 大圖 30 分鐘測試 |
+| `npm run verify:maps` | 依瀏覽器記錄重播物流、產線與資產。加 `-- --files` 核對四種尺寸地圖及存檔 |
 | `npm run bench:paths` | 使用固定種子在 Node.js 量測 100、500、1000 筆不重複及混合查詢，輸出 JSON |
 | `npm run bench:workers -- --regression` | 使用 4840 埠重跑 V0.3 純巡遊模式，另存本版回歸資料。請與 check 分開執行 |
 | `npm run bench:logistics` | 4841 埠，實際時間約 15 分鐘。分別用 `-- endurance`、`-- scale`、`-- scenarios` 可只跑單一組別 |
 | `npm run verify:logistics` | 在 Node 以每組實測 tick 數重播並比對數量和模擬事件 |
-| `npm run bench:construction` | 4842 埠，約 14 分鐘加上建置與載入。含 10 分鐘聚落、4× 取消重建及四種工人規模。V0.8 資料獨立寫入 `docs/v08-construction.json`，用 `npm run verify:construction -- --current` 重播 |
+| `npm run bench:construction` | 4842 埠，約 14 分鐘加上建置與載入。含 10 分鐘聚落、4× 取消重建及四種工人規模。V0.9 寫入 `docs/v09-construction.json`，用 `npm run verify:construction -- --maps` 重播。V0.8 保留 `--current` |
 | `npm run verify:construction` | 依 [原始量測](docs/construction.json) 重播六組施工記錄，核對建築、帳本與所有收發庫存 |
 | `npm run verify:construction -- --redraw` | 加 `-- --v07` 可回放上版施工。此處的 `--redraw` 重播 [地形重繪對照](docs/v06-construction.json)。物流預設重播 V0.5，若自行重測三組物流可用 `npm run verify:logistics -- --current` |
 | `npm run bench:openings` | 比較 32 個種子的兩版開局、可達資源與選址 |

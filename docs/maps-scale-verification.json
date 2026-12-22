@@ -1,0 +1,173 @@
+[
+  {
+    "group": "scale",
+    "placement": {},
+    "count": 20,
+    "ticks": 7213,
+    "deliveries": 167,
+    "lastDelivery": 7210,
+    "available": [
+      129,
+      296,
+      299
+    ],
+    "reserved": [
+      6,
+      0,
+      1
+    ],
+    "plants": [
+      [
+        "mill",
+        14,
+        "輸出已滿"
+      ],
+      [
+        "well",
+        8,
+        "輸出已滿"
+      ],
+      [
+        "bakery",
+        0,
+        "缺工"
+      ],
+      [
+        "windmill",
+        0,
+        "缺工"
+      ],
+      [
+        "well",
+        0,
+        "缺工"
+      ],
+      [
+        "mill",
+        0,
+        "缺工"
+      ]
+    ],
+    "balanceErrors": 0
+  },
+  {
+    "group": "scale",
+    "placement": {},
+    "count": 100,
+    "ticks": 7203,
+    "deliveries": 296,
+    "lastDelivery": 7163,
+    "available": [
+      160,
+      234,
+      249
+    ],
+    "reserved": [
+      9,
+      13,
+      5
+    ],
+    "plants": [
+      [
+        "mill",
+        25,
+        "缺原料"
+      ],
+      [
+        "well",
+        21,
+        "生產中"
+      ],
+      [
+        "mill",
+        9,
+        "缺原料"
+      ],
+      [
+        "bakery",
+        6,
+        "缺原料"
+      ],
+      [
+        "windmill",
+        8,
+        "生產中"
+      ],
+      [
+        "well",
+        17,
+        "生產中"
+      ]
+    ],
+    "balanceErrors": 0
+  },
+  {
+    "group": "scale",
+    "placement": {},
+    "count": 500,
+    "ticks": 7208,
+    "deliveries": 208,
+    "lastDelivery": 7207,
+    "available": [
+      149,
+      247
+    ],
+    "reserved": [
+      9,
+      17
+    ],
+    "plants": [
+      [
+        "well",
+        16,
+        "輸出已滿"
+      ],
+      [
+        "well",
+        14,
+        "生產中"
+      ],
+      [
+        "bakery",
+        6,
+        "輸出已滿"
+      ],
+      [
+        "mill",
+        10,
+        "等待到崗"
+      ],
+      [
+        "windmill",
+        9,
+        "輸出已滿"
+      ],
+      [
+        "mill",
+        9,
+        "生產中"
+      ]
+    ],
+    "balanceErrors": 0
+  },
+  {
+    "group": "scale",
+    "placement": {
+      "工人正在使用此格": 72,
+      "請先採完樹木或石材": 10,
+      "水域、岩地或山脈無法建造": 6
+    },
+    "count": 1000,
+    "ticks": 7213,
+    "deliveries": 104,
+    "lastDelivery": 7160,
+    "available": [
+      35
+    ],
+    "reserved": [
+      3
+    ],
+    "plants": [],
+    "balanceErrors": 0
+  }
+]
