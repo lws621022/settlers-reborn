@@ -38,7 +38,7 @@ const supplies = config.opening as Allowance
 const buttons = Object.entries(tools)
   .map(
     ([key, label]) =>
-      `<button data-tool="${key}" title="${label}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${glyphs[key as Tool]}"/></svg>${label}</button>`
+      `<button data-brush="${key}" title="${label}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${glyphs[key as Tool]}"/></svg>${label}</button>`
   )
   .join('')
 export function makePanel() {
@@ -49,7 +49,7 @@ export function makePanel() {
  <div id="map-plane" aria-label="編輯地圖"></div>
  <aside class="panel">
  <header><img src="./art/crest.svg" alt=""><div><h2>世界地圖</h2><small id="map-summary"></small></div><button id="map-close" title="返回原遊戲 (Esc)" aria-label="返回原遊戲">×</button></header>
- <nav><button data-tab="settings">生成</button><button data-tab="draw">編輯</button><button data-tab="share">分享</button><button data-tab="rules">開局</button></nav>
+ <nav><button data-atlas-tab="settings">生成</button><button data-atlas-tab="draw">編輯</button><button data-atlas-tab="share">分享</button><button data-atlas-tab="rules">開局</button></nav>
  <div id="map-scroll">
  <section id="map-settings">
  <div class="pair">

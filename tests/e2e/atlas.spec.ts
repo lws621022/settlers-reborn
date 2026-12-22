@@ -8,7 +8,7 @@ async function open(page: Page, draw = true) {
   await expect(page.locator('#map-busy')).toBeHidden()
   await expect(page.locator('#map-play')).toBeEnabled()
 }
-const tab = (p: Page, id: string) => p.locator('[data-tab="' + id + '"]').click()
+const tab = (p: Page, id: string) => p.locator('[data-atlas-tab="' + id + '"]').click()
 function watch(p: Page) {
   const errors: string[] = []
   p.on('pageerror', (e) => errors.push(e.message))
@@ -28,7 +28,7 @@ test('編輯器 · 拖曳、水域、局部重繪、驗證定位、復原重做�
   await page.mouse.move(880, 450)
   await expect(page.locator('#map-inspect')).toContainText('64 , 64')
   const before = await mini()
-  await page.locator('[data-tool=water]').click()
+  await page.locator('[data-brush=water]').click()
   await page.locator('#water-type').selectOption('deep')
   await page.locator('#map-radius').fill('2')
   await page.mouse.move(880, 450)
@@ -66,7 +66,7 @@ test('編輯器 · 拖曳、水域、局部重繪、驗證定位、復原重做�
   await page.locator('#map-example').selectOption('islands')
   await expect(page.locator('#map-summary')).toContainText('群島')
   await tab(page, 'draw')
-  await page.locator('[data-tool=tree]').click()
+  await page.locator('[data-brush=tree]').click()
   await page.mouse.move(975, 355)
   await page.mouse.wheel(0, 230)
   await page.waitForTimeout(700)
@@ -124,7 +124,7 @@ test('窄螢幕 · 範例、小地圖移動、連續繪製與開局', async ({ p
   await expect(page.locator('#map-summary')).toContainText('高山')
   await page.locator('#map-mini').click({ position: { x: 75, y: 37 } })
   await tab(page, 'draw')
-  await page.locator('[data-tool=landmark]').click()
+  await page.locator('[data-brush=landmark]').click()
   await page.mouse.click(170, 230)
   await page.locator('#map-undo').click()
   expect(await page.locator('#atlas aside').evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)

@@ -17,7 +17,7 @@ const economics = process.argv.includes('economy')
 const building = economics || process.argv.includes('construction')
 for (const suite of building ? ['construction'] : ['endurance', 'scale', 'scenarios']) {
   const path = economics ? 'docs/economy.json' : building
-    ? (process.argv.includes('--current') ? 'docs/v08-construction.json'
+    ? (process.argv.includes('--maps') ? 'docs/v09-construction.json' : process.argv.includes('--current') ? 'docs/v08-construction.json'
       : process.argv.includes('--v07') ? 'docs/v07-construction.json'
       : process.argv.includes('--redraw') ? 'docs/v06-construction.json' : 'docs/construction.json')
     : (process.argv.includes('--current') ? 'docs/v06-logistics-' : 'docs/v05-logistics-') + suite + '.json'

@@ -61,10 +61,10 @@ export class AtlasPanel {
       this.close()
     }
     btn('map-close').onclick = () => this.close()
-    for (const tab of this.dialog.querySelectorAll<HTMLButtonElement>('[data-tab]'))
-      tab.onclick = () => this.show(tab.dataset.tab!)
-    for (const b of this.dialog.querySelectorAll<HTMLButtonElement>('[data-tool]'))
-      b.onclick = () => this.choose(b.dataset.tool as Tool)
+    for (const tab of this.dialog.querySelectorAll<HTMLButtonElement>('[data-atlas-tab]'))
+      tab.onclick = () => this.show(tab.dataset.atlasTab!)
+    for (const b of this.dialog.querySelectorAll<HTMLButtonElement>('[data-brush]'))
+      b.onclick = () => this.choose(b.dataset.brush as Tool)
     for (const slider of this.dialog.querySelectorAll<HTMLInputElement>('input[type=range]')) {
       slider.oninput = () => {
         slider.nextElementSibling!.textContent = slider.value
@@ -186,8 +186,8 @@ export class AtlasPanel {
   }
   private show(tab: string) {
     this.tab = tab
-    for (const b of this.dialog.querySelectorAll<HTMLElement>('[data-tab]')) {
-      const id = b.dataset.tab!
+    for (const b of this.dialog.querySelectorAll<HTMLElement>('[data-atlas-tab]')) {
+      const id = b.dataset.atlasTab!
       byId('map-' + id).hidden = id !== tab
       pressed(b, id === tab)
     }
@@ -200,8 +200,8 @@ export class AtlasPanel {
     this.tool = tool
     this.pan = false
     this.paintMode()
-    for (const b of this.dialog.querySelectorAll<HTMLElement>('[data-tool]'))
-      pressed(b, b.dataset.tool === tool)
+    for (const b of this.dialog.querySelectorAll<HTMLElement>('[data-brush]'))
+      pressed(b, b.dataset.brush === tool)
     byId('water-row').hidden = tool !== 'water'
     byId('land-row').hidden = tool !== 'terrain'
     byId('radius-row').hidden = tool === 'start'

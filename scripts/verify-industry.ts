@@ -62,8 +62,8 @@ async function deterministic() {
   const demoPath = 'docs/industry.settlers.json',
     reportPath = 'docs/industry-replay.json'
   if (process.argv.includes('--write')) {
-    await writeFile(reportPath, JSON.stringify(report, null, 2) + '\n')
-    await writeFile(demoPath, file + '\n')
+    await writeFile('docs/v09-industry-replay.json', JSON.stringify(report, null, 2) + '\n')
+    await writeFile('docs/v09-industry.settlers.json', file + '\n')
   }
   const demo = restore((await decode(await readFile(demoPath, 'utf8'))).state)
   await compare(a, demo)
