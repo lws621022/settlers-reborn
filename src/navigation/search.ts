@@ -25,16 +25,31 @@ export function topology(world: World) {
 /** Per-profile directed costs. Changes affect both entry and exit edges. */
 export class Costs {
   readonly weights: Float64Array
+  // Regional maps can have 1,572,864 directed edges. Compute the six exits of
+  // a cell only when a search expands it, and share them across searches.
+  private readonly ready?: Uint8Array
   constructor(readonly policy: MovementPolicy, readonly links: Int32Array) {
     this.weights = new Float64Array(links.length)
-    for (let edge = 0; edge < links.length; edge++) this.recompute(edge)
+    if (policy.changes.world.atlas) this.ready = new Uint8Array(links.length / 6)
+    else for (let edge = 0; edge < links.length; edge++) this.recompute(edge)
+  }
+
+  prepare(id: number) {
+    if (!this.ready || this.ready[id]) return
+    for (let d = 0; d < 6; d++) this.recompute(id * 6 + d)
+    this.ready[id] = 1
   }
 
   refresh(ids: readonly number[]) {
     for (const id of ids) {
+      if (this.ready) this.ready[id] = 0
       for (let d = 0; d < 6; d++) {
         const edge = 6 * id + d, other = this.links[edge]
         if (other < 0) continue
+        if (this.ready) {
+          this.ready[other] = 0
+          continue
+        }
         this.recompute(edge)
         this.recompute(other * 6 + (d + 3) % 6)
       }
@@ -94,6 +109,7 @@ export class Search {
         return { expanded, path: Object.freeze({ cells: Object.freeze(cells.reverse()), cost: g }) }
       }
       expanded++
+      costs.prepare(id)
       for (let edge = id * 6; edge < id * 6 + 6; edge++) {
         const next = costs.links[edge], value = g + costs.weights[edge]
         if (!Number.isFinite(value) || (this.seen[next] === this.epoch && value >= this.best[next])) continue

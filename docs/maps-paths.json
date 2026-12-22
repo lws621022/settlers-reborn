@@ -1,0 +1,155 @@
+{
+  "environment": {
+    "platform": "win32",
+    "release": "10.0.26200",
+    "arch": "x64",
+    "node": "v22.15.0",
+    "cpu": "Intel(R) Core(TM) i5-9500 CPU @ 3.00GHz",
+    "logicalCpus": 6,
+    "ramMiB": 32618.207,
+    "renderer": "none"
+  },
+  "seed": 240618,
+  "profile": "walker",
+  "generatorVersion": 1,
+  "width": 128,
+  "height": 128,
+  "standable": 5251,
+  "components": 135,
+  "cacheEntries": 512,
+  "warmup": 100,
+  "runs": [
+    {
+      "workload": "unique",
+      "count": 100,
+      "successful": 76,
+      "successPct": 76,
+      "hits": 0,
+      "hitPct": 0,
+      "expanded": 128630,
+      "expandedPerRequest": 1286.3,
+      "setupMs": 23.3825,
+      "batchMs": 49.309,
+      "latencyMs": {
+        "mean": 0.4907,
+        "p50": 0.347,
+        "p95": 1.6552,
+        "p99": 2.2243,
+        "max": 2.5293
+      },
+      "heapBeforeMiB": 32.7399,
+      "heapAfterMiB": 31.6888,
+      "rssAfterMiB": 97.9531
+    },
+    {
+      "workload": "unique",
+      "count": 500,
+      "successful": 376,
+      "successPct": 75.2,
+      "hits": 0,
+      "hitPct": 0,
+      "expanded": 693715,
+      "expandedPerRequest": 1387.43,
+      "setupMs": 19.6682,
+      "batchMs": 227.3885,
+      "latencyMs": {
+        "mean": 0.4532,
+        "p50": 0.2734,
+        "p95": 1.4946,
+        "p99": 2.0118,
+        "max": 4.2774
+      },
+      "heapBeforeMiB": 32.3417,
+      "heapAfterMiB": 31.2603,
+      "rssAfterMiB": 105.2539
+    },
+    {
+      "workload": "unique",
+      "count": 1000,
+      "successful": 760,
+      "successPct": 76,
+      "hits": 0,
+      "hitPct": 0,
+      "expanded": 1364270,
+      "expandedPerRequest": 1364.27,
+      "setupMs": 18.0039,
+      "batchMs": 440.0975,
+      "latencyMs": {
+        "mean": 0.4385,
+        "p50": 0.2709,
+        "p95": 1.4752,
+        "p99": 2.2535,
+        "max": 3.2339
+      },
+      "heapBeforeMiB": 31.9977,
+      "heapAfterMiB": 27.4066,
+      "rssAfterMiB": 110.4219
+    },
+    {
+      "workload": "mixed",
+      "count": 100,
+      "successful": 80,
+      "successPct": 80,
+      "hits": 20,
+      "hitPct": 20,
+      "expanded": 104297,
+      "expandedPerRequest": 1042.97,
+      "setupMs": 18.2933,
+      "batchMs": 32.6082,
+      "latencyMs": {
+        "mean": 0.3248,
+        "p50": 0.1616,
+        "p95": 0.9961,
+        "p99": 1.7744,
+        "max": 1.9369
+      },
+      "heapBeforeMiB": 28.2324,
+      "heapAfterMiB": 39.8476,
+      "rssAfterMiB": 112.0391
+    },
+    {
+      "workload": "mixed",
+      "count": 500,
+      "successful": 376,
+      "successPct": 75.2,
+      "hits": 100,
+      "hitPct": 20,
+      "expanded": 555550,
+      "expandedPerRequest": 1111.1,
+      "setupMs": 18.043,
+      "batchMs": 172.4797,
+      "latencyMs": {
+        "mean": 0.3438,
+        "p50": 0.1569,
+        "p95": 1.2481,
+        "p99": 1.8314,
+        "max": 3.2706
+      },
+      "heapBeforeMiB": 40.4999,
+      "heapAfterMiB": 39.6341,
+      "rssAfterMiB": 113.168
+    },
+    {
+      "workload": "mixed",
+      "count": 1000,
+      "successful": 755,
+      "successPct": 75.5,
+      "hits": 200,
+      "hitPct": 20,
+      "expanded": 1098938,
+      "expandedPerRequest": 1098.938,
+      "setupMs": 20.5629,
+      "batchMs": 369.0777,
+      "latencyMs": {
+        "mean": 0.3678,
+        "p50": 0.1614,
+        "p95": 1.3517,
+        "p99": 2.0489,
+        "max": 4.4737
+      },
+      "heapBeforeMiB": 40.3687,
+      "heapAfterMiB": 37.515,
+      "rssAfterMiB": 117.6055
+    }
+  ]
+}

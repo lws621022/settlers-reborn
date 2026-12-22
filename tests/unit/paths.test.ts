@@ -1,3 +1,6 @@
+import { defaults } from '../../src/world/atlas'
+import { generateRegion } from '../../src/world/regions'
+import { MapEditor } from '../../src/world/editor'
 import { expect, it } from 'vitest'
 import { random } from '../../src/core/random'
 import { Pathfinder, PathQueue } from '../../src/navigation/pathfinder'
@@ -135,4 +138,27 @@ it.each<Profile>(['walker', 'carrier'])('agrees with Dijkstra on weighted maps b
     }
   }
   expect(reachable).toBeGreaterThan(40)
+})
+
+it.each<Profile>(['walker','carrier'])('新版地圖按需計算邊成本，修改雙向與開放捷徑後符合 Dijkstra (%s)', profile => {
+  const draft=generateRegion({...defaults,size:64})
+  const e=new MapEditor(draft)
+  const pf=new Pathfinder(e.changes)
+  const policy=pf.policy(profile)
+  const a=cell(29,32), b=cell(35,32), mid=cell(32,32)
+  const check=()=>{
+    for(const [start,target] of [[a,b],[b,a]]){
+      expect(pf.find({start,target,profile}).path?.cost).toBe(dijkstra(policy,start,target))
+      expect(pf.find({start,target,profile}).hit).toBe(true)
+    }
+  }
+  check()
+  const brush={radius:0,amount:1,player:1,tool:'terrain',surface:'sand'} as const
+  e.paint(mid,brush);e.finish();check()
+  e.paint(mid,{...brush,tool:'water',surface:'river'});e.finish();check()
+  e.undo();check()
+  e.paint(mid,{...brush,surface:'grass'});e.finish();check()
+  e.changes.setBarrier(mid,true);check()
+  e.changes.setBarrier(mid,false);check()
+  pf.destroy()
 })
