@@ -60,6 +60,12 @@ test('selects a rendered worker, pauses animation, issues an inspection and rebu
   await page.locator('#generate button[type="submit"]').click()
   await expect(page.locator('#notice')).toContainText('工人 20')
   await page.keyboard.press('j')
+  // Read in the click task so a later animation frame cannot conceal a stale selection.
+  const previous = await page.evaluate(() => {
+    document.getElementById('prev-worker')?.click()
+    return document.getElementById('locate-worker')?.textContent
+  })
+  expect(previous).toMatch(/ · 20$/)
   await page.locator('#next-worker').click()
   await page.locator('#locate-worker').click()
   await page.locator('#close-crew').click()

@@ -64,11 +64,11 @@ export class WorkerPanel {
     this.reset()
   }
 
-  restoreSelection(id:number) {
-    const w=this.session().crew.workers.find(w=>w.id===id)
-    if(w) {
+  restoreSelection(id: number) {
+    const w = this.session().crew.workers.find(w => w.id === id)
+    if (w) {
+      this.layer.selected = w
       this.toggle(true)
-      this.layer.selected=w
     }
   }
 
@@ -89,6 +89,8 @@ export class WorkerPanel {
 
   private mode(active: boolean) {
     this.assigning = active
+    // Selection and its label must agree even before the next throttled panel update.
+    this.detail(this.layer.selected)
     this.panel.classList.toggle('assigning', active)
     byId('assign').setAttribute('aria-pressed', String(active))
     text('worker-hint', active ? '點空地移動，或點樹木、石材檢查。'
