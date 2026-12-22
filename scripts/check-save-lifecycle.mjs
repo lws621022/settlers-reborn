@@ -6,6 +6,9 @@ import { chromium, expect } from '@playwright/test'
 // Run against an already built production dist, with a new, disposable browser profile.
 // Forced GC is confined to this diagnostic and never used during timing measurements.
 const port = 4845
+// Keep the ordinary input path as the default. In the control run only, bypass
+// browser text edits without changing the submitted seed or scene transitions.
+const directSeed = process.argv.includes('--direct-seed')
 const server = await preview({ preview: { host: '127.0.0.1', port, strictPort: true } })
 const edge = existsSync('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe')
 let browser
@@ -31,7 +34,9 @@ try {
   const samples = []
   for (let cycle = 1; cycle <= 12; cycle++) {
     if (cycle > 1) {
-      await page.locator('#seed').fill('42')
+      const seed = page.locator('#seed')
+      if (directSeed) await seed.evaluate(el => { el.value = '42' })
+      else await seed.fill('42')
       await page.locator('#seed').press('Enter')
       await expect(page.locator('#map-summary')).toContainText('64 × 64 · 42')
       await page.locator('#map-play').click()
@@ -68,10 +73,12 @@ try {
   }
   expect(errors).toEqual([])
   const report = { browser: (edge ? 'Edge ' : 'Chromium ') + browser.version(), viewport, samples }
-  await writeFile('docs/v09-save-lifecycle.json', JSON.stringify(report, null, 2) + '\n')
+  const file = directSeed ? 'docs/v09-lifecycle-direct-seed.json' : 'docs/v09-save-lifecycle.json'
+  await writeFile(file, JSON.stringify(report, null, 2) + '\n')
   // Compare warm samples so JIT compilation and the first atlas upload do not mask a trend.
   const warm = samples.slice(2)
   expect(new Set(warm.map(s => s.jsEventListeners)).size).toBe(1)
+  if (directSeed) expect(warm.at(-1).nodes).toBeLessThanOrEqual(warm[0].nodes + 2)
   const average = group => group.reduce((sum, s) => sum + s.usedSize, 0) / group.length
   expect(average(warm.slice(-3)) - average(warm.slice(0, 3))).toBeLessThan(4 * 1024 * 1024)
 } finally {
