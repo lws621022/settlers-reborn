@@ -33,6 +33,9 @@ try {
     if (cycle > 1) {
       await page.locator('#seed').fill('42')
       await page.locator('#seed').press('Enter')
+      await expect(page.locator('#map-summary')).toContainText('64 × 64 · 42')
+      await page.locator('#map-play').click()
+      await expect(page.locator('#atlas')).not.toBeVisible()
       await expect(page.locator('#world')).toHaveAttribute('data-seed', '42')
       await menu()
     }
@@ -40,6 +43,22 @@ try {
     await expect(page.locator('#world')).toHaveAttribute('data-seed', '240618', { timeout: 15000 })
     await page.locator('[data-speed="0"]').click()
     await expect(page.locator('#worker-count')).toHaveText('30')
+    await menu()
+    await page.locator('#map-editor').click()
+    await expect(page.locator('#map-busy')).toBeHidden()
+    await page.locator('#map-plane').click({position:{x:480,y:360}})
+    await page.locator('#map-undo').click()
+    await page.locator('#map-close').click()
+    await expect(page.locator('#atlas')).not.toBeVisible()
+    await menu()
+    await page.locator('#map-setup').click()
+    await expect(page.locator('#map-busy')).toBeHidden()
+    await page.locator('#m-size').selectOption('64')
+    await page.locator('#map-generate').click()
+    await expect(page.locator('#map-summary')).toContainText('64 × 64')
+    await page.locator('#map-play').click()
+    await expect(page.locator('#atlas')).not.toBeVisible()
+    await page.locator('[data-speed="0"]').click()
     await page.waitForTimeout(250)
     await cdp.send('HeapProfiler.collectGarbage')
     const { usedSize, embedderHeapUsedSize } = await cdp.send('Runtime.getHeapUsage')
@@ -49,7 +68,7 @@ try {
   }
   expect(errors).toEqual([])
   const report = { browser: (edge ? 'Edge ' : 'Chromium ') + browser.version(), viewport, samples }
-  await writeFile('docs/v08-save-lifecycle.json', JSON.stringify(report, null, 2) + '\n')
+  await writeFile('docs/v09-save-lifecycle.json', JSON.stringify(report, null, 2) + '\n')
   // Compare warm samples so JIT compilation and the first atlas upload do not mask a trend.
   const warm = samples.slice(2)
   expect(new Set(warm.map(s => s.jsEventListeners)).size).toBe(1)

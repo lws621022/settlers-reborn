@@ -29,10 +29,11 @@ function rgb(r: number, g: number, b: number) {
   return 0xff000000 | (clamp(b, 0, 255) << 16) | (clamp(g, 0, 255) << 8) | clamp(r, 0, 255)
 }
 
-export function paint(x: number, y: number, elevation: number, moisture: number, light: number, halls: Point[]) {
+export function paint(x: number, y: number, elevation: number, moisture: number, light: number, halls: Point[], atlas=false) {
   const i = ((y & 511) << 9) + (x & 511)
   const cloud = grain[i], fine = fleck[i], wave = ripple[i]
-  const height = elevation + cloud * 0.32 + fine * 0.06
+  const shore = atlas ? clamp(1 - Math.abs(elevation)*.75) : 0
+  const height = elevation + cloud * (.32 + shore*1.1) + fine * 0.06
   if (height < 0) {
     const shoal = clamp(1 + height / 2.9)
     const coast = clamp(1 + height / 0.74)
@@ -62,6 +63,19 @@ export function paint(x: number, y: number, elevation: number, moisture: number,
     r = mix(r, stone, rock)
     g = mix(g, stone + 2, rock)
     b = mix(b, stone - 3, rock)
+  }
+  if (moisture < 0) {
+    const dune = Math.sin(y*.11+x*.04+cloud*2)*8+c*.72
+    const dry = clamp(-moisture*2)
+    r=mix(r,225+dune,dry)
+    g=mix(g,177+dune,dry)
+    b=mix(b,100+dune,dry)
+  }
+  if (atlas && height > 13) {
+    const ice=clamp((height-13)/4+cloud*.7)
+    r=mix(r,219+c*.65,ice)
+    g=mix(g,232+c*.56,ice)
+    b=mix(b,249+c*.4,ice)
   }
   // Worn earth at the hall entrance. Purely visual, no road or pathfinding data.
   for (const hall of halls) {

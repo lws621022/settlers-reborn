@@ -15,6 +15,7 @@ export class Minimap {
   constructor(private readonly canvas: HTMLCanvasElement, private readonly map: Projection) {
     this.base.width = canvas.width = 512
     this.base.height = canvas.height = 304
+    if (map.world.atlas) { this.paint(map.world.tiles); return }
     // Use identical clipping for initial and subsequent passes at patch edges.
     for (let y = 0; y < canvas.height; y += 32) {
       for (let x = 0; x < canvas.width; x += 32) this.patch(x, y)
@@ -57,10 +58,11 @@ export class Minimap {
     const ctx = this.base.getContext('2d')!
     const w = canvas.width / world.width, h = canvas.height / world.height
     for (const t of tiles) {
-      const [r, g, b] = colors[t.terrain]
+      const cover = world.atlas?.cover[index(world,t)]
+      const [r, g, b] = cover==='snow'?[218,228,243]:cover==='oasis'?[67,156,92]:cover==='desert'?[222,169,91]:colors[t.terrain]
       const v = (random(world.seed, t.col, t.row) - 0.5) * 30
       const shade = v + (t.terrain === 'mountain' ? (t.height - 9) * 11 : 0)
-      const water = t.terrain === 'water' ? Math.max(-4, t.elevation) : 0
+      const water = t.terrain === 'water' ? Math.min(0, Math.max(-4, t.elevation)) : 0
       ctx.fillStyle = 'rgb(' + (r + shade) + ',' + (g + shade + water * 7) + ',' + (b + shade + water * 4) + ')'
       ctx.fillRect((t.col + (t.row & 1) * 0.5) * w - 1, t.row * h - 1, w + 1.5, h + 1.5)
     }
@@ -98,6 +100,17 @@ export class Minimap {
     const ctx = canvas.getContext('2d')!
     ctx.clearRect(0, 0, canvas.width, canvas.height)
     ctx.drawImage(this.base, 0, 0)
+    if (map.world.atlas && !map.world.buildings.length) {
+      map.world.atlas.starts.forEach((p,i)=>{
+        const c=map.center(p)
+        ctx.fillStyle=i?'#ba512b':'#255ddc'
+        ctx.strokeStyle='#fff4a1'
+        ctx.lineWidth=3
+        ctx.beginPath()
+        ctx.arc(c.x*canvas.width/map.width,c.y*canvas.height/map.height,7,0,Math.PI*2)
+        ctx.fill();ctx.stroke()
+      })
+    }
     const b = camera.bounds
     const x = canvas.width / map.width, y = canvas.height / map.height
     ctx.save()

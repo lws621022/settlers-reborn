@@ -1,3 +1,5 @@
+import { index } from '../world/hex'
+import type { Deposit } from '../simulation/economy/deposits'
 import { Graphics, type Container } from 'pixi.js'
 import type { Projection } from './projection'
 import type { Camera } from './camera'
@@ -7,6 +9,16 @@ import cfg from '../data/industry.json'
 
 export class IndustryLayer {
   private effects = new Graphics()
+  private byTile?:Map<number,Deposit>
+  private *nearby(nodes:Deposit[],camera:Camera) {
+    if(nodes.length<1600){yield* nodes;return}
+    // Deposit positions are fixed for the lifetime of the playable world.
+    this.byTile??=new Map(nodes.map(d=>[d.id,d]))
+    for(const t of this.map.visible(camera.bounds,120)){
+      const d=this.byTile.get(index(this.map.world,t))
+      if(d)yield d
+    }
+  }
   private key = ''
   constructor(
     private map: Projection,
@@ -53,7 +65,7 @@ export class IndustryLayer {
           .stroke({ width: 2, color: 0xedd2ae })
     }
     const { nodes, surveys } = l.industry.state
-    for (const d of nodes) {
+    for (const d of this.nearby(nodes,camera)) {
       if (!d.known) continue
       const { x, y } = this.map.center(d)
       if (!visible(x, y)) continue

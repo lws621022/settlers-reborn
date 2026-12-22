@@ -105,7 +105,7 @@ export class LogisticsPanel {
     put('reserved', booked)
     byId('filled').style.width = 100 * stocked / Math.max(1, capacity) + '%'
     byId('booked').style.width = 100 * booked / Math.max(1, capacity) + '%'
-    const detail = []
+    const detail = ['入口累計等待 ' + shipping.gateTicks + ' tick · 最久 ' + shipping.gateMax + ' tick · 重試 ' + s.shippingRetries]
     for (const k of materials) {
       const b = ledger.balance(k)
       if (document.getElementById(k + '-ground')) {
@@ -113,7 +113,7 @@ export class LogisticsPanel {
         put(k + '-carried', b.carried)
         put(k + '-stored', b.stored)
       }
-      detail.push(rules.materials[k].name + '　產出 ' + ledger.produced[k] + '　交付 ' + ledger.delivered[k]
+      detail.push(rules.materials[k].name + '　自由補給 ' + (s.changes.world.atlas?.grants[k] ?? 0) + '　產出 ' + ledger.produced[k] + '　交付 ' + ledger.delivered[k]
         + '\n加工 ' + ledger.processed[k] + '　用料 ' + (ledger.ingredients[k] + ledger.built[k]) + '　回收 ' + ledger.salvaged[k]
         + '\n工具持有 ' + b.equipped + '　應有 ' + b.expected + '　實有 ' + b.actual + '　差額 ' + b.difference)
     }

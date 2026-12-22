@@ -1,0 +1,343 @@
+body:has(#atlas[open]) :is(.hud, #nameplate) {
+  visibility: hidden;
+}
+#atlas {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  overflow: hidden;
+  font-size: 14px;
+}
+#atlas::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+#map-plane {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  cursor: grab;
+}
+#map-plane.paint {
+  cursor: crosshair;
+}
+#atlas aside {
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: 18px;
+  width: 318px;
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  gap: 10px;
+}
+#atlas header,
+#atlas nav,
+#atlas-inset > div {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+#atlas header {
+  padding-bottom: 8px;
+  border-bottom: 1px solid #f5cf883d;
+}
+#atlas header img {
+  width: 48px;
+  filter: drop-shadow(1px 2px 2px #0007);
+}
+#atlas header h2 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: 3px;
+}
+#atlas input,
+#atlas select,
+#atlas button {
+  font: inherit;
+  color: var(--text);
+  height: 34px;
+  min-width: 0;
+  border-radius: 4px;
+  min-height: 0;
+}
+#atlas button {
+  position: static;
+  width: auto;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid #ab936067;
+  background: linear-gradient(#38484a, #1d2b31);
+  padding: 0 5px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+#atlas button:hover {
+  border-color: var(--gold);
+  color: #ffedba;
+}
+#atlas button[aria-pressed='true'] {
+  background: linear-gradient(#765b34, #4f3721);
+  border-color: var(--gold);
+  color: #ffe4a4;
+  box-shadow: inset 0 1px 5px #36190688;
+}
+#atlas button.gold {
+  color: #342516;
+  font-weight: bold;
+  background: linear-gradient(#ffe9a8, #c89954);
+  border: 1px solid #ecc176;
+}
+#atlas button:disabled {
+  filter: grayscale(0.6);
+  opacity: 0.5;
+  cursor: default;
+}
+#atlas #map-close {
+  margin-left: auto;
+  flex: 0 0 32px;
+  font-size: 24px;
+}
+#atlas #map-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 2px 4px;
+  scrollbar-width: thin;
+  scrollbar-color: #9c815c #121f24;
+}
+#atlas section,
+#atlas #free-rules {
+  display: grid;
+  gap: 12px;
+}
+#atlas label,
+#atlas small,
+#map-status,
+#map-inspect {
+  display: block;
+  line-height: 1.55;
+}
+#atlas small {
+  color: #cec8b4;
+  font-size: 12px;
+}
+#atlas .pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  align-items: end;
+}
+#atlas label {
+  min-width: 0;
+  color: #e2d6b7;
+}
+#atlas input:not([type='range'], [type='checkbox']),
+#atlas select {
+  background: #0f1c21;
+  border: 1px solid #aea37f69;
+  width: 100%;
+  padding: 0 6px;
+  margin-top: 3px;
+  user-select: text;
+}
+#atlas input[type='range'] {
+  height: 20px;
+  width: 100%;
+  cursor: pointer;
+}
+#atlas input {
+  accent-color: var(--gold);
+}
+#atlas input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  margin: 0 8px 0 2px;
+}
+#atlas label.slider {
+  display: grid;
+  align-items: center;
+  gap: 8px;
+  grid-template-columns: auto minmax(0, 1fr) 30px;
+}
+#atlas output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+}
+#atlas #map-tools {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+#atlas #map-tools button {
+  height: 55px;
+  flex-direction: column;
+  font-size: 12px;
+}
+#atlas #map-tools svg {
+  width: 21px;
+  height: 21px;
+  stroke: #edcf94;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+  stroke-width: 1.6;
+}
+#atlas summary {
+  cursor: pointer;
+  color: var(--gold);
+  padding-bottom: 8px;
+}
+#atlas footer {
+  border-top: 1px solid #c0985659;
+  padding-top: 6px;
+}
+#map-status {
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: #ead397;
+}
+#atlas .error {
+  color: #ffb497;
+}
+#atlas #map-issues button {
+  font-size: 13px;
+  text-align: left;
+  height: auto;
+  padding: 7px;
+  width: 100%;
+  justify-content: flex-start;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+#atlas-inset {
+  position: absolute;
+  right: 18px;
+  top: 18px;
+  padding: 10px;
+  width: 240px;
+}
+#map-mini {
+  width: 100%;
+  border: 1px solid #584328;
+  cursor: crosshair;
+  image-rendering: auto;
+  margin-bottom: 8px;
+}
+#atlas-inset button {
+  font-size: 13px;
+  height: 29px;
+}
+#map-inspect {
+  position: absolute;
+  bottom: 18px;
+  right: 18px;
+  padding: 9px 15px;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+#map-busy {
+  position: absolute;
+  inset: 0;
+  background: #0b1b20ec;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  color: var(--gold);
+  letter-spacing: 3px;
+}
+#map-busy img {
+  width: 96px;
+  animation: atlas-glow 1s infinite alternate;
+}
+@keyframes atlas-glow {
+  to {
+    filter: drop-shadow(0 0 14px #ffdf7c80);
+  }
+}
+@media (max-width: 760px) {
+  #atlas aside {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    top: auto;
+    width: auto;
+    height: 50dvh;
+    min-height: 225px;
+    padding: 10px 12px;
+    gap: 6px;
+  }
+  #atlas header {
+    padding: 0;
+    border: 0;
+  }
+  #atlas header img {
+    width: 31px;
+  }
+  #atlas header h2 {
+    font-size: 16px;
+    display: inline;
+    margin-right: 8px;
+  }
+  #atlas #map-tools button {
+    height: 43px;
+    gap: 0;
+  }
+  #atlas #map-tools svg {
+    height: 18px;
+  }
+  #atlas-inset {
+    top: 8px;
+    right: 8px;
+    width: 164px;
+    padding: 8px;
+  }
+  #atlas #atlas-inset button {
+    font-size: 12px;
+    height: 25px;
+    padding: 0;
+  }
+  #map-inspect {
+    right: 8px;
+    bottom: calc(50dvh + 16px);
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  #atlas footer {
+    padding-top: 3px;
+  }
+  #map-status {
+    margin-bottom: 3px;
+  }
+}
+@media (max-height: 530px) {
+  #atlas aside {
+    inset: 6px auto 6px 6px;
+    width: min(290px, 51vw);
+    height: auto;
+  }
+  #atlas-inset {
+    top: 6px;
+    right: 6px;
+    width: min(155px, 44vw);
+  }
+  #map-inspect {
+    bottom: 6px;
+    max-width: 42vw;
+  }
+}

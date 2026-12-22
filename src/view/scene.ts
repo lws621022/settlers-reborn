@@ -59,7 +59,7 @@ export class Scene {
         else this.claimed.delete(id)
       }
       if (affectsBorder) {
-        this.border.line.destroy()
+        this.border.line.destroy({ context:true })
         this.border = drawTerritory(this.map, this.claimed)
         this.root.addChildAt(this.border.line, 2)
       }

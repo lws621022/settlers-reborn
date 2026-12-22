@@ -1,3 +1,4 @@
+import { neighbors,index } from '../../world/hex'
 import { clamp, random } from '../../core/random'
 import type { Point } from '../../world/hex'
 import type { Tile } from '../../world/model'
@@ -7,6 +8,7 @@ import { paint } from './paint'
 interface Vertex extends Point {
   elevation: number
   moisture: number
+  bank?: number
   light: number
 }
 
@@ -19,9 +21,22 @@ function vertex(map: Projection, col: number, row: number): Vertex {
   const dx = world.tiles[i + Number(c < world.width - 1)].height - world.tiles[i - Number(c > 0)].height
   const dy = world.tiles[i + (r < world.height - 1 ? world.width : 0)].height
     - world.tiles[i - (r > 0 ? world.width : 0)].height
+  const k = world.atlas?.cover[i]
+  const z = !k ? t.elevation : k==='snow'?18:k==='river'?-2:k==='lake'?-2.5:k==='deep'?-4:k==='shallow'?-.85:
+    k==='desert'?2:k==='sand'?.55:k==='mountain'?9:k==='rock'?7:3
+  // A narrow channel keeps a visible width even between snow peaks. Use a signed
+  // shore field, gently eroding isolated points, independent of physical slope.
+  let bank
+  if(k){
+    const water=t.terrain==='water'
+    let same=0
+    for(const n of neighbors(world,t)) if((world.tiles[index(world,n)].terrain==='water')===water)same++
+    bank=(water?-1:1)*(.55+same*.09)
+  }
   return {
+    bank,
     x: p.x + (col - c + ((row & 1) - (r & 1)) / 2) * DX, y: p.y + (row - r) * DY,
-    elevation: t.elevation, moisture: t.moisture, light: clamp(dx * 6 + dy * 5, -30, 26),
+    elevation: z, moisture: k==="desert"?-.75:k==="oasis"?.92:k==="forest"?Math.max(.6,t.moisture):t.moisture, light: clamp(dx * 6 + dy * 5, -30, 26),
   }
 }
 
@@ -40,10 +55,15 @@ function triangle(pixels: Uint32Array, size: number, origin: Point, halls: Point
       const v = ((y - a.y) * bx - (x - a.x) * by) * inv
       const w = 1 - u - v
       if (u < -1e-7 || v < -1e-7 || w < -1e-7) continue
-      const z = a.elevation * w + b.elevation * u + c.elevation * v
+      let z = a.elevation * w + b.elevation * u + c.elevation * v
+      if(a.bank!==undefined) {
+        const edge=a.bank*w+b.bank!*u+c.bank!*v
+        const blend=clamp((Math.abs(edge)-.25)*3.4)
+        z=edge*2.4*(1-blend)+z*blend
+      }
       const wet = a.moisture * w + b.moisture * u + c.moisture * v
       const light = a.light * w + b.light * u + c.light * v
-      pixels[(y - origin.y) * size + x - origin.x] = paint(x, y, z, wet, light, halls)
+      pixels[(y - origin.y) * size + x - origin.x] = paint(x, y, z, wet, light, halls, a.bank!==undefined)
     }
   }
 }

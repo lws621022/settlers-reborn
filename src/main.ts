@@ -1,3 +1,4 @@
+import {AtlasPanel} from './ui/atlas-panel'
 import type { Game, ViewState } from './save/schema'
 import './ui/main.css'
 import { SaveMenu } from './ui/save-menu'
@@ -45,6 +46,11 @@ async function start() {
   const panel = new WorkerPanel(
     () => session,
     (n) => {
+      if (session.map.world.atlas && atlas) {
+        controls.release()
+        atlas.preview(session.map.world.seed, false, n)
+        return
+      }
       count = n
       url.searchParams.set('workers', String(n))
       regenerate(session.map.world.seed)
@@ -80,6 +86,7 @@ async function start() {
     build.reset()
     economy.reset()
     app.stage.addChild(session.scene.root)
+    byId('edition').textContent = session.map.world.atlas?.mode.free ? '自由建設' : '聚落世界'
     count = session.crew.config.count
     if (view) {
       if (view.grid !== controls.showGrid) byId('grid').click()
@@ -145,8 +152,14 @@ async function start() {
       else if (panel.choosing) panel.select(p)
       else if (!build.pick(p) && !stock.pick(p)) panel.select(p)
     },
-    regenerate,
+    regenerate: (seed) => {
+      if (session.map.world.atlas && atlas) {
+        controls.release()
+        atlas.preview(seed)
+      } else regenerate(seed)
+    },
   })
+  const atlas = import.meta.env.MODE.endsWith('-bench') ? undefined : new AtlasPanel(app.stage, textures, gameAccess)
   const saves = import.meta.env.MODE.endsWith('-bench')
     ? undefined
     : new SaveMenu(gameAccess, () => controls.release())
@@ -155,6 +168,7 @@ async function start() {
     session.camera.resize(viewport())
   })
   app.ticker.add((ticker) => {
+    if (atlas?.active) { atlas.render(); return }
     const seconds = ticker.elapsedMS / 1000
     if (!frozen) session.simulation.advance(seconds)
     if (!frozen) controls.advance(seconds)
@@ -196,6 +210,10 @@ async function start() {
   if(import.meta.env.MODE==='industry-bench'){
     const {measureIndustry}=await import('../scripts/industry-sample')
     measureIndustry(session,gameAccess.freeze)
+  }
+  if(import.meta.env.MODE==='atlas-bench'){
+    const {measureAtlas}=await import('../scripts/atlas-sample')
+    measureAtlas(gameAccess)
   }
   app.start()
   if (import.meta.env.MODE === 'worker-bench') {

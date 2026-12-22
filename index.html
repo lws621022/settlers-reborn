@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#132327">
   <link rel="icon" type="image/svg+xml" href="./art/crest.svg">
-  <title>Settlers Reborn · 聚落經濟</title>
+  <title>Settlers Reborn · 聚落世界</title>
 </head>
 <body>
   <main id="game" aria-label="地圖引擎">
@@ -14,7 +14,7 @@
     <div class="hud" hidden>
       <header class="brand panel">
         <img src="./art/crest.svg" alt="">
-        <div><h1>Settlers Reborn</h1><div class="version">聚落產業 <span>v0.8</span></div></div>
+        <div><h1>Settlers Reborn</h1><div class="version"><b id="edition">聚落世界</b> <span>v0.9</span></div></div>
       </header>
       <div class="crew-bar panel">
         <button id="workers" aria-label="工人管理" aria-expanded="false" title="工人管理 (J)"><i data-icon="crew"></i>工人 <strong id="worker-count">0</strong></button>
@@ -250,6 +250,8 @@
     <div class="save-layout">
       <aside>
         <button id="continue-game" class="gold">繼續遊戲</button>
+        <button id="map-setup">新遊戲設定</button>
+        <button id="map-editor">地圖編輯器</button>
         <button id="new-game">開始新遊戲</button>
         <button id="quick-save">快速存檔 <kbd>Shift + S</kbd></button>
         <button id="quick-load">快速讀檔 <kbd>Shift + L</kbd></button>

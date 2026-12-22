@@ -1,3 +1,4 @@
+import {surfaceName} from '../world/atlas'
 import type { Terrain, Tile } from '../world/model'
 import type { Camera } from '../view/camera'
 import type { Textures } from '../view/art'
@@ -73,7 +74,7 @@ export class Hud {
       }
     }
     this.tile = t
-    byId('terrain').textContent = names[t.terrain]
+    byId('terrain').textContent = surfaceName(this.map.world,t) ?? names[t.terrain]
     byId('owner').textContent = t.owner === 1 ? '我方領土' : t.owner === null ? '無主地' : '其他領土'
     byId('owner').classList.toggle('owned', t.owner === 1)
     byId('coords').textContent = t.col + ', ' + t.row
