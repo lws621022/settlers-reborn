@@ -1,0 +1,38 @@
+{
+  "size": 256,
+  "seed": 240618,
+  "forest": 52,
+  "ticks": 7213,
+  "count": 1000,
+  "before": {
+    "placement": {
+      "工人正在使用此格": 72,
+      "請先採完樹木或石材": 10,
+      "水域、岩地或山脈無法建造": 6
+    },
+    "buildings": 0,
+    "deliveries": 104,
+    "gateTicks": 28264,
+    "retries": 104
+  },
+  "after": {
+    "placement": {
+      "可預約清場": 36,
+      "請先採完樹木或石材": 20,
+      "水域、岩地或山脈無法建造": 6,
+      "與建築或工地重疊": 9,
+      "已有施工計畫": 11,
+      "必須保留既有入口": 4,
+      "建築工沒有工作空間": 1,
+      "入口或通道將被封閉": 1
+    },
+    "buildings": 12,
+    "deliveries": 155,
+    "gateTicks": 39029,
+    "retries": 2452,
+    "active": 472,
+    "peakWorking": 35,
+    "balanceErrors": 0,
+    "populationErrors": 0
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "browser": "Edge 159.0.4402.78",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "samples": [
+    {
+      "cycle": 1,
+      "usedSize": 37701236,
+      "embedderHeapUsedSize": 5137144,
+      "documents": 16,
+      "nodes": 5250,
+      "jsEventListeners": 367
+    },
+    {
+      "cycle": 2,
+      "usedSize": 38483160,
+      "embedderHeapUsedSize": 5462984,
+      "documents": 18,
+      "nodes": 5341,
+      "jsEventListeners": 367
+    },
+    {
+      "cycle": 3,
+      "usedSize": 38863532,
+      "embedderHeapUsedSize": 5433064,
+      "documents": 18,
+      "nodes": 5341,
+      "jsEventListeners": 367
+    },
+    {
+      "cycle": 4,
+      "usedSize": 39338644,
+      "embedderHeapUsedSize": 5460752,
+      "documents": 18,
+      "nodes": 5343,
+      "jsEventListeners": 367
+    },
+    {
+      "cycle": 5,
+      "usedSize": 39637020,
+      "embedderHeapUsedSize": 5604288,
+      "documents": 18,
+      "nodes": 5343,
+      "jsEventListeners": 367
+    },
+    {
+      "cycle": 6,
+      "usedSize": 39763840,
+      "embedderHeapUsedSize": 5547624,
+      "documents": 18,
+      "nodes": 5344,
+      "jsEventListeners": 367
+    },
+    {
+      "cycle": 7,
+      "usedSize": 40004608,
+      "embedderHeapUsedSize": 5526952,
+      "documents": 18,
+      "nodes": 5345,
+      "jsEventListeners": 367
+    },
+    {
+      "cycle": 8,
+      "usedSize": 40066744,
+      "embedderHeapUsedSize": 5526032,
+      "documents": 18,
+      "nodes": 5346,
+      "jsEventListeners": 367
+    },
+    {
+      "cycle": 9,
+      "usedSize": 40180432,
+      "embedderHeapUsedSize": 5511760,
+      "documents": 18,
+      "nodes": 5347,
+      "jsEventListeners": 367
+    },
+    {
+      "cycle": 10,
+      "usedSize": 40176816,
+      "embedderHeapUsedSize": 5580952,
+      "documents": 18,
+      "nodes": 5348,
+      "jsEventListeners": 367
+    },
+    {
+      "cycle": 11,
+      "usedSize": 40277052,
+      "embedderHeapUsedSize": 5611584,
+      "documents": 18,
+      "nodes": 5349,
+      "jsEventListeners": 367
+    },
+    {
+      "cycle": 12,
+      "usedSize": 40359872,
+      "embedderHeapUsedSize": 5600656,
+      "documents": 18,
+      "nodes": 5350,
+      "jsEventListeners": 367
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "name": "settlers-reborn",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -15,6 +15,9 @@
     "verify:saves": "vite-node scripts/verify-saves.ts",
     "samples:maps": "vite-node scripts/map-samples.ts",
     "verify:maps": "vite-node scripts/verify-maps.ts",
+    "bench:territory": "node scripts/bench-territory.mjs",
+    "bench:territory:long": "vite-node scripts/territory-long.ts",
+    "verify:territory": "vite-node scripts/verify-territory.ts",
     "bench:maps": "node scripts/bench-maps.mjs",
     "bench:industry": "node scripts/bench-industry.mjs",
     "verify:industry": "vite-node scripts/verify-industry.ts",

@@ -42,7 +42,7 @@ test.crew.destroy()
 // Recorded frames may span more than one tick. Replay the actual sample ticks, not the target thresholds.
 // The two Node worlds share a fixed 50 ms cadence. The browser's sub-tick remainder can differ.
 if (process.argv.includes('--samples')) {
-  const path = process.argv.includes('--maps')?'docs/v09-saves-scale.json':process.argv.includes('--current')?'docs/v08-saves-scale.json':process.argv.includes('--scale') ? 'docs/saves-scale.json' : 'docs/saves.json'
+  const path = process.argv.includes('--territory')?'docs/v010-saves-scale.json':process.argv.includes('--maps')?'docs/v09-saves-scale.json':process.argv.includes('--current')?'docs/v08-saves-scale.json':process.argv.includes('--scale') ? 'docs/saves-scale.json' : 'docs/saves.json'
   const data = JSON.parse(await readFile(path, 'utf8'))
   for (const sample of data.samples) {
     assert.equal(sample.seed, 240618)

@@ -1,0 +1,272 @@
+[
+  {
+    "size": 256,
+    "count": 1000,
+    "fog": false,
+    "ticks": 7165,
+    "comparison": true,
+    "sha256": "92589e84a8a3e0d468d3b971c768786eef218dc07ca7022b0fa534c2940b1745",
+    "diff": []
+  },
+  {
+    "size": 128,
+    "count": 20,
+    "fog": true,
+    "ticks": 2372,
+    "comparison": false,
+    "sha256": "a9a0d63301289b006845d6ca954c8f08058890ba9f2eb5107a39e2dae691994f",
+    "diff": []
+  },
+  {
+    "size": 128,
+    "count": 20,
+    "fog": false,
+    "ticks": 2499,
+    "comparison": false,
+    "sha256": "bd39b7ff4f1e6f620e8b097959be337fc7a44cdbf5b071770a1f3e45aef8d5fd",
+    "diff": []
+  },
+  {
+    "size": 128,
+    "count": 100,
+    "fog": true,
+    "ticks": 2471,
+    "comparison": false,
+    "sha256": "4afaa3b24bf54ef7be3938bc4c6916cb39196d20eccd4facf621dd8956ec9ccd",
+    "diff": []
+  },
+  {
+    "size": 128,
+    "count": 100,
+    "fog": false,
+    "ticks": 2535,
+    "comparison": false,
+    "sha256": "d29fd09d357d85cb596d16f039b7dcb85c6f9cdf7d112cb1be5887f1e319534f",
+    "diff": []
+  },
+  {
+    "size": 128,
+    "count": 500,
+    "fog": true,
+    "ticks": 2506,
+    "comparison": false,
+    "sha256": "05921f5f46fbbd57c90cc1735d3ef38c1ad6f4edf291e1d9729bf85be890e90c",
+    "diff": []
+  },
+  {
+    "size": 128,
+    "count": 500,
+    "fog": false,
+    "ticks": 2554,
+    "comparison": false,
+    "sha256": "74c1b88d488d88d28f1ab4bfc4e06441a3b512a87d0fba024079288e0142353e",
+    "diff": []
+  },
+  {
+    "size": 128,
+    "count": 1000,
+    "fog": true,
+    "ticks": 2531,
+    "comparison": false,
+    "sha256": "44c8390408293992272497d6db73c0c18ee9a966fd12b6d2e5984f327a978b1a",
+    "diff": []
+  },
+  {
+    "size": 128,
+    "count": 1000,
+    "fog": false,
+    "ticks": 2551,
+    "comparison": false,
+    "sha256": "2a1fec298e74676fe19ea4fb2234011fb5988c1764445462ef607ce3a002b10a",
+    "diff": []
+  },
+  {
+    "size": 256,
+    "count": 20,
+    "fog": true,
+    "ticks": 2563,
+    "comparison": false,
+    "sha256": "cb8859c0f6ea217fca4c6dc03f0dc8339b762557221943591023493a3a0b31f8",
+    "diff": []
+  },
+  {
+    "size": 256,
+    "count": 20,
+    "fog": false,
+    "ticks": 2577,
+    "comparison": false,
+    "sha256": "22069e58bf09beb9f96b505ebdf463691c45ff1e56e43b72b4c4e1a38d91e382",
+    "diff": []
+  },
+  {
+    "size": 256,
+    "count": 100,
+    "fog": true,
+    "ticks": 2533,
+    "comparison": false,
+    "sha256": "1c87af0bd5f610beca6086cf5fa9ccb39086d91ce301a7b90f0ae40c298104f3",
+    "diff": []
+  },
+  {
+    "size": 256,
+    "count": 100,
+    "fog": false,
+    "ticks": 2566,
+    "comparison": false,
+    "sha256": "21c0ecf528d2e278452fd05c461858706bfe84798d5bf0ce5c5c97db0af11b9c",
+    "diff": []
+  },
+  {
+    "size": 256,
+    "count": 500,
+    "fog": true,
+    "ticks": 2563,
+    "comparison": false,
+    "sha256": "b36d46a4f77652c6dd952668887d9794ce70264adb210823d0b1a384b3bc145b",
+    "diff": []
+  },
+  {
+    "size": 256,
+    "count": 500,
+    "fog": false,
+    "ticks": 2575,
+    "comparison": false,
+    "sha256": "3a06acf022a84b8c8c2f8c58b38ee3643c9f71d8613ef356300945ef09147a42",
+    "diff": []
+  },
+  {
+    "size": 256,
+    "count": 1000,
+    "fog": true,
+    "ticks": 2566,
+    "comparison": false,
+    "sha256": "c8d103aae97491937c2e970cda5d4e65f62962b6a87833b5d00dbef1d6bc440d",
+    "diff": []
+  },
+  {
+    "size": 256,
+    "count": 1000,
+    "fog": false,
+    "ticks": 2577,
+    "comparison": false,
+    "sha256": "ed3e370222ca9eb892aa16b86ef87217c3eec257b12d19ae8a2302d1e3953711",
+    "diff": []
+  },
+  {
+    "size": 512,
+    "count": 20,
+    "fog": true,
+    "ticks": 2559,
+    "comparison": false,
+    "sha256": "704f51de9cb25d1990b3838020ce96e8555a83baefc65fe31bbee601d08d9ee9",
+    "diff": []
+  },
+  {
+    "size": 512,
+    "count": 20,
+    "fog": false,
+    "ticks": 2577,
+    "comparison": false,
+    "sha256": "827d9e97a3b9f97fb719b205c5f41aaadd5b4db89d4b759e86995e50b67e64b2",
+    "diff": []
+  },
+  {
+    "size": 512,
+    "count": 100,
+    "fog": true,
+    "ticks": 2533,
+    "comparison": false,
+    "sha256": "94bece59116e2a4784b139714b1cf7d6c5f44d5441e72bd6c1b83335abdc1511",
+    "diff": []
+  },
+  {
+    "size": 512,
+    "count": 100,
+    "fog": false,
+    "ticks": 2569,
+    "comparison": false,
+    "sha256": "b2687398022dd3ff8d4d4732002c64ed2a34ae8df5a04a4525b7bb95832e16ba",
+    "diff": []
+  },
+  {
+    "size": 512,
+    "count": 500,
+    "fog": true,
+    "ticks": 2530,
+    "comparison": false,
+    "sha256": "651be3647fea355e706dbadced4b17b839cd3e47c443109d833ac362858095d5",
+    "diff": []
+  },
+  {
+    "size": 512,
+    "count": 500,
+    "fog": false,
+    "ticks": 2573,
+    "comparison": false,
+    "sha256": "89f1bf987f04631c0e166dfcb85b4d60775885e404ed290ca631375b67b40f6f",
+    "diff": []
+  },
+  {
+    "size": 512,
+    "count": 1000,
+    "fog": true,
+    "ticks": 2535,
+    "comparison": false,
+    "sha256": "092879ec251773db2ea0b9f3755be3fc20cced8fd8bdcc8ac3de66f785bbe08f",
+    "diff": []
+  },
+  {
+    "size": 512,
+    "count": 1000,
+    "fog": false,
+    "ticks": 2570,
+    "comparison": false,
+    "sha256": "79f42a32ac8454a10e18c6aa5092324ebdbd1ad833fb3eaab377bfc89cc220f6",
+    "diff": []
+  },
+  {
+    "size": 128,
+    "count": 20,
+    "fog": true,
+    "ticks": 2553,
+    "comparison": false,
+    "sha256": "fb5d9dc7f1e540ad5bb8d52bbfe8dc9c7d488a45d100178a8b23545a5d3afee6",
+    "diff": []
+  },
+  {
+    "size": 128,
+    "count": 20,
+    "fog": false,
+    "ticks": 2567,
+    "comparison": false,
+    "sha256": "f5930b5af5203ee3a9c99b875125208d44df1d7ad82407d0ae5544c8ebe83722",
+    "diff": []
+  },
+  {
+    "size": 128,
+    "count": 100,
+    "fog": true,
+    "ticks": 2525,
+    "comparison": false,
+    "sha256": "0679d43765465c9f6766282083703458f1e1be23c3471f9a085c9ebff969b783",
+    "diff": []
+  },
+  {
+    "size": 128,
+    "count": 100,
+    "fog": false,
+    "ticks": 2557,
+    "comparison": false,
+    "sha256": "81c7297fcdda8e1296c4730f4009d3342333829b26f1960f39505d5c1ec805b9",
+    "diff": []
+  },
+  {
+    "size": 256,
+    "count": 20,
+    "fog": true,
+    "ticks": 144000,
+    "comparison": false,
+    "sha256": "ad53214c43434753e208fdd3e98ca3d7cdf92227d709338d62794bc270afa795",
+    "diff": []
+  }
+]
