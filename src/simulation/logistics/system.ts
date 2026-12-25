@@ -1,3 +1,4 @@
+import military from '../../data/military.json'
 import territory from '../../data/territory.json'
 import { refill } from './sandbox'
 import { Industry } from '../economy/industry'
@@ -150,6 +151,11 @@ export class Logistics {
       if (b.stage || this.ports.some(p => p.active && p.building === b)) continue
       const def = defs[b.kind]
       if (def.warehouse) this.open(b, def.warehouse, 'warehouse')
+      if(b.kind==='barracks'){
+        const input=this.open(b,military.input,'input')
+        input.priority=2
+        this.open(b,military.input,'output')
+      }
       this.production.open(b)
     }
   }
@@ -184,7 +190,7 @@ export class Logistics {
   dispatch() {
     this.shipping.assignLegs()
     if ((this.s.tick - 1) % rules.dispatchTicks) return
-    const free = this.s.workers.filter(w => w.state === 'SeekingJob' && !w.jobId && !this.s.pending(w) && !this.shipping.get(w))
+    const free = this.s.workers.filter(w => w.owner===1 && !w.duty && w.state === 'SeekingJob' && !w.jobId && !this.s.pending(w) && !this.shipping.get(w))
     this.population?.dispatch(free)
     this.shipping.dispatch(free.filter(w=>!w.jobId))
     this.s.frontier?.exploration.dispatch(free)

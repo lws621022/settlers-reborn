@@ -65,7 +65,7 @@ export class WorkerPanel {
   }
 
   restoreSelection(id: number) {
-    const w = this.session().crew.workers.find(w => w.id === id)
+    const w = this.session().crew.workers.find(w => !w.duty&&w.owner===1&&w.id === id)
     if (w) {
       this.layer.selected = w
       this.toggle(true)
@@ -76,7 +76,7 @@ export class WorkerPanel {
     const s = this.session().crew
     this.count.value = String(s.config.count)
     this.count.max = String(s.config.maxCount)
-    text('worker-count', s.workers.length)
+    text('worker-count', s.residents)
     this.toggle(false)
     this.speed()
   }
@@ -111,7 +111,7 @@ export class WorkerPanel {
   }
 
   private cycle(delta: number) {
-    const list = this.session().crew.workers
+    const list = this.session().crew.workers.filter(w=>!w.duty&&w.owner===1)
     const current = this.layer.selected
     const i = current ? list.indexOf(current) : delta > 0 ? -1 : 0
     this.layer.selected = list[(i + delta + list.length) % list.length]
@@ -120,7 +120,7 @@ export class WorkerPanel {
   }
 
   private order(task: Task | null) {
-    if (this.layer.selected) {
+    if (this.layer.selected&&!this.layer.selected.duty) {
       if (task && this.layer.selected.cargo) { this.mode(false); notify('請先完成交付，貨物會留在工人身上'); return }
       this.session().crew.order(this.layer.selected, task)
       this.mode(false)
@@ -162,12 +162,14 @@ export class WorkerPanel {
   }
 
   update(ms: number) {
-    text('worker-count', this.session().crew.workers.length)
+    text('worker-count', this.session().crew.residents)
     if (this.panel.hidden || (this.elapsed += ms) < 100) return
     this.elapsed = 0
     const s = this.session().crew, r = s.routes
     let idle = 0, work = 0, moving = 0, waiting = 0
-    for (const { state } of s.workers) {
+    if(this.layer.selected?.duty)this.layer.selected=undefined
+    for (const { state,owner } of s.workers) {
+      if(owner!==1)continue
       if (state === 'Idle' || state === 'SeekingJob') idle++
       if (state === 'Moving' || state === 'Returning') moving++
       if (state === 'Working') work++
@@ -177,7 +179,7 @@ export class WorkerPanel {
     text('work-count', work)
     text('move-count', moving)
     text('wait-count', waiting)
-    text('blocked-count', s.workers.length - idle - work - moving - waiting)
+    text('blocked-count', s.residents - idle - work - moving - waiting)
     const w = this.layer.selected
     this.detail(w)
     if (!byId<HTMLDetailsElement>('worker-debug').open) return

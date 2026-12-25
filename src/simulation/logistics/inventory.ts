@@ -163,7 +163,7 @@ export class Ledger {
       else stored += s.stock[k]
     }
     let equipped = 0
-    for (const w of this.workers) if (w.tool === k) equipped++
+    for (const w of this.workers) if (w.owner===1 && (w.tool === k || w.weapon===k)) equipped++
     const actual = ground + carried + stored + site + input + output + equipped
     const expected = this.initial[k] + (this.world.atlas?.grants[k] ?? 0) + this.external[k] + this.produced[k] - this.consumed[k]
       + this.processed[k] + this.salvaged[k] - this.ingredients[k] - this.built[k]

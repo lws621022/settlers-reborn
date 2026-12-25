@@ -24,7 +24,7 @@ export function placement(s: WorkerSystem, b: Building, allowPeople=false): stri
     if (!inBounds(world, p)) return '超出地圖邊界'
     const id = index(world, p), t = world.tiles[id]
     if (!def.terrain.includes(t.terrain)) return '水域、岩地或山脈無法建造'
-    if (t.owner !== b.owner && (t.owner!==null || b.kind==='expansionOutpost'||!world.atlas?.mode.outside)) return '超出我方領土'
+    if (t.owner !== b.owner && (t.owner!==null || ['expansionOutpost','barracks','watchtower','frontierFort'].includes(b.kind)||!world.atlas?.mode.outside)) return '超出我方領土'
     if (changes.buildingAt(p)) return '與建築或工地重疊'
     if (entries.some(e => !distance(e, p))) return '必須保留既有入口'
     if (world.barriers.has(id)) return '有臨時路障'

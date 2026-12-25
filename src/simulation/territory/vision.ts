@@ -56,9 +56,10 @@ export class VisionSystem {
     if(!this.fog)return
     const start=performance.now()
     this.frame++
-    for(const w of s.workers)if(w.owner===this.player)this.eye(w.id,w.cell,w.profession==='explorer'?range.explorer:range.worker)
-    for(const b of this.world.buildings)if(b.owner===this.player&&!b.stage)
+    for(const w of s.workers)if(w.owner===this.player)this.eye(w.id,w.cell,s.military?.sight(w.id)??(w.profession==='explorer'?range.explorer:range.worker))
+    for(const b of this.world.buildings)if(b.owner===this.player&&!b.stage&&!s.military?.post(b.id))
       this.eye(-b.id,b,b.kind==='hall'?range.hall:b.kind==='expansionOutpost'?range.expansionOutpost:range.building)
+    for(const p of s.military?.data.posts??[])if(p.owner===this.player)this.eye(-p.id,p.cell,s.military!.range(p))
     for(const [k,eye] of this.eyes)if(eye.frame!==this.frame){this.adjust(eye,-1);this.eyes.delete(k)}
     for(const [k,old] of this.touched){
       if(!!old===!!this.counts[k])continue

@@ -20,6 +20,7 @@ export function capture({ simulation, crew }: Game): SimulationState {
   logistics.industry.audit()
   // Select only simulation records. No references escape the synchronous boundary.
   const data: SimulationState = {
+    military:crew.military?.checkpoint()??null,
     frontier:crew.frontier?.checkpoint()??null,
     player: { id: 1 },
     clock,
@@ -63,7 +64,7 @@ export function snapshot(game: Game, info: Description, view?: ViewState): Draft
     generatorVersion: world.generatorVersion,
     tick: clock.tick,
     seconds: clock.tick / 20,
-    population: state.crew.workers.length,
+    population: game.crew.residents,
     buildings: world.buildings.length,
     thumbnail: info.thumbnail,
     view: view && { ...view },

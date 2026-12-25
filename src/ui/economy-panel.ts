@@ -192,7 +192,7 @@ export class EconomyPanel {
       counts = pop.counts()
     let idle = 0,
       short = 0
-    for (const w of l.s.workers) if (!w.jobId && !l.shipping.get(w) && !w.next && !w.cargo) idle++
+    for (const w of l.s.workers) if (w.owner===1&&!w.duty&&!w.jobId && !l.shipping.get(w) && !w.next && !w.cargo) idle++
     for (const role of roles) {
       const n = counts[role],
         need = pop.shortage(role, n)
@@ -221,8 +221,8 @@ export class EconomyPanel {
       put('reason-' + role, reason)
       byId('reason-' + role).classList.toggle('warn', !!need || n < pop.targets[role])
     }
-    put('eco-total', l.s.workers.length)
-    put('eco-assigned', l.s.workers.length - counts.general)
+    put('eco-total', l.s.residents)
+    put('eco-assigned', l.s.residents - counts.general)
     put('eco-idle', idle)
     put('eco-homes', pop.remaining)
     put('eco-short', short)
@@ -435,7 +435,7 @@ export class EconomyPanel {
               : kind === 'farm'
                 ? 'farmer'
                 : 'planter'
-        const count = l.s.workers.filter((w) => w.profession === role).length
+        const count = l.s.workers.filter((w) => w.owner===1&&!w.weapon&&w.profession === role).length
         const n = [...l.s.jobs.all.values()].filter((j) =>
           'baseId' in j.task ? j.task.baseId === id : 'plot' in j.task && j.task.buildingId === id
         ).length

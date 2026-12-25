@@ -36,6 +36,7 @@ export class WorkerSystem implements SimulationSystem {
   recoveries = 0
   recovered = 0
   autonomous = true
+  military?: import('../military/system').MilitarySystem
   frontier?: import('../territory/system').TerritorySystem
   logistics?: Logistics
   lastMs = 0
@@ -93,6 +94,41 @@ export class WorkerSystem implements SimulationSystem {
     this.byId.set(id, w)
     this.traffic.occupants.set(key, w)
     return true
+  }
+
+  person(id:number){return this.byId.get(id)}
+  get residents(){return this.workers.length-(this.military?.enemyCount??0)}
+
+  opponent(id:number,cell:Cell){
+    if(this.byId.has(id)||!this.traffic.free(cell)||!this.jobs.policy.canStand(cell))throw Error('敵軍部署位置無效')
+    const w=new Worker(id,2,cell,this.config.speed)
+    this.byId.set(id,w)
+    this.workers.push(w)
+    this.traffic.occupants.set(index(this.changes.world,cell),w)
+    return w
+  }
+  releaseMarch(w:Worker){
+    this.orders.delete(w)
+    const queued=this.waiting.get(w)
+    if(queued)this.cancel(queued.id)
+    this.waiting.delete(w)
+    if(w.jobId)this.cancel(w.jobId)
+    this.reset(w)
+    w.state='Idle'
+    w.delay=0
+  }
+  casualty(w:Worker){
+    if(!w.weapon||this.byId.get(w.id)!==w)throw Error('無效的陣亡身分')
+    this.releaseMarch(w)
+    this.byId.delete(w.id)
+    this.traffic.occupants.delete(index(this.changes.world,w.cell))
+    this.workers.splice(this.workers.indexOf(w),1)
+    if(w.owner===1){
+      const l=this.logistics!
+      l.ledger.consumed[w.weapon]++
+      l.population!.lost(w.id)
+      l.ledger.verify()
+    }
   }
 
   get active() { return this.jobs.spots.size }
@@ -220,6 +256,7 @@ export class WorkerSystem implements SimulationSystem {
     const task: Task = job.task
     if (task.kind === 'tree' || task.kind === 'stone') w.direction = facing(w.cell, task.cell)
     this.logistics?.arrive(w, job)
+    if(w.duty) w.delay=1
     this.arrived++
     if (job.retries) this.recovered++
   }
@@ -250,6 +287,7 @@ export class WorkerSystem implements SimulationSystem {
     this.frontier?.exploration.update()
     this.logistics?.validate()
     if (this.dirty) this.validate()
+    this.military?.before()
     this.issueOrders()
     for (const w of this.workers) this.prepare(w)
     this.jobs.dispatch(this.workers, tick)
@@ -259,7 +297,7 @@ export class WorkerSystem implements SimulationSystem {
     for (const w of this.workers) {
       if (w.state !== 'SeekingJob') continue
       if (this.waiting.has(w)) continue
-      if (!w.jobId && this.autonomous && !this.logistics?.hold(w)) this.patrol(w)
+      if (!w.jobId && this.autonomous && !w.duty && !this.logistics?.hold(w)) this.patrol(w)
       if (w.jobId) this.routes.submit(w, tick)
     }
     this.routes.process(tick, this.config.pathBudget, w => this.recover(w, true))
@@ -289,6 +327,7 @@ export class WorkerSystem implements SimulationSystem {
       w.state = this.jobs.all.get(w.jobId!)?.task.kind === 'return' ? 'Returning' : 'Moving'
       this.traffic.advance(w, seconds)
     }
+    this.military?.after()
     this.frontier?.grow()
     this.lastMs = this.now() - start
     this.onSample?.()

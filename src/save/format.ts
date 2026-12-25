@@ -1,3 +1,4 @@
+import {armySchema} from '../simulation/military/model'
 import { mapLists, coverSchema, settingsSchema } from '../world/map-schema'
 import v1 from './v1.json'
 import { z } from 'zod'
@@ -11,7 +12,9 @@ const n = z.int().nonnegative(),
   id = z.int().positive(),
   b = z.boolean(),
   owner = z.literal(1)
-function format(version: 1 | 2 | 3 | 4, size = 128) {
+function format(version: 1 | 2 | 3 | 4 | 5, size = 128) {
+  const available=(k:string)=>version===5||(!['barracks','watchtower','frontierFort'].includes(k)&&(version===4||k!=='expansionOutpost'))
+  const actor=version===5?z.literal([1,2]):owner
   const legacy = version === 1, area = size * size
   const seed = n.max(4294967295),
     gen = legacy ? z.literal([1, 2]) : version === 2 ? z.literal([1, 2, 3]) : z.literal([1, 2, 3, 4])
@@ -30,7 +33,7 @@ function format(version: 1 | 2 | 3 | 4, size = 128) {
     key = z.string().regex(/^-\d+:[a-zA-Z]+(:\d+)?$/)
   const building = cell.extend({
     id,
-    kind: z.enum(legacy ? v1.buildings : Object.keys(defs).filter(k=>version===4||k!=='expansionOutpost')),
+    kind: z.enum(legacy ? v1.buildings : Object.keys(defs).filter(available)),
     owner,
     stage: z.enum(['foundation', 'frame', 'walls', 'roof']).optional(),
     supplies: z.array(mat).optional(),
@@ -102,7 +105,7 @@ function format(version: 1 | 2 | 3 | 4, size = 128) {
   ])
   const job = z.strictObject({
     id,
-    owner,
+    owner:actor,
     priority: z.int(),
     task,
     created: n,
@@ -115,7 +118,7 @@ function format(version: 1 | 2 | 3 | 4, size = 128) {
   const pose = z.strictObject({ cell, next: cell.optional(), progress: fraction, passing: b })
   const worker = pose.extend({
     id,
-    owner,
+    owner:actor,
     home: cell,
     speed: pos.positive().max(100),
     state: z.enum([
@@ -313,7 +316,7 @@ function format(version: 1 | 2 | 3 | 4, size = 128) {
       z.discriminatedUnion('type', [
         z.strictObject({
           type: z.literal('plan'),
-          kind: z.enum(legacy ? v1.buildings.slice(1) : plans.filter(k=>version===4||k!=='expansionOutpost')),
+          kind: z.enum(legacy ? v1.buildings.slice(1) : plans.filter(available)),
           center: cell,
         }),
         z.strictObject({ type: z.enum(['pause', 'priority', 'range', 'remove']), id, value: z.int() }),
@@ -351,7 +354,7 @@ function format(version: 1 | 2 | 3 | 4, size = 128) {
     serial: n,
     initial: n,
     added: n,
-    removed: z.literal(0),
+    removed: version===5?n:z.literal(0),
     targets: z.record(role, n),
     shortageSampleTicks: z.record(role, n),
     manual: z.array(role),
@@ -413,7 +416,7 @@ function format(version: 1 | 2 | 3 | 4, size = 128) {
   const frontier=z.strictObject({
     initial:z.array(tile).max(area),fog:b,visible:n.max(area),
     sources:z.array(z.strictObject({id,reach:n.max(12),next:n,cells:z.array(tile).max(469)})).max(area),
-    plans:z.array(z.strictObject({kind:z.enum(plans),center:cell,since:n,cancel:z.boolean().optional()})).max(area),
+    plans:z.array(z.strictObject({kind:z.enum(plans.filter(available)),center:cell,since:n,cancel:z.boolean().optional()})).max(area),
     exploration:z.strictObject({
       orders:z.array(z.union([z.strictObject({type:z.literal('target'),cell}),z.strictObject({type:z.enum(['auto','home','stop'])})])).max(65536),
       goals:z.array(z.strictObject({cell,attempts:n.max(2),job:id.optional(),retry:n,automatic:b})).max(65536),
@@ -425,7 +428,8 @@ function format(version: 1 | 2 | 3 | 4, size = 128) {
     })).max(area)
   })
   const stateSchema = z.strictObject({
-    ...(version===4?{frontier:frontier.nullable()}:{}),
+    ...(version===5?{military:z.strictObject({data:armySchema,memory:frontier.shape.memory,visible:n.max(area)}).nullable()}:{}),
+    ...(version>=4?{frontier:frontier.nullable()}:{}),
     player: z.strictObject({ id: owner }),
     world,
     crew,
@@ -481,10 +485,14 @@ export function atlasFormat(size:number){
   if(![64,128,256,512].includes(size))throw Error('歷史地圖尺寸異常')
   return format(3,size)
 }
-const standard = format(4)
+export function frontierFormat(size:number){
+  if(![64,128,256,512].includes(size))throw Error('歷史地圖尺寸異常')
+  return format(4,size)
+}
+const standard = format(5)
 export const headerSchema = standard.headerSchema
 const schemas = new Map([[128, standard.stateSchema]])
 export function stateSchema(size: number) {
-  if (!schemas.has(size)) schemas.set(size, format(4,size).stateSchema)
+  if (!schemas.has(size)) schemas.set(size, format(5,size).stateSchema)
   return schemas.get(size)!
 }

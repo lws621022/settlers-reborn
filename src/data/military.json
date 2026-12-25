@@ -1,0 +1,14 @@
+{
+  "units": {
+    "swordsman":{"name":"劍士","weapon":"sword","hp":100,"damage":12,"armour":4,"range":1,"cooldown":24,"sight":7,"training":400,"speed":2.25},
+    "archer":{"name":"弓兵","weapon":"bow","hp":65,"damage":8,"armour":1,"range":5,"cooldown":36,"sight":8,"training":500,"speed":2.1}
+  },
+  "watchtower":{"hp":180,"vision":10,"control":3},
+  "frontierFort":{"hp":360,"vision":12,"control":6},
+  "pursuit":10, "arrowBonus":2, "defenceBonus":2, "capture":160, "radius":3,
+  "hold":2400, "input":8, "preparation":48000, "quickPreparation":400,
+  "objective":{"col":87,"row":65}, "base":{"col":104,"row":65},
+  "enemy":{"guards":["archer","swordsman"],"patrol":["swordsman"],"waves":[["swordsman","archer"],["swordsman","archer","swordsman"]],"interval":1100},
+  "quick":{"log":46,"stone":76,"plank":62,"sword":6,"bow":6},
+  "teams":[{"id":0,"name":"中立","color":11512459,"hostile":[]},{"id":1,"name":"琥珀河盟","color":3444973,"hostile":[2]},{"id":2,"name":"赤崖守軍","color":14697536,"hostile":[1]}]
+}

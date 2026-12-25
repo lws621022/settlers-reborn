@@ -166,7 +166,7 @@ export class SaveMenu {
     this.access.freeze(true)
     const s = this.access.current().crew
     byId('current-game').textContent =
-      '種子 ' + s.changes.world.seed + ' · 人口 ' + s.workers.length + ' · ' + time(s.tick / 20)
+      '種子 ' + s.changes.world.seed + ' · 人口 ' + s.residents + ' · ' + time(s.tick / 20)
     this.name.value = '聚落 ' + s.changes.world.seed + ' · ' + time(s.tick / 20)
     this.selected = undefined
     byId('save-limit').textContent = ''

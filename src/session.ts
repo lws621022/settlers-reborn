@@ -1,3 +1,4 @@
+import { MilitarySystem } from './simulation/military/system'
 import { TerritorySystem } from './simulation/territory/system'
 import { FogOfWar,PlayerMap } from './view/fog'
 import type { Game } from './save/schema'
@@ -51,6 +52,8 @@ export class MapSession {
       new Logistics(this.crew, staff, !regression)
     }
     if(!restored&&!import.meta.env.MODE.endsWith('-bench'))new TerritorySystem(this.crew,new URL(location.href).searchParams.get('fog')==='1')
+    if(this.crew.frontier&&this.crew.logistics?.modern&&!this.crew.military&&!import.meta.env.MODE.endsWith('-bench'))
+      new MilitarySystem(this.crew)
     const vision=this.crew.frontier?.vision
     if(vision?.fog)this.display=new PlayerMap(vision)
     this.map = new Projection(this.display?.world??world,vision)

@@ -14,7 +14,8 @@ export async function roundTrip(game: Game) {
 
 // Historic hashes cover the exact V0.8 columns. Always compare the complete current state first.
 export function historical(state:ReturnType<typeof capture>){
-  const {frontier,...original}=structuredClone(state)
+  const {frontier,military,...original}=structuredClone(state)
+  if(military)throw Error("歷史存檔含軍事資料")
   if(frontier&&(frontier.fog||frontier.sources.length||frontier.plans.length||frontier.memory.length||
     frontier.initial.join()!==state.world.tiles.flatMap((t,i)=>t[5]===1?[i]:[]).join()))throw Error('歷史領土不符')
   const pop=original.logistics.population

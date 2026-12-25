@@ -188,7 +188,7 @@ for(const [i,file] of ['demo','industry','atlas-v09'].entries())test('P · 正�
   const text=await readFile('docs/'+file+'.settlers.json','utf8'), raw=JSON.parse(text)
   const data=await decode(text)
   expect(raw.schemaVersion).toBe(i+1)
-  expect(data.schemaVersion).toBe(4)
+  expect(data.schemaVersion).toBe(5)
   expect(data.state.world.tiles).toEqual(raw.state.world.tiles)
   expect(data.state.crew.workers).toEqual(raw.state.crew.workers)
   const g=restore(data.state),f=g.crew.frontier!

@@ -168,7 +168,7 @@ describe('遊戲存檔格式 3', () => {
         const raw = JSON.parse(text),
           save = await decode(text)
         expect(raw.schemaVersion).toBe(version)
-        expect(save.schemaVersion).toBe(4)
+        expect(save.schemaVersion).toBe(5)
         const g = restore(save.state)
         expect(g.crew.tick).toBe(raw.tick)
         expect(g.simulation.world.seed).toBe(raw.seed)

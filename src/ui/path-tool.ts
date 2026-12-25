@@ -63,7 +63,12 @@ export class PathTool {
 
   private reset(preserve=false) {
     this.start = this.end = undefined
-    if (!preserve) this.session.changes.clearBarriers()
+    if (!preserve) {
+      const {crew,changes}=this.session
+      const keep=new Set(crew.military?.data.posts.filter(p=>p.fixed).map(p=>index(changes.world,p.cell)))
+      if(!keep.size)changes.clearBarriers()
+      else for(const k of changes.world.barriers)if(!keep.has(k))changes.setBarrier(changes.world.tiles[k],false)
+    }
     this.mode('start')
     this.search()
   }
@@ -83,6 +88,10 @@ export class PathTool {
     const { col, row } = map.pick(point)
     const p = { col, row }, id = index(changes.world, p)
     if (this.tool === 'barrier') {
+      if(this.session.crew.military?.data.posts.some(b=>b.fixed&&index(changes.world,b.cell)===id)||
+        this.session.crew.military&&(!this.session.crew.traffic.free(p)||map.vision?.live(p)===false)){
+        notify('請選可見且無人占用的空地');return
+      }
       const remove = changes.world.barriers.has(id)
       if (!remove && (!this.finder.policy(this.profile).canStand(p) || changes.world.goods.has(id) || changes.fields.has(id))) {
         notify('請選擇可站立的空地')

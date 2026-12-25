@@ -27,7 +27,7 @@ export function validateHeader(input: unknown): Draft {
       h.generatorVersion === s.world.generatorVersion &&
       h.tick === s.clock?.tick &&
       h.seconds === h.tick / 20 &&
-      h.population === s.crew?.workers?.length &&
+      h.population === s.crew?.workers?.filter(w=>w.owner===1).length &&
       h.buildings === s.world.buildings?.length,
     '摘要不符'
   )
@@ -145,7 +145,7 @@ export function validateState(input: unknown): SimulationState {
   }
   unique(s.routes.pending.map((p) => p.id).concat(s.routes.probes.map(([id]) => id)))
   if (l.population) {
-    check(l.population.serial === s.workers.length && l.population.initial <= s.config.count, '人口流水號')
+    check(l.population.serial === s.workers.filter(w=>w.owner===1).length+l.population.removed && l.population.initial+l.population.added===l.population.serial && l.population.initial <= s.config.count, '人口流水號')
     check(
       Object.values(l.population.targets).every((n) => n <= s.config.maxCount) &&
         l.population.queued.every(([, n]) => n <= s.config.maxCount),
@@ -231,7 +231,7 @@ export function audit(s: WorkerSystem) {
   for (const id of queue.keys()) check(id <= q.queue.serial && ids.has(id), '尋路流水號')
   for (const a of s.workers) {
     const key = index(w, a.cell)
-    check(traffic.occupants.get(key) === a && (!people || a.id <= people.serial), '工人位置或編號')
+    check(traffic.occupants.get(key) === a && (!people || a.owner===2 || a.id <= people.serial), '工人位置或編號')
     check(
       (a.requestId !== undefined) === (a.state === 'WaitingPath') &&
         (!a.requestId || (moving.has(a.id) && queue.has(a.requestId))),
@@ -278,7 +278,7 @@ export function audit(s: WorkerSystem) {
           !distance(a.target, j.spot),
         '工人與任務引用'
       )
-      check(capable(a, j.task), '職業或負重能力')
+      check(a.owner===j.owner && (!a.duty||j.task.kind==='move') && capable(a, j.task), '職業或負重能力')
       if (j.task.kind === 'craft') {
         const p = ref(l.production.plants, j.task.buildingId)
         check(p.site.operators.has(a.id) && !distance(j.spot,j.task.cell) &&
@@ -347,7 +347,7 @@ export function audit(s: WorkerSystem) {
   for (const p of l.ports) {
     check(p.active && p.available >= 0 && sum(p.stock) <= p.capacity, '收發端容量')
     if (p.port === 'site') check(ref(c.sites, p.building.id).materials === p, '工地庫存')
-    else if (p.port !== 'warehouse')
+    else if (p.port !== 'warehouse' && p.building.kind!=='barracks')
       check(ref(l.production.plants, p.building.id)[p.port === 'input' ? 'supply' : 'product'] === p, '生產庫存')
   }
   for (const p of l.production.plants.values()) {

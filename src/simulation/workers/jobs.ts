@@ -96,6 +96,7 @@ export class JobManager {
   }
 
   claim(job: Job, w: Worker, tick: number) {
+    if (w.duty && (job.assignee!==w.id || job.task.kind!=='move'))return false
     if (this.requireTools && w.tool !== toolFor(w.profession)) return false
     if (w.state !== 'SeekingJob' || w.jobId || w.owner !== job.owner || !this.pending.has(job)
       || job.ready > tick || !capable(w, job.task) || !this.exists(job.task)) return false
@@ -138,7 +139,7 @@ export class JobManager {
       let best = -1, nearest = Infinity
       for (let i = 0; i < available.length; i++) {
         const w = available[i]
-        if (w.owner !== job.owner || !capable(w, job.task) || (job.assignee && w.id !== job.assignee)) continue
+        if ((w.duty&&!job.assignee) || w.owner !== job.owner || !capable(w, job.task) || (job.assignee && w.id !== job.assignee)) continue
         const d = distance(w.cell, goals[0])
         if (best < 0 || w.lastJob < available[best].lastJob || (w.lastJob === available[best].lastJob && d < nearest)) {
           best = i

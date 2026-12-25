@@ -6,7 +6,7 @@ import type { Building, Pile, Resource, Terrain } from '../world/model'
 import { version } from '../../package.json'
 
 export const gameVersion = version
-export const schemaVersion = 4
+export const schemaVersion = 5
 export const fileLimit = 64 * 1024 * 1024
 export type SlotKind = 'manual' | 'quick' | 'auto'
 export interface SaveInfo {
@@ -43,6 +43,7 @@ export type TileRecord = [
   owner: number | null,
 ]
 export interface SimulationState {
+  military: ReturnType<import('../simulation/military/system').MilitarySystem['checkpoint']> | null
   frontier: ReturnType<import('../simulation/territory/system').TerritorySystem['checkpoint']> | null
   player: { id: 1 }
   clock: ReturnType<Simulation['checkpoint']>

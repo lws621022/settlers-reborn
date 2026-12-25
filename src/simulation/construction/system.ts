@@ -125,7 +125,7 @@ export class Construction {
     if (!a) return
     const b = a.building
     if (order.type === 'remove') {
-      const reason=this.s.frontier?.removal(b.id)
+      const reason=this.s.military?.removal(b.id)||this.s.frontier?.removal(b.id)
       if(reason){this.message=reason;return}
       if (!recover(this.l, b, a.paid, () => this.release(a))) {
         this.message = '附近缺少合法堆放空間，請先清出空地再拆除'
@@ -136,6 +136,7 @@ export class Construction {
       a.state = 'Cancelled'
       this.sites.delete(b.id)
       this.s.changes.removeBuilding(b.id)
+      this.s.military?.retire(b.id)
       this.s.frontier?.retire(b.id)
       this.l.retire(b)
       this.l.production.remove(b.id)
@@ -279,6 +280,7 @@ export class Construction {
     this.l.retire(b)
     changes.stage(b, undefined)
     this.s.frontier?.activate(b)
+    this.s.military?.activate(b)
     this.l.population?.changed()
     ledger.verify()
     return true

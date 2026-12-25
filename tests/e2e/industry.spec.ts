@@ -51,7 +51,7 @@ test('匯入真實舊聚落與新版產業檔，調整鐵錠保留、物流權�
   const download = page.waitForEvent('download')
   await page.locator('#export-save').click()
   const save = JSON.parse(await readFile(await (await download).path(), 'utf8'))
-  expect(save.schemaVersion).toBe(4)
+  expect(save.schemaVersion).toBe(5)
   expect(save.state.logistics.ledger.initial.fish).toBe(0)
   await page.keyboard.press('Escape')
   await loadFile(page, 'docs/industry.settlers.json')

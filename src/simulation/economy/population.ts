@@ -22,7 +22,7 @@ export class Population {
   private serial = 0
   readonly initial: number
   added = 0
-  readonly removed = 0
+  removed = 0
   checks = 0
   errors = 0
   private get s() {
@@ -30,8 +30,9 @@ export class Population {
   }
 
   constructor(private l: Logistics) {
-    this.initial = this.s.workers.length
+    this.initial = this.s.workers.filter(w=>w.owner===1).length
     for (const w of this.s.workers) {
+      if(w.owner!==1)continue
       this.serial = Math.max(w.id, this.serial)
       if (w.profession !== 'general') this.targets[w.profession]++
     }
@@ -56,7 +57,7 @@ export class Population {
 
   counts() {
     const result = census()
-    for (const w of this.s.workers) result[w.profession]++
+    for (const w of this.s.workers) if(w.owner===1&&!w.weapon)result[w.profession]++
     return result
   }
 
@@ -253,11 +254,13 @@ export class Population {
     if (reason !== 'completed') this.retry.set(w.id, this.s.tick + config.transferRetry)
   }
 
+  lost(id:number){this.retry.delete(id);this.removed++;this.verify()}
+
   verify(observe=true) {
     if (observe) this.checks++
     const workers = this.s.workers
     if (
-      this.initial + this.added - this.removed !== workers.length ||
+      this.initial + this.added - this.removed !== workers.filter(w=>w.owner===1).length ||
       new Set(workers.map((w) => w.id)).size !== workers.length ||
       workers.some(
         (w) =>

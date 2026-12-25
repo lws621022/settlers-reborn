@@ -14,6 +14,7 @@ export function facing(from: Cell, to: Cell) {
 export class Traffic {
   readonly occupants = new Map<number, Worker>()
   readonly inbound = new Map<number, Worker>()
+  yieldable=(w:Worker)=>!w.duty
   passes = 0
   yields = 0
 
@@ -71,7 +72,7 @@ export class Traffic {
     if (w.wait < this.config.yieldTicks) return 'waiting'
     const reverse = other?.path[other.cursor + 1]
     const idle = other && !other.jobId && !other.next && (other.state === 'Idle' || other.state === 'SeekingJob')
-    if (other && !other.next && ((reverse && this.id(reverse) === this.id(w.cell)) || idle)
+    if (other && other.owner===w.owner && (reverse||this.yieldable(other)) && !other.next && ((reverse && this.id(reverse) === this.id(w.cell)) || idle)
         && !this.inbound.has(this.id(dest)) && !this.inbound.has(this.id(w.cell))
         && Number.isFinite(this.movement(other).cost(other.cell, w.cell))) {
       if (idle) {

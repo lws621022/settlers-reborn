@@ -23,6 +23,8 @@ export class Worker implements Pose {
   tool: Material | null = null
   cargo: Cargo | null = null
   get profile() { return this.cargo ? 'carrier' as const : 'walker' as const }
+  duty = false
+  weapon?: 'sword' | 'bow'
   jobId?: number
   requestId?: number
   target?: Cell
@@ -42,7 +44,7 @@ export class Worker implements Pose {
   walk = 0
   cell: Cell
 
-  constructor(readonly id: number, readonly owner: number, readonly home: Cell, readonly speed: number) {
+  constructor(readonly id: number, readonly owner: number, readonly home: Cell, public speed: number) {
     this.cell = home
     this.previous = { cell: home, progress: 0, passing: false }
   }

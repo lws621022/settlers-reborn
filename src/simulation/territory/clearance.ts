@@ -26,7 +26,7 @@ export class Clearance {
     const queue=[start],seen=new Set([index(world,start)])
     for(const p of queue){
       const a=traffic.occupants.get(index(world,p))
-      if(!a||a.jobId||a.next||a.cargo||a.state!=='SeekingJob'||this.s.pending(a)||this.s.logistics?.shipping.get(a))continue
+      if(!a||a.duty||a.jobId||a.next||a.cargo||a.state!=='SeekingJob'||this.s.pending(a)||this.s.logistics?.shipping.get(a))continue
       for(const q of neighbors(world,p)){
         const k=index(world,q)
         if(seen.has(k)||distance(start,q)>config.relayRadius||!Number.isFinite(jobs.policy.cost(p,q)))continue
@@ -50,7 +50,7 @@ export class Clearance {
     let left=config.clearBudget
     for(const w of s.workers){
       if(!left)break
-      if(w.jobId||w.cargo||w.next||s.pending(w)||w.state!=='SeekingJob'||s.logistics?.shipping.get(w))continue
+      if(w.duty||w.jobId||w.cargo||w.next||s.pending(w)||w.state!=='SeekingJob'||s.logistics?.shipping.get(w))continue
       const blocked=this.held.has(index(world,w.cell))
       if(!blocked&&(!crowded||!nearby(w.cell)||tick-w.lastJob<40))continue
       if(blocked&&tick%config.relayInterval===0&&this.relay(w.cell)){left--; continue}

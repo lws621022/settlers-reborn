@@ -4,18 +4,46 @@
     "name": "城鎮中心",
     "category": "倉儲",
     "footprint": [
-      [0,0],
-      [1,0],
-      [0,1],
-      [-1,1],
-      [-1,0],
-      [0,-1],
-      [1,-1]
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        -1,
+        1
+      ],
+      [
+        -1,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
     ],
     "entrances": [
-      [-1,2]
+      [
+        -1,
+        2
+      ]
     ],
-    "terrain": ["grass", "forest", "sand"],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
     "slope": 18,
     "rise": 1,
     "cost": {
@@ -28,7 +56,12 @@
     "builders": 0,
     "art": "hall",
     "width": 189,
-    "stages": ["foundation", "frame", "walls", "roof"],
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
     "warehouse": 600,
     "production": "",
     "range": 0,
@@ -41,14 +74,30 @@
     "name": "伐木場",
     "category": "生產",
     "footprint": [
-      [0,0],
-      [0,-1],
-      [1,-1]
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
     ],
     "entrances": [
-      [0,1]
+      [
+        0,
+        1
+      ]
     ],
-    "terrain": ["grass", "forest", "sand"],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
     "slope": 18,
     "rise": 1,
     "cost": {
@@ -61,7 +110,12 @@
     "builders": 2,
     "art": "lodge",
     "width": 111,
-    "stages": ["foundation", "frame", "walls", "roof"],
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
     "warehouse": 0,
     "production": "tree",
     "range": 6,
@@ -74,14 +128,30 @@
     "name": "採石場",
     "category": "生產",
     "footprint": [
-      [0,0],
-      [0,-1],
-      [1,-1]
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
     ],
     "entrances": [
-      [0,1]
+      [
+        0,
+        1
+      ]
     ],
-    "terrain": ["grass", "forest", "sand"],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
     "slope": 18,
     "rise": 1,
     "cost": {
@@ -94,7 +164,12 @@
     "builders": 2,
     "art": "quarry",
     "width": 114,
-    "stages": ["foundation", "frame", "walls", "roof"],
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
     "warehouse": 0,
     "production": "stone",
     "range": 6,
@@ -107,14 +182,30 @@
     "name": "鋸木廠",
     "category": "生產",
     "footprint": [
-      [0,0],
-      [0,-1],
-      [1,-1]
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
     ],
     "entrances": [
-      [0,1]
+      [
+        0,
+        1
+      ]
     ],
-    "terrain": ["grass", "forest", "sand"],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
     "slope": 18,
     "rise": 1,
     "cost": {
@@ -127,7 +218,12 @@
     "builders": 3,
     "art": "mill",
     "width": 126,
-    "stages": ["foundation", "frame", "walls", "roof"],
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
     "warehouse": 0,
     "production": "saw",
     "range": 0,
@@ -140,12 +236,22 @@
     "name": "小型住宅",
     "category": "民居",
     "footprint": [
-      [0,0]
+      [
+        0,
+        0
+      ]
     ],
     "entrances": [
-      [0,1]
+      [
+        0,
+        1
+      ]
     ],
-    "terrain": ["grass", "forest", "sand"],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
     "slope": 18,
     "rise": 1,
     "cost": {
@@ -158,7 +264,12 @@
     "builders": 2,
     "art": "house",
     "width": 86,
-    "stages": ["foundation", "frame", "walls", "roof"],
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
     "warehouse": 0,
     "production": "",
     "range": 0,
@@ -171,15 +282,34 @@
     "name": "倉庫",
     "category": "倉儲",
     "footprint": [
-      [0,0],
-      [0,-1],
-      [1,-1]
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
     ],
     "entrances": [
-      [0,1],
-      [-1,1]
+      [
+        0,
+        1
+      ],
+      [
+        -1,
+        1
+      ]
     ],
-    "terrain": ["grass", "forest", "sand"],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
     "slope": 18,
     "rise": 1,
     "cost": {
@@ -192,7 +322,12 @@
     "builders": 3,
     "art": "depot",
     "width": 132,
-    "stages": ["foundation", "frame", "walls", "roof"],
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
     "warehouse": 300,
     "production": "",
     "range": 0,
@@ -205,12 +340,22 @@
     "name": "瞭望塔",
     "category": "特殊",
     "footprint": [
-      [0,0]
+      [
+        0,
+        0
+      ]
     ],
     "entrances": [
-      [0,1]
+      [
+        0,
+        1
+      ]
     ],
-    "terrain": ["grass", "forest", "sand"],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
     "slope": 18,
     "rise": 1,
     "cost": {
@@ -223,7 +368,12 @@
     "builders": 2,
     "art": "tower",
     "width": 69,
-    "stages": ["foundation", "frame", "walls", "roof"],
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
     "warehouse": 0,
     "production": "",
     "range": 0,
@@ -236,12 +386,22 @@
     "name": "造林場",
     "category": "農林",
     "footprint": [
-      [0,0]
+      [
+        0,
+        0
+      ]
     ],
     "entrances": [
-      [0,1]
+      [
+        0,
+        1
+      ]
     ],
-    "terrain": ["grass", "forest", "sand"],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
     "slope": 18,
     "rise": 1,
     "cost": {
@@ -254,7 +414,12 @@
     "builders": 2,
     "art": "nursery",
     "width": 102,
-    "stages": ["foundation", "frame", "walls", "roof"],
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
     "warehouse": 0,
     "production": "plant",
     "range": 6,
@@ -267,14 +432,30 @@
     "name": "農場",
     "category": "農林",
     "footprint": [
-      [0,0],
-      [0,-1],
-      [1,-1]
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
     ],
     "entrances": [
-      [0,1]
+      [
+        0,
+        1
+      ]
     ],
-    "terrain": ["grass", "forest", "sand"],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
     "slope": 18,
     "rise": 1,
     "cost": {
@@ -287,7 +468,12 @@
     "builders": 2,
     "art": "farm",
     "width": 116,
-    "stages": ["foundation", "frame", "walls", "roof"],
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
     "warehouse": 0,
     "production": "grain",
     "range": 5,
@@ -300,12 +486,22 @@
     "name": "水井",
     "category": "加工",
     "footprint": [
-      [0,0]
+      [
+        0,
+        0
+      ]
     ],
     "entrances": [
-      [0,1]
+      [
+        0,
+        1
+      ]
     ],
-    "terrain": ["grass", "forest", "sand"],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
     "slope": 18,
     "rise": 1,
     "cost": {
@@ -318,7 +514,12 @@
     "builders": 2,
     "art": "well",
     "width": 63,
-    "stages": ["foundation", "frame", "walls", "roof"],
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
     "warehouse": 0,
     "production": "draw",
     "range": 0,
@@ -331,14 +532,30 @@
     "name": "磨坊",
     "category": "加工",
     "footprint": [
-      [0,0],
-      [0,-1],
-      [1,-1]
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
     ],
     "entrances": [
-      [0,1]
+      [
+        0,
+        1
+      ]
     ],
-    "terrain": ["grass", "forest", "sand"],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
     "slope": 18,
     "rise": 1,
     "cost": {
@@ -351,7 +568,12 @@
     "builders": 2,
     "art": "windmill",
     "width": 122,
-    "stages": ["foundation", "frame", "walls", "roof"],
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
     "warehouse": 0,
     "production": "grind",
     "range": 0,
@@ -364,14 +586,30 @@
     "name": "麵包坊",
     "category": "加工",
     "footprint": [
-      [0,0],
-      [0,-1],
-      [1,-1]
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
     ],
     "entrances": [
-      [0,1]
+      [
+        0,
+        1
+      ]
     ],
-    "terrain": ["grass", "forest", "sand"],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
     "slope": 18,
     "rise": 1,
     "cost": {
@@ -384,7 +622,12 @@
     "builders": 2,
     "art": "bakery",
     "width": 109,
-    "stages": ["foundation", "frame", "walls", "roof"],
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
     "warehouse": 0,
     "production": "bake",
     "range": 0,
@@ -397,14 +640,30 @@
     "name": "工具工坊",
     "category": "加工",
     "footprint": [
-      [0,0],
-      [0,-1],
-      [1,-1]
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
     ],
     "entrances": [
-      [0,1]
+      [
+        0,
+        1
+      ]
     ],
-    "terrain": ["grass", "forest", "sand"],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
     "slope": 18,
     "rise": 1,
     "cost": {
@@ -417,7 +676,12 @@
     "builders": 2,
     "art": "smithy",
     "width": 120,
-    "stages": ["foundation", "frame", "walls", "roof"],
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
     "warehouse": 0,
     "production": "axe",
     "range": 0,
@@ -430,14 +694,30 @@
     "name": "中型住宅",
     "category": "民居",
     "footprint": [
-      [0,0],
-      [0,-1],
-      [1,-1]
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
     ],
     "entrances": [
-      [0,1]
+      [
+        0,
+        1
+      ]
     ],
-    "terrain": ["grass", "forest", "sand"],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
     "slope": 18,
     "rise": 1,
     "cost": {
@@ -450,7 +730,12 @@
     "builders": 2,
     "art": "villa",
     "width": 113,
-    "stages": ["foundation", "frame", "walls", "roof"],
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
     "warehouse": 0,
     "production": "",
     "range": 0,
@@ -463,14 +748,30 @@
     "name": "大型住宅",
     "category": "民居",
     "footprint": [
-      [0,0],
-      [0,-1],
-      [1,-1]
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
     ],
     "entrances": [
-      [0,1]
+      [
+        0,
+        1
+      ]
     ],
-    "terrain": ["grass", "forest", "sand"],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
     "slope": 18,
     "rise": 1,
     "cost": {
@@ -483,7 +784,12 @@
     "builders": 2,
     "art": "manor",
     "width": 140,
-    "stages": ["foundation", "frame", "walls", "roof"],
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
     "warehouse": 0,
     "production": "",
     "range": 0,
@@ -491,15 +797,492 @@
     "territory": 0,
     "military": 0
   },
-  "fishery": {"id":"fishery","name":"漁夫小屋","category":"漁業","footprint":[[0,0],[0,-1],[1,-1]],"entrances":[[0,1]],"terrain":["grass","forest","sand"],"slope":18,"rise":1,"cost":{"log":2,"stone":1,"plank":1},"level":100,"work":240,"builders":2,"art":"fishery","width":105,"stages":["foundation","frame","walls","roof"],"warehouse":0,"production":"catchFish","range":6,"housing":0,"territory":0,"military":0},
-  "piggery": {"id":"piggery","name":"養豬場","category":"畜牧","footprint":[[0,0],[0,-1],[1,-1]],"entrances":[[0,1]],"terrain":["grass","forest","sand"],"slope":18,"rise":1,"cost":{"log":2,"stone":2,"plank":2},"level":100,"work":240,"builders":2,"art":"piggery","width":121,"stages":["foundation","frame","walls","roof"],"warehouse":0,"production":"raisePig","range":0,"housing":0,"territory":0,"military":0},
-  "butchery": {"id":"butchery","name":"屠宰場","category":"畜牧","footprint":[[0,0],[0,-1],[1,-1]],"entrances":[[0,1]],"terrain":["grass","forest","sand"],"slope":18,"rise":1,"cost":{"log":2,"stone":2,"plank":1},"level":100,"work":240,"builders":2,"art":"butchery","width":110,"stages":["foundation","frame","walls","roof"],"warehouse":0,"production":"dress","range":0,"housing":0,"territory":0,"military":0},
-  "coalMine": {"id":"coalMine","name":"煤礦場","category":"礦業","footprint":[[0,0],[0,-1],[1,-1]],"entrances":[[0,1]],"terrain":["grass","forest","sand"],"slope":18,"rise":1,"cost":{"log":2,"stone":2,"plank":2},"level":100,"work":240,"builders":2,"art":"coalMine","width":117,"stages":["foundation","frame","walls","roof"],"warehouse":0,"production":"digCoal","range":5,"housing":0,"territory":0,"military":0},
-  "ironMine": {"id":"ironMine","name":"鐵礦場","category":"礦業","footprint":[[0,0],[0,-1],[1,-1]],"entrances":[[0,1]],"terrain":["grass","forest","sand"],"slope":18,"rise":1,"cost":{"log":2,"stone":2,"plank":2},"level":100,"work":240,"builders":2,"art":"ironMine","width":118,"stages":["foundation","frame","walls","roof"],"warehouse":0,"production":"digIron","range":5,"housing":0,"territory":0,"military":0},
-  "goldMine": {"id":"goldMine","name":"金礦場","category":"礦業","footprint":[[0,0],[0,-1],[1,-1]],"entrances":[[0,1]],"terrain":["grass","forest","sand"],"slope":18,"rise":1,"cost":{"log":2,"stone":2,"plank":2},"level":100,"work":240,"builders":2,"art":"goldMine","width":118,"stages":["foundation","frame","walls","roof"],"warehouse":0,"production":"digGold","range":5,"housing":0,"territory":0,"military":0},
-  "ironWorks": {"id":"ironWorks","name":"鐵礦冶煉廠","category":"冶煉","footprint":[[0,0],[0,-1],[1,-1]],"entrances":[[0,1]],"terrain":["grass","forest","sand"],"slope":18,"rise":1,"cost":{"log":2,"stone":3,"plank":2},"level":100,"work":240,"builders":2,"art":"ironWorks","width":117,"stages":["foundation","frame","walls","roof"],"warehouse":0,"production":"smeltIron","range":0,"housing":0,"territory":0,"military":0},
-  "goldWorks": {"id":"goldWorks","name":"黃金冶煉廠","category":"冶煉","footprint":[[0,0],[0,-1],[1,-1]],"entrances":[[0,1]],"terrain":["grass","forest","sand"],"slope":18,"rise":1,"cost":{"log":2,"stone":3,"plank":2},"level":100,"work":240,"builders":2,"art":"goldWorks","width":117,"stages":["foundation","frame","walls","roof"],"warehouse":0,"production":"smeltGold","range":0,"housing":0,"territory":0,"military":0},
-  "armoury": {"id":"armoury","name":"武器工坊","category":"武器","footprint":[[0,0],[0,-1],[1,-1]],"entrances":[[0,1]],"terrain":["grass","forest","sand"],"slope":18,"rise":1,"cost":{"log":2,"stone":3,"plank":2},"level":100,"work":240,"builders":2,"art":"armoury","width":116,"stages":["foundation","frame","walls","roof"],"warehouse":0,"production":"forgeSword","range":0,"housing":0,"territory":0,"military":0},
+  "fishery": {
+    "id": "fishery",
+    "name": "漁夫小屋",
+    "category": "漁業",
+    "footprint": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "entrances": [
+      [
+        0,
+        1
+      ]
+    ],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
+    "slope": 18,
+    "rise": 1,
+    "cost": {
+      "log": 2,
+      "stone": 1,
+      "plank": 1
+    },
+    "level": 100,
+    "work": 240,
+    "builders": 2,
+    "art": "fishery",
+    "width": 105,
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
+    "warehouse": 0,
+    "production": "catchFish",
+    "range": 6,
+    "housing": 0,
+    "territory": 0,
+    "military": 0
+  },
+  "piggery": {
+    "id": "piggery",
+    "name": "養豬場",
+    "category": "畜牧",
+    "footprint": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "entrances": [
+      [
+        0,
+        1
+      ]
+    ],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
+    "slope": 18,
+    "rise": 1,
+    "cost": {
+      "log": 2,
+      "stone": 2,
+      "plank": 2
+    },
+    "level": 100,
+    "work": 240,
+    "builders": 2,
+    "art": "piggery",
+    "width": 121,
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
+    "warehouse": 0,
+    "production": "raisePig",
+    "range": 0,
+    "housing": 0,
+    "territory": 0,
+    "military": 0
+  },
+  "butchery": {
+    "id": "butchery",
+    "name": "屠宰場",
+    "category": "畜牧",
+    "footprint": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "entrances": [
+      [
+        0,
+        1
+      ]
+    ],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
+    "slope": 18,
+    "rise": 1,
+    "cost": {
+      "log": 2,
+      "stone": 2,
+      "plank": 1
+    },
+    "level": 100,
+    "work": 240,
+    "builders": 2,
+    "art": "butchery",
+    "width": 110,
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
+    "warehouse": 0,
+    "production": "dress",
+    "range": 0,
+    "housing": 0,
+    "territory": 0,
+    "military": 0
+  },
+  "coalMine": {
+    "id": "coalMine",
+    "name": "煤礦場",
+    "category": "礦業",
+    "footprint": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "entrances": [
+      [
+        0,
+        1
+      ]
+    ],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
+    "slope": 18,
+    "rise": 1,
+    "cost": {
+      "log": 2,
+      "stone": 2,
+      "plank": 2
+    },
+    "level": 100,
+    "work": 240,
+    "builders": 2,
+    "art": "coalMine",
+    "width": 117,
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
+    "warehouse": 0,
+    "production": "digCoal",
+    "range": 5,
+    "housing": 0,
+    "territory": 0,
+    "military": 0
+  },
+  "ironMine": {
+    "id": "ironMine",
+    "name": "鐵礦場",
+    "category": "礦業",
+    "footprint": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "entrances": [
+      [
+        0,
+        1
+      ]
+    ],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
+    "slope": 18,
+    "rise": 1,
+    "cost": {
+      "log": 2,
+      "stone": 2,
+      "plank": 2
+    },
+    "level": 100,
+    "work": 240,
+    "builders": 2,
+    "art": "ironMine",
+    "width": 118,
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
+    "warehouse": 0,
+    "production": "digIron",
+    "range": 5,
+    "housing": 0,
+    "territory": 0,
+    "military": 0
+  },
+  "goldMine": {
+    "id": "goldMine",
+    "name": "金礦場",
+    "category": "礦業",
+    "footprint": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "entrances": [
+      [
+        0,
+        1
+      ]
+    ],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
+    "slope": 18,
+    "rise": 1,
+    "cost": {
+      "log": 2,
+      "stone": 2,
+      "plank": 2
+    },
+    "level": 100,
+    "work": 240,
+    "builders": 2,
+    "art": "goldMine",
+    "width": 118,
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
+    "warehouse": 0,
+    "production": "digGold",
+    "range": 5,
+    "housing": 0,
+    "territory": 0,
+    "military": 0
+  },
+  "ironWorks": {
+    "id": "ironWorks",
+    "name": "鐵礦冶煉廠",
+    "category": "冶煉",
+    "footprint": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "entrances": [
+      [
+        0,
+        1
+      ]
+    ],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
+    "slope": 18,
+    "rise": 1,
+    "cost": {
+      "log": 2,
+      "stone": 3,
+      "plank": 2
+    },
+    "level": 100,
+    "work": 240,
+    "builders": 2,
+    "art": "ironWorks",
+    "width": 117,
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
+    "warehouse": 0,
+    "production": "smeltIron",
+    "range": 0,
+    "housing": 0,
+    "territory": 0,
+    "military": 0
+  },
+  "goldWorks": {
+    "id": "goldWorks",
+    "name": "黃金冶煉廠",
+    "category": "冶煉",
+    "footprint": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "entrances": [
+      [
+        0,
+        1
+      ]
+    ],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
+    "slope": 18,
+    "rise": 1,
+    "cost": {
+      "log": 2,
+      "stone": 3,
+      "plank": 2
+    },
+    "level": 100,
+    "work": 240,
+    "builders": 2,
+    "art": "goldWorks",
+    "width": 117,
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
+    "warehouse": 0,
+    "production": "smeltGold",
+    "range": 0,
+    "housing": 0,
+    "territory": 0,
+    "military": 0
+  },
+  "armoury": {
+    "id": "armoury",
+    "name": "武器工坊",
+    "category": "武器",
+    "footprint": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "entrances": [
+      [
+        0,
+        1
+      ]
+    ],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
+    "slope": 18,
+    "rise": 1,
+    "cost": {
+      "log": 2,
+      "stone": 3,
+      "plank": 2
+    },
+    "level": 100,
+    "work": 240,
+    "builders": 2,
+    "art": "armoury",
+    "width": 116,
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
+    "warehouse": 0,
+    "production": "forgeSword",
+    "range": 0,
+    "housing": 0,
+    "territory": 0,
+    "military": 0
+  },
   "expansionOutpost": {
     "id": "expansionOutpost",
     "name": "拓荒哨站",
@@ -553,5 +1336,167 @@
     "housing": 0,
     "territory": 8,
     "military": 0
+  },
+  "barracks": {
+    "id": "expansionOutpost",
+    "name": "兵營",
+    "category": "軍事",
+    "footprint": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "entrances": [
+      [
+        0,
+        1
+      ]
+    ],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
+    "slope": 18,
+    "rise": 1,
+    "cost": {
+      "log": 6,
+      "plank": 8,
+      "stone": 8
+    },
+    "level": 120,
+    "work": 360,
+    "builders": 2,
+    "art": "barracks",
+    "width": 128,
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
+    "warehouse": 0,
+    "production": "",
+    "range": 0,
+    "housing": 0,
+    "territory": 0,
+    "military": 0
+  },
+  "watchtower": {
+    "id": "expansionOutpost",
+    "name": "警戒塔",
+    "category": "軍事",
+    "footprint": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "entrances": [
+      [
+        0,
+        1
+      ]
+    ],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
+    "slope": 18,
+    "rise": 1,
+    "cost": {
+      "log": 0,
+      "plank": 6,
+      "stone": 8
+    },
+    "level": 120,
+    "work": 360,
+    "builders": 2,
+    "art": "watchtower",
+    "width": 103,
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
+    "warehouse": 0,
+    "production": "",
+    "range": 0,
+    "housing": 0,
+    "territory": 0,
+    "military": 3
+  },
+  "frontierFort": {
+    "id": "expansionOutpost",
+    "name": "邊境堡壘",
+    "category": "軍事",
+    "footprint": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "entrances": [
+      [
+        0,
+        1
+      ]
+    ],
+    "terrain": [
+      "grass",
+      "forest",
+      "sand"
+    ],
+    "slope": 18,
+    "rise": 1,
+    "cost": {
+      "log": 8,
+      "plank": 12,
+      "stone": 16
+    },
+    "level": 120,
+    "work": 360,
+    "builders": 2,
+    "art": "frontierFort",
+    "width": 139,
+    "stages": [
+      "foundation",
+      "frame",
+      "walls",
+      "roof"
+    ],
+    "warehouse": 0,
+    "production": "",
+    "range": 0,
+    "housing": 0,
+    "territory": 0,
+    "military": 8
   }
 }

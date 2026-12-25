@@ -13,6 +13,7 @@ import atlas from '../data/art.json'
 const labels = { Planned: '已放置', Clearing: '整地中', WaitingMaterials: '等待材料', Ready: '備料完成',
   Building: '施工中', Completed: '已完工', Cancelled: '已取消' }
 const usage = {
+  barracks:'一般居民帶著實際配送的劍或弓受訓。',watchtower:'可駐守三人，弓兵在塔上增加射程。',frontierFort:'八人駐軍據點，軍事控制獨立於民用土地。',
   expansionOutpost:'己方領土邊緣。完工後逐圈拓荒，最多八格。',
   fishery:'漁夫在六格內的魚群岸邊工作。',piggery:'小麥和水飼育家畜。',butchery:'每頭家畜供應兩份肉。',
   coalMine:'已探明煤脈五格內。礦工需鎬和麵包。',ironMine:'已探明鐵脈五格內。礦工需鎬和肉類。',goldMine:'已探明金脈五格內。礦工需鎬和魚肉。',

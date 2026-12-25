@@ -121,7 +121,7 @@ export class LogisticsPanel {
     }
     const lines = []
     for (const role of professions) {
-      const group = s.workers.filter(w => w.profession === role)
+      const group = s.workers.filter(w => w.owner===1&&!w.weapon&&w.profession === role)
       if (!group.length && config.roles[role].building) continue
       const working = group.filter(w => w.state === 'Working').length
       const moving = group.filter(w => w.next).length

@@ -61,7 +61,7 @@ test('portrait economy, priority sync and the new catalog are reachable with tou
   await page.locator('#economy').click()
   await page.locator('[data-eco="plants"]').click()
   await page.locator('#eco-build').click()
-  await expect(page.locator('#catalog button')).toHaveCount(24)
+  await expect(page.locator('#catalog button')).toHaveCount(27)
   await page.locator('[data-plan="manor"]').scrollIntoViewIfNeeded()
   await page.screenshot({ path: info.outputPath('buildings-portrait.png') })
   await page.locator('[data-plan="manor"]').click()

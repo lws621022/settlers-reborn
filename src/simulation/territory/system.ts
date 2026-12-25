@@ -10,6 +10,7 @@ import { Clearance } from './clearance'
 
 export class TerritorySystem {
   readonly initial=new Set<number>()
+  readonly control=new Map<number,number>()
   readonly owned=new Set<number>()
   readonly sources=new Map<number,Source>()
   readonly vision:VisionSystem
