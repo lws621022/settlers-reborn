@@ -33,16 +33,17 @@ export class WorkerSystem implements SimulationSystem {
   recoveries = 0
   recovered = 0
   autonomous = true
+  frontier?: import('../territory/system').TerritorySystem
   logistics?: Logistics
   lastMs = 0
   onSample?: () => void
 
   constructor(readonly changes: WorldChanges, options: Partial<Settings> = {}, initial?: Worker[],
-    private readonly now = () => performance.now()) {
+    private readonly now = () => performance.now(), spread=false) {
     this.config = { ...defaults, ...options }
     this.finder = new Pathfinder(changes)
     const policy = this.finder.policy()
-    this.workers = initial ?? spawn(policy, this.config)
+    this.workers = initial ?? spawn(policy, this.config,spread)
     for (const w of this.workers) this.byId.set(w.id, w)
     this.jobs = new JobManager(policy)
     this.traffic = new Traffic(this.finder, this.config, this.workers)
@@ -83,7 +84,7 @@ export class WorkerSystem implements SimulationSystem {
   admit(id: number, owner: number, cell: Cell) {
     const key = index(this.changes.world, cell)
     if (!this.jobs.policy.canStand(cell) || this.byId.has(id) || !this.traffic.free(cell)
-      || this.jobs.spots.has(key) || this.changes.world.tiles[key].owner !== owner) return false
+      || this.frontier?.clearance.held.has(key) || this.jobs.spots.has(key) || this.changes.world.tiles[key].owner !== owner) return false
     const w = new Worker(id, owner, cell, this.config.speed)
     this.workers.push(w)
     this.byId.set(id, w)
@@ -132,6 +133,7 @@ export class WorkerSystem implements SimulationSystem {
       w.delay = job.task.kind === 'approach' ? 1 : this.config.idleTicks
       w.jobId = w.target = undefined
     }
+    this.frontier?.exploration.release(job,reason==='completed')
     this.jobs.close(job, reason)
     this.logistics?.release(job, reason)
   }
@@ -236,12 +238,14 @@ export class WorkerSystem implements SimulationSystem {
   update(_world: World, tick: number, seconds: number) {
     const start = this.now()
     this.tick = tick
+    this.frontier?.exploration.update()
     this.logistics?.validate()
     if (this.dirty) this.validate()
     this.issueOrders()
     for (const w of this.workers) this.prepare(w)
     this.jobs.dispatch(this.workers, tick)
     for (const [w, j] of this.waiting) if (j.workerId || !this.jobs.all.has(j.id)) this.waiting.delete(w)
+    this.frontier?.clearance.dispatch()
     this.logistics?.dispatch()
     for (const w of this.workers) {
       if (w.state !== 'SeekingJob') continue
@@ -274,6 +278,7 @@ export class WorkerSystem implements SimulationSystem {
       w.state = this.jobs.all.get(w.jobId!)?.task.kind === 'return' ? 'Returning' : 'Moving'
       this.traffic.advance(w, seconds)
     }
+    this.frontier?.grow()
     this.lastMs = this.now() - start
     this.onSample?.()
   }

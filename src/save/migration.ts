@@ -1,4 +1,4 @@
-import { legacySchema, previousSchema } from './format'
+import { atlasFormat, legacySchema, previousSchema } from './format'
 import { defaultPolicy } from '../simulation/logistics/allocation'
 import { initialIndustry } from '../simulation/economy/industry'
 import { deposits } from '../simulation/economy/deposits'
@@ -32,11 +32,14 @@ function upgradeV1(source: Versioned): Draft {
   for (const m of materials) l.shipping.priorities[m] ??= rules.materials[m].priority
   if (l.population)
     for (const r of roles) {
+      if(r==='explorer')continue
       l.population.targets[r] ??= 0
       l.population.shortageSampleTicks[r] ??= 0
     }
   l.shipping.allocation = defaultPolicy(false)
   l.industry = initialIndustry(deposits(w, (i) => w.tiles[i][0], data.clock.tick))
+  // The v2 schema used a fixed placeholder for the natural node's access.
+  for(const d of l.industry.nodes)Object.assign(d,{owner:1})
   return { ...header, state: data, gameVersion, schemaVersion: 2 }
 }
 function upgradeV2(source: Versioned): Draft {
@@ -44,7 +47,18 @@ function upgradeV2(source: Versioned): Draft {
   const state = previousSchema.stateSchema.parse(header.state) as unknown as Draft['state']
   return { ...header, state, gameVersion, schemaVersion: 3 }
 }
-export const migrations: ReadonlyMap<number, Migration> = new Map([[1, upgradeV1], [2, upgradeV2]])
+function upgradeV3(source:Versioned):Draft{
+  const schema=atlasFormat((source as Draft).state?.world?.width)
+  const header=schema.headerSchema.parse(source)
+  const state=schema.stateSchema.parse(header.state) as unknown as Draft['state']
+  const {world,logistics:l}=state
+  if(l.population){l.population.targets.explorer=0;l.population.shortageSampleTicks.explorer=0}
+  for(const d of l.industry.nodes)d.owner=null
+  state.frontier={initial:world.tiles.flatMap((t,i)=>t[5]===1?[i]:[]),fog:false,visible:world.tiles.length,
+    sources:[],plans:[],memory:[],exploration:{goals:[],orders:[],auto:false,next:0,completed:0,failed:0}}
+  return {...header,state,gameVersion,schemaVersion:4}
+}
+export const migrations: ReadonlyMap<number, Migration> = new Map([[1, upgradeV1], [2, upgradeV2],[3,upgradeV3]])
 
 /** Inputs have already passed the checksum check. Never upgrade a slot in place. */
 export function migrate<T>(

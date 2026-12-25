@@ -47,9 +47,16 @@ export class Industry {
         this.claims.set(id, d)
       }
   }
+  refreshRights(){ this.local.clear() }
+
+  private access(d:Deposit,owner:number) {
+    return d.kind==='fish'||!this.s.frontier||this.world.tiles[d.id].owner===owner
+  }
+
   request(c: Cell) {
     if (
       !inBounds(this.world, c) ||
+      this.s.frontier?.vision.live(c)===false ||
       this.world.tiles[index(this.world, c)].owner !== 1 ||
       !this.s.jobs.policy.canStand(c) ||
       this.l.entrance(c) ||
@@ -116,7 +123,7 @@ export class Industry {
       return false
     order.done = true
     for (const d of this.state.nodes)
-      if (d.owner === w.owner && distance(d, order) <= cfg.probeRadius) d.known = true
+      if (this.access(d,w.owner) && distance(d, order) <= cfg.probeRadius) d.known = true
     this.local.clear()
     return true
   }
@@ -138,7 +145,7 @@ export class Industry {
     const recipe = recipes[defs[b.kind].production]
     return this.state.nodes.filter(
       (d) =>
-        d.owner === b.owner &&
+        this.access(d,b.owner) &&
         d.known &&
         recipe?.outputs[d.kind] &&
         distance(d, b) <= Math.min(range, d.kind === 'fish' ? range : d.radius)
@@ -156,12 +163,12 @@ export class Industry {
   }
   placement(b: Building, blocked: Set<number>) {
     const r = recipes[defs[b.kind].production]
-    if (r?.condition === 'vein' && !this.near(b).some((d) => d.left >= amount(d)))
+    if (r?.condition === 'vein' && !this.near(b).some((d) => this.s.frontier?.vision.live(d)!==false && d.left >= amount(d)))
       return '附近沒有已探明且可開採的對應礦脈'
     if (r?.condition === 'shore') {
       const shore = new Set(
-        this.near(b)
-          .flatMap((d) => this.shores(b, d))
+        this.near(b).filter(d=>this.s.frontier?.vision.live(d)!==false)
+          .flatMap((d) => this.shores(b, d)).filter(p=>this.s.frontier?.vision.live(p)!==false)
           .map((c) => index(this.world, c))
       )
       if (!shore.size) return '需要領地內可站立的魚群岸邊'
@@ -171,7 +178,7 @@ export class Industry {
         if (shore.has(index(this.world, p))) return ''
         for (const c of neighbors(this.world, p)) {
           const id = index(this.world, c)
-          if (!seen.has(id) && Number.isFinite(this.s.jobs.policy.cost(p, c))) {
+          if (!seen.has(id) && this.s.frontier?.vision.live(c)!==false && Number.isFinite(this.s.jobs.policy.cost(p, c))) {
             seen.add(id)
             queue.push(c)
           }

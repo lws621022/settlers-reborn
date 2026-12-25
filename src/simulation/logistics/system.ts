@@ -1,3 +1,4 @@
+import territory from '../../data/territory.json'
 import { refill } from './sandbox'
 import { Industry } from '../economy/industry'
 import industryConfig from '../../data/industry.json'
@@ -74,6 +75,7 @@ export class Logistics {
     this.stopRemove = s.changes.preventRemoval(b => this.construction.sites.has(b.id))
     this.stop = s.changes.subscribe(({ kind }) => {
       if (kind === 'building') this.sync()
+      if(kind==='owner')this.industry.refreshRights()
       if (kind !== 'goods' && kind !== 'owner' && kind !== 'appearance') this.shipping.invalidate()
     })
     this.stopEdits = s.changes.onGoodsEdit((old, next) => {
@@ -185,6 +187,7 @@ export class Logistics {
     const free = this.s.workers.filter(w => w.state === 'SeekingJob' && !w.jobId && !this.s.pending(w) && !this.shipping.get(w))
     this.population?.dispatch(free)
     this.shipping.dispatch(free.filter(w=>!w.jobId))
+    this.s.frontier?.exploration.dispatch(free)
     this.industry.dispatch(free)
     this.cultivation?.dispatch(free)
     this.construction.dispatch(free.filter(w=>!this.shipping.get(w)))
@@ -198,6 +201,7 @@ export class Logistics {
   arrive(w: Worker, j: Job) {
     this.construction.arrive(w, j)
     this.industry.arrive(w, j)
+    if(w.profession==='explorer'&&j.task.kind==='move')w.delay=territory.surveyTicks
     this.cultivation?.arrive(w,j)
     if (j.task.kind === 'transfer') w.delay = config.transferTicks
     const t = j.task

@@ -12,7 +12,20 @@ export async function roundTrip(game: Game) {
   return restore((await decode(file)).state)
 }
 
-export async function compare(a: Game, b: Game) {
+// Historic hashes cover the exact V0.8 columns. Always compare the complete current state first.
+export function historical(state:ReturnType<typeof capture>){
+  const {frontier,...original}=structuredClone(state)
+  if(frontier&&(frontier.fog||frontier.sources.length||frontier.plans.length||frontier.memory.length||
+    frontier.initial.join()!==state.world.tiles.flatMap((t,i)=>t[5]===1?[i]:[]).join()))throw Error('歷史領土不符')
+  const pop=original.logistics.population
+  if(pop)for(const fields of [pop.targets,pop.shortageSampleTicks]){
+    if(fields.explorer)throw Error('歷史居民資料不符')
+    Reflect.deleteProperty(fields,'explorer')
+  }
+  for(const d of original.logistics.industry.nodes)Object.assign(d,{owner:1})
+  return original
+}
+export async function compare(a: Game, b: Game, old=false) {
   const lhs = capture(a),
     rhs = capture(b)
   const [continuous, restored] = await Promise.all([digest(lhs), digest(rhs)])
@@ -25,8 +38,8 @@ export async function compare(a: Game, b: Game) {
   }
   return {
     tick: a.crew.tick,
-    continuous,
-    restored,
+    continuous:old?await digest(historical(lhs)):continuous,
+    restored:old?await digest(historical(rhs)):restored,
     population: lhs.crew.workers.length,
     buildings: lhs.world.buildings.length,
     deliveries: lhs.logistics.shipping.completed,
@@ -34,7 +47,7 @@ export async function compare(a: Game, b: Game) {
   }
 }
 
-export async function replay() {
+export async function replay(old=false) {
   const initialTick = 5530,
     a = startGame(),
     b = startGame()
@@ -53,7 +66,7 @@ export async function replay() {
       if (offset === 100) g.crew.logistics!.construction.request(2, 'range', 6)
       if (offset === 1000) g.crew.logistics!.population!.target('porter', 14)
     }
-    checks.push({ offset, ...(await compare(a, resumed)) })
+    checks.push({ offset, ...(await compare(a, resumed,old)) })
     previous = offset
   }
   a.crew.destroy()

@@ -79,6 +79,7 @@ export class Harvest {
   private position(w: Worker, material: Material) {
     const { changes, finder } = this.s, { world } = changes
     const canDrop = (p: Cell) => world.tiles[index(world, p)].owner === w.owner
+      && !this.s.frontier?.clearance.held.has(index(world,p))
       && finder.policy('carrier').canStand(p)
       && !world.buildings.some(b => b.entrances.some(e => !distance(e, p)))
       && changes.canStore(p, material, w.owner, rules.materials[material].yield)

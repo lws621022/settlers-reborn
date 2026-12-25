@@ -33,7 +33,7 @@ export class Gate {
   target(t: Shipment, door: Cell) {
     const { tick, jobs, changes: { world }, traffic, finder } = this.s
     const w = t.worker
-    const free = (p: Cell) => !jobs.spots.has(index(world, p))
+    const free = (p: Cell) => !this.s.frontier?.clearance.held.has(index(world,p)) && !jobs.spots.has(index(world, p))
     const nearby = distance(w.cell, door) <= 1 && (distance(w.cell, door) === 0 ||
       Number.isFinite(finder.policy('carrier').cost(w.cell, door)))
     if (nearby) {

@@ -7,7 +7,7 @@ import type { Material } from '../world/model'
 // Frames 0–7 walk, 8–11 idle, 12–17 inspect the ground.
 const size = 52, density = 3, frames = 18
 const cloth: Record<Profession, string> = {
-  miner:'#764636',smelter:'#b94c2d',armourer:'#35486f',keeper:'#a46072',butcher:'#dcc9ac',fisher:'#258596',geologist:'#4b6773',
+  explorer:'#527342',miner:'#764636',smelter:'#b94c2d',armourer:'#35486f',keeper:'#a46072',butcher:'#dcc9ac',fisher:'#258596',geologist:'#4b6773',
   farmer:'#bd823b', planter:'#557936', sawyer:'#9f5644', waterman:'#377f9d',
   smith:'#64465d', baker:'#e8cd93', miller:'#54837b',
   general: '#2466ad', forester: '#287450', quarrier: '#aa4232', porter: '#895091', builder: '#be7222',
@@ -76,6 +76,16 @@ function draw(c: CanvasRenderingContext2D, direction: number, frame: number, rol
         stroke('M'+tip+' '+top+'L20 8','#fff1c6',.9)
         oval(20,8,1.6,2,'#e6532b',.7)
       }
+    }
+    if (sign > 0 && role==='explorer'){
+      c.save()
+      c.translate(hx, hy)
+      c.rotate(work ? -.38 - bend*.62 : .32 + .14*stride)
+      stroke('M0 6V-18',ink,3.6)
+      stroke('M0 6V-18','#c78d48',1.9)
+      shape('M-3 -18L-3 -25L3 -25L4 -18Z','#fbc765',1)
+      oval(0,-21,2,2.5,'#fff4ba')
+      c.restore()
     }
     if (sign > 0 && work && (role === 'keeper' || role === 'butcher' || role === 'smelter')) {
       c.save()

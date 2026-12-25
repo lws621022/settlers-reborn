@@ -67,7 +67,16 @@ export class Construction {
 
   preview(kind: Plan, center: Cell) {
     const building = blueprint(kind, center, this.serial + 1)
-    return { building, reason: placement(this.s, building) }
+    const f=this.s.frontier
+    let reason=''
+    if(f){
+      const cells=building.footprint.concat(building.entrances)
+      if(cells.some(p=>!f.vision.live(p)))reason='需要目前視野'
+      else if(cells.some(p=>f.clearance.held.has(index(f.vision.world,p))))reason='已有施工計畫'
+    }
+    if(!reason)reason=placement(this.s,building,!!f)
+    const waiting=!reason && building.footprint.some(p=>!this.s.traffic.free(p))
+    return {building, reason, waiting}
   }
 
   place(kind: Plan, p: Cell) {
@@ -77,9 +86,23 @@ export class Construction {
   request(id: number, type: Action, value = 0) { this.commands.push({ id, type, value }) }
 
   private create(kind: Plan, center: Cell) {
-    const { building, reason } = this.preview(kind, center)
+    const { building, reason,waiting } = this.preview(kind, center)
     if (reason) { this.message = reason; return }
-    const { changes } = this.s
+    if(waiting){
+      const c=this.s.frontier!.clearance
+      c.plans.push({kind,center,since:this.s.tick})
+      c.refresh()
+      this.message='已預約工地，等待工人安全離開'
+      return
+    }
+    this.foundation(building)
+  }
+
+  private foundation(building:Building){
+    const {kind}=building
+    if(kind==='hall')return
+    const center=building
+    const {changes}=this.s
     changes.addBuilding(building)
     const b = changes.buildingAt(center)!
     this.serial = this.last = b.id
@@ -102,6 +125,8 @@ export class Construction {
     if (!a) return
     const b = a.building
     if (order.type === 'remove') {
+      const reason=this.s.frontier?.removal(b.id)
+      if(reason){this.message=reason;return}
       if (!recover(this.l, b, a.paid, () => this.release(a))) {
         this.message = '附近缺少合法堆放空間，請先清出空地再拆除'
         return
@@ -111,6 +136,7 @@ export class Construction {
       a.state = 'Cancelled'
       this.sites.delete(b.id)
       this.s.changes.removeBuilding(b.id)
+      this.s.frontier?.retire(b.id)
       this.l.retire(b)
       this.l.production.remove(b.id)
       this.l.cultivation?.remove(b.id)
@@ -132,7 +158,28 @@ export class Construction {
     }
   }
 
+  private advancePlans(){
+    const c=this.s.frontier?.clearance
+    if(!c?.plans.length)return
+    for(const p of [...c.plans]){
+      if(p.cancel){
+        c.plans.splice(c.plans.indexOf(p),1)
+        c.refresh()
+        this.message='已取消等待清場的計畫'
+        continue
+      }
+      const b=blueprint(p.kind,p.center,this.serial+1)
+      if(b.footprint.some(q=>!this.s.traffic.free(q)))continue
+      const issue=placement(this.s,b)
+      c.plans.splice(c.plans.indexOf(p),1)
+      c.refresh()
+      if(issue)this.message='清場後無法建造 · '+issue
+      else this.foundation(b)
+    }
+  }
+
   update() {
+    this.advancePlans()
     for (const a of this.sites.values()) {
       if (a.paused) continue
       if (a.state === 'Planned') a.state = 'Clearing'
@@ -231,6 +278,7 @@ export class Construction {
     a.materials.active = false
     this.l.retire(b)
     changes.stage(b, undefined)
+    this.s.frontier?.activate(b)
     this.l.population?.changed()
     ledger.verify()
     return true

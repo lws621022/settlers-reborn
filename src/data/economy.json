@@ -32,6 +32,7 @@
     "butcher": {"name":"肉類加工工","tool":"","building":"butchery"},
     "miner": {"name":"礦工","tool":"pickaxe","building":"coalMine"},
     "smelter": {"name":"冶煉工","tool":"","building":"ironWorks"},
+    "explorer": {"name":"探險員","tool":"","building":""},
     "armourer": {"name":"武器工匠","tool":"","building":"armoury"}
   }
 }

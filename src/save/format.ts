@@ -11,7 +11,7 @@ const n = z.int().nonnegative(),
   id = z.int().positive(),
   b = z.boolean(),
   owner = z.literal(1)
-function format(version: 1 | 2 | 3, size = 128) {
+function format(version: 1 | 2 | 3 | 4, size = 128) {
   const legacy = version === 1, area = size * size
   const seed = n.max(4294967295),
     gen = legacy ? z.literal([1, 2]) : version === 2 ? z.literal([1, 2, 3]) : z.literal([1, 2, 3, 4])
@@ -21,7 +21,7 @@ function format(version: 1 | 2 | 3, size = 128) {
     fraction = pos.max(1)
 
   const mat = z.enum(legacy ? v1.materials : materials),
-    role = z.enum(legacy ? v1.roles : roles),
+    role = z.enum(legacy ? v1.roles : version<4 ? roles.filter(k=>k!=='explorer') : roles),
     stock = z.record(mat, n)
   const counts = { completed: n, failed: n, cancelled: n },
     priority = z.int().min(-2).max(2)
@@ -30,7 +30,7 @@ function format(version: 1 | 2 | 3, size = 128) {
     key = z.string().regex(/^-\d+:[a-zA-Z]+(:\d+)?$/)
   const building = cell.extend({
     id,
-    kind: z.enum(legacy ? v1.buildings : Object.keys(defs)),
+    kind: z.enum(legacy ? v1.buildings : Object.keys(defs).filter(k=>version===4||k!=='expansionOutpost')),
     owner,
     stage: z.enum(['foundation', 'frame', 'walls', 'roof']).optional(),
     supplies: z.array(mat).optional(),
@@ -52,7 +52,7 @@ function format(version: 1 | 2 | 3, size = 128) {
     growth: z.enum(['seedling', 'young']).optional(),
   })
   const world = z.strictObject({
-    ...(version === 3 ? { atlas: z.strictObject({
+    ...(version >= 3 ? { atlas: z.strictObject({
       settings: settingsSchema, ...mapLists(size), cover: z.array(coverSchema).length(area),
       mode: z.strictObject({free:b,fast:b,unlimited:b,outside:b}),
       grants: z.partialRecord(mat, n)
@@ -313,7 +313,7 @@ function format(version: 1 | 2 | 3, size = 128) {
       z.discriminatedUnion('type', [
         z.strictObject({
           type: z.literal('plan'),
-          kind: z.enum(legacy ? v1.buildings.slice(1) : plans),
+          kind: z.enum(legacy ? v1.buildings.slice(1) : plans.filter(k=>version===4||k!=='expansionOutpost')),
           center: cell,
         }),
         z.strictObject({ type: z.enum(['pause', 'priority', 'range', 'remove']), id, value: z.int() }),
@@ -376,7 +376,7 @@ function format(version: 1 | 2 | 3, size = 128) {
                 cell.extend({
                   id: tile,
                   kind: z.enum(['coal', 'ironOre', 'goldOre', 'fish']),
-                  owner,
+                  ...(version<4?{owner}:{owner:z.null()}),
                   radius: id.max(12),
                   capacity: id,
                   left: n,
@@ -410,7 +410,22 @@ function format(version: 1 | 2 | 3, size = 128) {
       nodes: z.array(tile),
     }),
   })
+  const frontier=z.strictObject({
+    initial:z.array(tile).max(area),fog:b,visible:n.max(area),
+    sources:z.array(z.strictObject({id,reach:n.max(12),next:n,cells:z.array(tile).max(469)})).max(area),
+    plans:z.array(z.strictObject({kind:z.enum(plans),center:cell,since:n,cancel:z.boolean().optional()})).max(area),
+    exploration:z.strictObject({
+      orders:z.array(z.union([z.strictObject({type:z.literal('target'),cell}),z.strictObject({type:z.enum(['auto','home','stop'])})])).max(65536),
+      goals:z.array(z.strictObject({cell,attempts:n.max(2),job:id.optional(),retry:n,automatic:b})).max(65536),
+      auto:b,next:n,failed:n,completed:n
+    }),
+    memory:z.array(z.strictObject({
+      id:tile,tile:cell.extend({terrain:z.enum(['grass','forest','water','rock','mountain','sand']),height:pos.max(100),elevation:z.number().min(-100).max(100),slope:pos.max(90),owner:owner.nullable(),moisture:fraction}),
+      resource:resource.optional(),field:field.optional(),cover:coverSchema.optional(),building:building.optional()
+    })).max(area)
+  })
   const stateSchema = z.strictObject({
+    ...(version===4?{frontier:frontier.nullable()}:{}),
     player: z.strictObject({ id: owner }),
     world,
     crew,
@@ -462,10 +477,14 @@ function format(version: 1 | 2 | 3, size = 128) {
 }
 export const legacySchema = format(1)
 export const previousSchema = format(2)
-const standard = format(3)
+export function atlasFormat(size:number){
+  if(![64,128,256,512].includes(size))throw Error('歷史地圖尺寸異常')
+  return format(3,size)
+}
+const standard = format(4)
 export const headerSchema = standard.headerSchema
 const schemas = new Map([[128, standard.stateSchema]])
 export function stateSchema(size: number) {
-  if (!schemas.has(size)) schemas.set(size, format(3,size).stateSchema)
+  if (!schemas.has(size)) schemas.set(size, format(4,size).stateSchema)
   return schemas.get(size)!
 }

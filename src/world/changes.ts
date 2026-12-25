@@ -124,6 +124,16 @@ export class WorldChanges {
     this.emit('terrain', ids)
   }
 
+  claim(delta: ReadonlyMap<number,number|null>) {
+    for (const [id,next] of delta) {
+      const t=this.world.tiles[id]
+      if(!t || t.terrain==='water' || (next!==null && (t.owner!==null || !Number.isSafeInteger(next) || next<1)) ||
+        (next===null && t.owner!==1)) throw Error('無效領土變更')
+    }
+    for(const [id,owner] of delta)this.world.tiles[id].owner=owner
+    if(delta.size)this.emit('owner',[...delta.keys()])
+  }
+
   setOwner(p: Cell, owner: number | null) {
     const id = this.id(p), t = this.world.tiles[id]
     if (owner !== null && t.terrain === 'water') throw new Error('Cannot claim water')

@@ -11,7 +11,7 @@ export const batch = (kind: Yield) => recipes[extraction[kind]].outputs[kind]!
 export interface Deposit extends Cell {
   id: number
   kind: Yield
-  owner: number
+  owner: null
   radius: number
   capacity: number
   left: number
@@ -30,7 +30,7 @@ export function deposits(
 ) {
   if (world.atlas) return world.atlas.sites.map(({id,kind,capacity}): Deposit => ({
     id, kind, capacity, col:id % world.width, row:Math.floor(id/world.width),
-    owner:1, radius:kind==='fish'?1:cfg.mineRange, left:capacity, extracted:0, renewed:0,
+    owner: null, radius:kind==='fish'?1:cfg.mineRange, left:capacity, extracted:0, renewed:0,
     next:kind==='fish'?tick+cfg.fishTicks:0, known:kind==='fish', claims:[]
   }))
   const nodes: Deposit[] = []
@@ -65,7 +65,7 @@ export function deposits(
       ...point,
       id,
       kind,
-      owner: 1,
+      owner: null,
       radius: kind === 'fish' ? 1 : cfg.mineRange,
       capacity,
       left: capacity,

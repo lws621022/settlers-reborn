@@ -66,6 +66,7 @@ export class Cultivation {
       !['grass', 'forest'].includes(t.terrain) ||
       t.owner !== a.building.owner ||
       distance(a.building, p) > a.range ||
+      this.s.frontier?.clearance.held.has(id) ||
       world.goods.has(id) ||
       changes.fields.has(id) ||
       jobs.spots.has(id) ||
@@ -212,6 +213,7 @@ export class Cultivation {
         !this.l.entrance(p) &&
         finder.policy('carrier').canStand(p) &&
         world.tiles[index(world, p)].owner === w.owner &&
+        !this.s.frontier?.clearance.held.has(index(world,p)) &&
         changes.canStore(p, 'grain', w.owner, amount)
     )
     if (!spot) return 'wait'

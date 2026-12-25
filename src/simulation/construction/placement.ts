@@ -14,7 +14,7 @@ export function blueprint(kind: Plan, center: Cell, id: number, owner = 1): Buil
     footprint: def.footprint.map(at), entrances: def.entrances.map(at) }
 }
 
-export function placement(s: WorkerSystem, b: Building): string {
+export function placement(s: WorkerSystem, b: Building, allowPeople=false): string {
   const { changes, traffic, finder } = s, { world } = changes
   const def = definitions[b.kind], policy = finder.policy('carrier')
   const entries = world.buildings.flatMap(other => other.entrances)
@@ -24,7 +24,7 @@ export function placement(s: WorkerSystem, b: Building): string {
     if (!inBounds(world, p)) return '超出地圖邊界'
     const id = index(world, p), t = world.tiles[id]
     if (!def.terrain.includes(t.terrain)) return '水域、岩地或山脈無法建造'
-    if (t.owner !== b.owner && !world.atlas?.mode.outside) return '超出我方領土'
+    if (t.owner !== b.owner && (t.owner!==null || b.kind==='expansionOutpost'||!world.atlas?.mode.outside)) return '超出我方領土'
     if (changes.buildingAt(p)) return '與建築或工地重疊'
     if (entries.some(e => !distance(e, p))) return '必須保留既有入口'
     if (world.barriers.has(id)) return '有臨時路障'
@@ -33,10 +33,13 @@ export function placement(s: WorkerSystem, b: Building): string {
     if (world.goods.has(id)) return '請等搬運工取走地面物資'
     if (t.slope > def.slope) return '坡度過陡'
     if (blocked.has(id)) {
-      if (!traffic.free(p)) return '工人正在使用此格'
+      if (!allowPeople&&!traffic.free(p)) return '工人正在使用此格'
       heights.push(t.height)
     } else if (!policy.canStand(p)) return '搬運工無法使用入口'
   }
+  if(b.kind==='expansionOutpost'&&!s.frontier)return '此局未啟用動態領土'
+  const issue=s.frontier?.location(b)
+  if(issue)return issue
   const special = s.logistics?.industry.placement(b,blocked)
   if(special)return special
   if (b.kind === 'well' && !aquifer(world,b)) return '水井需要濕潤低地'

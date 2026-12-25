@@ -20,6 +20,7 @@ export function capture({ simulation, crew }: Game): SimulationState {
   logistics.industry.audit()
   // Select only simulation records. No references escape the synchronous boundary.
   const data: SimulationState = {
+    frontier:crew.frontier?.checkpoint()??null,
     player: { id: 1 },
     clock,
     world: {

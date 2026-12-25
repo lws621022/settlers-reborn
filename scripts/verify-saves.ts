@@ -1,13 +1,13 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { strict as assert } from 'node:assert'
-import { compare, replay, roundTrip } from './save-replay'
+import { historical, compare, replay, roundTrip } from './save-replay'
 import { startGame, run } from './save-scenario'
 import { snapshot, capture } from '../src/save/snapshot'
 import { seal, serialize, decode } from '../src/save/codec'
 import { restore } from '../src/save/restore'
 import { digest } from '../src/save/checksum'
 
-const report = await replay()
+const report = await replay(true)
 console.log(report)
 const g = startGame()
 run(g, 11500)
@@ -21,7 +21,7 @@ const file = serialize(await seal({ ...draft, createdAt: stamp, modifiedAt: stam
 const test = restore((await decode(file)).state)
 if ((await digest(capture(g))) !== (await digest(capture(test)))) throw Error('示範檔不一致')
 if (process.argv.includes('--write')) {
-  await writeFile('docs/v09-save-replay.json', JSON.stringify(report, null, 2) + '\n')
+  await writeFile('docs/v010-save-replay.json', JSON.stringify(report, null, 2) + '\n')
   // Keep the released V0.7 demo immutable. V0.8 ships a separate industrial example.
 } else {
   const demo = restore((await decode(await readFile('docs/demo.settlers.json', 'utf8'))).state)
@@ -31,7 +31,7 @@ if (process.argv.includes('--write')) {
   assert.deepEqual({...current.logistics.industry,nodes:[]},{...migrated.logistics.industry,nodes:[]})
   assert.deepEqual(migrated.logistics.industry.nodes.map(({next,...d})=>d),current.logistics.industry.nodes.map(({next,...d})=>d))
   migrated.logistics.industry=current.logistics.industry
-  assert.equal(await digest(migrated),await digest(current))
+  assert.equal(await digest(historical(migrated)),await digest(historical(current)))
   demo.crew.destroy()
   assert.deepEqual(report, JSON.parse(await readFile('docs/v08-save-replay.json', 'utf8')))
 }

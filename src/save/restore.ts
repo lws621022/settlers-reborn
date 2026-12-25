@@ -1,3 +1,4 @@
+import { TerritorySystem } from '../simulation/territory/system'
 import { WorldChanges } from '../world/changes'
 import { index } from '../world/hex'
 import type { World } from '../world/model'
@@ -11,7 +12,7 @@ import { validateState, audit } from './validation'
 
 /** Build new objects in dependency order. The caller swaps sessions only after all checks pass. */
 export function restore(input: SimulationState): Game {
-  const { world: v, crew: data, clock, logistics } = validateState(input)
+  const { frontier, world: v, crew: data, clock, logistics } = validateState(input)
   const { width, height, seed, generatorVersion, buildings } = v
   const world: World = {
     width,
@@ -46,6 +47,8 @@ export function restore(input: SimulationState): Game {
   const crew = new WorkerSystem(changes, data.config, workers)
   crew.resume(data)
   Logistics.resume(crew, logistics)
+  if(frontier) new TerritorySystem(crew,frontier.fog).resume(frontier)
+  else if(buildings.some(b=>b.kind==='expansionOutpost')||workers.some(w=>w.profession==='explorer'))throw Error('缺少領土資料')
   const simulation = new Simulation(world, [crew])
   simulation.resume(clock)
   audit(crew)

@@ -4,6 +4,7 @@ import { byId, notify } from './hud'
 import { plans, type Plan } from '../simulation/construction/placement'
 import { materials, sum, type Stock } from '../simulation/logistics/inventory'
 import type { Site } from '../simulation/construction/system'
+import { disk } from '../simulation/territory/influence'
 import type { Point } from '../world/hex'
 import defs from '../data/buildings.json'
 import rules from '../data/logistics.json'
@@ -12,6 +13,7 @@ import atlas from '../data/art.json'
 const labels = { Planned: '已放置', Clearing: '整地中', WaitingMaterials: '等待材料', Ready: '備料完成',
   Building: '施工中', Completed: '已完工', Cancelled: '已取消' }
 const usage = {
+  expansionOutpost:'己方領土邊緣。完工後逐圈拓荒，最多八格。',
   fishery:'漁夫在六格內的魚群岸邊工作。',piggery:'小麥和水飼育家畜。',butchery:'每頭家畜供應兩份肉。',
   coalMine:'已探明煤脈五格內。礦工需鎬和麵包。',ironMine:'已探明鐵脈五格內。礦工需鎬和肉類。',goldMine:'已探明金脈五格內。礦工需鎬和魚肉。',
   ironWorks:'鐵礦石與煤炭煉成鐵錠。',goldWorks:'金礦石與煤炭煉成金錠。',armoury:'生產劍或弓。按 E 切換配方。',
@@ -20,7 +22,7 @@ const usage = {
   smithy:'工具匠用鐵錠與木板製作工具。按 E 選擇種類。', villa:'提供 10 個入住名額。', manor:'提供 20 個入住名額。',
   hall: '城鎮中心提供初始倉儲。', lodge: '伐木工將在據點範圍內採集樹木。', quarry: '採石工將在據點範圍內採集石材。',
   mill: '鋸木工持鋸子將 1 原木鋸成 1 木板。', house: '提供 5 個入住名額。',
-  depot: '提供 300 單位倉儲與兩個入口。', tower: '可建造與拆除，尚未開放領土擴張。',
+  depot: '提供 300 單位倉儲與兩個入口。', tower: '舊式塔樓。拓荒請使用拓荒哨站。',
 }
 const stock = (q: Partial<Stock>) => materials.filter(k => q[k]).map(k => rules.materials[k].name + ' ' + q[k]).join(' · ') || '空'
 const name = (a: Site) => defs[a.building.kind].name + ' #' + a.building.id
@@ -140,12 +142,22 @@ export class ConstructionPanel {
     const p = map.pick(point)
     if (this.plan) {
       const { reason } = this.c.preview(this.plan, p)
-      if (reason) { set('place-hint', reason); notify(reason); return true }
+      if(reason){
+        let suggestion=''
+        const kind=this.plan
+        if(reason!=='需要目前視野')disk(map.world,p,4,id=>{
+          if(suggestion)return
+          const t=map.world.tiles[id]
+          if(!this.c!.preview(kind,t).reason)suggestion=' · 可試 '+t.col+','+t.row
+        })
+        set('place-hint',reason+suggestion);notify(reason+suggestion);return true
+      }
       this.c.place(this.plan, p)
       this.close()
       if (!simulation.speed) notify('藍圖已排入，恢復遊戲後檢查占地')
       return true
     }
+    if(map.vision?.live(p)===false)return true
     if (scene.workers.pick(point, camera.zoom)) return false
     const b = changes.buildingAt(p)
     if (!b) return false
@@ -170,10 +182,10 @@ export class ConstructionPanel {
       const key = [crew.tick, p.col, p.row, crew.changes.revision].join()
       if (key === this.lastPreview) return
       this.lastPreview = key
-      const { building, reason } = c.preview(this.plan, p)
+      const { building, reason, waiting } = c.preview(this.plan, p)
       scene.preview(building, !reason)
       byId('placement').classList.toggle('invalid', !!reason)
-      set('place-hint', reason || '可建造 · 金色為入口')
+      set('place-hint', reason || (waiting?'可預約 · 等工人走出地基':'可建造 · 金色為入口'))
       return
     }
     if (this.panel.hidden || (this.elapsed += ms) < 150) return

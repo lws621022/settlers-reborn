@@ -1,4 +1,5 @@
 {
+  "expansionOutpost": {"file":"outpost.svg","frame":[0,0,320,384],"anchor":0.88},
   "fishery": {"file":"industry.png","frame":[4,0,405,409],"anchor":0.86},
   "piggery": {"file":"industry.png","frame":[420,0,406,409],"anchor":0.86},
   "butchery": {"file":"industry.png","frame":[840,0,412,409],"anchor":0.86},

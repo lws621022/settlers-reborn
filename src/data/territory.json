@@ -1,0 +1,5 @@
+{
+  "vision": { "hall": 14, "expansionOutpost": 12, "building": 5, "worker": 4, "explorer": 9 },
+  "growthInterval": 12, "edgeDepth": 2, "surveyTicks": 28, "retryTicks": 80, "frontierLimit": 8192,
+  "crowd": 80, "keepOpen": 3, "clearBudget": 6, "idleRadius": 6, "outerReserve": 0.18, "relayRadius": 40, "relayInterval": 12
+}

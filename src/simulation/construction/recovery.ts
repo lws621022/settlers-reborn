@@ -11,12 +11,13 @@ export function recover(l: Logistics, building: Building, spent: Stock, release:
   const owned = ports.filter(p => p.building === building)
   const recovered = quantities()
   const free = new Set<number>()
+  const after=building.kind==='expansionOutpost'?s.frontier?.union(building.id):undefined
   const queue = [...building.entrances]
   const seen = new Set(queue.map(p => index(world, p)))
   const policy = s.finder.policy('carrier')
   for (const p of queue) {
     if (!policy.canStand(p)) continue
-    if (!l.entrance(p) && world.tiles[index(world, p)].owner === building.owner) free.add(index(world, p))
+    if ((!after||after.has(index(world,p)))&&!s.frontier?.clearance.held.has(index(world,p))&&!l.entrance(p) && world.tiles[index(world, p)].owner === building.owner) free.add(index(world, p))
     for (const n of neighbors(world, p)) {
       const id = index(world, n)
       if (seen.has(id) || distance(n, building) > rules.salvageRadius || !Number.isFinite(policy.cost(p, n))) continue

@@ -1,3 +1,4 @@
+import { TerritorySystem } from './territory/system'
 import type { Game } from '../save/schema'
 import type { DraftWorld, Mode, Allowance } from '../world/atlas'
 import { validateMap } from '../world/validate-map'
@@ -13,6 +14,7 @@ import rules from '../data/logistics.json'
 import workers from '../data/workers.json'
 
 export interface Opening extends Mode {
+  fog?: boolean
   population: number
   supplies: Allowance
 }
@@ -44,11 +46,12 @@ export function startRegion(
     footprint: [c, ...neighbors(w, c)],
     entrances: [{ col: c.col, row: c.row + 2 }],
   })
-  const crew = new WorkerSystem(changes, { count })
+  const crew = new WorkerSystem(changes,{count},undefined,undefined,opening.fog!==undefined)
   if (!crew.workers.length) {
     crew.destroy()
     throw Error('沒有合法出生格')
   }
   new Logistics(crew, staff, true, false, supplies)
+  if(opening.fog!==undefined)new TerritorySystem(crew,opening.fog)
   return { crew, simulation: new Simulation(w, [crew]) }
 }
