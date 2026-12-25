@@ -1,6 +1,17 @@
 # Settlers Reborn
 
-**Settlers Reborn V0.9** 是繁體中文的 2.5D 即時聚落模擬。從 20 位居民開始，安排造林、耕作、磨粉和烘焙。每一批成品都需要工人到崗，原料由搬運工實際運抵。
+**Settlers Reborn V0.10** 是繁體中文的 2.5D 即時聚落模擬。從 20 位居民開始，安排造林、耕作、磨粉和烘焙。每一批成品都需要工人到崗，原料由搬運工實際運抵。
+
+## V0.10 動態領土、探索與戰爭迷霧
+
+![哨站與領土管理面板](docs/territory-panel.png)
+
+1. 按 **M → 新遊戲設定 → 開局**，確認「戰爭迷霧」已勾選。快速開局保留完整視野。開發伺服器可直接進入[有迷霧的固定種子快速局](http://localhost:5173/?seed=240618&fog=1)。
+2. 按 **T** 或點小地圖上方「領土與探索」，指定一或多個目標，或啟動自動探索。若人手不足，在 **E** 降低一個現有職業的目標人數，騰出一般居民。探險員負責視野，礦種仍需地質探勘。
+3. 按 **C → 拓荒哨站**。先備好木板，選擇自家邊界內有合法出入口的陸地。有人擋住時可先預約，工人會自行清場。完工後逐圈擴張。**B** 切換邊界。
+4. 想驗證三礦，選地圖「赤砂三泉」或勾選「生成時確保可接近煤、鐵、金礦」再生成。編輯器的預覽不改變正式遊戲。
+
+[施工對照、量測與操作](docs/TERRITORY.md) · [迷霧與讀檔](docs/VISION.md) · [窄螢幕](docs/territory-portrait.png) · [大型聚落](docs/territory-district.png)
 
 ![世界地圖編輯器中的群島、六鄰接地貌與畫筆工具](docs/atlas-editor.png)
 
@@ -8,11 +19,11 @@
 
 按 **M** 打開遊戲選單。選「新遊戲設定」調整世界，或選「地圖編輯器」在獨立草稿上繪製。可從「生成」分頁直接選取蘆溪渡、潮汐諸島、雪鷹隘口或琥珀泉。取消後原局會繼續，確認「開始遊戲」才會替換原局。「開始新遊戲」仍提供舊版 128 × 128 的隨機快速開局。
 
-「開局」可選正常經濟或自由建設，調整人口、物資、快速施工和領土限制。分享地圖請用「分享」匯出 `.settlersmap.json`。要保留聚落進度請在正式遊戲中存檔，格式 3 相容舊格式 1 與 2。512 × 512 為實驗尺寸，建議先用 128 或 256。
+「開局」可選正常經濟或自由建設，調整人口、物資、快速施工和領土限制。分享地圖請用「分享」匯出 `.settlersmap.json`。要保留聚落進度請在正式遊戲中存檔，格式 4 相容舊格式 1、2、3。512 × 512 為實驗尺寸，建議先用 128 或 256。
 
 [編輯器圖解、範例檔與實測](docs/MAP_EDITOR.md) · [桌機](docs/atlas-editor.png) · [窄螢幕](docs/atlas-mobile.png) · [實際聚落](docs/atlas-desert.png)
 
-套件 `0.9.0` 待實機驗收。[v0.8.0](https://github.com/lws621022/settlers-reborn/tree/v0.8.0) 已驗收，指向 `f414311`。用 `git diff v0.8.0 HEAD` 檢視差異。
+套件 `0.10.0` 待實機驗收。[v0.9.0](https://github.com/lws621022/settlers-reborn/tree/v0.9.0) 已驗收，指向 `b65a86d`。用 `git diff v0.9.0 HEAD` 檢視差異。
 
 ## V0.8 產業擴充驗收
 
@@ -136,7 +147,9 @@ npm run dev
 | `npm run check` | 依序執行單元測試、建置和瀏覽器測試 |
 | `npm run bench:industry` | 4848 埠，30 分鐘實時完整生產線及四組 90 秒分級測試。可選 `-- --long` 或 `-- --scale`，另用 `-- --district` 量測不同分工 |
 | `npm run verify:industry -- --long --scale --district` | 重播示範檔、五個完整狀態摘要及所有產業量測的實際結束 tick |
-| `npm run verify:saves` | 對照連續模擬與重新載入的完整狀態，檢查範例與已記錄摘要。加 `-- --samples` 重播原始量測的 32 個時點，加 `-- --samples --scale` 重播[場景回收修正後的 12 個時點](docs/saves-scale.json)。加 `-- --samples --current` 重播 V0.8 分級樣本。加 `-- --samples --maps` 重播 V0.9 分級樣本 |
+| `npm run bench:territory` | 實際居民、哨站、產業與視野對照。分開執行 `-- --repeat`、`-- --photos` 及 `npm run bench:territory:long` |
+| `npm run verify:territory` | 相同 tick 施工對照、各組模擬重播及完整摘要 |
+| `npm run verify:saves` | 對照連續模擬與重新載入的完整狀態，檢查範例與已記錄摘要。加 `-- --samples` 重播原始量測的 32 個時點，加 `-- --samples --scale` 重播[場景回收修正後的 12 個時點](docs/saves-scale.json)。加 `-- --samples --current` 重播 V0.8 分級樣本。加 `-- --samples --maps` 重播 V0.9 分級樣本。加 `-- --samples --territory` 核對 V0.10 四級量測 |
 | `npm run bench:saves` | 4844 埠的 30 分鐘混合存讀檔及 20 至 1000 人量測。分別以 `-- --long`、`-- --scale` 選擇單一類別 |
 | `node scripts/check-save-lifecycle.mjs` | 正式建置後在 4845 埠進行 12 輪示範檔讀取與地圖切換，檢查釋放後的記憶體和監聽器數量 |
 | `npm run samples:maps` | 依固定種子重建四張原創地圖，驗證匯入匯出 |
