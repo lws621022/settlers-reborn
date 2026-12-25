@@ -15,6 +15,7 @@ export class Minimap {
   constructor(private readonly canvas: HTMLCanvasElement, private readonly map: Projection) {
     this.base.width = canvas.width = 512
     this.base.height = canvas.height = 304
+    if(map.vision?.fog){this.cells(map.world.tiles.map((_,i)=>i));return}
     if (map.world.atlas) { this.paint(map.world.tiles); return }
     // Use identical clipping for initial and subsequent passes at patch edges.
     for (let y = 0; y < canvas.height; y += 32) {
@@ -24,6 +25,7 @@ export class Minimap {
 
   /** Clip repaint to the damaged area, including old marker positions. */
   invalidate(ids: readonly number[]) {
+    if(this.map.vision?.fog){this.cells(ids);return}
     const { map, base } = this
     const sx = base.width / map.width, sy = base.height / map.height
     const patches = new Set<number>()
@@ -38,6 +40,21 @@ export class Minimap {
       }
     }
     for (const id of patches) this.patch((id % cols) * 32, Math.floor(id / cols) * 32)
+  }
+
+  // Disjoint pixel rectangles avoid rebuilding overlapping 32px patches on every sight event.
+  private cells(ids:readonly number[]){
+    const {map,base}=this,{world,vision}=map, ctx=base.getContext('2d')!
+    const w=base.width/world.width,h=base.height/world.height
+    for(const id of ids){
+      const t=world.tiles[id],x=Math.round((t.col+(t.row&1)*.5)*w),y=Math.round(t.row*h)
+      const tw=Math.round((t.col+1+(t.row&1)*.5)*w)-x,th=Math.round((t.row+1)*h)-y
+      const rgb=colors[t.terrain],r=world.resources.get(id)
+      ctx.fillStyle=!vision!.seen[id]?'#111e2a':world.goods.has(id)?'#ffe799':t.owner===1?'#2565bd':
+        r?.kind==='tree'?'#245731':r?.kind==='stone'?'#cabb98':'rgb('+rgb.join(',')+')'
+      ctx.fillRect(x,y,tw,th)
+      if(vision!.seen[id]&&!vision!.counts[id]){ctx.fillStyle='rgba(20,35,55,.65)';ctx.fillRect(x,y,tw,th)}
+    }
   }
 
   private patch(x: number, y: number) {
@@ -107,6 +124,11 @@ export class Minimap {
     ctx.clearRect(0, 0, canvas.width, canvas.height)
     ctx.drawImage(this.base, 0, 0)
     if(overlay)ctx.drawImage(overlay,0,0,canvas.width,canvas.height)
+    if(map.vision?.fog)for(const b of map.world.buildings){
+      const p=map.center(b)
+      ctx.fillStyle=b.owner===1?'#fff6bf':'#d47564'
+      ctx.beginPath();ctx.arc(p.x/map.width*canvas.width,p.y/map.height*canvas.height,5,0,2*Math.PI);ctx.fill()
+    }
     if (map.world.atlas && !map.world.buildings.length) {
       map.world.atlas.starts.forEach((p,i)=>{
         const c=map.center(p)

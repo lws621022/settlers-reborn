@@ -10,7 +10,7 @@ function stats(data:number[]){
  const q=(n:number)=>sorted[Math.ceil(n*sorted.length)-1]
  return {n:sorted.length,p50:q(.5),p95:q(.95),p99:q(.99),max:q(1),mean:data.reduce((a,b)=>a+b,0)/data.length}
 }
-export function run(access:{load:(game:Game)=>void;freeze:(v:boolean)=>void;current:()=>MapSession}){
+export function run(access:{load:(game:Game)=>void;freeze:(v:boolean)=>void;current:()=>MapSession},renderer?:object){
  const q=new URLSearchParams(window.location.search), size=Number(q.get('size')), count=Number(q.get('count')),fog=q.get('fog')==='1'
  const start=performance.now()
  const game=district(size,count,fog)
@@ -56,6 +56,23 @@ export function run(access:{load:(game:Game)=>void;freeze:(v:boolean)=>void;curr
    }
    return
  }
+ const stages:Record<string,number[]>={}
+ if(q.has('profile')){
+   const a=access.current()
+   function measure(target:object|undefined,key:string,name:string){
+     if(!target)return
+     const t=target as Record<string,(...args:unknown[])=>unknown>,old=t[key]
+     const list:number[]=stages[name]=[]
+     t[key]=function(...args){const now=performance.now();const r=old.apply(this,args);list.push(performance.now()-now);return r}
+   }
+   measure(a,'present','view')
+   measure(a.hud,'invalidate','minimap')
+   measure(a.fog,'update','fog')
+   measure(a.scene.ground,'update','ground')
+   measure(a.scene.workers,'update','workers')
+   measure(a.scene,'update','scene')
+   measure(renderer,'render','render')
+ }
  const comparison=q.has('comparison'),duration=Number(q.get('ms'))
  const {sample,summary}=scenario(game,comparison,true)
  const frames:number[]=[],vision:number[]=[],paths:number[]=[],updates:number[]=[],growth:number[]=[]
@@ -74,7 +91,7 @@ export function run(access:{load:(game:Game)=>void;freeze:(v:boolean)=>void;curr
    if(now-ready<duration||(!comparison&&duration>6000&&!c.demolished&&now-ready<60000)){requestAnimationFrame(frame);return}
    access.freeze(true)
    l.industry.audit();l.ledger.verify(false);l.shipping.audit();l.population!.verify(false)
-   window.frontierSample={...summary(),size,count,fog,comparison,heapStart,heapEnd:heap(),wallMs:now-ready,
+   window.frontierSample={...summary(),stages:Object.fromEntries(Object.entries(stages).map(([k,v])=>[k,stats(v)])),size,count,fog,comparison,heapStart,heapEnd:heap(),wallMs:now-ready,
      loadMs:ready-start,fps:1000*frames.length/(now-ready),frameMs:stats(frames),updateMs:stats(updates),sightMs:stats(vision),
      searchMs:stats(paths),expansionMs:growth.length?stats(growth):null,gateMax:l.shipping.gateMax}
  }

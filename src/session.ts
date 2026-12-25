@@ -70,6 +70,7 @@ export class MapSession {
         change={...change,ids}
       }
       this.scene.invalidate(change)
+      if(change.kind==='terrain')this.fog?.invalidate(change.ids)
       for (const id of change.ids) this.dirty.add(id)
     })
     this.simulation = restored?.simulation ?? new Simulation(world, [this.crew])
@@ -87,6 +88,7 @@ export class MapSession {
     if(display?.vision.changed.size){
       const ids=[...display.vision.changed]
       display.vision.changed.clear()
+      this.fog?.invalidate(ids)
       const land=display.refresh(ids)
       display.buildings()
       for(const id of ids)this.dirty.add(id)
@@ -120,6 +122,7 @@ export class MapSession {
   destroy() {
     this.stop()
     this.crew.destroy()
+    this.fog?.destroy()
     this.scene.destroy()
   }
 }

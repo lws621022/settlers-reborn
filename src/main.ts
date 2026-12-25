@@ -222,7 +222,7 @@ async function start() {
   }
   if(import.meta.env.MODE==='territory-bench'){
     const {run}=await import('../scripts/territory-sample')
-    run(gameAccess)
+    run(gameAccess,app.renderer)
   }
   app.start()
   if (import.meta.env.MODE === 'worker-bench') {

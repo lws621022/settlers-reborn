@@ -1,0 +1,68 @@
+[
+  {
+    "coordinated": false,
+    "seed": 240618,
+    "ticks": 7213,
+    "initial": 1000,
+    "forest": 52,
+    "deliveries": 155,
+    "retries": 2452,
+    "buildings": 12,
+    "gateTicks": 39029,
+    "ratio": 15.819354838709678,
+    "causes": {
+      "gate": 132,
+      "spot": 2101,
+      "collision": 219,
+      "invalid": 0,
+      "unreachable": 0,
+      "capacity": 0,
+      "other": 0
+    },
+    "placement": {
+      "可預約清場": 36,
+      "請先採完樹木或石材": 20,
+      "水域、岩地或山脈無法建造": 6,
+      "與建築或工地重疊": 9,
+      "已有施工計畫": 11,
+      "必須保留既有入口": 4,
+      "建築工沒有工作空間": 1,
+      "入口或通道將被封閉": 1
+    },
+    "balanceErrors": 0,
+    "populationErrors": 0
+  },
+  {
+    "coordinated": true,
+    "seed": 240618,
+    "ticks": 7213,
+    "initial": 1000,
+    "forest": 52,
+    "deliveries": 215,
+    "retries": 255,
+    "buildings": 15,
+    "gateTicks": 68219,
+    "ratio": 1.186046511627907,
+    "causes": {
+      "gate": 29,
+      "spot": 162,
+      "collision": 64,
+      "invalid": 0,
+      "unreachable": 0,
+      "capacity": 0,
+      "other": 0
+    },
+    "placement": {
+      "可預約清場": 36,
+      "請先採完樹木或石材": 20,
+      "水域、岩地或山脈無法建造": 6,
+      "與建築或工地重疊": 9,
+      "已有施工計畫": 11,
+      "必須保留既有入口": 4,
+      "建築工沒有工作空間": 1,
+      "入口或通道將被封閉": 1
+    },
+    "balanceErrors": 0,
+    "populationErrors": 0
+  }
+]

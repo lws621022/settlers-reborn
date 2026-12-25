@@ -231,9 +231,9 @@ export class Shipping {
     const options = this.stores.filter(b => (!target || target === b) && b.owner === w.owner && b.needs(kind) >= amount && this.allocation.allowed(b,kind))
       .sort((a, b) => Number(a === previous) - Number(b === previous)
         || this.rank(b) - this.rank(a) || this.allocation.compare(a,b,kind)
-        || distance(from, a.building) - distance(from, b.building))
+        || (this.s.coordinated? 3*(a.receipts.size-b.receipts.size):0) || distance(from, a.building) - distance(from, b.building))
     for (const store of options) {
-      if (store.receipts.size >= rules.inboundPerDoor * store.building.entrances.length) continue
+      if (store.receipts.size >= (this.s.coordinated?4:rules.inboundPerDoor) * store.building.entrances.length) continue
       const doors = store.building.entrances.filter(e => carrier.canStand(e))
       const entrance = doors[this.doorOrder++ % doors.length]
       if (!entrance) continue
@@ -295,15 +295,16 @@ export class Shipping {
       waiting.map(d => ({ ...d, score: score(d) }))
     for (const b of this.stores) {
       if (!b.active || (b.port !== 'warehouse' && b.port !== 'output')) continue
+      if(this.s.coordinated&&b.withdrawals.size>=6)continue
       const doors = b.building.entrances.filter(e => this.s.finder.policy('carrier').canStand(e))
       if (!doors.length) continue
       for (const kind of materials) {
         if (!b.free(kind)) continue
         const key = -b.id + ':' + kind
-        const to = destinations.filter(d => d.owner === b.owner && d.building !== b.building && d.needs(kind) && this.allocation.allowed(d,kind)
+        const to = destinations.filter(d => d.owner === b.owner && d.building !== b.building && (!this.s.coordinated||d.receipts.size<4)&& d.needs(kind) && this.allocation.allowed(d,kind)
           && (b.port === 'output' || d.port !== 'warehouse')
           && tick >= (this.retries.get(key + ':' + d.id) ?? 0))
-          .sort((x, y) => this.rank(y) - this.rank(x) || this.allocation.compare(x,y,kind) || distance(x.building, b.building) - distance(y.building, b.building))[0]
+          .sort((x, y) => this.rank(y) - this.rank(x) || this.allocation.compare(x,y,kind) || (this.s.coordinated?3*(x.receipts.size-y.receipts.size):0) || distance(x.building, b.building) - distance(y.building, b.building))[0]
         if (!to) continue
         const since = this.waitingSince.get(key) ?? tick
         this.waitingSince.set(key, since)

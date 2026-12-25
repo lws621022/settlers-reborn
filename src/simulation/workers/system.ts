@@ -30,6 +30,9 @@ export class WorkerSystem implements SimulationSystem {
   arrived = 0
   blocked = 0
   shippingRetries = 0
+  // Interval diagnostics only. These counters never participate in dispatch.
+  readonly retriesByCause={gate:0,spot:0,collision:0,invalid:0,unreachable:0,capacity:0,other:0}
+  coordinated=false
   recoveries = 0
   recovered = 0
   autonomous = true
@@ -152,10 +155,16 @@ export class WorkerSystem implements SimulationSystem {
       this.end(job, 'failed')
       return
     }
-    if (job && 'shipment' in job.task) this.shippingRetries++
+    if (job && 'shipment' in job.task) {
+      this.shippingRetries++
+      const t=this.logistics?.shipping.get(w)
+      const cause=!t?'other':!t.store.active?'invalid':!t.store.receipts.has(t.id)?'capacity':unreachable?'unreachable':
+        this.logistics!.entrance(job.task.cell)?'gate':!this.traffic.free(job.task.cell)?'spot':'collision'
+      this.retriesByCause[cause]++
+    }
     if (job && unreachable) this.jobs.alternative(job, w)
     w.state = 'Recovering'
-    w.delay = this.config.retryTicks + (w.id % 4)
+    w.delay = this.config.retryTicks + (w.id % 4) + (this.coordinated && job && 'shipment' in job.task ? 5*job.retries+w.id%9 : 0)
   }
 
   private validate() {
@@ -270,7 +279,9 @@ export class WorkerSystem implements SimulationSystem {
       else if (action === 'waiting') {
         if (w.state !== 'Blocked') this.blocked++
         w.state = 'Blocked'
-        if (++w.wait >= this.config.blockedTicks) this.recover(w)
+        const job=w.jobId&&this.jobs.all.get(w.jobId)
+        const freight=this.coordinated&&job&&'shipment' in job.task
+        if (++w.wait >= this.config.blockedTicks+(freight?30:0)) this.recover(w)
       }
     }
     for (const w of this.workers) {

@@ -1,4 +1,4 @@
-import { Graphics } from 'pixi.js'
+import { Container, Sprite, Texture } from 'pixi.js'
 import { index, neighbor } from '../world/hex'
 import type { Field, World } from '../world/model'
 import { Visibility, type VisionSystem } from '../simulation/territory/vision'
@@ -47,46 +47,94 @@ export class PlayerMap {
   }
 }
 
-/** Padded, camera-local polygons use the same shared projected vertices as the terrain. */
+
+const side=384
+const fade=[[90,.06],[68,.12],[48,.17],[30,.26],[18,.33],[10,.45],[4,.64]]
+type Chunk={canvas:HTMLCanvasElement; sprite:Sprite; dirty:boolean}
 export class FogOfWar {
-  readonly layer=new Graphics()
+  readonly layer=new Container()
+  private cache=new Map<string,Chunk>()
+  private lastOutline=false
   private key=''
   outline=false
   constructor(private map:Projection,private vision:VisionSystem){}
-  update(camera:Camera){
-    const {map,vision:v}=this,b=camera.bounds
-    const key=[v.revision,Math.floor(b.left/140),Math.floor(b.top/140),Math.floor(b.right/140),Math.floor(b.bottom/140),this.outline].join('/')
-    if(key===this.key)return
-    this.key=key
-    const g=this.layer.clear()
-    const edges:number[][]=[]
-    for(const t of map.visible(b,175)){
-      const id=index(map.world,t),state=v.state(id)
-      if(state===Visibility.Visible&&!this.outline&&[0,1,2,3,4,5].every(i=>v.known(neighbor(t,i))))continue
+  invalidate(ids:readonly number[]){
+    this.key=''
+    for(const id of ids){
+      const {x,y}=this.map.centers[id]
+      for(let i=Math.floor((x-130)/side);i<=Math.floor((x+130)/side);i++)
+        for(let j=Math.floor((y-155)/side);j<=Math.floor((y+155)/side);j++){
+          const chunk=this.cache.get(i+':'+j)
+          if(chunk)chunk.dirty=true
+        }
+    }
+  }
+  private raster(x:number,y:number,c:Chunk){
+    const ctx=c.canvas.getContext('2d')!,{map,vision:v}=this
+    ctx.setTransform(1,0,0,1,-x,-y)
+    ctx.clearRect(x,y,side,side)
+    const fog=new Path2D(),memory=new Path2D(),coast=new Path2D(),outline=new Path2D()
+    for(const t of map.visible({left:x,top:y,right:x+side,bottom:y+side},100)){
+      const state=v.state(index(map.world,t))
       const pts=map.corners(t)
       if(state!==Visibility.Visible){
-        const hidden=state===Visibility.Unexplored
-        const color=hidden?0x111e2a:0x253244
-        g.poly(pts.flatMap(p=>[p.x,p.y])).fill({color,alpha:hidden?1:.59})
-        if(hidden)g.stroke({color,width:1.6})
+        const shape=state===Visibility.Unexplored?fog:memory
+        shape.moveTo(pts[0].x,pts[0].y)
+        for(let i=1;i<6;i++)shape.lineTo(pts[i].x,pts[i].y)
+        shape.closePath()
       }
+      if(!state)continue
       for(let i=0;i<6;i++){
         const q=neighbor(t,i)
         if(!inBounds(map.world,q))continue
         const other=v.state(index(map.world,q))
         if(other>=state)continue
-        const a=pts[i],c=pts[(i+1)%6]
-        if(other===Visibility.Unexplored){
-          edges.push([a.x,a.y,c.x,c.y])
-        }
-        if(this.outline&&state===Visibility.Visible)
-          g.moveTo(a.x,a.y).lineTo(c.x,c.y).stroke({color:0xffdc83,width:2,alpha:.94})
+        const a=pts[i],b=pts[(i+1)%6]
+        if(!other){coast.moveTo(a.x,a.y);coast.lineTo(b.x,b.y)}
+        if(this.outline&&state===Visibility.Visible){outline.moveTo(a.x,a.y);outline.lineTo(b.x,b.y)}
       }
     }
-    // Feather the frontier in projected space after the solid mask.
-    for(const [width,alpha] of [[95,.055],[79,.07],[66,.105],[53,.125],[42,.16],[33,.19],[24,.26],[16,.29],[10,.32],[6,.45],[3,.6]]){
-      for(const [x,y,u,t] of edges)g.moveTo(x,y).lineTo(u,t)
-      if(edges.length)g.stroke({color:0x111e2a,width,alpha,cap:'round'})
+    ctx.globalAlpha=1
+    ctx.fillStyle='rgba(37,50,68,.6)';ctx.fill(memory)
+    ctx.fillStyle=ctx.strokeStyle='#111e2a'
+    ctx.fill(fog);ctx.lineWidth=1.6;ctx.stroke(fog)
+    ctx.lineCap='round'
+    for(const [width,alpha] of fade){ctx.globalAlpha=alpha;ctx.lineWidth=width;ctx.stroke(coast)}
+    ctx.globalAlpha=1;ctx.strokeStyle='#ffdc83';ctx.lineWidth=2;ctx.stroke(outline)
+    c.sprite.texture.source.update()
+    c.dirty=false
+  }
+  update(camera:Camera){
+    const b=camera.bounds
+    const x0=Math.floor(b.left/side),x1=Math.ceil(b.right/side),y0=Math.floor(b.top/side),y1=Math.ceil(b.bottom/side)
+    const key=[x0,x1,y0,y1,this.outline].join('/')
+    if(key===this.key)return
+    this.key=key
+    for(const c of this.cache.values()){
+      c.sprite.visible=false
+      if(this.lastOutline!==this.outline)c.dirty=true
     }
+    this.lastOutline=this.outline
+    for(let j=y0;j<y1;j++)for(let i=x0;i<x1;i++){
+      const k=i+':'+j
+      let c=this.cache.get(k)
+      if(!c){
+        const canvas=document.createElement('canvas')
+        canvas.width=canvas.height=side
+        c={canvas,sprite:new Sprite(Texture.from(canvas,true)),dirty:true}
+        c.sprite.position.set(i*side,j*side)
+        this.layer.addChild(c.sprite)
+        this.cache.set(k,c)
+      }
+      c.sprite.visible=true
+      if(c.dirty)this.raster(i*side,j*side,c)
+    }
+    for(const [key,c] of this.cache)if(!c.sprite.visible&&this.cache.size>56){
+      c.sprite.destroy({texture:true,textureSource:true});this.cache.delete(key)
+    }
+  }
+  destroy(){
+    for(const c of this.cache.values())c.sprite.destroy({texture:true,textureSource:true})
+    this.cache.clear()
   }
 }

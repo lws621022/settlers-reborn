@@ -51,7 +51,7 @@ export class Gate {
     }
     const ranked = spaces.filter(p => free(p) && traffic.free(p) && distance(p, door) < d
       && !world.goods.has(index(world, p)))
-    const cost = (p: Cell) => 2 * distance(door, p) + distance(w.cell, p)
+    const cost = (p: Cell) => 2 * distance(door, p) + distance(w.cell, p) + (this.s.coordinated?neighbors(world,p).filter(q=>!traffic.free(q)).length:0)
     const spot = ranked.sort((a, b) => cost(a) - cost(b))[0]
     if (spot) return spot
     // A single-file corridor may have no wide waiting bay. Use the last approach
