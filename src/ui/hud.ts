@@ -57,6 +57,15 @@ export class Hud {
 
   showTile(t: Tile) {
     if (this.tile === t) return
+    if(this.map.vision?.known(t)===false){
+      this.tile=undefined
+      document.querySelector<HTMLElement>('.thumb')!.style.background='#121f2b'
+      byId('terrain').textContent='未探索'
+      for(const k of ['owner','altitude','slope'])byId(k).textContent='—'
+      byId('owner').classList.remove('owned')
+      byId('coords').textContent=t.col+', '+t.row
+      return
+    }
     if (t.terrain !== this.tile?.terrain) {
       const icon = document.querySelector<HTMLElement>('.thumb')!
       const biome = t.terrain
@@ -74,7 +83,7 @@ export class Hud {
       }
     }
     this.tile = t
-    byId('terrain').textContent = surfaceName(this.map.world,t) ?? names[t.terrain]
+    byId('terrain').textContent = (surfaceName(this.map.world,t) ?? names[t.terrain])+(this.map.vision?.live(t)===false?' · 記憶':'')
     byId('owner').textContent = t.owner === 1 ? '我方領土' : t.owner === null ? '無主地' : '其他領土'
     byId('owner').classList.toggle('owned', t.owner === 1)
     byId('coords').textContent = t.col + ', ' + t.row

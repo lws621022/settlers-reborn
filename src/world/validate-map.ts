@@ -6,7 +6,7 @@ import { base, type DraftWorld } from './atlas'
 import { offset, neighbors, index, inBounds, distance, type Cell } from './hex'
 
 export type Issue = { level: 'error' | 'warning'; message: string; cell?: Cell }
-export function validateMap(w: DraftWorld, changes = new WorldChanges({ ...w })): Issue[] {
+export function validateMap(w: DraftWorld, changes = new WorldChanges({ ...w }),access=new Set<number>()): Issue[] {
   const issues: Issue[] = []
   const problem = (message: string, cell?: Cell, level: Issue['level'] = 'error') => {
     issues.push({ message, cell, level })
@@ -30,7 +30,7 @@ export function validateMap(w: DraftWorld, changes = new WorldChanges({ ...w }))
     problem('界碑位置不合法')
   const policy = new MovementPolicy(changes, 'carrier')
   if (!starts.length || starts.length > 8) problem('需要一至八個玩家起點')
-  const access = new Set<number>()
+  access.clear()
   for (const [i, c] of starts.entries()) {
     const label = '起點 ' + (i + 1) + ' · '
     const door = { col: c.col, row: c.row + 2 }

@@ -133,6 +133,7 @@ export class WorkerPanel {
     if (this.assigning && this.layer.selected) {
       const { col, row } = map.pick(point)
       const cell = { col, row }
+      if(map.vision?.live(cell)===false){notify('請先派探險員取得視野');return}
       const kind = map.world.resources.get(index(map.world, cell))?.kind
       if (kind === 'tree' || kind === 'stone') this.order({ kind, cell })
       else if (crew.jobs.policy.canStand(cell)) this.order({ kind: 'move', cell })
@@ -157,7 +158,7 @@ export class WorkerPanel {
       (j.task.kind === 'harvest' && j.task.baseId ? ' · 據點 #' + j.task.baseId : '') + (j.spot ? '' : ' · 等候工作格')
       : t?.phase === 'checking' ? '確認載重路線' : w.cargo ? '等待倉庫入口' : '—')
     text('worker-cargo', w.cargo ? rules.materials[w.cargo.kind].name + ' × ' + w.cargo.amount : w.tool ? rules.materials[w.tool].name : '空手')
-    text('worker-goal', coords(w.cell) + ' → ' + coords(w.target))
+    text('worker-goal', coords(w.cell) + ' → ' + (w.target&&s.frontier?.vision.live(w.target)===false?'視野外':coords(w.target)))
   }
 
   update(ms: number) {

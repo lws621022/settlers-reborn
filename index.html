@@ -14,7 +14,7 @@
     <div class="hud" hidden>
       <header class="brand panel">
         <img src="./art/crest.svg" alt="">
-        <div><h1>Settlers Reborn</h1><div class="version"><b id="edition">聚落世界</b> <span>v0.9</span></div></div>
+        <div><h1>Settlers Reborn</h1><div class="version"><b id="edition">聚落世界</b> <span>v0.10</span></div></div>
       </header>
       <div class="crew-bar panel">
         <button id="workers" aria-label="工人管理" aria-expanded="false" title="工人管理 (J)"><i data-icon="crew"></i>工人 <strong id="worker-count">0</strong></button>
@@ -101,7 +101,23 @@
         <button class="panel help" id="help" title="操作說明 (?)" aria-label="操作說明" data-icon="help"></button>
         <button class="panel help" id="menu" aria-label="遊戲選單" aria-haspopup="dialog" data-icon="menu" title="遊戲選單與存讀檔 (M)"></button>
       </div>
+      <section id="frontier-panel" class="panel" hidden aria-label="領土與探索">
+        <header><img alt="" src="./art/outpost.svg"><div><h2>領土與探索</h2><small id="frontier-mode"></small></div><button id="close-frontier" aria-label="關閉探索">×</button></header>
+        <p id="frontier-stats"></p><div id="scout-track"><div id="scout-progress"></div></div>
+        <p id="survey-count"></p>
+        <div id="scout-actions">
+          <button id="explore-target" class="gold">指定探索</button>
+          <button id="recruit-explorer">招募探險員</button><button id="explore-auto">自動探索</button>
+          <button id="explore-stop">停止探索</button><button id="explore-home">返回城鎮</button>
+          <button id="show-claims">領土邊界</button><button id="show-sight">視野範圍</button>
+        </div>
+        <div id="scout-list"></div>
+      </section>
+      <div id="explore-prompt" class="panel" hidden>點選探索目的地<button id="stop-target">取消</button></div>
       <div id="map-frame" class="panel">
+        <button id="frontier" class="panel" title="領土與探索 (T)" aria-expanded="false">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="m16 1 3 12 10 3-10 3-3 12-3-12-10-3 10-3z" fill="#ba914f"/><circle cx="16" cy="16" r="2" fill="#28353b"/></svg>領土與探索
+        </button>
         <canvas id="minimap" aria-label="小地圖"></canvas>
         <div class="compass" aria-hidden="true">N<svg viewBox="0 0 44 48"><circle cx="22" cy="24" r="13" fill="#16303380" stroke="#dbc181" stroke-width="1.2"/><path d="M22 3l4 17 16 4-16 4-4 17-4-17-16-4 16-4z" fill="#f8e5ab" stroke="#63452b"/><path d="M22 3v21l4-4zm20 21H22l4 4zM22 45V24l-4 4zM2 24h20l-4-4z" fill="#95632f"/></svg></div>
         <b></b><b></b><b></b><b></b>

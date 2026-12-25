@@ -15,7 +15,7 @@ test('a queued role change waits for play and for the worker to collect the real
   const errors: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
   await open(page)
-  await expect(page.locator('.job-line')).toHaveCount(19)
+  await expect(page.locator('.job-line')).toHaveCount(20)
   await page.screenshot({ path: info.outputPath('economy.png') })
   await page.locator('#more-forester').click()
   await expect(page.locator('#target-forester')).toHaveValue('4')
@@ -61,7 +61,7 @@ test('portrait economy, priority sync and the new catalog are reachable with tou
   await page.locator('#economy').click()
   await page.locator('[data-eco="plants"]').click()
   await page.locator('#eco-build').click()
-  await expect(page.locator('#catalog button')).toHaveCount(23)
+  await expect(page.locator('#catalog button')).toHaveCount(24)
   await page.locator('[data-plan="manor"]').scrollIntoViewIfNeeded()
   await page.screenshot({ path: info.outputPath('buildings-portrait.png') })
   await page.locator('[data-plan="manor"]').click()

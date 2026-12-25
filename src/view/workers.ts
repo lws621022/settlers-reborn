@@ -58,10 +58,11 @@ export class WorkerLayer {
     const bounds = camera.bounds, g = this.overlay.clear()
     this.visible = 0
     for (const w of s.workers) {
+      if(this.map.vision?.live(w.cell)===false)continue
       const a = projectedPose(this.map, w.previous), b = projectedPose(this.map, w)
       const x = mix(a.x, b.x, alpha), y = mix(a.y, b.y, alpha)
       if (this.showSpots) {
-        if (w.target) {
+        if (w.target&&this.map.vision?.live(w.target)!==false) {
           const spot = this.map.center(w.target)
           g.ellipse(spot.x, spot.y, 17, 9).fill({ color: 0xf6bd42, alpha: .34 }).stroke({ color: 0xffdc7b, width: 1.6 })
         }
@@ -73,6 +74,7 @@ export class WorkerLayer {
       if (this.showRoutes && (!this.selected || this.selected === w) && w.path.length > w.cursor + 1) {
         g.moveTo(x, y)
         for (let i = w.cursor + 1; i < w.path.length; i++) {
+          if(this.map.vision?.live(w.path[i])===false)break
           const p = this.map.center(w.path[i])
           g.lineTo(p.x, p.y)
         }

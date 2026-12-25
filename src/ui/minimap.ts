@@ -83,6 +83,12 @@ export class Minimap {
         ctx.fillRect(x - 2, y - 2, 4, 4)
       }
     }
+    if(map.vision?.fog)for(const t of tiles){
+      const id=index(world,t)
+      if(map.vision.counts[id])continue
+      ctx.fillStyle=map.vision.seen[id]?'rgba(20,35,55,.65)':'#111e2a'
+      ctx.fillRect((t.col+(t.row&1)*.5)*w-1,t.row*h-1,w+2,h+2)
+    }
     for (const building of world.buildings) {
       const p = map.center(building)
       ctx.beginPath()
@@ -95,11 +101,12 @@ export class Minimap {
     }
   }
 
-  draw(camera: Camera) {
+  draw(camera: Camera, overlay?:HTMLCanvasElement) {
     const { canvas, map } = this
     const ctx = canvas.getContext('2d')!
     ctx.clearRect(0, 0, canvas.width, canvas.height)
     ctx.drawImage(this.base, 0, 0)
+    if(overlay)ctx.drawImage(overlay,0,0,canvas.width,canvas.height)
     if (map.world.atlas && !map.world.buildings.length) {
       map.world.atlas.starts.forEach((p,i)=>{
         const c=map.center(p)

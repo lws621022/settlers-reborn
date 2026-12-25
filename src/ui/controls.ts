@@ -14,7 +14,7 @@ const length = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y)
 const movements = new Set(['w', 'a', 's', 'd', 'arrowup', 'arrowleft', 'arrowdown', 'arrowright'])
 const hotkeys: Record<string, string> = {
   ' ': 'home', home: 'home', '+': 'in', '=': 'in', '-': 'out', '0': 'zoom',
-  e: 'economy', c: 'build', b: 'border', g: 'grid', f: 'full', p: 'paths', j: 'workers', l: 'stock', '?': 'help',
+  t:'frontier', e: 'economy', c: 'build', b: 'border', g: 'grid', f: 'full', p: 'paths', j: 'workers', l: 'stock', '?': 'help',
 }
 
 export class Controls {

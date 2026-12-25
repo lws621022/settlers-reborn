@@ -257,7 +257,7 @@ export class EconomyPanel {
         keep.value = String(policy.reserve[k])
     }
     const yields = l.cultivation!.yields
-    const { world } = l.s.changes
+    const { world } = this.session().map
     let mature = 0
     for (const r of world.resources.values()) {
       if (r.kind === 'tree' && world.tiles[index(world, r)].owner === 1) mature += r.amount

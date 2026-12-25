@@ -45,7 +45,7 @@ export class Scenery {
       objects.push({ key, x, y, width: w, tint, mirror, stage })
     }
     for (const t of map.visible(view, 180)) {
-      if (t.terrain === 'water') continue
+      if (map.vision?.known(t)===false||t.terrain === 'water') continue
       const p = map.center(t), id = index(world, t), res = world.resources.get(id)
       if (world.barriers.has(id)) add('barrier', p.x, p.y, 43)
       const crop = world.fields?.get(id)

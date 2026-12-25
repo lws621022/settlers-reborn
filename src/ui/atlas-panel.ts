@@ -13,7 +13,7 @@ import {
 import { startRegion, type Opening } from '../simulation/expedition'
 import { materials } from '../simulation/logistics/inventory'
 import type { Game } from '../save/schema'
-import { validateMap } from '../world/validate-map'
+import { surveyMap } from '../world/industry-map'
 import { exportMap, importMap, mapLimit } from '../world/map-file'
 import { type Tool, type Brush } from '../world/editor'
 import type { Point } from '../world/hex'
@@ -78,6 +78,16 @@ export class AtlasPanel {
     }
     btn('map-generate').onclick = () => this.generate()
     btn('map-random').onclick = () => this.generate(true)
+    select('draft-overlay').onchange=()=>{
+      const view=this.view,mode=select('draft-overlay').value
+      if(!view)return
+      if(mode==='claims'||mode==='none'){view.overlay(mode);return}
+      try{
+        const candidate=startRegion(view.world,{...this.opening(),fog:true})
+        view.overlay(mode,candidate.crew.frontier!.vision.seen)
+        candidate.crew.destroy()
+      }catch(e){select('draft-overlay').value='none';view.overlay('none');this.error(e)}
+    }
     btn('map-validate').onclick = () => this.validate(true)
     btn('map-play').onclick = () => this.play()
     btn('map-home').onclick = () => {
@@ -116,7 +126,7 @@ export class AtlasPanel {
     select('map-example').onchange = () => {
       const key = select('map-example').value
       select('map-example').value = ''
-      if (Object.hasOwn(regions, key))
+      if (Object.hasOwn(regions, key)||key==='oasis')
         void this.read(async () => {
           const r = await fetch(import.meta.env.BASE_URL + 'maps/' + key + '.settlersmap.json')
           if (!r.ok) throw Error('無法取得範例地圖')
@@ -236,6 +246,7 @@ export class AtlasPanel {
     }
     byId('supplied').textContent = Number.isFinite(total) ? String(total) : '數值錯誤'
     return {
+      fog:input('use-fog').checked,
       free: select('map-mode').value === 'free',
       population: number('map-pop'),
       supplies,
@@ -289,7 +300,7 @@ export class AtlasPanel {
         this.error(e)
       }
     }
-    worker.postMessage(settings)
+    worker.postMessage({...settings,minerals:input('need-ores').checked})
   }
   private install(w: DraftWorld, name: string, date: string, author = '') {
     const next = new DraftView(w, this.stage, this.textures, byId<HTMLCanvasElement>('map-mini'))
@@ -381,7 +392,10 @@ export class AtlasPanel {
       this.status('請先更新預覽。', true)
       return false
     }
-    const issues = validateMap(this.view.world, this.view.editor.changes)
+    const {issues,rows}=surveyMap(this.view.world,this.view.editor.changes)
+    byId('map-analysis').textContent=rows[0]+' · 礦床（可達 / 總量） '+rows.slice(1).join(' · ')
+    this.view.overlay('none')
+    select('draft-overlay').value='none'
     const count = issues.filter((i) => i.level === 'error').length
     btn('map-play').disabled = !!count
     this.status(

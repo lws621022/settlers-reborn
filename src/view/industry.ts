@@ -66,7 +66,7 @@ export class IndustryLayer {
     }
     const { nodes, surveys } = l.industry.state
     for (const d of this.nearby(nodes,camera)) {
-      if (!d.known) continue
+      if (s.frontier?.vision.live(d)===false||!d.known) continue
       const { x, y } = this.map.center(d)
       if (!visible(x, y)) continue
       if (d.kind !== 'fish') {
@@ -89,14 +89,22 @@ export class IndustryLayer {
       }
     }
     for (const o of surveys)
-      if (o.done && !nodes.some((d) => d.kind !== 'fish' && d.known && distance(o, d) <= cfg.probeRadius)) {
+      if (s.frontier?.vision.live(o)!==false&&o.done && !nodes.some((d) => d.kind !== 'fish' && d.known && distance(o, d) <= cfg.probeRadius)) {
         const { x, y } = this.map.center(o)
         if (visible(x, y)) sign(x, y, 0)
       }
+    for(const b of this.map.world.buildings)if(b.kind==='expansionOutpost'&&!b.stage&&this.map.vision?.live(b)!==false){
+      const p=this.map.center(b)
+      if(!visible(p.x,p.y))continue
+      const x=p.x,y=p.y-107,wave=Math.sin(t*.51+b.id)*2
+      g.poly([x,y,x+13,y-2+wave,x+23,y+1,x+16,y+6+wave,x+22,y+10,x+9,y+8+wave,x,y+9]).fill(0x1974b4).stroke({color:0xffd575,width:1.4})
+      g.circle(x+6,y+4,2.1).fill(0xffdf78)
+      g.circle(x+16,y+43,3+wave*.4).fill({color:0xffdb76,alpha:.54})
+    }
     for (const p of l.production.plants.values()) {
       const b = p.site.building,
         { x, y } = this.map.center(b)
-      if (!visible(x, y)) continue
+      if (this.map.vision?.live(b)===false||!visible(x, y)) continue
       if (b.kind === 'piggery' && (p.progress || p.product.stock.livestock)) {
         const size = p.product.stock.livestock ? 1 : 0.45 + (0.53 * p.progress) / p.recipe.work
         const px = x - 11 + 5 * Math.sin(t * 0.17),

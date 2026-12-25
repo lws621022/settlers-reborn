@@ -4,7 +4,7 @@ async function open(page: Page) {
   await page.goto('/?seed=240618')
   await page.locator('[data-speed="0"]').click()
   await page.keyboard.press('c')
-  await expect(page.locator('#catalog button')).toHaveCount(23)
+  await expect(page.locator('#catalog button')).toHaveCount(24)
   await expect(page.locator('#catalog img').first()).toHaveJSProperty('complete', true)
 }
 

@@ -51,6 +51,7 @@ export class PathTool {
   }
 
   private toggle(open: boolean, initializing=false) {
+    if(open&&this.session.fog){notify('尋路除錯需要完整視野，請在開局時關閉迷霧');return}
     if (open && !byId('crew-panel').hidden) byId('close-crew').click()
     if (open && !byId('logistics').hidden) byId('close-stock').click()
     this.panel.hidden = !open

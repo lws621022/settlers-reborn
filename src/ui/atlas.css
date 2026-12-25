@@ -341,3 +341,5 @@ body:has(#atlas[open]) :is(.hud, #nameplate) {
     max-width: 42vw;
   }
 }
+
+#map-analysis{padding:8px 0;color:#dac9a5;line-height:1.65;font-size:13px}

@@ -19,6 +19,10 @@ export class DraftView {
   private readonly mini: Minimap
   private markers = new Graphics()
   private nib = new Graphics()
+  private tint=new Graphics()
+  private mask?:HTMLCanvasElement
+  private mode='none'
+  private seen?:Uint8Array
   private readonly stop: () => void
   private revision = -1
   private dirty = new Set<number>()
@@ -34,7 +38,7 @@ export class DraftView {
     this.map = new Projection(world)
     this.camera = new Camera(this.map, viewport())
     this.scene = new Scene(this.map, textures)
-    this.scene.root.addChild(this.markers, this.nib)
+    this.scene.root.addChild(this.markers,this.tint, this.nib)
     this.mini = new Minimap(canvas, this.map)
     this.stop = this.editor.changes.subscribe((change) => {
       this.scene.invalidate(change)
@@ -121,6 +125,21 @@ export class DraftView {
       g.circle(x, y - 58, 3.8).fill(0xffd260)
     })
   }
+  overlay(mode:string,seen?:Uint8Array){
+    this.mode=mode;this.seen=seen;this.revision=-1
+    this.mask=undefined
+    if(mode==='none')return
+    // Build once per preview. A camera move only composites the cached overlay.
+    const mask=this.mask=document.createElement('canvas')
+    mask.width=this.world.width*2
+    mask.height=this.world.height
+    const ctx=mask.getContext('2d')!
+    ctx.fillStyle=mode==='claims'?'rgba(48,122,234,.55)':mode==='fog'?'#111e2a':'rgba(255,216,114,.45)'
+    for(const [i,t] of this.world.tiles.entries()){
+      if(mode==='claims'?t.owner===1:mode==='fog'?!seen?.[i]:seen?.[i])
+        ctx.fillRect(2*t.col+(t.row&1),t.row,2,1)
+    }
+  }
   render(grid: boolean) {
     const cam = this.camera
     if (innerWidth !== cam.viewport.width || innerHeight !== cam.viewport.height) {
@@ -135,8 +154,14 @@ export class DraftView {
     this.revision = cam.revision
     this.grid = grid
     this.scene.update(cam, grid, true)
-    this.mini.draw(cam)
+    this.mini.draw(cam,this.mask)
     this.drawMarkers()
+    const g=this.tint.clear()
+    if(this.mode!=='none')for(const t of this.map.visible(cam.bounds,60)){
+      const visible=!!this.seen?.[index(this.world,t)]
+      if(this.mode==='claims'?t.owner!==1:this.mode==='sight'?!visible:visible)continue
+      g.poly(this.map.corners(t).flatMap(p=>[p.x,p.y])).fill({color:this.mode==='fog'?0x111e2a:this.mode==='sight'?0xffd872:0x307aea,alpha:this.mode==='fog'?.99:.34})
+    }
   }
   destroy() {
     this.stop()

@@ -58,9 +58,10 @@ export function makePanel() {
  <div class="pair"><label>地圖種子<input id="m-seed" type="number" min="0" max="4294967295"></label>
  <label>起點數量<input id="m-players" type="number" min="1" max="8"></label></div>
  ${slider('forest', '森林密度')}${slider('richness', '資源豐度')}${slider('mountains', '山脈密度')}${slider('water', '水域比例')}
+ <label><input id="need-ores" type="checkbox">生成時確保可接近煤、鐵、金礦</label>
  <div class="pair"><button id="map-random">隨機生成</button><button id="map-generate">更新預覽</button></div>
  <small>只有第一個起點會建立聚落。其餘起點供地圖設計與驗證使用。</small>
- <label>範例地圖<select id="map-example"><option value="">選取原創地圖…</option><option value="valley">河谷 · 蘆溪渡</option><option value="islands">群島 · 潮汐諸島</option><option value="alpine">高山 · 雪鷹隘口</option><option value="desert">沙漠 · 琥珀泉</option></select></label>
+ <label>範例地圖<select id="map-example"><option value="">選取原創地圖…</option><option value="valley">河谷 · 蘆溪渡</option><option value="islands">群島 · 潮汐諸島</option><option value="alpine">高山 · 雪鷹隘口</option><option value="desert">沙漠 · 琥珀泉</option><option value="oasis">三礦沙漠 · 赤砂三泉</option></select></label>
  </section>
  <section id="map-draw" hidden>
  <div id="map-tools">${buttons}</div>
@@ -80,6 +81,7 @@ export function makePanel() {
  <small>地圖檔 .settlersmap.json 只保存世界設計，不含遊戲進度與自由建設選項。</small>
  </section>
  <section id="map-rules" hidden>
+ <label><input type="checkbox" id="use-fog" checked>戰爭迷霧 · 保留探索記憶</label>
  <label>遊戲模式<select id="map-mode"><option value="normal">正常經濟</option><option value="free">自由建設</option></select></label>
  <small id="normal-rule">依標準配置建立 20 人聚落，空間不足時依實際出生人數開局。</small>
  <div id="free-rules" hidden>
@@ -91,6 +93,8 @@ export function makePanel() {
  <div class="pair">${materials.map((k) => '<label>' + rules.materials[k].name + '<input type="number" min="0" max="600" id="s-' + k + '" value="' + (supplies[k] ?? 0) + '"></label>').join('')}</div>
  </details></div>
  </section>
+ <div id="map-analysis"></div>
+ <label>開局預覽<select id="draft-overlay"><option value="none">完整編輯視野</option><option value="claims">初始領土</option><option value="sight">初始視野</option><option value="fog">戰爭迷霧</option></select></label>
  <div id="map-issues"></div>
  </div>
  <footer><div id="map-status" role="status"></div><div class="pair"><button id="map-validate">驗證地圖</button><button class="gold" id="map-play">開始遊戲</button></div></footer>

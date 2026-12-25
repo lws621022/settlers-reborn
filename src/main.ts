@@ -1,3 +1,4 @@
+import { TerritoryPanel } from './ui/territory-panel'
 import {AtlasPanel} from './ui/atlas-panel'
 import type { Game, ViewState } from './save/schema'
 import './ui/main.css'
@@ -56,6 +57,7 @@ async function start() {
       regenerate(session.map.world.seed)
     }
   )
+  const territory=new TerritoryPanel(()=>session)
   const build = new ConstructionPanel(() => session)
   const economy = new EconomyPanel(
     () => session,
@@ -81,6 +83,7 @@ async function start() {
     previous.destroy()
     byId('path-panel').hidden = true
     paths = new PathTool(session)
+    territory.reset()
     panel.reset()
     stock.reset()
     build.reset()
@@ -146,6 +149,7 @@ async function start() {
     },
     home: () => session.home(),
     select: (p) => {
+      if(territory.pick(p))return
       if(economy.survey.pick(p))return
       economy.close()
       if (!byId('path-panel').hidden) paths.select(p)
@@ -174,6 +178,7 @@ async function start() {
     if (!frozen) controls.advance(seconds)
     saves?.advance(ticker.elapsedMS)
     session.present(canvas, controls.showGrid, controls.showTerritory, controls.cursor)
+    territory.update(ticker.elapsedMS)
     paths.update(seconds)
     panel.update(ticker.elapsedMS)
     stock.update(ticker.elapsedMS)
@@ -214,6 +219,10 @@ async function start() {
   if(import.meta.env.MODE==='atlas-bench'){
     const {measureAtlas}=await import('../scripts/atlas-sample')
     measureAtlas(gameAccess)
+  }
+  if(import.meta.env.MODE==='territory-bench'){
+    const {run}=await import('../scripts/territory-sample')
+    run(gameAccess)
   }
   app.start()
   if (import.meta.env.MODE === 'worker-bench') {

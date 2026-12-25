@@ -66,17 +66,17 @@ export class SurveyPanel {
     byId('basin-name').textContent = basin ? '河谷試煉 · 固定驗收圖 808' : '一般地圖 · 種子 ' + world.seed
     const coast = nodes.filter(
       (d) =>
-        d.kind === 'fish' &&
-        neighbors(world, d).some((p) => world.tiles[index(world, p)].owner === 1 && s.jobs.policy.canStand(p))
+        s.frontier?.vision.live(d)!==false&&d.kind === 'fish' &&
+        neighbors(world, d).some((p) => s.frontier?.vision.live(p)!==false && world.tiles[index(world, p)].owner === 1 && s.jobs.policy.canStand(p))
     )
     byId('coast').textContent =
       (coast.length ? '領地岸邊有 ' + coast.length + ' 處魚群' : '領內暫無可站立的魚群岸邊') +
       '　探勘員 ' +
       l.population!.counts().geologist +
       ' 人' +
-      (basin ? '　建議先探查北側山腳（59、64、69 欄，第 58 列）。' :
+      (basin && !s.frontier?.vision.fog ? '　建議先探查北側山腳（59、64、69 欄，第 58 列）。' :
         '　請探查山地或岩地附近。若領內沒有可達山腳，可能無法在本局開礦。')
-    const known = nodes.filter((d) => d.kind !== 'fish' && d.known)
+    const known = nodes.filter((d) => s.frontier?.vision.live(d)!==false&&d.kind !== 'fish' && d.known)
     const list = byId('survey-results')
     const rows = [
       ...known.map((d) => ({
@@ -84,8 +84,8 @@ export class SurveyPanel {
         label: materials[d.kind].name + ' · 餘 ' + d.left + ' / ' + d.capacity + '　開採 ' + d.extracted,
       })),
       ...surveys
-        .filter((o) => !o.done || !known.some((d) => distance(d, o) <= cfg.probeRadius))
-        .map((o) => ({ p: o, label: o.done ? '未發現礦藏' : o.job ? '探查中' : '等待探勘員' })),
+        .filter((o) => s.frontier?.vision.live(o)!==false && (!o.done || !known.some((d) => distance(d, o) <= cfg.probeRadius)))
+        .map((o) => ({ p: o, label: o.done ? (s.frontier?.vision.fog ? '目前視野內沒有探明的礦藏' : '未發現礦藏') : o.job ? '探查中' : '等待探勘員' })),
     ]
     const key = JSON.stringify(rows)
     if (key === this.last) return

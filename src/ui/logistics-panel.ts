@@ -105,11 +105,13 @@ export class LogisticsPanel {
     put('reserved', booked)
     byId('filled').style.width = 100 * stocked / Math.max(1, capacity) + '%'
     byId('booked').style.width = 100 * booked / Math.max(1, capacity) + '%'
+    const piles = this.session().map.world.goods
+    const fog=s.frontier?.vision.fog
     const detail = ['入口累計等待 ' + shipping.gateTicks + ' tick · 最久 ' + shipping.gateMax + ' tick · 重試 ' + s.shippingRetries]
     for (const k of materials) {
       const b = ledger.balance(k)
       if (document.getElementById(k + '-ground')) {
-        put(k + '-ground', b.ground)
+        put(k + '-ground', fog?[...piles.values()].reduce((n,p)=>p.kind===k?n+p.amount:n,0):b.ground)
         put(k + '-carried', b.carried)
         put(k + '-stored', b.stored)
       }
@@ -126,10 +128,9 @@ export class LogisticsPanel {
       lines.push(roles[role] + ' ' + group.length + ' 人　工作 ' + working + '　移動 ' + moving + '　其他 ' + (group.length - working - moving))
     }
     put('roster', lines.join('\n'))
-    const piles = s.changes.world.goods
     const p = this.tile === undefined ? undefined : piles.get(this.tile)
     put('pile-info', p && supported(p.kind) ? rules.materials[p.kind].name + '堆 #' + p.id + ' (' + p.col + ',' + p.row
-      + ')　' + p.amount + '/' + p.capacity + '　預約 ' + p.reserved : '地面共 ' + piles.size + ' 堆 · 點物資堆查看預約')
+      + ')　' + p.amount + '/' + p.capacity + '　預約 ' + p.reserved : (fog?'視野內地面共 ':'地面共 ') + piles.size + ' 堆 · 點物資堆查看預約')
     const key = [...shipping.active.keys()].join(',')
     if (this.list !== key) {
       const old = this.select.value
@@ -143,7 +144,7 @@ export class LogisticsPanel {
     put('shipment-info', t ? phases[t.phase] + ' · ' + (t.source && 'inventory' in t.source ? defs[t.source.inventory.building.kind].name : '地面 #' + t.source?.id)
       + ' → ' + defs[t.store.building.kind].name + ' #' + t.store.building.id + ' · 待派 ' + shipping.pending.size
       : '目前無運輸任務' + (shipping.history.length ? ' · 上筆' + shipping.history.at(-1)!.reason : ''))
-    put('balance-detail', detail.join('\n'))
+    put('balance-detail', fog?'戰爭迷霧下只顯示視野內的地面物資。完整帳本仍持續核對。':detail.join('\n'))
     put('balance-state', '核對 ' + ledger.checks + ' 次　異常 ' + ledger.errors + ' 次')
   }
 }
