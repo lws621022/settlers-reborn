@@ -1,5 +1,14 @@
 # 程式架構
 
+## V0.11 軍隊與既有系統的接點
+
+1. MapSession 為有現代物流與領土系統的新局配置 [MilitarySystem](src/simulation/military/system.ts)。普通地圖使用 peace，試煉從 [trial.ts](src/simulation/military/trial.ts) 建立獨立候選世界。歷史量測採原場景，軍事壓測另載入實際訓練的快照。
+2. 每個 WorkerSystem.tick 先更新探索、經濟及失效工作。軍事 before 消化 FIFO 指令、刷新訓練需求、決定索敵與去向。居民和士兵都經相同的工作排程、路線佇列與 Traffic。預設每 tick 共用 20 筆尋路預算，單位移動不使靜態路徑失效。
+3. 實際進格後，after 刷新雙方視野，按 ID 收集命中，批次結算死亡，再更新爭奪與倒數。紅方重算視野，玩家視野隨領地系統刷新。耗時計量不影響決策。軍籍與居民共用 ID，戰損留在 fallen，存活人口不用重新編號。
+4. [Recruitment](src/simulation/military/recruitment.ts) 將兵營作為物流輸入、輸出兩個埠。優先武器有保留空間，取消撤回超額收貨預約，改派在途武器，庫內餘量可由輸出埠回運。建築拆除沿用施工退料檢查。初始人口至少 80 時採分流排程，重讀時以初始人數判斷。
+5. [Factions](src/simulation/military/factions.ts) 計算敵我關係與分勢力統計。軍事控制圖從有效據點推導，和民用土地來源分開。角色狀態、軍令、兵營、兩方記憶等保存在格式 5，還原時 [auditArmy](src/save/military.ts) 核對跨系統引用。詳見[存檔](docs/SAVE_SYSTEM.md)。
+6. [MilitaryPanel](src/ui/military-panel.ts) 把鍵盤、觸控和框選轉成指令。ArmyLayer 使用原角色深度層並重用圖集與 Sprite。迷霧由 384 像素區塊和可重用紋理組成。軍令、占領和視野規則不依賴畫面更新。
+
 ## V0.10 模擬與顯示
 
 - [TerritorySystem](src/simulation/territory/system.ts) 接在 WorkerSystem，從開局所有權建立初始集合，另存完工哨站到達半徑、格號及下次推進 tick。施工、拆除與探索指令在固定步長內處理。領地以來源聯集求差，經 WorldChanges.claim 批次通知採集、產業索引及畫面。靜態地形和尋路成本不隨所有權改變。

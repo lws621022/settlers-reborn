@@ -2,7 +2,7 @@
 
 ## 版本邊界
 
-- 目前為 V0.10 動態領土、探索與戰爭迷霧，先讀[領土與清場](docs/TERRITORY.md)、[玩家視野](docs/VISION.md)、[地圖設計與驗收](docs/MAP_EDITOR.md)、[產業與驗收](docs/INDUSTRY.md)、[存檔系統](docs/SAVE_SYSTEM.md)、[聚落經濟](docs/ECONOMY.md)、[施工規則](docs/CONSTRUCTION.md)、使用者指定的里程碑、[設計規格](GAME_DESIGN.md)、[架構](ARCHITECTURE.md)、[工人實測](docs/WORKERS.md)、[物流驗證](docs/LOGISTICS.md)及[開發路線](ROADMAP.md)。未獲指示時不要自動推進下一版。
+- 目前為 V0.11 軍事、生產、戰鬥與據點控制，先讀[軍事驗收](docs/MILITARY.md)、[戰鬥規則](docs/COMBAT.md)、[勢力資料](docs/FACTIONS.md)、[領土與清場](docs/TERRITORY.md)、[玩家視野](docs/VISION.md)、[地圖設計與驗收](docs/MAP_EDITOR.md)、[產業與驗收](docs/INDUSTRY.md)、[存檔系統](docs/SAVE_SYSTEM.md)、[聚落經濟](docs/ECONOMY.md)、[施工規則](docs/CONSTRUCTION.md)、使用者指定的里程碑、[設計規格](GAME_DESIGN.md)、[架構](ARCHITECTURE.md)、[工人實測](docs/WORKERS.md)、[物流驗證](docs/LOGISTICS.md)及[開發路線](ROADMAP.md)。未獲指示時不要自動推進下一版。
 - 使用繁體中文介面與文件。使用 TypeScript 嚴格型別、PixiJS、Vite、Vitest 與 Playwright，保留 npm 鎖定檔。
 - 維護原創作品。只採用原創或有明確授權的素材，記錄來源與使用條件。勿擷取其他遊戲的圖像、音效、地圖或程式。正式場景不使用 Emoji。
 
@@ -33,12 +33,17 @@
 - 快速新局沿用生成器 2。只在驗收圖使用生成器 3。礦脈與魚群獨立於地表資源，扣量須與配方結算同時完成。取消釋放預約，換線保留在途貨物、原料及舊成品。調整分配須保留工具鐵錠底線。
 - 保留格式 1 登錄表和 `docs/demo.settlers.json`。格式 2 實測用 `npm run verify:industry -- --long --scale --district` 與 `npm run verify:saves -- --samples --current`。修改產業決策後確認首次差異，重新量測受影響組別。避免把總人口當成同時工作人數。
 
-- 地圖設定與編輯器使用生成器 4。地圖格式 1 與遊戲格式 4 分離。保留遊戲格式 1、2、3 原始驗證和示範檔。所有地圖編輯經 WorldChanges.editDraft，編輯器只操作獨立草稿。開局前核驗入口、可達性與資源，額外補給須列入獨立來源並驗證守恆。
+- 地圖設定與編輯器使用生成器 4。地圖格式 1 與遊戲格式 5 分離。保留遊戲格式 1、2、3、4 原始驗證和示範檔。所有地圖編輯經 WorldChanges.editDraft，編輯器只操作獨立草稿。開局前核驗入口、可達性與資源，額外補給須列入獨立來源並驗證守恆。
 - 調整生成、存檔或視圖時執行 `npm run verify:maps -- --files` 及切換測試。用 `npm run bench:maps -- --sizes`、`--scale`、`--long` 分開量測，再以 `npm run verify:maps` 核對重播。V0.9 施工記錄使用 `npm run verify:construction -- --maps`。更新範例或原始記錄前先核對差異，勿覆寫歷史版本。
 
 - 領土擴張一律由完工哨站觸發，依初始領土和有效來源聯集，經 WorldChanges.claim 批次寫入。拆除須先檢查連接、預約、工地及回收。清場計畫只預約空間，禁止瞬移、刪除工人或卸除載貨。
 - 修改視野時同時檢查主畫面、小地圖、游標、指令、產業資訊與存檔縮圖。正式遊戲使用 VisionSystem 與 PlayerMap，編輯預覽用獨立候選局。格式 4 保留舊局完整視野，讀取時重建視野計數。
 - 領土回歸使用 `npm run verify:territory`。新量測和重播程序見 docs/TERRITORY.md。核對相同 tick 的施工對照、實際出生人口、接單與工作峰值、運輸重試及錯誤數。更動壓測前保留原始紀錄。
+
+- 軍事規則維護在 military.json、buildings.json 與既有武器配方。軍令在固定 tick 處理。士兵沿用居民 ID、實際站位、路線及 Traffic 預約。招募須等人、武器都到場，交付、取消、死亡均核對人口及實物。禁用畫面時間或特效結算傷害。
+- 指定攻擊、自動索敵及出手前均檢查本方視野與敵我關係。軍事控制權和民用土地分離。場景預設部隊限紅方，普通開局和舊存檔不加敵軍。軍事資料納入格式 5、auditArmy、決定性續跑。地圖編輯草稿不帶進行中的軍令。
+- 軍事回歸用 `npm run verify:military`、`npm run verify:military:long`、`npm run verify:military:supply`。分級瀏覽器量測用 `npm run bench:military`。實際長測用 `npm run bench:military:long`，須保留歷史輸出。報告分開列出生、出手、冷卻峰值、工作人口及資產錯誤。
+- 本版施工分區以 `npm run bench:construction -- --military` 及 `npm run verify:construction -- --military` 量測和核對。四級存檔使用 `npm run bench:saves -- --scale` 與 `npm run verify:saves -- --samples --military`。舊版摘要需先確認軍事欄位為空，才以舊欄位對照。
 
 ## 驗證與交付
 

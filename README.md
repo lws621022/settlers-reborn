@@ -1,6 +1,16 @@
 # Settlers Reborn
 
-**Settlers Reborn V0.10** 是繁體中文的 2.5D 即時聚落模擬。從 20 位居民開始，安排造林、耕作、磨粉和烘焙。每一批成品都需要工人到崗，原料由搬運工實際運抵。
+**Settlers Reborn V0.11** 是繁體中文的 2.5D 即時聚落模擬。從 20 位居民開始，安排造林、耕作、磨粉和烘焙。每一批成品都需要工人到崗，原料由搬運工實際運抵。
+
+## V0.11 雙河邊境
+
+![雙河邊境，弓兵支援中央堡前的交戰](docs/military/battle.jpg)
+
+- **M → 雙河邊境 · 快速** 先模擬備料、建造及訓練，再交給你 3 名劍士、3 名弓兵。按上方「中央據點」定位，選「攻擊移動」，點堡壘旁的地面。先守滿 120 秒的一方獲勝，爭奪時停表。
+- **M → 雙河邊境 · 經濟** 從 20 人和正常物資開始，在 40 分鐘遊戲時間內發展產業。**C** 蓋武器工坊、兵營、警戒塔或邊境堡壘。**K → 兵營** 招募，居民要到場，劍或弓也須實際送到。
+- **K** 開關軍事管理。單擊或拖曳選兵，Shift 加選，Ctrl 加 1 至 9 編隊，右鍵移動。觸控可直接用軍令按鈕。普通地圖及匯入的舊局不會自動生成敵人。
+
+參閱[操作、實測和截圖](docs/MILITARY.md)、[軍令與戰鬥](docs/COMBAT.md)、[勢力及控制權](docs/FACTIONS.md)。這是等待實機驗收的版本。
 
 ## V0.10 動態領土、探索與戰爭迷霧
 
@@ -19,7 +29,7 @@
 
 按 **M** 打開遊戲選單。選「新遊戲設定」調整世界，或選「地圖編輯器」在獨立草稿上繪製。可從「生成」分頁直接選取蘆溪渡、潮汐諸島、雪鷹隘口或琥珀泉。取消後原局會繼續，確認「開始遊戲」才會替換原局。「開始新遊戲」仍提供舊版 128 × 128 的隨機快速開局。
 
-「開局」可選正常經濟或自由建設，調整人口、物資、快速施工和領土限制。分享地圖請用「分享」匯出 `.settlersmap.json`。要保留聚落進度請在正式遊戲中存檔，格式 4 相容舊格式 1、2、3。512 × 512 為實驗尺寸，建議先用 128 或 256。
+「開局」可選正常經濟或自由建設，調整人口、物資、快速施工和領土限制。分享地圖請用「分享」匯出 `.settlersmap.json`。要保留聚落進度請在正式遊戲中存檔，格式 5 支援舊格式 1、2、3、4 逐版遷移。512 × 512 為實驗尺寸，建議先用 128 或 256。
 
 [編輯器圖解、範例檔與實測](docs/MAP_EDITOR.md) · [桌機](docs/atlas-editor.png) · [窄螢幕](docs/atlas-mobile.png) · [實際聚落](docs/atlas-desert.png)
 
@@ -148,6 +158,10 @@ npm run dev
 | `npm run bench:industry` | 4848 埠，30 分鐘實時完整生產線及四組 90 秒分級測試。可選 `-- --long` 或 `-- --scale`，另用 `-- --district` 量測不同分工 |
 | `npm run verify:industry -- --long --scale --district` | 重播示範檔、五個完整狀態摘要及所有產業量測的實際結束 tick |
 | `npm run bench:territory` | 實際居民、哨站、產業與視野對照。分開執行 `-- --repeat`、`-- --photos` 及 `npm run bench:territory:long` |
+| `npm run verify:military` | 四版示範檔、招募與戰鬥讀檔、10,000 tick 完整摘要、正常產業與勝負 |
+| `npm run bench:military` | 實際訓練後量測 30 至 1000 名軍民，輸出 [五級資料](docs/military-scale.json) |
+| `npm run bench:military:long` | 一次 30 分鐘的 4 倍速經濟試煉，另用 `npm run verify:military:long` 重播 |
+| `npm run verify:military:supply` | 144,000 tick，按正常造價補建倉庫並驗證六個時段的交付與烘焙 |
 | `npm run verify:territory` | 相同 tick 施工對照、各組模擬重播及完整摘要 |
 | `npm run verify:saves` | 對照連續模擬與重新載入的完整狀態，檢查範例與已記錄摘要。加 `-- --samples` 重播原始量測的 32 個時點，加 `-- --samples --scale` 重播[場景回收修正後的 12 個時點](docs/saves-scale.json)。加 `-- --samples --current` 重播 V0.8 分級樣本。加 `-- --samples --maps` 重播 V0.9 分級樣本。加 `-- --samples --territory` 核對 V0.10 四級量測 |
 | `npm run bench:saves` | 4844 埠的 30 分鐘混合存讀檔及 20 至 1000 人量測。分別以 `-- --long`、`-- --scale` 選擇單一類別 |
