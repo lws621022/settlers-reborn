@@ -1,3 +1,4 @@
+import {ArmyLayer} from './army'
 import { Graphics, Sprite, type Container, type Texture } from 'pixi.js'
 import { mix } from '../core/random'
 import type { Pose, Worker } from '../simulation/workers/model'
@@ -18,19 +19,21 @@ export function projectedPose(map: Projection, pose: Pose) {
 interface Pair { body: Sprite; shadow: Sprite; who: Worker }
 
 export class WorkerLayer {
+  readonly army:ArmyLayer
   readonly overlay = new Graphics()
   private readonly pool: Pair[] = []
   private visible = 0
   selected?: Worker
   showRoutes = false
   showSpots = false
-  constructor(private readonly map: Projection, private readonly layer: Container, private readonly shade: Texture) {}
+  constructor(private readonly map: Projection, private readonly layer: Container, private readonly shade: Texture,fort:Texture) {this.army=new ArmyLayer(map,layer,fort)}
 
-  pick(point: Point, zoom: number) {
+  pick(point: Point, zoom: number,military=false) {
     let best: Worker | undefined
     let limit = Math.max(14, 11 / zoom)
     for (let i = 0; i < this.visible; i++) {
       const { body, who } = this.pool[i]
+      if(military?!who.weapon:who.duty)continue
       const d = Math.hypot((body.x - point.x) * 1.25, body.y - 13 - point.y)
       if (d < limit) { best = who; limit = d }
     }
@@ -56,12 +59,13 @@ export class WorkerLayer {
 
   update(s: WorkerSystem, camera: Camera, alpha: number) {
     const bounds = camera.bounds, g = this.overlay.clear()
+    this.army.update(s.military,alpha)
     this.visible = 0
     for (const w of s.workers) {
       if(this.map.vision?.live(w.cell)===false)continue
       const a = projectedPose(this.map, w.previous), b = projectedPose(this.map, w)
       const x = mix(a.x, b.x, alpha), y = mix(a.y, b.y, alpha)
-      if (this.showSpots) {
+      if (this.showSpots&&w.owner===1) {
         if (w.target&&this.map.vision?.live(w.target)!==false) {
           const spot = this.map.center(w.target)
           g.ellipse(spot.x, spot.y, 17, 9).fill({ color: 0xf6bd42, alpha: .34 }).stroke({ color: 0xffdc7b, width: 1.6 })
@@ -71,7 +75,7 @@ export class WorkerLayer {
           g.ellipse(spot.x, spot.y, 11, 6).stroke({ color: 0x92ffff, width: 2 })
         }
       }
-      if (this.showRoutes && (!this.selected || this.selected === w) && w.path.length > w.cursor + 1) {
+      if (this.showRoutes && w.owner===1 && (!this.selected || this.selected === w) && w.path.length > w.cursor + 1) {
         g.moveTo(x, y)
         for (let i = w.cursor + 1; i < w.path.length; i++) {
           if(this.map.vision?.live(w.path[i])===false)break
@@ -87,11 +91,17 @@ export class WorkerLayer {
       const handling = task === 'pickup' || task === 'deliver'
       const frame = w.state === 'Working' ? 12 + (handling ? Math.floor(w.delay / 2) % 6 : Math.floor(phase / 3) % 6)
         : w.next || w.previous.next ? Math.floor(w.walk * 12) % 8 : 8 + Math.floor(phase / 7) % 4
-      body.texture = workerAtlas(w.profession, w.cargo?.kind)[frameIndex(w.direction, frame)]
-      body.scale.set(38 / body.texture.width)
+
       shadow.position.set(x + 2, y)
       body.position.set(x, y)
       body.zIndex = y
+      const u=s.military?.units.get(w.id)
+      if(u)this.army.pose(s.military!,u,w,body,g)
+      else{
+        body.texture=workerAtlas(w.profession,w.cargo?.kind)[frameIndex(w.direction,frame)]
+        body.anchor.set(.5,44/52)
+        body.scale.set(38/body.texture.width)
+      }
       if (w === this.selected) {
         g.ellipse(x, y, 15, 8).stroke({ color: 0x392b17, width: 4 })
         g.ellipse(x, y, 15, 8).stroke({ color: 0xffe699, width: 2 })

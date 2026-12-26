@@ -35,10 +35,10 @@ export class Scene {
     this.scenery = new Scenery(map, textures)
     this.scenery.layer.sortableChildren = true
     this.industry=new IndustryLayer(map,this.scenery.layer)
-    this.workers = new WorkerLayer(map, this.scenery.layer, textures.shadow)
+    this.workers = new WorkerLayer(map, this.scenery.layer, textures.shadow,textures.frontierFort)
     map.world.tiles.forEach((t, id) => { if (t.owner === 1) this.claimed.add(id) })
     this.border = drawTerritory(map, this.claimed)
-    this.root.addChild(this.ground.layer, this.grid, this.border.line, this.workers.overlay, this.scenery.layer, this.hover, this.ghost, this.area)
+    this.root.addChild(this.ground.layer, this.grid, this.border.line, this.workers.overlay, this.scenery.layer, this.workers.army.overlay, this.hover, this.ghost, this.area)
     this.ghost.visible = false
   }
 

@@ -33,7 +33,7 @@ function gate(){
  path('M-26-29L-33-32-29-44-23-41M-8-55L-10-64H10L8-55M23-41L29-44 33-32 26-29','#d6b683')+
  path('M-25 0L-40 9 1 19 41 9 25 0Z','#b39366')
 }
-function tower(x,y,h,scale=1,roof='slate',flag=true){
+function tower(x,y,h,scale=1,roof='slate'){
  const wall='M-36 0L-30 -'+h+'H30L36 0Q25 25-36 0Z'
  const crown=path('M-44 25Q0 49 44 25L48-6H-48Z','#6b4125')+
  row(7,-39,16,12.8,0,i=>group(0,10-Math.abs(i-3)*3,path('M-5-19H5L4 5 1 16-4 5Z','#af8150')+path('M-3-14V4','none','#f5ce89',2)))+
@@ -43,7 +43,7 @@ function tower(x,y,h,scale=1,roof='slate',flag=true){
  path('M0-94L20-10 55-20Z','#150f1444','none')+path('M-56-21Q0 8 56-21M-29-11L0-95 29-11','none','#f1b55b',3)
  return group(x,y,block(wall,'url(#stone)','ashlar')+
  path('M-40 2Q0 24 40 2L38-12Q0 8-38-12Z','url(#stone)')+
- group(-9,42-h,window())+group(17,58-h,window())+group(0,-h,crown+tile+(flag?pennant(0,-90):'')),scale)
+ group(-9,42-h,window())+group(17,58-h,window())+group(0,-h,crown+tile),scale)
 }
 function hall(){
  return block('M-116-74L20-35V50L-116 9Z','#e1ba7b','ashlar')+
@@ -63,9 +63,9 @@ const battlement=block('M-85-15V-83L4-55 84-87V-23L4 18Z','url(#stone)','ashlar'
  row(6,-82,-84,15,4.6,()=>path('M0 0V-13L10-10V4Z','#d7c59f'))+
  row(5,10,-58,15,-6,()=>path('M0 0V-12L10-16V-4Z','#ae936d'))+group(3,14,gate())
 const works={
- barracks:group(152,278,hall())+tower(56,310,96,.71,'slate',false),
+ barracks:group(152,278,hall())+tower(56,310,96,.71,'slate'),
  watchtower:tower(154,302,123,1.15,'roof')+group(145,310,gate(),.76),
- frontierFort:tower(150,246,131,1,'slate')+group(155,319,battlement)+tower(66,306,119,.85,'roof',false)+tower(249,306,119,.85,'roof',false)
+ frontierFort:tower(150,246,131,1,'slate')+group(155,319,battlement)+tower(66,306,119,.85,'roof')+tower(249,306,119,.85,'roof')
 }
 for(const [name,body] of Object.entries(works)){
  writeFileSync('public/art/'+name+'.svg',`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="384" viewBox="0 0 320 384" stroke-linejoin="round">

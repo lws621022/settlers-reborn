@@ -1,0 +1,45 @@
+#army{position:absolute;bottom:calc(100% + 58px);left:0;width:100%;height:39px;display:flex;gap:8px;justify-content:center;align-items:center;font-size:15px;color:#ffdc92;letter-spacing:2px}
+#army svg{width:25px}
+#army-panel{top:calc(var(--gap) + 86px);right:var(--gap);padding:13px 15px;width:302px;z-index:5;max-height:calc(100% - 185px);overflow:auto;scrollbar-width:thin;font-size:14px}
+#army-panel header{display:flex;align-items:center;gap:7px}
+#army-panel header img{height:60px}
+#army-panel h2{font-size:19px;letter-spacing:3px}
+#army-panel p{white-space:pre-line;line-height:1.7;margin:9px 0;font-variant-numeric:tabular-nums}
+#army-close{font-size:22px;margin-left:auto;width:22px}
+#army-panel small{display:block;font-size:12px;line-height:1.55;color:#d8c89f}
+#army-panel #army-hint{color:#ffe096}
+#army-panel button:not(#army-close),#army-panel select{font:inherit;font-size:13px;border:1px solid #866a44;border-radius:4px;background:#dda93d0c;height:34px;width:auto;padding:0 6px;cursor:pointer}
+#army-panel button:not(#army-close):hover,#army-panel [aria-pressed=true]:not(#army-close){background-color:#865c2f88;color:#ffedae;border-color:#efc57c}
+.army-grid,.army-row,.army-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:9px 0}
+.army-tabs{border-bottom:1px solid #9a744a77;padding-bottom:10px}
+.army-row{display:flex}
+.army-row>*{flex:1}
+#army-panel select{color:#fff2d0;padding:0 6px;background:#102126}
+#army-panel #school{width:100%}
+#recruits>div,#army-posts>div{border-top:1px solid #b9965740;padding:7px 0}
+#recruits progress{width:100%;height:6px;accent-color:#e6b565}
+#recruits button{margin-right:4px;margin-top:4px}
+.hud:has(#objective:not([hidden])) #notice{top:26%}
+#objective,#army-cancel{left:50%;transform:translateX(-50%);top:calc(var(--gap) + 118px);width:max-content;max-width:95%;height:auto;padding:9px 16px;font-size:13px;z-index:3;color:#ffdc92}
+#army-cancel{top:auto;bottom:94px}
+#army-box{background:#ffe07820;outline:1px solid #ffe8a4;z-index:10;pointer-events:none}
+#resolution{width:min(370px,92vw);color:var(--text);text-align:center;padding:22px}
+#resolution::backdrop{background-color:#06111593}
+#resolution img{width:118px;display:block;margin:auto}
+#resolution h2{font-size:34px;letter-spacing:.2em;margin:10px 0}
+#resolution p{font-size:14px}
+#resolution button{position:static;display:flex;align-items:center;justify-content:center;width:100%;height:40px;border:1px solid #ac854f;margin:7px 0;font-size:15px}
+#resolution .gold{justify-content:center}
+@media(max-width:1000px){#objective{top:166px}#army-panel{top:182px;max-height:calc(100% - 264px)}}
+@media(max-width:780px){
+ #army{bottom:calc(100% + 44px);height:32px;font-size:13px}
+ #army svg{width:18px}
+ #army-panel{width:calc(100vw - 28px);right:14px;top:auto;bottom:74px;max-height:min(46vh,360px)}
+ #army-panel header img{height:37px}
+ #army-panel h2{font-size:16px}
+ #army-panel p{margin:4px 0}
+ .army-grid,.army-row,.army-tabs{margin:5px 0}
+ .hud:has(#army-panel:not([hidden])) #map-frame{visibility:hidden}
+ #army-cancel{bottom:60px}
+}
+@media(max-height:550px){#army-panel{top:8px;bottom:auto;max-height:calc(100% - 16px);width:285px}#army{bottom:calc(100% + 35px);height:30px}#objective{top:128px}}

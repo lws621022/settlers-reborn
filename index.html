@@ -14,7 +14,7 @@
     <div class="hud" hidden>
       <header class="brand panel">
         <img src="./art/crest.svg" alt="">
-        <div><h1>Settlers Reborn</h1><div class="version"><b id="edition">聚落世界</b> <span>v0.10</span></div></div>
+        <div><h1>Settlers Reborn</h1><div class="version"><b id="edition">聚落世界</b> <span>v0.11</span></div></div>
       </header>
       <div class="crew-bar panel">
         <button id="workers" aria-label="工人管理" aria-expanded="false" title="工人管理 (J)"><i data-icon="crew"></i>工人 <strong id="worker-count">0</strong></button>
@@ -101,6 +101,31 @@
         <button class="panel help" id="help" title="操作說明 (?)" aria-label="操作說明" data-icon="help"></button>
         <button class="panel help" id="menu" aria-label="遊戲選單" aria-haspopup="dialog" data-icon="menu" title="遊戲選單與存讀檔 (M)"></button>
       </div>
+      <div id="army-box" hidden></div>
+      <button id="objective" class="panel" hidden></button>
+      <section class="panel" id="army-panel" aria-label="軍事管理" hidden>
+        <header><img src="./art/barracks.svg" alt=""><div><h2>軍事管理</h2><small id="regiment"></small></div><button id="army-close" aria-label="關閉軍事">×</button></header>
+        <div class="army-tabs"><button data-tab="orders">軍令</button><button data-tab="training">兵營</button><button data-tab="posts">據點</button></div>
+        <div id="army-orders">
+          <p id="squad"></p>
+          <div class="army-row"><button id="army-all">全選</button><button id="army-locate">定位</button><button id="army-add">加選</button><button id="army-shape">方陣</button></div>
+          <div class="army-grid">
+            <button data-march="move">移動</button><button data-march="attack">指定攻擊</button><button data-march="advance">攻擊移動</button>
+            <button data-march="guard">防守</button><button data-march="patrol">巡邏</button><button data-march="stop">停止</button>
+            <button data-march="retreat">撤退</button><button data-march="enter">進駐</button><button data-march="leave">離開</button>
+          </div>
+          <div class="army-row"><select id="squad-id" aria-label="編隊編號"></select><button id="squad-set">編入</button><button id="squad-get">選取</button></div>
+          <small>拖框選兵，右鍵移動。按住中鍵拖曳地圖。</small>
+        </div>
+        <div id="army-training" hidden>
+          <p id="army-stock"></p><select id="school" aria-label="選擇兵營"></select>
+          <div class="army-grid"><button id="swordsman">招募劍士</button><button id="archer">招募弓兵</button><button id="rally">集合點</button></div>
+          <div id="recruits"></div>
+        </div>
+        <div id="army-posts" hidden></div>
+        <small id="army-hint"></small>
+      </section>
+      <button id="army-cancel" class="panel" hidden></button>
       <section id="frontier-panel" class="panel" hidden aria-label="領土與探索">
         <header><img alt="" src="./art/outpost.svg"><div><h2>領土與探索</h2><small id="frontier-mode"></small></div><button id="close-frontier" aria-label="關閉探索">×</button></header>
         <p id="frontier-stats"></p><div id="scout-track"><div id="scout-progress"></div></div>
@@ -115,6 +140,7 @@
       </section>
       <div id="explore-prompt" class="panel" hidden>點選探索目的地<button id="stop-target">取消</button></div>
       <div id="map-frame" class="panel">
+        <button id="army" class="panel" title="軍事管理 (K)" aria-expanded="false"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5L16 2 27 5V15Q26 24 16 30Q6 24 5 15Z" stroke="#ffdb8d" stroke-width="1.6" fill="#264e65"/><path fill="#fbd88d" d="M16 4L19 9 17 18H22V20H17V25H15V20H10V18H15L13 9Z"/></svg>軍事管理</button>
         <button id="frontier" class="panel" title="領土與探索 (T)" aria-expanded="false">
           <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="m16 1 3 12 10 3-10 3-3 12-3-12-10-3 10-3z" fill="#ba914f"/><circle cx="16" cy="16" r="2" fill="#28353b"/></svg>領土與探索
         </button>
@@ -257,6 +283,11 @@
     </div>
     <div id="loading"><img src="./art/crest.svg" alt=""><span>正在繪製地圖…</span></div>
   </main>
+  <dialog class="panel" id="resolution">
+    <img src="./art/frontierFort.svg" alt=""><small>雙 河 邊 境</small>
+    <h2 id="verdict"></h2><p id="conclusion"></p>
+    <button class="gold" id="watch">繼續觀看</button><button id="rematch">重新開始</button><button id="war-menu">返回主選單</button>
+  </dialog>
   <dialog id="save-menu" class="panel" aria-labelledby="menu-title">
     <header>
       <img src="./art/crest.svg" alt="">
@@ -268,6 +299,8 @@
         <button id="continue-game" class="gold">繼續遊戲</button>
         <button id="map-setup">新遊戲設定</button>
         <button id="map-editor">地圖編輯器</button>
+        <button id="trial-normal">雙河邊境 · 經濟</button>
+        <button id="trial-quick">雙河邊境 · 快速</button>
         <button id="new-game">開始新遊戲</button>
         <button id="quick-save">快速存檔 <kbd>Shift + S</kbd></button>
         <button id="quick-load">快速讀檔 <kbd>Shift + L</kbd></button>

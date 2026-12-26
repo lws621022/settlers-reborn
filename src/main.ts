@@ -1,3 +1,4 @@
+import {MilitaryPanel} from './ui/military-panel'
 import { TerritoryPanel } from './ui/territory-panel'
 import {AtlasPanel} from './ui/atlas-panel'
 import type { Game, ViewState } from './save/schema'
@@ -83,13 +84,14 @@ async function start() {
     previous.destroy()
     byId('path-panel').hidden = true
     paths = new PathTool(session)
+    army.reset()
     territory.reset()
     panel.reset()
     stock.reset()
     build.reset()
     economy.reset()
     app.stage.addChild(session.scene.root)
-    byId('edition').textContent = session.map.world.atlas?.mode.free ? '自由建設' : '聚落世界'
+    byId('edition').textContent = session.crew.military?.post(900001)?'雙河邊境':session.map.world.atlas?.mode.free ? '自由建設' : '聚落世界'
     count = session.crew.config.count
     if (view) {
       if (view.grid !== controls.showGrid) byId('grid').click()
@@ -143,6 +145,7 @@ async function start() {
       regenerate(crypto.getRandomValues(new Uint32Array(1))[0])
     },
   }
+  const army=new MilitaryPanel(gameAccess)
   const controls = new Controls({
     get camera() {
       return session.camera
@@ -179,6 +182,7 @@ async function start() {
     saves?.advance(ticker.elapsedMS)
     session.present(canvas, controls.showGrid, controls.showTerritory, controls.cursor)
     territory.update(ticker.elapsedMS)
+    army.update(ticker.elapsedMS)
     paths.update(seconds)
     panel.update(ticker.elapsedMS)
     stock.update(ticker.elapsedMS)
@@ -219,6 +223,10 @@ async function start() {
   if(import.meta.env.MODE==='atlas-bench'){
     const {measureAtlas}=await import('../scripts/atlas-sample')
     measureAtlas(gameAccess)
+  }
+  if(import.meta.env.MODE==='military-bench'){
+    const {measureArmy}=await import('../scripts/military-sample')
+    measureArmy(gameAccess)
   }
   if(import.meta.env.MODE==='territory-bench'){
     const {run}=await import('../scripts/territory-sample')
