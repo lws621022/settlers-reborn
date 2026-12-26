@@ -287,7 +287,7 @@ export class ProductionSystem {
       return false
     if (p.lastTick !== this.s.tick) p.activeTicks++
     p.lastTick = this.s.tick
-    if (++p.progress < p.recipe.work) return 'again' as const
+    if (++p.progress < (this.s.match?.work(this.s,p.recipe.id,p.recipe.work)??p.recipe.work)) return 'again' as const
     if (!this.l.ledger.convert(j, p.recipe, p.supply, p.product, () => this.l.industry.extract(p, j))) {
       p.progress--
       return false

@@ -34,11 +34,18 @@ export class Match implements SimulationSystem{
     })
     control(north)
   }
+  modifier(owner:number,bonus:'archerDamage'|'swordArmour'){
+    return this.options.equal?0:nation(this.options,owner)[bonus]
+  }
+  work(s:WorkerSystem,recipe:string,ticks:number){
+    const group=nation(this.options,s.owner)
+    return !this.options.equal&&group.crafts.includes(recipe)?Math.ceil(ticks*group.workPercent/100):ticks
+  }
   dispose(){this.players[1].destroy()}
   update(world:World,tick:number,seconds:number){
     const [a,b]=this.players,army=a.military!,d=army.data,other=b.military!.data
     const start=performance.now()
-    if(!d.winner)for(const bot of this.minds)if(bot.enabled)bot.think(tick)
+    for(const bot of this.minds)if(bot.enabled)bot.think(tick)
     this.decisionsMs=performance.now()-start
     // Alternate movement priority, but commit hits from both rosters together.
     const first=tick%2

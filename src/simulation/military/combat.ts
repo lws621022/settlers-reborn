@@ -90,7 +90,9 @@ export function resolve(m:MilitarySystem){
     u.lastShot=s.tick
     u.state='Cooldown'
     d.hits++
-    damage.set(v,(damage.get(v)??0)+Math.max(1,def.damage-cfg.units[v.role].armour-(v.inside?cfg.defenceBonus:0)))
+    const strike=u.role==='archer'?s.match?.modifier(u.owner,'archerDamage')??0:0
+    const block=v.role==='swordsman'?s.match?.modifier(v.owner,'swordArmour')??0:0
+    damage.set(v,(damage.get(v)??0)+Math.max(1,def.damage+strike-block-cfg.units[v.role].armour-(v.inside?cfg.defenceBonus:0)))
   }
   for(const [v,n] of damage){
     v.hit=s.tick

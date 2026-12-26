@@ -18,7 +18,9 @@
         "makeBow"
       ],
       "workPercent": 85,
-      "archerShare": 70
+      "archerShare": 70,
+      "archerDamage": 1,
+      "swordArmour": 0
     },
     "cliff": {
       "name": "赤崖守軍",
@@ -30,7 +32,9 @@
         "forgeSword"
       ],
       "workPercent": 85,
-      "archerShare": 35
+      "archerShare": 35,
+      "archerDamage": 0,
+      "swordArmour": 1
     }
   },
   "difficulty": {
@@ -137,6 +141,16 @@
       -2
     ],
     [
+      "piggery",
+      -2,
+      3
+    ],
+    [
+      "butchery",
+      -1,
+      -2
+    ],
+    [
       "coalMine",
       -5,
       -5
@@ -186,5 +200,14 @@
       -4,
       -4
     ]
-  ]
+  ],
+  "tactics": {
+    "maxRetries": 5,
+    "cooldown": 1500,
+    "patrol": 250,
+    "retreat": 2,
+    "spacing": 8,
+    "reinforce": 2,
+    "guardRadius": 11
+  }
 }
