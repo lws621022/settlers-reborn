@@ -88,11 +88,16 @@ export class PathTool {
     const { col, row } = map.pick(point)
     const p = { col, row }, id = index(changes.world, p)
     if (this.tool === 'barrier') {
-      if(this.session.crew.military?.data.posts.some(b=>b.fixed&&index(changes.world,b.cell)===id)||
-        this.session.crew.military&&(!this.session.crew.traffic.free(p)||map.vision?.live(p)===false)){
-        notify('請選可見且無人占用的空地');return
-      }
+      // Civilian displacement is part of the dynamic obstacle test. Keep military
+      // posts and duty stations protected without blocking a passer-by's cell.
+      const { military, traffic } = this.session.crew
       const remove = changes.world.barriers.has(id)
+      if (map.vision?.live(p) === false || military?.data.posts.some(b => b.fixed && index(changes.world, b.cell) === id)
+        || (!remove && (traffic.occupants.get(id)?.duty || traffic.inbound.get(id)?.duty ||
+          military?.data.units.some(u => u.station && index(changes.world, u.dest) === id)))) {
+        notify('請避開據點與軍事值勤格')
+        return
+      }
       if (!remove && (!this.finder.policy(this.profile).canStand(p) || changes.world.goods.has(id) || changes.fields.has(id))) {
         notify('請選擇可站立的空地')
         return

@@ -28,6 +28,16 @@ export const armySchema=z.strictObject({
   opponents:n,losses:z.strictObject({sword:n,bow:n}),trained:z.strictObject({sword:n,bow:n})
 })
 export type Army=z.infer<typeof armySchema>
+// The live v5 roster has no progression modifiers. An extension is keyed by the
+// permanent resident ID, never by the position of the unit in Army.units.
+// Persisting it requires its own schema, migration and equipment ledger rules.
+export interface ServiceExtension {
+  readonly rank: number
+  readonly experience: number
+  readonly morale: number
+  readonly equipment: ReadonlyMap<string, import('../../world/model').Material>
+}
+export type ServiceRecords<T extends ServiceExtension> = ReadonlyMap<Unit['id'], T>
 export type Unit=z.infer<typeof unit>
 export type Post=z.infer<typeof post>
 export type Command=z.infer<typeof command>
