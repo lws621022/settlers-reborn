@@ -13,16 +13,18 @@ import { legacyStaff } from '../src/data/logistics.json'
 import { distance } from '../src/world/hex'
 
 /** Replay the recorded tick count on the current source. Wall-clock timings are deliberately excluded. */
+const military = process.argv.includes('construction') && process.argv.includes('--military')
 const economics = process.argv.includes('economy')
 const building = economics || process.argv.includes('construction')
 for (const suite of building ? ['construction'] : ['endurance', 'scale', 'scenarios']) {
   const path = economics ? 'docs/economy.json' : building
-    ? (process.argv.includes('--maps') ? 'docs/v09-construction.json' : process.argv.includes('--current') ? 'docs/v08-construction.json'
+    ? (military ? 'docs/v011-district.json' : process.argv.includes('--all11') ? 'docs/v011-construction.json' : process.argv.includes('--maps') ? 'docs/v09-construction.json' : process.argv.includes('--current') ? 'docs/v08-construction.json'
       : process.argv.includes('--v07') ? 'docs/v07-construction.json'
       : process.argv.includes('--redraw') ? 'docs/v06-construction.json' : 'docs/construction.json')
     : (process.argv.includes('--current') ? 'docs/v06-logistics-' : 'docs/v05-logistics-') + suite + '.json'
   const report = JSON.parse(readFileSync(path, 'utf8'))
-  if (building) assert.equal(report.samples.length, economics ? 5 : 6)
+  if (military) assert.deepEqual(report.samples.map((s:{scenario:string,count:number})=>[s.scenario,s.count]), [20,100,500,1000].map(n=>['district',n]))
+  else if (building) assert.equal(report.samples.length, economics ? 5 : 6)
   // V0.5 journals had three material columns and no equipment column.
   const upgrade = (v:unknown) => {
     if (!v || typeof v !== 'object') return

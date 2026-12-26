@@ -63,7 +63,10 @@ for(const row of rows){
     if(!timing.has(k)&&!isDeepStrictEqual(val,row[k]))diff.push(k)
   }
   assert.equal(replay.balanceErrors+replay.populationErrors,0)
-  const result={size,count,fog,ticks,comparison:!!comparison,sha256:await digest(capture(g)),diff}
+  // Compare exactly the signed-off V0.10 columns. No military state may enter this fixture.
+  const {military,...legacy}=capture(g)
+  assert.equal(military,null)
+  const result={size,count,fog,ticks,comparison:!!comparison,sha256:await digest(legacy),diff}
   results.push(result)
   console.log(size,count,fog,ticks,diff.length?diff.join(','):'一致')
   s.destroy()

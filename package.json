@@ -1,6 +1,6 @@
 {
   "name": "settlers-reborn",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -15,6 +15,11 @@
     "verify:saves": "vite-node scripts/verify-saves.ts",
     "samples:maps": "vite-node scripts/map-samples.ts",
     "verify:maps": "vite-node scripts/verify-maps.ts",
+    "bench:military": "vite-node scripts/military-scale.ts && node scripts/bench-military.mjs",
+    "bench:military:long": "vite-node scripts/military-run.ts --long",
+    "verify:military:supply": "vite-node scripts/military-run.ts --supply",
+    "verify:military:long": "vite-node scripts/military-run.ts --replay-long",
+    "verify:military": "vite-node scripts/verify-military.ts && vite-node scripts/military-run.ts",
     "bench:territory": "node scripts/bench-territory.mjs",
     "bench:territory:long": "vite-node scripts/territory-long.ts",
     "verify:territory": "vite-node scripts/verify-territory.ts",

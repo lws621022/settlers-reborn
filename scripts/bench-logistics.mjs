@@ -8,6 +8,7 @@ const edge = existsSync('C:/Program Files (x86)/Microsoft/Edge/Application/msedg
 const viewport = { width: 1440, height: 900 }
 const mode = process.argv[2] || 'all'
 const construction = mode === 'construction'
+const military = construction && process.argv[3]==='--military'
 const economics = mode==='economy'
 const suites = economics ? {
   economy: [['village',20],...[20,100,500,1000].map(n=>['crowd',n])],
@@ -50,7 +51,7 @@ try {
       report.townStartedUTC=old.townStartedUTC ?? old.startedUTC
     }
     for (const [scenario, n] of cases) {
-      if (districtOnly && scenario!=='district') continue
+      if ((districtOnly || military) && scenario!=='district') continue
       if (resume && scenario==='village') continue
       const page = await browser.newPage({ viewport, deviceScaleFactor: 1 })
       const errors = []
@@ -81,7 +82,7 @@ try {
         }
       }
       if (scenario === 'town') await page.screenshot({ path: 'tmp/constructed.png' })
-      if (construction) await writeFile('docs/v09-construction.json', JSON.stringify(report, null, 2) + '\n')
+      if (construction) await writeFile(military ? 'docs/v011-district.json' : 'docs/v011-construction.json', JSON.stringify(report, null, 2) + '\n')
       await page.close()
     }
     if (!construction && !economics) await writeFile('docs/v06-logistics-' + suite + '.json', JSON.stringify(report, null, 2) + '\n')

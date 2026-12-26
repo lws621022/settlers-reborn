@@ -73,7 +73,7 @@ try {
   }
   expect(errors).toEqual([])
   const report = { browser: (edge ? 'Edge ' : 'Chromium ') + browser.version(), viewport, samples }
-  const file = directSeed ? 'docs/v010-lifecycle-direct-seed.json' : 'docs/v010-save-lifecycle.json'
+  const file = directSeed ? 'docs/v011-lifecycle-direct-seed.json' : 'docs/v011-save-lifecycle.json'
   await writeFile(file, JSON.stringify(report, null, 2) + '\n')
   // Compare warm samples so JIT compilation and the first atlas upload do not mask a trend.
   const warm = samples.slice(2)

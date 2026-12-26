@@ -9,11 +9,14 @@ import {strict as assert} from 'node:assert'
 
 const game=trial('quick'),s=game.crew,m=s.military!,d=m.data
 const outcomes:object[]=[]
-for(const path of ['frontier-v010.settlers.json','demo.settlers.json']){
- const file=await decode(readFileSync('docs/'+path,'utf8'))
+for(const path of ['demo.settlers.json','industry.settlers.json','atlas-v09.settlers.json','frontier-v010.settlers.json']){
+ const original=readFileSync('docs/'+path,'utf8'),source=JSON.parse(original).schemaVersion
+ assert.equal(source,outcomes.length+1)
+ const file=await decode(original)
+ assert.equal(file.schemaVersion,5)
  const old=restore(file.state)
  assert(!old.crew.military)
- outcomes.push({path,tick:old.crew.tick,version:file.schemaVersion})
+ outcomes.push({path,source,tick:old.crew.tick,version:file.schemaVersion})
  old.crew.destroy()
 }
 let sent=false

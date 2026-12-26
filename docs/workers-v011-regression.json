@@ -1,0 +1,466 @@
+{
+  "os": "win32 10.0.26200 x64",
+  "cpu": "Intel(R) Core(TM) i5-9500 CPU @ 3.00GHz",
+  "cores": 6,
+  "ram": 34202669056,
+  "node": "v22.15.0",
+  "browser": "Edge 159.0.4402.78",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scale": 1,
+  "warmupMs": 3000,
+  "targetMs": 20000,
+  "samples": [
+    {
+      "count": 20,
+      "movingAtLeastOnce": 20,
+      "settings": {
+        "count": 20,
+        "maxCount": 1000,
+        "spawnCellsPerWorker": 5,
+        "spawnStaggerTicks": 16,
+        "speed": 1.85,
+        "patrolRadius": 7,
+        "pathBudget": 20,
+        "workTicks": 30,
+        "idleTicks": 9,
+        "yieldTicks": 5,
+        "blockedTicks": 26,
+        "retryTicks": 8,
+        "maxRetries": 3
+      },
+      "startupPeak": 2,
+      "startupWait": 0,
+      "startupRequests": 21,
+      "seed": 240618,
+      "startTick": 70,
+      "endTick": 470,
+      "elapsed": 20003.300000000003,
+      "fps": 59.94010988186948,
+      "frameMs": {
+        "samples": 1199,
+        "mean": 16.683319432860817,
+        "p50": 16.699999999999818,
+        "p95": 16.80000000000109,
+        "p99": 16.900000000001455,
+        "max": 18.100000000000364,
+        "sum": 20003.30000000012
+      },
+      "simulationMs": {
+        "samples": 400,
+        "mean": 0.20225000001024454,
+        "p50": 0.09999999962747097,
+        "p95": 0.5,
+        "p99": 1.099999999627471,
+        "max": 9,
+        "sum": 80.90000000409782
+      },
+      "routingMs": {
+        "samples": 400,
+        "mean": 0.016250000023283064,
+        "p50": 0,
+        "p95": 0.09999999962747097,
+        "p99": 0.2000000011175871,
+        "max": 0.5,
+        "sum": 6.500000009313226
+      },
+      "requestsPerTick": {
+        "samples": 400,
+        "mean": 0.2225,
+        "p50": 0,
+        "p95": 1,
+        "p99": 2,
+        "max": 3,
+        "sum": 89
+      },
+      "waitTicks": {
+        "samples": 89,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "backlog": {
+        "samples": 400,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "active": {
+        "samples": 400,
+        "mean": 17.675,
+        "p50": 18,
+        "p95": 20,
+        "p99": 20,
+        "max": 20,
+        "sum": 7070
+      },
+      "counts": {
+        "arrived": 91,
+        "failed": 0,
+        "completed": 91,
+        "blocked": 57,
+        "attempts": 2,
+        "recovered": 0,
+        "passes": 13,
+        "yields": 27,
+        "requested": 89,
+        "processed": 89,
+        "cancelled": 0
+      },
+      "cancellationRate": 0,
+      "cohort": {
+        "started": 22,
+        "arrived": 22,
+        "rate": 1
+      },
+      "heapStart": 42036300,
+      "heapEnd": 24376457,
+      "renderer": "webgl"
+    },
+    {
+      "count": 100,
+      "movingAtLeastOnce": 100,
+      "settings": {
+        "count": 100,
+        "maxCount": 1000,
+        "spawnCellsPerWorker": 5,
+        "spawnStaggerTicks": 16,
+        "speed": 1.85,
+        "patrolRadius": 7,
+        "pathBudget": 20,
+        "workTicks": 30,
+        "idleTicks": 9,
+        "yieldTicks": 5,
+        "blockedTicks": 26,
+        "retryTicks": 8,
+        "maxRetries": 3
+      },
+      "startupPeak": 7,
+      "startupWait": 0,
+      "startupRequests": 108,
+      "seed": 240618,
+      "startTick": 68,
+      "endTick": 468,
+      "elapsed": 20003.2,
+      "fps": 59.94040953447448,
+      "frameMs": {
+        "samples": 1199,
+        "mean": 16.68323603002512,
+        "p50": 16.699999999999818,
+        "p95": 16.800000000000182,
+        "p99": 16.899999999999636,
+        "max": 22.5,
+        "sum": 20003.20000000012
+      },
+      "simulationMs": {
+        "samples": 400,
+        "mean": 0.4502500000223517,
+        "p50": 0.30000000074505806,
+        "p95": 1.200000001117587,
+        "p99": 4,
+        "max": 12.799999998882413,
+        "sum": 180.1000000089407
+      },
+      "routingMs": {
+        "samples": 400,
+        "mean": 0.04175000001210719,
+        "p50": 0,
+        "p95": 0.10000000149011612,
+        "p99": 0.2000000011175871,
+        "max": 3.299999998882413,
+        "sum": 16.700000004842877
+      },
+      "requestsPerTick": {
+        "samples": 400,
+        "mean": 1.1025,
+        "p50": 1,
+        "p95": 3,
+        "p99": 4,
+        "max": 6,
+        "sum": 441
+      },
+      "waitTicks": {
+        "samples": 441,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "backlog": {
+        "samples": 400,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "active": {
+        "samples": 400,
+        "mean": 89.4775,
+        "p50": 89,
+        "p95": 94,
+        "p99": 96,
+        "max": 99,
+        "sum": 35791
+      },
+      "counts": {
+        "arrived": 411,
+        "failed": 0,
+        "completed": 409,
+        "blocked": 463,
+        "attempts": 34,
+        "recovered": 29,
+        "passes": 75,
+        "yields": 217,
+        "requested": 441,
+        "processed": 441,
+        "cancelled": 0
+      },
+      "cancellationRate": 0,
+      "cohort": {
+        "started": 95,
+        "arrived": 95,
+        "rate": 1
+      },
+      "heapStart": 44925241,
+      "heapEnd": 46408583,
+      "renderer": "webgl"
+    },
+    {
+      "count": 500,
+      "movingAtLeastOnce": 500,
+      "settings": {
+        "count": 500,
+        "maxCount": 1000,
+        "spawnCellsPerWorker": 5,
+        "spawnStaggerTicks": 16,
+        "speed": 1.85,
+        "patrolRadius": 7,
+        "pathBudget": 20,
+        "workTicks": 30,
+        "idleTicks": 9,
+        "yieldTicks": 5,
+        "blockedTicks": 26,
+        "retryTicks": 8,
+        "maxRetries": 3
+      },
+      "startupPeak": 20,
+      "startupWait": 0,
+      "startupRequests": 532,
+      "seed": 240618,
+      "startTick": 70,
+      "endTick": 470,
+      "elapsed": 20003.199999999997,
+      "fps": 59.94040953447449,
+      "frameMs": {
+        "samples": 1199,
+        "mean": 16.683236030025103,
+        "p50": 16.699999999999818,
+        "p95": 16.800000000000182,
+        "p99": 16.900000000001455,
+        "max": 17.099999999998545,
+        "sum": 20003.2000000001
+      },
+      "simulationMs": {
+        "samples": 400,
+        "mean": 1.4424999999674037,
+        "p50": 0.900000000372529,
+        "p95": 4.5,
+        "p99": 6.599999999627471,
+        "max": 8.199999999254942,
+        "sum": 576.9999999869615
+      },
+      "routingMs": {
+        "samples": 400,
+        "mean": 0.0792499999795109,
+        "p50": 0.09999999962747097,
+        "p95": 0.2000000011175871,
+        "p99": 0.5,
+        "max": 0.8000000007450581,
+        "sum": 31.69999999180436
+      },
+      "requestsPerTick": {
+        "samples": 400,
+        "mean": 5.3675,
+        "p50": 5,
+        "p95": 9,
+        "p99": 11,
+        "max": 13,
+        "sum": 2147
+      },
+      "waitTicks": {
+        "samples": 2147,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "backlog": {
+        "samples": 400,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "active": {
+        "samples": 400,
+        "mean": 443.9925,
+        "p50": 444,
+        "p95": 455,
+        "p99": 458,
+        "max": 462,
+        "sum": 177597
+      },
+      "counts": {
+        "arrived": 1981,
+        "failed": 5,
+        "completed": 1989,
+        "blocked": 2301,
+        "attempts": 179,
+        "recovered": 111,
+        "passes": 466,
+        "yields": 1042,
+        "requested": 2147,
+        "processed": 2147,
+        "cancelled": 0
+      },
+      "cancellationRate": 0,
+      "cohort": {
+        "started": 484,
+        "arrived": 483,
+        "rate": 0.9979338842975206
+      },
+      "heapStart": 42364289,
+      "heapEnd": 31119012,
+      "renderer": "webgl"
+    },
+    {
+      "count": 1000,
+      "movingAtLeastOnce": 1000,
+      "settings": {
+        "count": 1000,
+        "maxCount": 1000,
+        "spawnCellsPerWorker": 5,
+        "spawnStaggerTicks": 16,
+        "speed": 1.85,
+        "patrolRadius": 7,
+        "pathBudget": 20,
+        "workTicks": 30,
+        "idleTicks": 9,
+        "yieldTicks": 5,
+        "blockedTicks": 26,
+        "retryTicks": 8,
+        "maxRetries": 3
+      },
+      "startupPeak": 22,
+      "startupWait": 6,
+      "startupRequests": 1017,
+      "seed": 240618,
+      "startTick": 69,
+      "endTick": 469,
+      "elapsed": 20003.199999999997,
+      "fps": 59.94040953447449,
+      "frameMs": {
+        "samples": 1199,
+        "mean": 16.68323603002512,
+        "p50": 16.699999999999818,
+        "p95": 16.800000000000182,
+        "p99": 16.899999999999636,
+        "max": 17.200000000000728,
+        "sum": 20003.20000000012
+      },
+      "simulationMs": {
+        "samples": 400,
+        "mean": 3.935250000031665,
+        "p50": 3.700000001117587,
+        "p95": 7.5,
+        "p99": 9.300000000745058,
+        "max": 15.199999999254942,
+        "sum": 1574.100000012666
+      },
+      "routingMs": {
+        "samples": 400,
+        "mean": 0.158999999971129,
+        "p50": 0.09999999962747097,
+        "p95": 0.40000000037252903,
+        "p99": 1.1000000014901161,
+        "max": 2.800000000745058,
+        "sum": 63.5999999884516
+      },
+      "requestsPerTick": {
+        "samples": 400,
+        "mean": 10.34,
+        "p50": 11,
+        "p95": 16,
+        "p99": 19,
+        "max": 19,
+        "sum": 4136
+      },
+      "waitTicks": {
+        "samples": 4136,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "backlog": {
+        "samples": 400,
+        "mean": 0,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0,
+        "sum": 0
+      },
+      "active": {
+        "samples": 400,
+        "mean": 890.515,
+        "p50": 890,
+        "p95": 910,
+        "p99": 952,
+        "max": 958,
+        "sum": 356206
+      },
+      "counts": {
+        "arrived": 3917,
+        "failed": 1,
+        "completed": 3869,
+        "blocked": 4837,
+        "attempts": 341,
+        "recovered": 259,
+        "passes": 965,
+        "yields": 2176,
+        "requested": 4136,
+        "processed": 4136,
+        "cancelled": 0
+      },
+      "cancellationRate": 0,
+      "cohort": {
+        "started": 845,
+        "arrived": 845,
+        "rate": 1
+      },
+      "heapStart": 24937319,
+      "heapEnd": 30923417,
+      "renderer": "webgl"
+    }
+  ],
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 630 (0x00003E92) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}
