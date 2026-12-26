@@ -25,8 +25,8 @@ export function influence(world:World, b:Building, reach:number) {
 }
 
 // Reachability is evaluated against the remaining claims, never against the removed source.
-export function connected(world:World, ids:Set<number>){
-  const hall=world.buildings[0], first=index(world,hall)
+export function connected(world:World, ids:Set<number>,owner=1){
+  const hall=world.buildings.find(b=>b.owner===owner&&b.kind==='hall')!, first=index(world,hall)
   const seen=new Set<number>()
   if(!ids.has(first))return seen
   seen.add(first)

@@ -59,9 +59,9 @@ export class Worker implements Pose {
 }
 
 /** Sample without replacement from the nearest connected cells, leaving room for traffic. */
-export function spawn(policy: MovementPolicy, config: Settings, spread=false): Worker[] {
+export function spawn(policy: MovementPolicy, config: Settings, spread=false, owner=1): Worker[] {
   const { world } = policy.changes
-  const hall = world.buildings[0]
+  const hall = world.buildings.find(b=>b.owner===owner&&b.kind==='hall')
   if (!hall || !config.count) return []
   const cells = policy.goals({ buildingId: hall.id })
   if (!cells.length) return []
@@ -92,7 +92,7 @@ export function spawn(policy: MovementPolicy, config: Settings, spread=false): W
   const stagger = Math.max(config.spawnStaggerTicks, Math.ceil(config.count / config.pathBudget))
   for (let i = 0; i < Math.min(config.count, cells.length); i++) {
     const pick = spread && config.count >= crowd.crowd ? i : i + Math.floor(random(world.seed, i, 103) * (cells.length - i))
-    const w = new Worker(i + 1, hall.owner, cells[pick], config.speed)
+    const w = new Worker((owner-1)*1000000 + i + 1, hall.owner, cells[pick], config.speed)
     cells[pick] = cells[i]
     w.delay = 1 + i % stagger
     workers.push(w)

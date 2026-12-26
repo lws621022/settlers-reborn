@@ -37,7 +37,8 @@ export class Industry {
     private l: Logistics,
     restoring: boolean
   ) {
-    this.state = initialIndustry(restoring ? [] : deposits(this.world, (i) => this.world.tiles[i].terrain, 0))
+    this.state = initialIndustry(restoring ? [] : deposits(this.world, (i) => this.world.tiles[i].terrain, 0)
+      .filter(d=>this.world.generatorVersion!==5||(d.col<this.world.width/2)===(this.s.hall.col<this.world.width/2)))
   }
   resume(state: IndustryState) {
     this.state = state
@@ -57,7 +58,7 @@ export class Industry {
     if (
       !inBounds(this.world, c) ||
       this.s.frontier?.vision.live(c)===false ||
-      this.world.tiles[index(this.world, c)].owner !== 1 ||
+      this.world.tiles[index(this.world, c)].owner !== this.s.owner ||
       !this.s.jobs.policy.canStand(c) ||
       this.l.entrance(c) ||
       !this.l.modern ||

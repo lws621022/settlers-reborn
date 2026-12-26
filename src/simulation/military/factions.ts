@@ -27,9 +27,9 @@ export class Factions {
     const units=data.units.filter(u=>u.owner===owner)
     const dead=data.fallen.filter(u=>u.owner===owner)
     const port=l.stores.filter(p=>p.owner===owner)
-    return {population:owner===1?s.residents:units.length,military:units.length,fallen:dead.length,
-      initial:owner===1?l.population!.initial:owner===2?data.opponents:0,
-      added:owner===1?l.population!.added:0,stock:port.map(p=>({...p.stock})),
+    return {population:owner===s.owner?s.residents:units.length,military:units.length,fallen:dead.length,
+      initial:owner===s.owner?l.population!.initial:owner===2?data.opponents:0,
+      added:owner===s.owner?l.population!.added:0,stock:port.map(p=>({...p.stock})),
       equipment:units.map(u=>weapon(u.role)),lost:dead.map(u=>weapon(u.role)),
       land:f.domain(owner),control:[...f.control.values()].filter(t=>t===owner).length}
   }

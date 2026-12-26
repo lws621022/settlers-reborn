@@ -21,7 +21,7 @@ export class Harvest {
     const { world } = s.changes
     const refresh = (id: number) => {
       const r = world.resources.get(id)
-      if (r && !r.growth && world.tiles[id].owner !== null && r.kind !== 'ore') this.nodes.set(id, r)
+      if (r && !r.growth && world.tiles[id].owner === s.owner && r.kind !== 'ore') this.nodes.set(id, r)
       else this.nodes.delete(id)
     }
     for (const id of world.resources.keys()) refresh(id)

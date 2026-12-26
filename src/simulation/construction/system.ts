@@ -42,7 +42,7 @@ export class Construction {
   message = ''
 
   constructor(private l: Logistics) {
-    this.serial = Math.max(0, ...this.s.changes.world.buildings.map(b => b.id))
+    this.serial = Math.max(0, ...this.s.changes.world.buildings.filter(b=>b.owner===this.s.owner).map(b => b.id))
   }
 
   private get s() { return this.l.s }
@@ -66,7 +66,7 @@ export class Construction {
   }
 
   preview(kind: Plan, center: Cell) {
-    const building = blueprint(kind, center, this.serial + 1)
+    const building = blueprint(kind, center, this.serial + 1,this.s.owner)
     const f=this.s.frontier
     let reason=''
     if(f){
@@ -169,7 +169,7 @@ export class Construction {
         this.message='已取消等待清場的計畫'
         continue
       }
-      const b=blueprint(p.kind,p.center,this.serial+1)
+      const b=blueprint(p.kind,p.center,this.serial+1,this.s.owner)
       if(b.footprint.some(q=>!this.s.traffic.free(q)))continue
       const issue=placement(this.s,b)
       c.plans.splice(c.plans.indexOf(p),1)

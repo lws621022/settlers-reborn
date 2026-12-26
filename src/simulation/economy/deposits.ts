@@ -33,6 +33,25 @@ export function deposits(
     owner: null, radius:kind==='fish'?1:cfg.mineRange, left:capacity, extracted:0, renewed:0,
     next:kind==='fish'?tick+cfg.fishTicks:0, known:kind==='fish', claims:[]
   }))
+  if(world.generatorVersion===5){
+    const {width,height}=world, mid=width/2, spacing=width===128?29:40
+    const nodes:Deposit[]=[]
+    for(const x of [mid-spacing,mid+spacing]){
+      for(const [i,kind] of minerals.entries()){
+        const p={col:x-5+i*5,row:height/2-10}
+        const capacity=cfg.veinBatches*batch(kind)
+        nodes.push({...p,id:index(world,p),kind,capacity,left:capacity,radius:cfg.mineRange,known:false,
+          owner:null,renewed:0,extracted:0,next:0,claims:[]})
+      }
+      for(let dy=-1;dy<=5;dy++)for(let dx=-14;dx<=-8;dx++){
+        const p={col:x+dx,row:height/2+dy},id=index(world,p)
+        if(terrain(id)==='water'&&neighbors(world,p).some(n=>terrain(index(world,n))!=='water'))
+          nodes.push({...p,id,kind:'fish',owner:null,radius:1,capacity:cfg.fishCapacity,left:cfg.fishCapacity,
+            known:true,renewed:0,extracted:0,next:cfg.fishTicks,claims:[]})
+      }
+    }
+    return nodes
+  }
   const nodes: Deposit[] = []
   const { seed, width, height } = world
   for (let id = 0; id < width * height; id++) {

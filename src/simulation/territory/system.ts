@@ -20,8 +20,8 @@ export class TerritorySystem {
   changes=0
   private get world(){return this.s.changes.world}
   constructor(readonly s:WorkerSystem,fog:boolean){
-    this.world.tiles.forEach((t,i)=>{if(t.owner===1){this.initial.add(i);this.owned.add(i)}})
-    this.vision=new VisionSystem(this.world,fog)
+    this.world.tiles.forEach((t,i)=>{if(t.owner===s.owner){this.initial.add(i);this.owned.add(i)}})
+    this.vision=new VisionSystem(this.world,fog,s.owner)
     this.vision.update(s)
     this.exploration=new Exploration(s,this.vision)
     this.clearance=new Clearance(s)
@@ -29,14 +29,14 @@ export class TerritorySystem {
   }
   // Census queries only. Land is not transferred by military occupation.
   domain(owner:number){
-    if(owner===1)return new Set(this.owned)
+    if(owner===this.s.owner)return new Set(this.owned)
     const ids=new Set<number>()
     this.world.tiles.forEach((t,i)=>{if((t.owner??0)===owner)ids.add(i)})
     return ids
   }
   location(b:Building){
     if(b.kind!=='expansionOutpost')return ''
-    const linked=connected(this.world,this.owned)
+    const linked=connected(this.world,this.owned,this.s.owner)
     if(b.footprint.concat(b.entrances).some(p=>!linked.has(index(this.world,p))))return '哨站需在與城鎮相連的我方土地'
     return edge(this.world,b,this.owned)?'':'請選有相鄰中立陸地的領土邊緣'
   }
@@ -48,9 +48,9 @@ export class TerritorySystem {
   private apply(all:Set<number>){
     const delta=new Map<number,number|null>()
     for(const id of this.owned)if(!all.has(id))delta.set(id,null)
-    for(const id of all)if(!this.owned.has(id))delta.set(id,1)
+    for(const id of all)if(!this.owned.has(id))delta.set(id,this.s.owner)
     if(!delta.size)return
-    this.s.changes.claim(delta)
+    this.s.changes.claim(delta,this.s.owner)
     for(const [id,v] of delta)if(v)this.owned.add(id);else this.owned.delete(id)
     this.changes++
   }
@@ -72,7 +72,7 @@ export class TerritorySystem {
   }
   removal(id:number){
     if(!this.sources.has(id))return ''
-    const all=this.union(id),link=connected(this.world,all), w=this.world
+    const all=this.union(id),link=connected(this.world,all,this.s.owner), w=this.world
     const loses=(p:Cell)=>{const k=index(w,p);return this.owned.has(k)&&(!all.has(k)||!link.has(k))}
     for(const b of w.buildings)if(b.id!==id&&b.footprint.concat(b.entrances).some(loses))
       return b.kind==='expansionOutpost'?'其他哨站將失去連接':'既有建築或工地將失去領土'
@@ -112,9 +112,9 @@ export class TerritorySystem {
         src.reach>radius||(src.reach<radius&&(src.next<=this.s.tick||src.next>this.s.tick+cfg.growthInterval))||JSON.stringify(influence(this.world,site.building,src.reach))!==JSON.stringify(src.cells))fail()
       this.sources.set(src.id,src)
     }
-    const expected=this.union(),linked=connected(this.world,expected)
+    const expected=this.union(),linked=connected(this.world,expected,this.s.owner)
     if(expected.size!==this.owned.size||[...expected].some(k=>!this.owned.has(k)))fail()
-    for(const b of this.world.buildings)if(b.kind==='expansionOutpost'&&(!linked.has(index(this.world,b))||this.sources.has(b.id)===!!b.stage))fail()
+    for(const b of this.world.buildings)if(b.owner===this.s.owner&&b.kind==='expansionOutpost'&&(!linked.has(index(this.world,b))||this.sources.has(b.id)===!!b.stage))fail()
     for(const p of plans){
       const b=blueprint(p.kind,p.center,0)
       if(p.since>this.s.tick||b.footprint.concat(b.entrances).some(t=>!inBounds(this.world,t)||this.s.changes.buildingAt(t)||this.clearance.held.has(index(this.world,t))))fail()

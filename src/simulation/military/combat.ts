@@ -17,7 +17,7 @@ function acquire(m:MilitarySystem,u:Unit,cell:Cell,r:number){
   return pick
 }
 export function canSee(m:MilitarySystem,u:Unit,id:number){
-  const w=m.s.person(id)
+  const w=m.soldier(id)
   return !!w?.weapon&&m.hostile(u.owner,w.owner)&&m.eye(u.owner).live(w.cell)
 }
 export function reach(u:Unit){return cfg.units[u.role].range+(u.inside&&u.role==='archer'?cfg.arrowBonus:0)}
@@ -32,7 +32,7 @@ export function act(m:MilitarySystem,u:Unit){
   if(u.station&&!distance(p,u.dest))u.inside=true
   const range=reach(u),fixed=u.inside||u.action==='guard'||u.action==='stop'
   if(u.target&&(!canSee(m,u,u.target)||distance(u.anchor,p)>cfg.pursuit||
-    (fixed&&distance(p,s.person(u.target)!.cell)>range))){
+    (fixed&&distance(p,m.soldier(u.target)!.cell)>range))){
     u.target=0
     if(u.action==='attack')u.action='move'
     s.releaseMarch(w)
@@ -42,7 +42,7 @@ export function act(m:MilitarySystem,u:Unit){
     if(u.target)u.anchor=point(p)
   }
   if(u.target){
-    const enemy=s.person(u.target)!.cell
+    const enemy=m.soldier(u.target)!.cell
     if(distance(p,enemy)<=range){
       if(w.jobId||s.pending(w))s.releaseMarch(w)
       u.state=s.tick>=u.ready?'Attacking':'Cooldown'
@@ -75,9 +75,9 @@ export function resolve(m:MilitarySystem){
   const {s,data:d}=m
   d.shots=d.shots.filter(a=>s.tick-a.tick<9)
   const damage=new Map<Unit,number>()
-  for(const u of [...d.units].sort((a,b)=>a.id-b.id)){
+  for(const u of [...m.field].sort((a,b)=>a.id-b.id)){
     if(u.state!=='Attacking'||u.ready>s.tick||!canSee(m,u,u.target))continue
-    const w=s.person(u.id)!,to=s.person(u.target)!.cell,v=m.units.get(u.target)!
+    const w=m.soldier(u.id)!,to=m.soldier(u.target)!.cell,v=m.unit(u.target)!
     if(w.next||distance(w.cell,to)>reach(u))continue
     const def=cfg.units[u.role]
     let best=Infinity
@@ -95,6 +95,6 @@ export function resolve(m:MilitarySystem){
   for(const [v,n] of damage){
     v.hit=s.tick
     v.hp-=n
-    if(v.hp<=0)m.kill(v)
+    if(v.hp<=0)(m.units.has(v.id)?m:m.rival!).kill(v)
   }
 }

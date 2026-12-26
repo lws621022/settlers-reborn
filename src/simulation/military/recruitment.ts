@@ -7,7 +7,7 @@ import {weapon,type Army,type Command} from './model'
 import {spot} from './formation'
 
 export function availableCitizen(m:MilitarySystem,w:Worker){
-  return w.owner===1&&!w.duty&&w.profession==='general'&&!w.tool&&!w.cargo&&!w.next&&!w.jobId&&
+  return w.owner===m.s.owner&&!w.duty&&w.profession==='general'&&!w.tool&&!w.cargo&&!w.next&&!w.jobId&&
     !m.s.hasOrder(w)&&!m.s.pending(w)&&!m.s.logistics!.shipping.get(w)
 }
 // A reorder must leave room for the first active trainee's weapon even when all
@@ -33,7 +33,7 @@ export class Recruitment {
   order(c:Exclude<Command,{type:'march'|'group'}>){
     const {data:d,s}=this.m
     if(c.type==='train'||c.type==='rally'){
-      if(!this.port(c.site))return
+      if(this.port(c.site)?.owner!==s.owner)return
       if(c.type==='rally'){
         if(!s.jobs.policy.canStand(c.cell))return
         d.rallies=d.rallies.filter(r=>r.site!==c.site)

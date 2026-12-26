@@ -265,7 +265,7 @@ export class Shipping {
     for (const [id, bid] of this.pending) if (!this.current(bid.source)) this.pending.delete(id)
     const waiting: Demand[] = []
     for (const [cell, pile] of world.goods) {
-      if (!supported(pile.kind) || pile.amount <= pile.reserved || tick < (this.retry.get(pile.id) ?? 0)
+      if (pile.owner!==this.s.owner || !supported(pile.kind) || pile.amount <= pile.reserved || tick < (this.retry.get(pile.id) ?? 0)
         || jobs.spots.has(cell)) continue
       const bid: Demand = this.pending.get(pile.id) ?? {
         id: ++this.serial, phase: 'waiting', source: pile, kind: pile.kind, amount: 1,
@@ -397,7 +397,7 @@ export class Shipping {
     const byPile = new Map<number, number>()
     for (const t of this.active.values()) {
       const r = t.store.receipts.get(t.id)
-      if (!t.capacityReserved || !t.store.active || !r || r.kind !== t.kind || r.amount !== t.amount
+      if (t.owner!==this.s.owner || t.store.owner!==t.owner || t.worker.owner!==t.owner || !t.capacityReserved || !t.store.active || !r || r.kind !== t.kind || r.amount !== t.amount
         || this.get(t.worker) !== t) throw Error('Invalid destination reservation')
       if (!t.sourceReserved) {
         if (t.worker.cargo?.kind !== t.kind || t.worker.cargo.amount !== t.amount) throw Error('Missing load')
@@ -407,6 +407,7 @@ export class Shipping {
       } else byPile.set(t.source.id, (byPile.get(t.source.id) ?? 0) + t.amount)
     }
     for (const p of this.s.changes.world.goods.values()) {
+      if (p.owner!==this.s.owner) continue
       if ((byPile.get(p.id) ?? 0) !== p.reserved) throw Error('Orphaned pile reservation')
     }
     for (const b of this.stores) {

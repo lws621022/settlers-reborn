@@ -48,6 +48,7 @@ export class Cultivation {
       } else if (r.growth === 'seedling' && age >= cfg.tree.grow) changes.grow(r, 'young', cfg.tree.amount)
     }
     for (const f of changes.fields.values()) {
+      if(!this.l.construction.sites.has(f.farm))continue
       const age = tick - f.since
       if (f.stage === 'sown' && age >= cfg.grain.grow) changes.setField(f, { ...f, stage: 'growing' })
       if (f.stage === 'growing' && age >= cfg.grain.mature) changes.setField(f, { ...f, stage: 'ripe' })

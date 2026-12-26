@@ -36,6 +36,8 @@ export class WorkerSystem implements SimulationSystem {
   recoveries = 0
   recovered = 0
   autonomous = true
+  get hall(){return this.changes.world.buildings.find(b=>b.kind==='hall'&&b.owner===this.owner)!}
+  match?: import('../skirmish/match').Match
   military?: import('../military/system').MilitarySystem
   frontier?: import('../territory/system').TerritorySystem
   logistics?: Logistics
@@ -43,14 +45,14 @@ export class WorkerSystem implements SimulationSystem {
   onSample?: () => void
 
   constructor(readonly changes: WorldChanges, options: Partial<Settings> = {}, initial?: Worker[],
-    private readonly now = () => performance.now(), spread=false) {
+    private readonly now = () => performance.now(), spread=false, readonly owner=1, shared?:WorkerSystem) {
     this.config = { ...defaults, ...options }
-    this.finder = new Pathfinder(changes)
+    this.finder = shared?.finder ?? new Pathfinder(changes)
     const policy = this.finder.policy()
-    this.workers = initial ?? spawn(policy, this.config,spread)
+    this.workers = initial ?? spawn(policy, this.config,spread,owner)
     for (const w of this.workers) this.byId.set(w.id, w)
     this.jobs = new JobManager(policy)
-    this.traffic = new Traffic(this.finder, this.config, this.workers)
+    this.traffic = new Traffic(this.finder, this.config, this.workers, shared?.traffic)
     this.routes = new WorkerRoutes(this.finder, now)
     this.stop = changes.subscribe(({ kind }) => {
       if (!affectsRoutes(kind)) return
@@ -87,7 +89,7 @@ export class WorkerSystem implements SimulationSystem {
 
   admit(id: number, owner: number, cell: Cell) {
     const key = index(this.changes.world, cell)
-    if (!this.jobs.policy.canStand(cell) || this.byId.has(id) || !this.traffic.free(cell)
+    if (owner!==this.owner || this.residents>=this.config.maxCount || !this.jobs.policy.canStand(cell) || this.byId.has(id) || !this.traffic.free(cell)
       || this.frontier?.clearance.held.has(key) || this.jobs.spots.has(key) || this.changes.world.tiles[key].owner !== owner) return false
     const w = new Worker(id, owner, cell, this.config.speed)
     this.workers.push(w)
@@ -123,7 +125,7 @@ export class WorkerSystem implements SimulationSystem {
     this.byId.delete(w.id)
     this.traffic.occupants.delete(index(this.changes.world,w.cell))
     this.workers.splice(this.workers.indexOf(w),1)
-    if(w.owner===1){
+    if(w.owner===this.owner){
       const l=this.logistics!
       l.ledger.consumed[w.weapon]++
       l.population!.lost(w.id)
@@ -328,8 +330,8 @@ export class WorkerSystem implements SimulationSystem {
       w.state = this.jobs.all.get(w.jobId!)?.task.kind === 'return' ? 'Returning' : 'Moving'
       this.traffic.advance(w, seconds)
     }
-    this.military?.after()
-    this.frontier?.grow()
+    if(!this.match)this.military?.after()
+    if(!this.match)this.frontier?.grow()
     this.lastMs = this.now() - start
     this.onSample?.()
   }
@@ -349,6 +351,9 @@ export class WorkerSystem implements SimulationSystem {
     this.removed.clear()
     this.traffic.occupants.clear()
     this.workers.length = 0
-    this.finder.destroy()
+    if(this.owner===1){
+      this.match?.dispose()
+      this.finder.destroy()
+    }
   }
 }

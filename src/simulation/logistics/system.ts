@@ -65,7 +65,7 @@ export class Logistics {
         }
       }
     }
-    this.ledger = new Ledger(s.changes.world, s.workers, this.ports)
+    this.ledger = new Ledger(s.changes.world, s.workers, this.ports,s.owner)
     this.shipping = new Shipping(s, this.ports, this.ledger)
     this.harvest = new Harvest(s, this.ledger)
     if (this.modern) {
@@ -81,6 +81,7 @@ export class Logistics {
     })
     this.stopEdits = s.changes.onGoodsEdit((old, next) => {
       // Explicit editor events only. Game production always goes through harvest.
+      if ((old??next)?.owner!==s.owner) return
       const kind = old?.kind ?? next?.kind
       if (!kind || !supported(kind)) return
       const delta = (next?.amount ?? 0) - (old?.amount ?? 0)
@@ -102,7 +103,7 @@ export class Logistics {
   static resume(s:WorkerSystem,data:ReturnType<Logistics['checkpoint']>) {
     const l=new Logistics(s,{},data.modern,true)
     const people=loadMap(new Map<number,Worker>(),s.workers.map(w=>[w.id,w]))
-    const buildings=loadMap(new Map<number,Building>(),s.changes.world.buildings.map(b=>[b.id,b]))
+    const buildings=loadMap(new Map<number,Building>(),s.changes.world.buildings.filter(b=>b.owner===s.owner).map(b=>[b.id,b]))
     const ports=new Map<number,Warehouse>()
     l.serial=data.serial
     for(const id of data.cancelIds) l.cancelIds.add(id)
@@ -148,7 +149,7 @@ export class Logistics {
     const buildings = this.s.changes.world.buildings
     for (const p of this.ports) if (!buildings.includes(p.building)) p.active = false
     for (const b of buildings) {
-      if (b.stage || this.ports.some(p => p.active && p.building === b)) continue
+      if (b.owner!==this.s.owner || b.stage || this.ports.some(p => p.active && p.building === b)) continue
       const def = defs[b.kind]
       if (def.warehouse) this.open(b, def.warehouse, 'warehouse')
       if(b.kind==='barracks'){
@@ -190,7 +191,7 @@ export class Logistics {
   dispatch() {
     this.shipping.assignLegs()
     if ((this.s.tick - 1) % rules.dispatchTicks) return
-    const free = this.s.workers.filter(w => w.owner===1 && !w.duty && w.state === 'SeekingJob' && !w.jobId && !this.s.pending(w) && !this.shipping.get(w))
+    const free = this.s.workers.filter(w => w.owner===this.s.owner && !w.duty && w.state === 'SeekingJob' && !w.jobId && !this.s.pending(w) && !this.shipping.get(w))
     this.population?.dispatch(free)
     this.shipping.dispatch(free.filter(w=>!w.jobId))
     this.s.frontier?.exploration.dispatch(free)

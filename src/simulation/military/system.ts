@@ -12,6 +12,11 @@ import {act,resolve,canSee} from './combat'
 import {formation,spot} from './formation'
 
 export class MilitarySystem {
+  // Two civilian economies share the battlefield, never the work queues.
+  rival?:MilitarySystem
+  get field():Unit[]{return this.rival?this.data.units.concat(this.rival.data.units):this.data.units}
+  soldier(id:number):Worker|undefined{return this.s.person(id)??this.rival?.s.person(id)}
+  unit(id:number):Unit|undefined{return this.units.get(id)??this.rival?.units.get(id)}
   readonly factions=new Factions(this)
   readonly red:VisionSystem
   readonly units=new Map<number,Unit>()
@@ -30,28 +35,29 @@ export class MilitarySystem {
       this.units.set(u.id,u)
       const w=s.person(u.id)!
       w.duty=true;w.weapon=weapon(u.role)
-      if(w.owner===2)this.enemyCount++
+      if(w.owner!==s.owner)this.enemyCount++
     }
     for(const q of data.queue)if(q.resident)s.person(q.resident)!.duty=true
-    this.red.update(s)
+    if(s.changes.world.generatorVersion!==5)this.red.update(s)
     s.coordinated=(s.logistics?.population?.initial??s.config.count)>=80
     control(this)
   }
   checkpoint(){return {data:this.data,memory:[...this.red.memory.values()],visible:this.red.visible}}
-  eye(team:number){return team===1?this.s.frontier!.vision:this.red}
+  eye(team:number){return team===this.s.owner?this.s.frontier!.vision:this.rival?.s.frontier?.vision??this.red}
   hostile(a:number,b:number){return this.factions.relation(a,b)==='hostile'}
-  stats(owner:number){return this.factions.census(owner)}
+  stats(owner:number){return (this.rival&&this.rival.s.owner===owner?this.rival:this).factions.census(owner)}
   post(id:number){return this.data.posts.find(p=>p.id===id)}
   range(p:Post){return cfg[p.kind].vision}
   sight(id:number){const u=this.units.get(id);return u?cfg.units[u.role].sight:undefined}
   removal(id:number){
     const p=this.post(id)
-    return p&&(p.owner!==1||p.captor||p.contested||this.data.units.some(u=>u.station===id))?'據點受爭奪或仍有駐軍':''
+    return p&&(p.owner!==this.s.owner||p.captor||p.contested||this.data.units.some(u=>u.station===id))?'據點受爭奪或仍有駐軍':''
   }
   retire(id:number){
     for(const q of [...this.data.queue])if(q.site===id)this.school.release(q)
     this.data.rallies=this.data.rallies.filter(r=>r.site!==id)
-    this.data.posts=this.data.posts.filter(p=>p.id!==id)
+    const at=this.data.posts.findIndex(p=>p.id===id)
+    if(at>=0)this.data.posts.splice(at,1)
     control(this)
   }
   enlist(w:Worker,role:Role){
@@ -59,22 +65,23 @@ export class MilitarySystem {
     w.duty=true;w.weapon=weapon(role);w.speed=cfg.units[role].speed
     const u:Unit={id:w.id,owner:w.owner,role,hp:cfg.units[role].hp,state:'Idle',action:'guard',station:0,
       dest:point(w.cell),origin:point(w.cell),anchor:point(w.cell),inside:false,ready:0,target:0,lastShot:0,hit:0,wave:0,acted:0}
-    if(w.owner===2){this.enemyCount++;this.data.opponents++}
+    if(w.owner!==this.s.owner){this.enemyCount++;this.data.opponents++}
     this.units.set(u.id,u);this.data.units.push(u)
     return u
   }
   kill(u:Unit){
     const {s,data:d}=this,w=s.person(u.id)!
     d.fallen.push({id:u.id,owner:u.owner,cell:point(w.cell),tick:s.tick,role:u.role,direction:w.direction,state:'Dead'})
-    if(u.owner===2)this.enemyCount--
+    if(u.owner!==s.owner)this.enemyCount--
     else d.losses[weapon(u.role)]++
     s.casualty(w)
     this.units.delete(u.id)
     d.units.splice(d.units.indexOf(u),1)
-    for(const other of d.units)if(other.target===u.id){
+    for(const other of this.field)if(other.target===u.id){
       other.target=0
       if(other.action==='attack')other.action='guard'
-      s.releaseMarch(s.person(other.id)!)
+      const crew=s.person(other.id)?s:this.rival!.s
+      crew.releaseMarch(crew.person(other.id)!)
     }
     for(const g of d.groups)if(g.includes(u.id))g.splice(g.indexOf(u.id),1)
   }
@@ -83,14 +90,14 @@ export class MilitarySystem {
   }
   march(list:Unit[],action:Unit['action'],p:Cell,shape:'line'|'square',target:number){
     const {s}=this,world=s.changes.world
-    if(!inBounds(world,p))return
+    if(!inBounds(world,p)||list.some(u=>this.units.get(u.id)!==u))return
     const used=new Set<number>(),post=this.post(target)
     if(action==='enter'&&post)for(const u of this.data.units)if(u.station===target)used.add(index(world,u.dest))
     for(const [i,u] of list.entries()){
       const w=s.person(u.id)!
       if(action==='attack'&&!canSee(this,u,target))continue
       if(action==='enter'&&(!post||post.owner!==u.owner||used.size>=defs[post.kind].military))continue
-      const center=action==='enter'?post!.cell:action==='retreat'?world.buildings[0]:['guard','stop'].includes(action)?w.cell:p
+      const center=action==='enter'?post!.cell:action==='retreat'?s.hall:['guard','stop'].includes(action)?w.cell:p
       const dest=action==='enter'?spot(s,center,cfg.radius,used,u.id,w.cell):
         ['guard','stop','attack'].includes(action)?point(w.cell):spot(s,formation(center,i,list.length,shape),6,used,u.id)
       if(!dest)continue
@@ -108,7 +115,7 @@ export class MilitarySystem {
     const t=performance.now(),{data:d}=this
     for(const c of d.orders){
       if(c.type==='march'||c.type==='group'){
-        const us=[...new Set(c.ids)].map(id=>this.units.get(id)).filter((u):u is Unit=>u?.owner===1)
+        const us=[...new Set(c.ids)].map(id=>this.units.get(id)).filter((u):u is Unit=>u?.owner===this.s.owner)
         if(c.type==='group')d.groups[c.slot]=us.map(u=>u.id)
         else this.march(us,c.action,c.cell,c.formation,c.target)
       }else this.school.order(c)

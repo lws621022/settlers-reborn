@@ -31,7 +31,7 @@ export class Exploration {
       if(c.type==='stop'||c.type==='home'){
         this.auto=false
         for(const g of this.goals.splice(0))if(g.job)s.cancel(g.job)
-        for(const w of s.workers)if(w.profession==='explorer'&&!w.cargo)s.order(w,c.type==='home'?{kind:'return',buildingId:this.vision.world.buildings[0].id}:null)
+        for(const w of s.workers)if(w.profession==='explorer'&&!w.cargo)s.order(w,c.type==='home'?{kind:'return',buildingId:s.hall.id}:null)
         continue
       }
       const pop=s.logistics?.population

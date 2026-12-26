@@ -26,7 +26,7 @@ export class Clearance {
     const queue=[start],seen=new Set([index(world,start)])
     for(const p of queue){
       const a=traffic.occupants.get(index(world,p))
-      if(!a||a.duty||a.jobId||a.next||a.cargo||a.state!=='SeekingJob'||this.s.pending(a)||this.s.logistics?.shipping.get(a))continue
+      if(!a||a.owner!==this.s.owner||a.duty||a.jobId||a.next||a.cargo||a.state!=='SeekingJob'||this.s.pending(a)||this.s.logistics?.shipping.get(a))continue
       for(const q of neighbors(world,p)){
         const k=index(world,q)
         if(seen.has(k)||distance(start,q)>config.relayRadius||!Number.isFinite(jobs.policy.cost(p,q)))continue

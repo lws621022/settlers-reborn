@@ -12,13 +12,15 @@ export function facing(from: Cell, to: Cell) {
 
 /** Dynamic reservations never write to the static graph. Hold the source until touchdown. */
 export class Traffic {
-  readonly occupants = new Map<number, Worker>()
-  readonly inbound = new Map<number, Worker>()
+  readonly occupants: Map<number, Worker>
+  readonly inbound: Map<number, Worker>
   yieldable=(w:Worker)=>!w.duty
   passes = 0
   yields = 0
 
-  constructor(private readonly finder: Pathfinder, private readonly config: Settings, workers: Worker[]) {
+  constructor(private readonly finder: Pathfinder, private readonly config: Settings, workers: Worker[], shared?:Traffic) {
+    this.occupants=shared?.occupants??new Map()
+    this.inbound=shared?.inbound??new Map()
     for (const w of workers) this.occupants.set(this.id(w.cell), w)
   }
 

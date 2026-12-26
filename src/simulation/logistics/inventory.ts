@@ -134,7 +134,7 @@ export class Ledger {
   errors = 0
   checks = 0
 
-  constructor(private world: World, private workers: Worker[], private stores: Warehouse[]) {
+  constructor(private world: World, private workers: Worker[], private stores: Warehouse[],private owner=1) {
     for (const k of materials) this.initial[k] = this.balance(k).actual
   }
 
@@ -150,7 +150,7 @@ export class Ledger {
 
   balance(k: Material) {
     let ground = 0, carried = 0, stored = 0, reserved = 0
-    for (const p of this.world.goods.values()) if (p.kind === k) {
+    for (const p of this.world.goods.values()) if (p.owner===this.owner&&p.kind === k) {
       ground += p.amount
       reserved += p.reserved
     }
@@ -163,7 +163,7 @@ export class Ledger {
       else stored += s.stock[k]
     }
     let equipped = 0
-    for (const w of this.workers) if (w.owner===1 && (w.tool === k || w.weapon===k)) equipped++
+    for (const w of this.workers) if (w.owner===this.owner && (w.tool === k || w.weapon===k)) equipped++
     const actual = ground + carried + stored + site + input + output + equipped
     const expected = this.initial[k] + (this.world.atlas?.grants[k] ?? 0) + this.external[k] + this.produced[k] - this.consumed[k]
       + this.processed[k] + this.salvaged[k] - this.ingredients[k] - this.built[k]

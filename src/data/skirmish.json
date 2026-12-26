@@ -1,0 +1,190 @@
+{
+  "version": 5,
+  "preparation": 32000,
+  "population": 20,
+  "ready": 2400,
+  "sizes": [
+    128,
+    256
+  ],
+  "teams": {
+    "amber": {
+      "name": "琥珀河盟",
+      "color": 3444973,
+      "emblem": "雙穗",
+      "crafts": [
+        "grind",
+        "bake",
+        "makeBow"
+      ],
+      "workPercent": 85,
+      "archerShare": 70
+    },
+    "cliff": {
+      "name": "赤崖守軍",
+      "color": 14697536,
+      "emblem": "山峰",
+      "crafts": [
+        "smeltIron",
+        "digCoal",
+        "forgeSword"
+      ],
+      "workPercent": 85,
+      "archerShare": 35
+    }
+  },
+  "difficulty": {
+    "easy": {
+      "name": "簡單",
+      "period": 115,
+      "concurrent": 2,
+      "force": 4,
+      "reserve": 2,
+      "scout": 17000,
+      "launch": 33500,
+      "rearm": 4,
+      "expansion": 180
+    },
+    "normal": {
+      "name": "普通",
+      "period": 60,
+      "concurrent": 4,
+      "force": 6,
+      "reserve": 1,
+      "scout": 11500,
+      "launch": 30500,
+      "rearm": 3,
+      "expansion": 240
+    },
+    "hard": {
+      "name": "困難",
+      "period": 35,
+      "concurrent": 5,
+      "force": 8,
+      "reserve": 1,
+      "scout": 7200,
+      "launch": 27300,
+      "rearm": 2,
+      "expansion": 315
+    }
+  },
+  "opening": {
+    "standard": {
+      "log": 24,
+      "stone": 32,
+      "plank": 8,
+      "iron": 8,
+      "pickaxe": 4,
+      "axe": 1,
+      "shovel": 1,
+      "sickle": 1,
+      "hammer": 1,
+      "saw": 1
+    },
+    "rich": {
+      "log": 48,
+      "stone": 64,
+      "plank": 22,
+      "iron": 12,
+      "pickaxe": 5,
+      "axe": 2,
+      "shovel": 2,
+      "sickle": 2,
+      "hammer": 2,
+      "saw": 2
+    }
+  },
+  "economy": {
+    "maxHand": 12,
+    "minHand": 8,
+    "reserve": 12,
+    "alert": 12,
+    "stuck": 2800,
+    "deficit": 22,
+    "guards": 1,
+    "logLimit": 75,
+    "stoneLimit": 68
+  },
+  "layout": [
+    [
+      "mill",
+      3,
+      0
+    ],
+    [
+      "manor",
+      1,
+      5
+    ],
+    [
+      "well",
+      -4,
+      1
+    ],
+    [
+      "farm",
+      -5,
+      5
+    ],
+    [
+      "windmill",
+      -7,
+      6
+    ],
+    [
+      "bakery",
+      -5,
+      -2
+    ],
+    [
+      "coalMine",
+      -5,
+      -5
+    ],
+    [
+      "ironMine",
+      0,
+      -5
+    ],
+    [
+      "ironWorks",
+      2,
+      -3
+    ],
+    [
+      "armoury",
+      5,
+      6
+    ],
+    [
+      "barracks",
+      6,
+      0
+    ],
+    [
+      "watchtower",
+      8,
+      -3
+    ],
+    [
+      "lodge",
+      7,
+      8
+    ],
+    [
+      "quarry",
+      -3,
+      -7
+    ],
+    [
+      "nursery",
+      8,
+      5
+    ],
+    [
+      "depot",
+      -4,
+      -4
+    ]
+  ]
+}

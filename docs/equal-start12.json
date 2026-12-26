@@ -1,0 +1,94 @@
+{
+  "seed": 808,
+  "tick": 5200,
+  "result": [
+    {
+      "access": {
+        "wood": 480,
+        "stone": 2030,
+        "plots": 449,
+        "ore": 3,
+        "route": true
+      },
+      "population": 20,
+      "inventory": {
+        "log": 24,
+        "stone": 32,
+        "plank": 8,
+        "grain": 0,
+        "flour": 0,
+        "water": 0,
+        "bread": 0,
+        "iron": 8,
+        "axe": 4,
+        "pickaxe": 7,
+        "shovel": 1,
+        "hammer": 5,
+        "sickle": 1,
+        "saw": 1,
+        "fish": 0,
+        "livestock": 0,
+        "meat": 0,
+        "coal": 0,
+        "ironOre": 0,
+        "goldOre": 0,
+        "gold": 0,
+        "sword": 0,
+        "bow": 0
+      }
+    },
+    {
+      "access": {
+        "wood": 480,
+        "stone": 2030,
+        "plots": 449,
+        "ore": 3,
+        "route": true
+      },
+      "population": 20,
+      "inventory": {
+        "log": 24,
+        "stone": 32,
+        "plank": 8,
+        "grain": 0,
+        "flour": 0,
+        "water": 0,
+        "bread": 0,
+        "iron": 8,
+        "axe": 4,
+        "pickaxe": 7,
+        "shovel": 1,
+        "hammer": 5,
+        "sickle": 1,
+        "saw": 1,
+        "fish": 0,
+        "livestock": 0,
+        "meat": 0,
+        "coal": 0,
+        "ironOre": 0,
+        "goldOre": 0,
+        "gold": 0,
+        "sword": 0,
+        "bow": 0
+      }
+    }
+  ],
+  "economy": [
+    {
+      "wood": 84,
+      "stone": 113,
+      "planks": 10,
+      "deliveries": 90,
+      "completed": 1,
+      "errors": 0
+    },
+    {
+      "wood": 84,
+      "stone": 113,
+      "planks": 10,
+      "deliveries": 90,
+      "completed": 1,
+      "errors": 0
+    }
+  ]
+}
