@@ -72,7 +72,7 @@ function format(version: 1 | 2 | 3 | 4 | 5, size = 128) {
           pos.max(100),
           pos.max(90),
           fraction,
-          owner.nullable(),
+          actor.nullable(),
         ])
       )
       .length(area),
@@ -423,7 +423,7 @@ function format(version: 1 | 2 | 3 | 4 | 5, size = 128) {
       auto:b,next:n,failed:n,completed:n
     }),
     memory:z.array(z.strictObject({
-      id:tile,tile:cell.extend({terrain:z.enum(['grass','forest','water','rock','mountain','sand']),height:pos.max(100),elevation:z.number().min(-100).max(100),slope:pos.max(90),owner:owner.nullable(),moisture:fraction}),
+      id:tile,tile:cell.extend({terrain:z.enum(['grass','forest','water','rock','mountain','sand']),height:pos.max(100),elevation:z.number().min(-100).max(100),slope:pos.max(90),owner:actor.nullable(),moisture:fraction}),
       resource:resource.optional(),field:field.optional(),cover:coverSchema.optional(),building:building.optional()
     })).max(area)
   })

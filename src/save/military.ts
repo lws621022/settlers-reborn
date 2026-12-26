@@ -1,3 +1,5 @@
+import {homeland} from '../simulation/military/factions'
+import {quota} from '../simulation/military/recruitment'
 import defs from '../data/buildings.json'
 import cfg from '../data/military.json'
 import type {WorkerSystem} from '../simulation/workers/system'
@@ -14,11 +16,14 @@ export function auditArmy(s:WorkerSystem){
   const m=s.military,l=s.logistics!,pop=l.population,world=s.changes.world
   const barracks=world.buildings.filter(b=>b.kind==='barracks'&&!b.stage)
   if(!m){
-    requireArmy(!pop?.removed&&s.workers.every(w=>w.owner===1)&&!world.buildings.some(b=>['barracks','watchtower','frontierFort'].includes(b.kind)),'缺少軍隊')
+    requireArmy(!world.tiles.some(t=>t.owner===2)&&!pop?.removed&&s.workers.every(w=>w.owner===1)&&!world.buildings.some(b=>['barracks','watchtower','frontierFort'].includes(b.kind)),'缺少軍隊')
     return
   }
   const d=m.data,dead=d.fallen,army=d.units
   requireArmy(pop&&s.frontier&&JSON.stringify(d.teams)===JSON.stringify(cfg.teams),'勢力登錄')
+  const red=m.stats(2),expected=d.mode==='peace'?new Set<number>():homeland(world)
+  requireArmy(red.land.size===expected.size&&[...red.land].every(k=>expected.has(k))&&
+    !red.stock.length&&red.initial===red.fallen+red.population,'敵軍領地與人口')
   unique([...s.workers,...dead].map(a=>a.id))
   unique(army.map(u=>u.id))
   unique(d.posts.map(p=>p.id))
@@ -58,7 +63,7 @@ export function auditArmy(s:WorkerSystem){
     const ports=l.ports.filter(p=>p.building===b)
     requireArmy(ports.length===2&&ports.some(p=>p.port==='output')&&ports.some(p=>p.port==='input'),'兵營收發')
     for(const p of ports)for(const k of materials){
-      const amount=Math.min(cfg.input,d.queue.filter(q=>q.site===b.id&&q.resident&&weapon(q.role)===k).length)
+      const amount=k==='sword'||k==='bow'?quota(d.queue.filter(q=>q.site===b.id),k):0
       requireArmy((k==='sword'||k==='bow'||!p.stock[k])&&(p.port!=='input'||p.capacity===cfg.input&&p.limit[k]===amount),'兵營物資')
     }
   }

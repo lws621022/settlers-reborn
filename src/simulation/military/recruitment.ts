@@ -1,5 +1,6 @@
 import cfg from '../../data/military.json'
 import {distance,index} from '../../world/hex'
+import type {Warehouse} from '../logistics/inventory'
 import type {Worker} from '../workers/model'
 import type {MilitarySystem} from './system'
 import {weapon,type Army,type Command} from './model'
@@ -7,7 +8,14 @@ import {spot} from './formation'
 
 export function availableCitizen(m:MilitarySystem,w:Worker){
   return w.owner===1&&!w.duty&&w.profession==='general'&&!w.tool&&!w.cargo&&!w.next&&!w.jobId&&
-    !m.s.pending(w)&&!m.s.logistics!.shipping.get(w)
+    !m.s.hasOrder(w)&&!m.s.pending(w)&&!m.s.logistics!.shipping.get(w)
+}
+// A reorder must leave room for the first active trainee's weapon even when all
+// eight receipt slots had been assigned to the other weapon.
+export function quota(queue:Army['queue'],kind:'sword'|'bow'){
+  const next=queue.find(q=>!q.paused&&q.resident)
+  const cap=cfg.input-Number(!!next&&weapon(next.role)!==kind)
+  return Math.min(cap,queue.filter(q=>q.resident&&weapon(q.role)===kind).length)
 }
 export class Recruitment {
   constructor(readonly m:MilitarySystem){}
@@ -40,6 +48,21 @@ export class Recruitment {
     else if(c.type==='first'){d.queue.splice(d.queue.indexOf(q),1);d.queue.unshift(q)}
     else q.paused=!q.paused
   }
+  private supply(p:Warehouse,queue:Army['queue']){
+    for(const k of ['sword','bow'] as const){
+      const limit=quota(queue,k)
+      if(p.limit[k]===limit)continue
+      if(p.incoming(k)&&p.stock[k]+p.incoming(k)>limit)this.l.shipping.unlink(p)
+      p.limit[k]=limit
+      const extra=Math.max(0,p.stock[k]-limit)
+      if(!extra)continue
+      const out=this.port(p.building.id,'output')!
+      p.stock[k]-=extra
+      out.stock[k]+=extra
+      out.capacity=Math.max(out.capacity,out.stock.sword+out.stock.bow)
+      this.l.shipping.invalidate()
+    }
+  }
   update(){
     const {data:d,s}=this.m
     const held=new Set(d.queue.flatMap(q=>q.spot?[index(s.changes.world,q.spot)]:[]))
@@ -54,17 +77,7 @@ export class Recruitment {
         if(!w)break
         q.resident=w.id;w.duty=true;q.spot=cell
       }
-      for(const k of ['sword','bow'] as const){
-        p.limit[k]=Math.min(cfg.input,queue.filter(q=>q.resident&&weapon(q.role)===k).length)
-        const extra=Math.max(0,p.stock[k]-p.limit[k])
-        if(extra){
-          const out=this.port(b.id,'output')!
-          p.stock[k]-=extra
-          out.stock[k]+=extra
-          out.capacity=Math.max(out.capacity,out.stock.sword+out.stock.bow)
-          this.l.shipping.invalidate()
-        }
-      }
+      this.supply(p,queue)
       const q=queue.find(a=>!a.paused&&a.resident)
       if(!q)continue
       const w=s.person(q.resident)!,k=weapon(q.role)
@@ -73,7 +86,8 @@ export class Recruitment {
       if(distance(w.cell,q.spot)){this.m.walk(w,q.spot);continue}
       if(w.next||!p.stock[k]||++q.work<cfg.units[q.role].training)continue
       s.releaseMarch(w)
-      p.stock[k]--;p.limit[k]=Math.min(cfg.input,queue.filter(a=>a!==q&&a.resident&&weapon(a.role)===k).length)
+      p.stock[k]--
+      this.supply(p,queue.filter(a=>a!==q))
       d.trained[k]++
       d.queue.splice(d.queue.indexOf(q),1)
       const u=this.m.enlist(w,q.role)

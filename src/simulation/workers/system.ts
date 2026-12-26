@@ -138,6 +138,7 @@ export class WorkerSystem implements SimulationSystem {
     if (this.byId.get(w.id) === w) this.orders.set(w, structuredClone(task))
   }
 
+  hasOrder(w: Worker) { return this.orders.has(w) }
   pending(w: Worker) { return this.waiting.get(w) }
 
   private issueOrders() {

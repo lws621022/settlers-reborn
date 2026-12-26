@@ -15,6 +15,7 @@ export function blueprint(kind: Plan, center: Cell, id: number, owner = 1): Buil
 }
 
 export function placement(s: WorkerSystem, b: Building, allowPeople=false): string {
+  if (!s.military && ['barracks','watchtower','frontierFort'].includes(b.kind)) return '此局未啟用軍事系統'
   const { changes, traffic, finder } = s, { world } = changes
   const def = definitions[b.kind], policy = finder.policy('carrier')
   const entries = world.buildings.flatMap(other => other.entrances)

@@ -27,6 +27,13 @@ export class TerritorySystem {
     this.clearance=new Clearance(s)
     s.frontier=this
   }
+  // Census queries only. Land is not transferred by military occupation.
+  domain(owner:number){
+    if(owner===1)return new Set(this.owned)
+    const ids=new Set<number>()
+    this.world.tiles.forEach((t,i)=>{if((t.owner??0)===owner)ids.add(i)})
+    return ids
+  }
   location(b:Building){
     if(b.kind!=='expansionOutpost')return ''
     const linked=connected(this.world,this.owned)

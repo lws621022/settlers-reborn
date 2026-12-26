@@ -5,7 +5,7 @@
   },
   "watchtower":{"hp":180,"vision":10,"control":3},
   "frontierFort":{"hp":360,"vision":12,"control":6},
-  "pursuit":10, "arrowBonus":2, "defenceBonus":2, "capture":160, "radius":3,
+  "homeland":4, "pursuit":10, "arrowBonus":2, "defenceBonus":2, "capture":160, "radius":3,
   "hold":2400, "input":8, "preparation":48000, "quickPreparation":400,
   "objective":{"col":87,"row":65}, "base":{"col":104,"row":65},
   "enemy":{"guards":["archer","swordsman"],"patrol":["swordsman"],"waves":[["swordsman","archer"],["swordsman","archer","swordsman"]],"interval":1100},

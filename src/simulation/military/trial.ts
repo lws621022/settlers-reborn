@@ -1,3 +1,4 @@
+import {establish} from './factions'
 import cfg from '../../data/military.json'
 import {generateWorld} from '../../world/generate'
 import {slopeAt} from '../../world/terrain'
@@ -17,10 +18,11 @@ export function twinRivers(){
   const world=generateWorld(808,3)
   for(const t of world.tiles){
     const {col:x,row:y}=t
-    if(x<74)continue
+    // A permanent woodland cut connects the market to the fords, even before the first harvest.
+    if(x>=73&&x<76&&y>=63&&y<=67)world.resources.delete(index(world,t))
+    if(x<76)continue
     const river=Math.min(Math.abs(x-83-Math.round(2*Math.sin(y/6))),Math.abs(x-96-Math.round(2*Math.cos(y/5))))
     if(x<80&&(y<61||y>68))continue
-    if(x<80&&x<76)continue
     if(x>114)continue
     if(y>=55&&y<=75||river<=2){
       const wet=river<=1&&(y<61||y>69)
@@ -47,6 +49,7 @@ export function trial(mode:'trial'|'quick'|'scale'='trial',count=mode==='trial'?
   const crew=new WorkerSystem(changes,{count},undefined,undefined,count>=80)
   const l=new Logistics(crew,mode==='trial'?undefined:{general:count-18,porter:10,builder:4,forester:2,quarrier:2})
   new TerritorySystem(crew,true)
+  establish(crew)
   const m=new MilitarySystem(crew,initial(mode))
   addPost(m,{id:central,owner:0,kind:'frontierFort'},cfg.objective,true)
   addPost(m,{id:redoubt,owner:2,kind:'frontierFort'},cfg.base,true)

@@ -1,3 +1,4 @@
+import {Factions} from './factions'
 import cfg from '../../data/military.json'
 import defs from '../../data/buildings.json'
 import {distance,index,inBounds,type Cell} from '../../world/hex'
@@ -11,6 +12,7 @@ import {act,resolve,canSee} from './combat'
 import {formation,spot} from './formation'
 
 export class MilitarySystem {
+  readonly factions=new Factions(this)
   readonly red:VisionSystem
   readonly units=new Map<number,Unit>()
   readonly school=new Recruitment(this)
@@ -32,19 +34,13 @@ export class MilitarySystem {
     }
     for(const q of data.queue)if(q.resident)s.person(q.resident)!.duty=true
     this.red.update(s)
-    s.coordinated=s.residents>=80
+    s.coordinated=(s.logistics?.population?.initial??s.config.count)>=80
     control(this)
   }
   checkpoint(){return {data:this.data,memory:[...this.red.memory.values()],visible:this.red.visible}}
   eye(team:number){return team===1?this.s.frontier!.vision:this.red}
-  hostile(a:number,b:number){return this.data.teams[a].hostile.includes(b)}
-  stats(owner:number){
-    const units=this.data.units.filter(u=>u.owner===owner)
-    return {population:owner===1?this.s.residents:units.length,military:units.length,
-      stock:owner===1?this.s.logistics!.stores.filter(p=>p.owner===1).map(p=>p.stock):[],
-      equipment:units.map(u=>weapon(u.role)),land:owner===1?this.s.frontier!.owned:new Set<number>(),
-      control:[...(this.s.frontier?.control??[])].filter(([,t])=>t===owner).length}
-  }
+  hostile(a:number,b:number){return this.factions.relation(a,b)==='hostile'}
+  stats(owner:number){return this.factions.census(owner)}
   post(id:number){return this.data.posts.find(p=>p.id===id)}
   range(p:Post){return cfg[p.kind].vision}
   sight(id:number){const u=this.units.get(id);return u?cfg.units[u.role].sight:undefined}

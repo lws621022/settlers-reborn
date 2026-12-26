@@ -124,11 +124,11 @@ export class WorldChanges {
     this.emit('terrain', ids)
   }
 
-  claim(delta: ReadonlyMap<number,number|null>) {
+  claim(delta: ReadonlyMap<number,number|null>, actor=1) {
     for (const [id,next] of delta) {
       const t=this.world.tiles[id]
-      if(!t || t.terrain==='water' || (next!==null && (t.owner!==null || !Number.isSafeInteger(next) || next<1)) ||
-        (next===null && t.owner!==1)) throw Error('無效領土變更')
+      if(!t || t.terrain==='water' || (next!==null && (t.owner!==null || !Number.isSafeInteger(next) || next<1||next>8)) ||
+        (next===null && t.owner!==actor)) throw Error('無效領土變更')
     }
     for(const [id,owner] of delta)this.world.tiles[id].owner=owner
     if(delta.size)this.emit('owner',[...delta.keys()])

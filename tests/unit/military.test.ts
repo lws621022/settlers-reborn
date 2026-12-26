@@ -2,6 +2,7 @@ import {describe,it,expect,beforeAll} from 'vitest'
 import {capture} from '../../src/save/snapshot'
 import {restore} from '../../src/save/restore'
 import type {SimulationState} from '../../src/save/schema'
+import {quota} from '../../src/simulation/military/recruitment'
 import {trial,drill} from '../../src/simulation/military/trial'
 import {canSee,resolve,reach} from '../../src/simulation/military/combat'
 import {central,occupy} from '../../src/simulation/military/capture'
@@ -62,6 +63,22 @@ describe('兵營收發與人口',()=>{
      restore(capture(g)).crew.destroy()
    }
  })
+ it('兵營輸入未滿時先留優先訓練的武器，缺人訂單不預約',()=>{
+   const first=training.military!.data.queue[0]
+   const paused=Array.from({length:cfg.input},(_,i)=>({...first,role:'swordsman' as const,resident:i+1,paused:true}))
+   const q=[...paused,{...first,role:'archer' as const,resident:99,paused:false}]
+   expect(quota(q,'sword')).toBe(cfg.input-1)
+   expect(quota(q,'bow')).toBe(1)
+   q.at(-1)!.resident=0
+   expect(quota(q,'sword')).toBe(cfg.input)
+   expect(quota(q,'bow')).toBe(0)
+   const g=restore(ready),m=g.crew.military!
+   for(let i=0;i<4;i++)m.command({type:'train',site:first.site,role:'archer'})
+   g.simulation.advance(.05)
+   expect(m.data.queue.filter(x=>x.resident)).toHaveLength(2)
+   expect(m.data.queue.filter(x=>!x.resident).every(x=>!x.spot&&!x.work)).toBe(true)
+   restore(capture(g)).crew.destroy()
+ })
  it('Q · 拒絕重複預約、偽造士兵、裝備與敵軍掛接民用倉儲',()=>{
    for(const mutate of [
      (v:SimulationState)=>{v.military!.data.queue[1].resident=v.military!.data.queue[0].resident},
@@ -77,6 +94,12 @@ describe('兵營收發與人口',()=>{
 describe('戰鬥、控制權及視野',()=>{
  it('F–I、O、P · 敵我無共享視野，指定攻擊不可見敵人會被拒絕',()=>{
    const {crew:s}=restore(ready),m=s.military!,a=m.data.units.find(u=>u.owner===1)!,b=m.data.units[0]
+   expect(m.stats(2).land.size).toBe(61)
+   expect(m.stats(2).stock).toEqual([])
+   expect(m.stats(2).population).toBe(8)
+   expect(m.stats(1).population).toBe(26)
+   expect(m.factions.relation(2,1)).toBe('hostile')
+   expect(m.factions.relation(1,0)).toBe('neutral')
    expect(canSee(m,a,b.id)||canSee(m,b,a.id)).toBe(false)
    expect(m.eye(2).live(cfg.base)).toBe(true)
    expect(m.eye(1).live(cfg.base)).toBe(false)
@@ -125,7 +148,20 @@ describe('戰鬥、控制權及視野',()=>{
      expect(new Set(us.map(u=>index(g.simulation.world,u.dest))).size).toBe(us.length)
    }
  })
- it('M、N、S · 爭奪停表，控制和民用土地分離，無干預時赤崖守軍勝',()=>{
+ it('M、S · 進攻中央時遇到爭奪停表，成功守滿 120 秒',()=>{
+   const g=restore(ready),s=g.crew,m=s.military!,d=m.data,p=m.post(central)!
+   m.command({type:'march',action:'advance',ids:d.units.filter(u=>u.owner===1).map(u=>u.id),cell:cfg.objective,target:0,formation:'line'})
+   let contested=0
+   for(let i=0;i<5000&&!d.winner;i++){
+     const old=d.hold
+     g.simulation.advance(.05)
+     if(p.contested){expect(d.hold).toBe(old);contested++}
+   }
+   expect(contested).toBeGreaterThan(0)
+   expect(d.winner).toBe(1);expect(d.hold).toBe(cfg.hold)
+   expect(restore(capture(g)).crew.military!.data.winner).toBe(1)
+ })
+ it('M、N、S · 控制和民用土地分離，無干預時赤崖守軍勝',()=>{
    const g=restore(ready),s=g.crew,m=s.military!,d=m.data,p=m.post(central)!
    for(let i=0;i<7000&&!d.winner;i++)g.simulation.advance(.05)
    expect(d.winner).toBe(2);expect(d.hold).toBe(cfg.hold)
