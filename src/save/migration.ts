@@ -1,4 +1,4 @@
-import { frontierFormat, atlasFormat, legacySchema, previousSchema } from './format'
+import { militaryFormat, frontierFormat, atlasFormat, legacySchema, previousSchema } from './format'
 import { defaultPolicy } from '../simulation/logistics/allocation'
 import { initialIndustry } from '../simulation/economy/industry'
 import { deposits } from '../simulation/economy/deposits'
@@ -65,7 +65,13 @@ function upgradeV4(source:Versioned):Draft{
   state.military=null
   return {...header,state,gameVersion,schemaVersion:5}
 }
-export const migrations: ReadonlyMap<number, Migration> = new Map([[1, upgradeV1], [2, upgradeV2],[3,upgradeV3],[4,upgradeV4]])
+function upgradeV5(source:Versioned):Draft{
+  const schema=militaryFormat((source as Draft).state?.world?.width)
+  const header=schema.headerSchema.parse(source)
+  const state=schema.stateSchema.parse(header.state) as unknown as Draft['state']
+  return {...header,state,gameVersion,schemaVersion:6}
+}
+export const migrations: ReadonlyMap<number, Migration> = new Map([[1, upgradeV1], [2, upgradeV2],[3,upgradeV3],[4,upgradeV4],[5,upgradeV5]])
 
 /** Inputs have already passed the checksum check. Never upgrade a slot in place. */
 export function migrate<T>(

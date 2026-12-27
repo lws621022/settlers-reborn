@@ -1,0 +1,74 @@
+[
+  {
+    "path": "demo.settlers.json",
+    "source": 1,
+    "tick": 11500,
+    "version": 6
+  },
+  {
+    "path": "industry.settlers.json",
+    "source": 2,
+    "tick": 22100,
+    "version": 6
+  },
+  {
+    "path": "atlas-v09.settlers.json",
+    "source": 3,
+    "tick": 265,
+    "version": 6
+  },
+  {
+    "path": "frontier-v010.settlers.json",
+    "source": 4,
+    "tick": 360,
+    "version": 6
+  },
+  {
+    "path": "training-v011.settlers.json",
+    "source": 5,
+    "tick": 3000,
+    "version": 6
+  },
+  {
+    "phase": "training",
+    "tick": 2722,
+    "ticks": 100,
+    "lhs": "15302f65fbb78ac89773707d7faa0d952406adc11739bbc8e21c611f257c1b15",
+    "rhs": "15302f65fbb78ac89773707d7faa0d952406adc11739bbc8e21c611f257c1b15"
+  },
+  {
+    "phase": "capture",
+    "tick": 6029,
+    "ticks": 100,
+    "lhs": "58740c6e9efd77e2c2c6f4b7ea65fb7c35640eca91348dce26c67a6f6316dec3",
+    "rhs": "58740c6e9efd77e2c2c6f4b7ea65fb7c35640eca91348dce26c67a6f6316dec3"
+  },
+  {
+    "phase": "battle",
+    "tick": 6264,
+    "ticks": 100,
+    "lhs": "18191f278e9646b60613c85d6e0ee27a8b27f014b4c37ea38cff17e780badfd8",
+    "rhs": "18191f278e9646b60613c85d6e0ee27a8b27f014b4c37ea38cff17e780badfd8"
+  },
+  {
+    "phase": "death",
+    "tick": 6336,
+    "ticks": 100,
+    "lhs": "655405f0af1bb57459ae294794e1d5633aa19afd378897308494e2488fcee823",
+    "rhs": "655405f0af1bb57459ae294794e1d5633aa19afd378897308494e2488fcee823"
+  },
+  {
+    "phase": "result",
+    "tick": 8739,
+    "ticks": 100,
+    "lhs": "f8cc265a41c67e7fd2c29446cc53e30a27eae10fa6c2e6c70d11c6ad97fba05b",
+    "rhs": "f8cc265a41c67e7fd2c29446cc53e30a27eae10fa6c2e6c70d11c6ad97fba05b"
+  },
+  {
+    "phase": "continuous",
+    "tick": 6264,
+    "ticks": 10000,
+    "lhs": "b359faf8573c538df454f58913dbee455584be9b0ca1270f56f4316a4424e39f",
+    "rhs": "b359faf8573c538df454f58913dbee455584be9b0ca1270f56f4316a4424e39f"
+  }
+]

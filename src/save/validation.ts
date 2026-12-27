@@ -1,3 +1,4 @@
+import {hallColumn,hallId,residentOffset} from '../simulation/skirmish/identity'
 import { sizes, base } from '../world/atlas'
 import { headerSchema, stateSchema } from './format'
 import type { Draft, SimulationState } from './schema'
@@ -28,7 +29,7 @@ export function validateHeader(input: unknown): Draft {
       h.tick === s.clock?.tick &&
       h.seconds === h.tick / 20 &&
       h.population === s.crew?.workers?.filter(w=>w.owner===1).length &&
-      h.buildings === s.world.buildings?.length,
+      h.buildings === s.world.buildings?.filter(b=>b.owner===1).length,
     '摘要不符'
   )
   return h
@@ -43,6 +44,9 @@ export function validateState(input: unknown): SimulationState {
     '地圖或人口規模'
   )
   for (const group of [
+    dataIn.skirmish?.second?.crew,
+    dataIn.skirmish?.second?.logistics,
+    dataIn.skirmish?.second?.logistics?.shipping,
     dataIn.crew,
     dataIn.crew?.routes,
     dataIn.crew?.jobs,
@@ -59,10 +63,10 @@ export function validateState(input: unknown): SimulationState {
   const parsed = stateSchema(dataIn.world.width).safeParse(input)
   if (!parsed.success) throw Error('存檔欄位異常 · ' + parsed.error.issues[0].path.join('.'))
   const data = parsed.data as unknown as SimulationState
-  const { world: w, crew: s, logistics: l, clock } = data
+  const { world: w, skirmish, clock } = data
   const a = w.atlas
   if (w.generatorVersion === 4) {
-    check(a && a.settings.size === w.width && a.settings.seed === w.seed && l.modern &&
+    check(a && a.settings.size === w.width && a.settings.seed === w.seed && data.logistics.modern &&
       a.settings.players === a.starts.length && distance(a.starts[0],w.buildings[0]) === 0, '地圖設定')
     check(a.mode.free || !(a.mode.unlimited || a.mode.fast || a.mode.outside), '自由建設規則')
     check(a.mode.unlimited || !Object.keys(a.grants).length, '額外補給來源')
@@ -72,25 +76,26 @@ export function validateState(input: unknown): SimulationState {
       (t[0]==='water'?t[5]===null:t[1]>0),'地貌與地形不符')
     for (const o of a.sites) check(o.kind==='fish' ? w.tiles[o.id][0]==='water':
       ['rock','mountain'].includes(w.tiles[o.id][0]), '天然資源地形')
-  } else check(w.width===128 && !a, '舊版世界尺寸')
-  check(clock.tick === s.tick && l.modern === !!l.population && l.modern === !!l.cultivation, '世界版本或時間不符')
-  check(s.config.count <= s.config.maxCount && s.workers.length > 0, '居民上限')
+  } else check((w.width===128||skirmish&&w.width===256) && !a, '舊版世界尺寸')
+  check(!!skirmish===(w.generatorVersion===5),'遭遇戰資料')
+  if(skirmish){
+    const {second,options,minds,firstContact,outcomeTick}=skirmish
+    const x=data.military?.data,y=second.military?.data
+    check(options.seed===w.seed&&options.size===w.width&&x&&y&&
+      x.winner===y.winner&&x.hold===y.hold&&JSON.stringify(x.posts)===JSON.stringify(y.posts)&&
+      !!outcomeTick===!!x.winner&&outcomeTick<=clock.tick&&firstContact<=clock.tick&&
+      !!x.hits===!!firstContact,'對局狀態')
+    for(const brain of minds)check(brain.cycles<=clock.tick&&brain.lastChange<=clock.tick&&
+      brain.avoid.every(k=>k<w.tiles.length)&&brain.next<=clock.tick+1000,'電腦決策')
+    for(const [i,brain] of minds.entries()){
+      const bot=options.auto||i>0
+      check(bot?brain.next>clock.tick&&(!clock.tick||brain.cycles>0):!brain.cycles,'決策時間')
+    }
+    unique([...data.crew.workers,...second.crew.workers].map(p=>index(w,p.cell)))
+    unique([...data.logistics.industry.nodes,...second.logistics.industry.nodes].map(d=>d.id))
+  }else check([...w.buildings,...w.goods].every(b=>b.owner===1),'多餘的勢力')
   unique(w.buildings.map((b) => b.id))
   unique(w.buildings.flatMap((b) => b.entrances.map((p) => index(w, p))))
-  unique(l.ports.map((p) => p.building + '-' + p.port))
-  unique(l.cancelIds)
-  unique(l.shipping.lastStore.map(([key]) => key))
-  unique(l.shipping.rejected.map(([key]) => key))
-  unique(l.shipping.pending.map((t) => (t.source.type === 'pile' ? t.source.pile : -1)))
-  for (const site of l.construction.sites) {
-    unique(site.operators)
-    unique(site.jobs)
-    check(site.building !== 1 && (site.materials === null) === (site.state === 'Completed'), '工地收發端')
-  }
-  for (const p of l.ports) {
-    unique(p.accepted)
-    check(p.id <= l.serial, '收發端流水號')
-  }
   unique(w.goods.map((p) => p.id))
   unique(w.changes.fields.map((f) => index(w, f)))
   unique([
@@ -102,13 +107,50 @@ export function validateState(input: unknown): SimulationState {
   ])
   for (const r of w.resources)
     check(r.id === index(w, r) && (r.growth ? r.amount === 0 && r.kind === 'tree' : r.amount > 0), '資源節點')
-  check(w.buildings[0].kind === 'hall' && w.buildings[0].id === 1 && !w.buildings[0].stage, '城鎮中心')
+  validateFaction(data,data,1)
+  if(skirmish)validateFaction(data,skirmish.second,2)
+  return data
+}
+
+function validateFaction(data:SimulationState,side:import('./schema').FactionState,owner:number){
+  const {world:w,skirmish,clock}=data
+  const {crew:s,logistics:l}=side,hallID=hallId(owner),offset=residentOffset(owner)
+  const own=w.buildings.filter(b=>b.owner===owner)
+  if(skirmish){
+    const here=own[0],west=(owner===1)!==skirmish.options.swap
+    check(here&&here.row===w.height/2&&here.col===hallColumn(w.width,west),'出生位置')
+    check(l.construction.serial<hallId(owner+1)&&l.population&&l.population.serial<=residentOffset(owner+1),'跨勢力編號')
+    for(const d of l.industry.nodes)check((d.col<w.width/2)===west,'礦產及漁場歸屬')
+    for(const {task} of [...s.jobs.jobs,...s.orders]){
+      if(task&&'buildingId' in task)check(!w.buildings.some(b=>b.id===task.buildingId&&b.owner!==owner),'跨勢力工作')
+    }
+  }
+  if(skirmish)check(side.frontier?.fog&&side.military&&l.modern&&
+    !side.military.visible&&!side.military.memory.length&&s.workers.every(p=>p.owner===owner),'勢力成員')
+  check([...s.jobs.jobs,...l.shipping.active,...l.shipping.pending].every(j=>j.owner===owner||(!skirmish&&!!side.military&&'task' in j)),'工作所有權')
+  check(clock.tick === s.tick && l.modern === !!l.population && l.modern === !!l.cultivation, '世界版本或時間不符')
+  check(s.config.count <= s.config.maxCount && s.workers.length > 0, '居民上限')
+  unique(l.ports.map((p) => p.building + '-' + p.port))
+  unique(l.cancelIds)
+  unique(l.shipping.lastStore.map(([key]) => key))
+  unique(l.shipping.rejected.map(([key]) => key))
+  unique(l.shipping.pending.map((t) => (t.source.type === 'pile' ? t.source.pile : -1)))
+  for (const site of l.construction.sites) {
+    unique(site.operators)
+    unique(site.jobs)
+    check(site.building !== hallID && (site.materials === null) === (site.state === 'Completed'), '工地收發端')
+  }
+  for (const p of l.ports) {
+    unique(p.accepted)
+    check(p.id <= l.serial, '收發端流水號')
+  }
+  check(own[0]?.kind === 'hall' && own[0].id === hallID && !own[0].stage, '城鎮中心')
   check(
-    l.construction.sites.length === w.buildings.length - 1 && l.construction.last <= l.construction.serial,
+    l.construction.sites.length === own.length - 1 && l.construction.last <= l.construction.serial,
     '建築清單'
   )
-  for (const b of w.buildings) {
-    check(b.id <= l.construction.serial && (b.kind !== 'hall' || b.id === 1), '建築編號')
+  for (const b of own) {
+    check(b.id <= l.construction.serial && (b.kind !== 'hall' || b.id === hallID), '建築編號')
     const plan =
       b.kind === 'hall'
         ? { footprint: [b, ...neighbors(w, b)], entrances: [{ col: b.col, row: b.row + 2 }] }
@@ -134,18 +176,18 @@ export function validateState(input: unknown): SimulationState {
   unique(l.shipping.pending.map((o) => o.id).concat(l.shipping.active.map((t) => t.id)))
   unique(l.shipping.active.map((t) => t.worker))
   const ports = new Set(l.ports.map((p) => p.id)),
-    piles = new Set(w.goods.map((p) => p.id))
+    piles = new Set(w.goods.filter(g=>g.owner===owner).map((p) => p.id))
   for (const t of [...l.shipping.active, ...l.shipping.pending, ...l.shipping.origins]) {
     const p = t.source
     if ('id' in t) check(t.id <= l.shipping.serial, '運單流水號')
     if (!p) continue
     if (p.type === 'pile')
-      check(p.gone ? p.gone.id === p.pile && !piles.has(p.pile) : piles.has(p.pile), '物資堆來源')
-    else check(p.port <= l.serial && (p.retired ? !ports.has(p.port) : ports.has(p.port)), '收發端來源')
+      check(p.gone ? p.gone.owner===owner && p.gone.id === p.pile && !piles.has(p.pile) : piles.has(p.pile), '物資堆來源')
+    else check((!p.retired||p.retired.owner===owner) && p.port <= l.serial && (p.retired ? !ports.has(p.port) : ports.has(p.port)), '收發端來源')
   }
   unique(s.routes.pending.map((p) => p.id).concat(s.routes.probes.map(([id]) => id)))
   if (l.population) {
-    check(l.population.serial === s.workers.filter(w=>w.owner===1).length+l.population.removed && l.population.initial+l.population.added===l.population.serial && l.population.initial <= s.config.count, '人口流水號')
+    check(l.population.serial === s.workers.filter(w=>w.owner===owner).length+l.population.removed+offset && offset+l.population.initial+l.population.added===l.population.serial && l.population.initial <= s.config.count, '人口流水號')
     check(
       Object.values(l.population.targets).every((n) => n <= s.config.maxCount) &&
         l.population.queued.every(([, n]) => n <= s.config.maxCount),
@@ -154,7 +196,6 @@ export function validateState(input: unknown): SimulationState {
     unique(l.population.manual)
     unique(l.population.transferring.map(([id]) => id))
   }
-  return data
 }
 
 export function audit(s: WorkerSystem) {
@@ -254,7 +295,7 @@ export function audit(s: WorkerSystem) {
       )
       check(
         a.passing
-          ? peer?.passing && peer.next && !distance(peer.next, a.cell) && peer.progress === a.progress
+          ? peer?.passing && peer.owner===a.owner && peer.next && !distance(peer.next, a.cell) && peer.progress === a.progress
           : !peer,
         '交錯通行'
       )
@@ -310,6 +351,7 @@ export function audit(s: WorkerSystem) {
     check(bid.kind === bid.source.kind && bid.owner === bid.source.owner && bid.created <= s.tick, '待派運輸')
   const warehouse = new Set(l.stores.map((p) => p.building))
   for (const b of w.buildings) {
+    if(b.owner!==s.owner)continue
     const def = defs[b.kind]
     check(warehouse.has(b) === (!b.stage && !!def.warehouse), '倉儲引用')
     const recipe = recipes[def.production]
@@ -370,9 +412,9 @@ export function audit(s: WorkerSystem) {
       '配方或庫存不符'
     )
   }
-  for (const r of w.resources.values()) if (r.growth) check(l.cultivation?.trees.has(r.id), '樹木成長資料')
+  for (const r of w.resources.values()) if (r.growth) check((s.match?.players??[s]).some(p=>p.logistics!.cultivation?.trees.has(r.id)), '樹木成長資料')
   for (const f of s.changes.fields.values())
-    check(ref(c.sites, f.farm).building.kind === 'farm' && f.since <= s.tick, '農田狀態')
+    check((s.match?.players??[s]).some(p=>p.logistics!.construction.sites.get(f.farm)?.building.kind === 'farm') && f.since <= s.tick, '農田狀態')
   for (const [key, tree] of l.cultivation?.trees ?? [])
     check(ref(w.resources, key).growth && tree.since <= s.tick, '樹齡')
   for (const [key, id] of l.cultivation?.claims ?? []) {

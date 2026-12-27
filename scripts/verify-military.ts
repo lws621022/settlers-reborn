@@ -9,13 +9,13 @@ import {strict as assert} from 'node:assert'
 
 const game=trial('quick'),s=game.crew,m=s.military!,d=m.data
 const outcomes:object[]=[]
-for(const path of ['demo.settlers.json','industry.settlers.json','atlas-v09.settlers.json','frontier-v010.settlers.json']){
+for(const path of ['demo.settlers.json','industry.settlers.json','atlas-v09.settlers.json','frontier-v010.settlers.json','training-v011.settlers.json']){
  const original=readFileSync('docs/'+path,'utf8'),source=JSON.parse(original).schemaVersion
  assert.equal(source,outcomes.length+1)
  const file=await decode(original)
- assert.equal(file.schemaVersion,5)
+ assert.equal(file.schemaVersion,6)
  const old=restore(file.state)
- assert(!old.crew.military)
+ assert.equal(!!old.crew.military,source===5)
  outcomes.push({path,source,tick:old.crew.tick,version:file.schemaVersion})
  old.crew.destroy()
 }
@@ -60,5 +60,5 @@ assert.equal(phases.size,5)
 assert(from&&!compare)
 s.logistics!.ledger.verify()
 s.logistics!.population!.verify()
-writeFileSync('docs/military-replay.json',JSON.stringify(outcomes,null,2)+'\n')
+writeFileSync('docs/v012-military-replay.json',JSON.stringify(outcomes,null,2)+'\n')
 console.log('通過',d.hits,d.fallen.length,d.winner)

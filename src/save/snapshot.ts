@@ -19,7 +19,22 @@ export function capture({ simulation, crew }: Game): SimulationState {
   logistics.shipping.audit()
   logistics.industry.audit()
   // Select only simulation records. No references escape the synchronous boundary.
+  const match=crew.match, rival=match?.players[1]
+  if(rival){
+    if(clock.tick!==rival.tick)throw Error('勢力時鐘不同步')
+    const other=rival.logistics!
+    other.ledger.verify(false)
+    other.population!.verify(false)
+    other.shipping.audit()
+    other.industry.audit()
+  }
   const data: SimulationState = {
+    ...(match&&rival?{skirmish:{
+      options:match.options,minds:match.minds.map(bot=>bot.state),
+      firstContact:match.firstContact,outcomeTick:match.outcomeTick,
+      second:{crew:rival.checkpoint(),logistics:rival.logistics!.checkpoint(),
+        military:rival.military!.checkpoint(),frontier:rival.frontier!.checkpoint()}
+    }}:{}),
     military:crew.military?.checkpoint()??null,
     frontier:crew.frontier?.checkpoint()??null,
     player: { id: 1 },
@@ -38,7 +53,9 @@ export function capture({ simulation, crew }: Game): SimulationState {
   }
   const snapshot = structuredClone(data)
   // Task destinations can originate from a resource/plot. Keep coordinates only.
-  for (const { task } of [...snapshot.crew.jobs.jobs, ...snapshot.crew.orders]) {
+  const crews=[snapshot.crew]
+  if(snapshot.skirmish)crews.push(snapshot.skirmish.second.crew)
+  for(const side of crews)for (const { task } of [...side.jobs.jobs, ...side.orders]) {
     if (!task) continue
     if ('cell' in task) task.cell = pick(task.cell, 'col', 'row')
     if ('node' in task) task.node = pick(task.node, 'col', 'row')
@@ -65,7 +82,7 @@ export function snapshot(game: Game, info: Description, view?: ViewState): Draft
     tick: clock.tick,
     seconds: clock.tick / 20,
     population: game.crew.residents,
-    buildings: world.buildings.length,
+    buildings: world.buildings.filter(b=>b.owner===1).length,
     thumbnail: info.thumbnail,
     view: view && { ...view },
     state,

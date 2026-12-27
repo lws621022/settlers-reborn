@@ -6,7 +6,7 @@ import type { Building, Pile, Resource, Terrain } from '../world/model'
 import { version } from '../../package.json'
 
 export const gameVersion = version
-export const schemaVersion = 5
+export const schemaVersion = 6
 export const fileLimit = 64 * 1024 * 1024
 export type SlotKind = 'manual' | 'quick' | 'auto'
 export interface SaveInfo {
@@ -42,7 +42,15 @@ export type TileRecord = [
   moisture: number,
   owner: number | null,
 ]
+export type FactionState = Pick<SimulationState,'crew'|'logistics'|'frontier'|'military'>
 export interface SimulationState {
+  skirmish?: {
+    options: import('../simulation/skirmish/settings').Settings
+    minds: import('../simulation/skirmish/planner').Brain[]
+    firstContact:number
+    outcomeTick:number
+    second:FactionState
+  }
   military: ReturnType<import('../simulation/military/system').MilitarySystem['checkpoint']> | null
   frontier: ReturnType<import('../simulation/territory/system').TerritorySystem['checkpoint']> | null
   player: { id: 1 }
