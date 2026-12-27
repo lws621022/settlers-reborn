@@ -1,3 +1,4 @@
+import skirmishRules from '../../data/skirmish.json'
 import { pick, ref } from '../../core/records'
 import defaults from '../../data/workers.json'
 import { random } from '../../core/random'
@@ -32,6 +33,7 @@ export class WorkerSystem implements SimulationSystem {
   shippingRetries = 0
   // Interval diagnostics only. These counters never participate in dispatch.
   readonly retriesByCause={gate:0,spot:0,collision:0,invalid:0,unreachable:0,capacity:0,other:0}
+  doorLimit=skirmishRules.doors
   coordinated=false
   recoveries = 0
   recovered = 0
@@ -51,7 +53,7 @@ export class WorkerSystem implements SimulationSystem {
     const policy = this.finder.policy()
     this.workers = initial ?? spawn(policy, this.config,spread,owner)
     for (const w of this.workers) this.byId.set(w.id, w)
-    this.jobs = new JobManager(policy)
+    this.jobs = new JobManager(policy,owner)
     this.traffic = new Traffic(this.finder, this.config, this.workers, shared?.traffic)
     this.routes = new WorkerRoutes(this.finder, now)
     this.stop = changes.subscribe(({ kind }) => {
@@ -102,6 +104,7 @@ export class WorkerSystem implements SimulationSystem {
   get residents(){return this.workers.length-(this.military?.enemyCount??0)}
 
   opponent(id:number,cell:Cell){
+    if(this.match)throw Error('遭遇戰不可部署預設敵軍')
     if(this.byId.has(id)||!this.traffic.free(cell)||!this.jobs.policy.canStand(cell))throw Error('敵軍部署位置無效')
     const w=new Worker(id,2,cell,this.config.speed)
     this.byId.set(id,w)
@@ -110,6 +113,7 @@ export class WorkerSystem implements SimulationSystem {
     return w
   }
   releaseMarch(w:Worker){
+    if(this.person(w.id)!==w)return
     this.orders.delete(w)
     const queued=this.waiting.get(w)
     if(queued)this.cancel(queued.id)
@@ -137,6 +141,7 @@ export class WorkerSystem implements SimulationSystem {
 
   /** Player input is consumed only at a tick boundary, including while paused. */
   order(w: Worker, task: Task | null) {
+    if (this.match&&task&&'buildingId' in task&&!this.jobs.exists(task))return
     if (this.byId.get(w.id) === w) this.orders.set(w, structuredClone(task))
   }
 

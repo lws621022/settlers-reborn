@@ -1,3 +1,4 @@
+import {residentOffset} from '../skirmish/identity'
 import { random } from '../../core/random'
 import defaults from '../../data/workers.json'
 import type { MovementPolicy } from '../../navigation/policy'
@@ -92,7 +93,7 @@ export function spawn(policy: MovementPolicy, config: Settings, spread=false, ow
   const stagger = Math.max(config.spawnStaggerTicks, Math.ceil(config.count / config.pathBudget))
   for (let i = 0; i < Math.min(config.count, cells.length); i++) {
     const pick = spread && config.count >= crowd.crowd ? i : i + Math.floor(random(world.seed, i, 103) * (cells.length - i))
-    const w = new Worker((owner-1)*1000000 + i + 1, hall.owner, cells[pick], config.speed)
+    const w = new Worker(residentOffset(owner) + i + 1, hall.owner, cells[pick], config.speed)
     cells[pick] = cells[i]
     w.delay = 1 + i % stagger
     workers.push(w)

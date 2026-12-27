@@ -4,7 +4,7 @@ import {strict as assert} from 'node:assert'
 const samples=[]
 for(const coordinated of [false,true]){
   const game=district(256,1000,false),s=game.crew,sc=scenario(game,true)
-  s.coordinated=coordinated
+  s.coordinated=coordinated; s.doorLimit=4
   s.onSample=sc.sample
   for(let i=0;i<7213;i++)game.simulation.advance(.05)
   const {seed,ticks,initial,deliveries,retries,buildings,gateTicks,balanceErrors,populationErrors,placement}=sc.summary()

@@ -11,6 +11,10 @@ export function available(s:WorkerSystem,p:Cell,used:Set<number>,own=0){
 }
 export function spot(s:WorkerSystem,center:Cell,radius:number,used=new Set<number>(),own=0,near=center){
   const {world}=s.changes
+  if(near===center&&available(s,center,used,own)){
+    used.add(index(world,center))
+    return point(center)
+  }
   let best:Cell|undefined,score=Infinity
   disk(world,center,radius,k=>{
     const p=world.tiles[k],d=distance(near,p)

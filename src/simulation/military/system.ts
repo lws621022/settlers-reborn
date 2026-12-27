@@ -18,13 +18,15 @@ export class MilitarySystem {
   soldier(id:number):Worker|undefined{return this.s.person(id)??this.rival?.s.person(id)}
   unit(id:number):Unit|undefined{return this.units.get(id)??this.rival?.units.get(id)}
   readonly factions=new Factions(this)
-  readonly red:VisionSystem
+  private trialVision?:VisionSystem
+  get red(){
+    return this.trialVision??=new VisionSystem(this.s.changes.world,true,2)
+  }
   readonly units=new Map<number,Unit>()
   readonly school=new Recruitment(this)
   enemyCount=0
   lastMs=0
   constructor(readonly s:WorkerSystem,readonly data:Army=initial('peace')){
-    this.red=new VisionSystem(s.changes.world,true,2)
     s.military=this
     s.traffic.yieldable=w=>{
       if(!w.duty)return true
@@ -42,7 +44,7 @@ export class MilitarySystem {
     s.coordinated=(s.logistics?.population?.initial??s.config.count)>=80
     control(this)
   }
-  checkpoint(){return {data:this.data,memory:[...this.red.memory.values()],visible:this.red.visible}}
+  checkpoint(){return {data:this.data,memory:this.trialVision?[...this.trialVision.memory.values()]:[],visible:this.trialVision?.visible??0}}
   eye(team:number){return team===this.s.owner?this.s.frontier!.vision:this.rival?.s.frontier?.vision??this.red}
   hostile(a:number,b:number){return this.factions.relation(a,b)==='hostile'}
   stats(owner:number){return (this.rival&&this.rival.s.owner===owner?this.rival:this).factions.census(owner)}
@@ -61,7 +63,7 @@ export class MilitarySystem {
     control(this)
   }
   enlist(w:Worker,role:Role){
-    if(w.weapon||w.profession!=='general'||w.cargo||w.tool)throw Error('重複招募或資格不符')
+    if(this.s.person(w.id)!==w||this.s.match&&w.owner!==this.s.owner||w.weapon||w.profession!=='general'||w.cargo||w.tool)throw Error('重複招募或資格不符')
     w.duty=true;w.weapon=weapon(role);w.speed=cfg.units[role].speed
     const u:Unit={id:w.id,owner:w.owner,role,hp:cfg.units[role].hp,state:'Idle',action:'guard',station:0,
       dest:point(w.cell),origin:point(w.cell),anchor:point(w.cell),inside:false,ready:0,target:0,lastShot:0,hit:0,wave:0,acted:0}
@@ -70,6 +72,7 @@ export class MilitarySystem {
     return u
   }
   kill(u:Unit){
+    if(this.units.get(u.id)!==u)return
     const {s,data:d}=this,w=s.person(u.id)!
     d.fallen.push({id:u.id,owner:u.owner,cell:point(w.cell),tick:s.tick,role:u.role,direction:w.direction,state:'Dead'})
     if(u.owner!==s.owner)this.enemyCount--
@@ -90,7 +93,7 @@ export class MilitarySystem {
   }
   march(list:Unit[],action:Unit['action'],p:Cell,shape:'line'|'square',target:number){
     const {s}=this,world=s.changes.world
-    if(!inBounds(world,p)||list.some(u=>this.units.get(u.id)!==u))return
+    if(!inBounds(world,p)||list.some(u=>this.units.get(u.id)!==u||this.s.match&&u.owner!==s.owner))return
     const used=new Set<number>(),post=this.post(target)
     if(action==='enter'&&post)for(const u of this.data.units)if(u.station===target)used.add(index(world,u.dest))
     for(const [i,u] of list.entries()){
@@ -106,7 +109,15 @@ export class MilitarySystem {
         dest,origin:point(w.cell),anchor:point(w.cell),target:action==='attack'?target:0,state:'Idle',acted:0})
     }
   }
-  command(c:Command){this.data.orders.push(structuredClone(c))}
+  command(c:Command){
+    if('ids' in c&&c.ids.some(id=>this.units.get(id)?.owner!==this.s.owner))return
+    if('site' in c&&!this.s.logistics?.ports.some(p=>p.building.id===c.site&&p.owner===this.s.owner&&p.building.kind==='barracks'))return
+    if(c.type==='march'&&c.action==='attack'){
+      const w=this.soldier(c.target)
+      if(!w?.weapon||!this.hostile(this.s.owner,w.owner)||!this.eye(this.s.owner).live(w.cell))return
+    }
+    this.data.orders.push(structuredClone(c))
+  }
   activate(b:import('../../world/model').Building){
     if((b.kind==='frontierFort'||b.kind==='watchtower')&&!this.post(b.id))
       addPost(this,{id:b.id,kind:b.kind,owner:b.owner},b)
@@ -129,9 +140,10 @@ export class MilitarySystem {
     const start=performance.now()
     this.s.frontier!.vision.update(this.s)
     this.red.update(this.s)
+    const living=this.enemyCount, holders=this.data.posts.map(p=>p.owner)
     resolve(this)
     occupy(this)
-    this.red.update(this.s)
+    if(living!==this.enemyCount||this.data.posts.some((p,i)=>p.owner!==holders[i]))this.red.update(this.s)
     this.red.changed.clear()
     this.lastMs+=performance.now()-start
   }

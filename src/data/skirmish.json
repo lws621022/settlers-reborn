@@ -19,7 +19,7 @@
       ],
       "workPercent": 85,
       "archerShare": 70,
-      "archerDamage": 1,
+      "archerDamage": 4,
       "swordArmour": 0
     },
     "cliff": {
@@ -107,7 +107,25 @@
     "deficit": 22,
     "guards": 1,
     "logLimit": 75,
-    "stoneLimit": 68
+    "stoneLimit": 68,
+    "surveyColumns": [
+      -5,
+      0,
+      5
+    ],
+    "surveyRow": -6,
+    "searchRadius": 6,
+    "growth": 10,
+    "shortage": 36,
+    "minBuilders": 2,
+    "startBuilders": 4,
+    "minPlank": 6,
+    "stockRetry": 10,
+    "outpost": 16,
+    "extraDepot": [
+      0,
+      -6
+    ]
   },
   "layout": [
     [
@@ -208,6 +226,12 @@
     "retreat": 2,
     "spacing": 8,
     "reinforce": 2,
-    "guardRadius": 11
-  }
+    "guardRadius": 11,
+    "assemble": 1650,
+    "staging": 11,
+    "queue": 2,
+    "stagger": 7
+  },
+  "sameColors": 11421060,
+  "doors": 3
 }

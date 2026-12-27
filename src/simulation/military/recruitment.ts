@@ -33,7 +33,8 @@ export class Recruitment {
   order(c:Exclude<Command,{type:'march'|'group'}>){
     const {data:d,s}=this.m
     if(c.type==='train'||c.type==='rally'){
-      if(this.port(c.site)?.owner!==s.owner)return
+      const school=this.port(c.site)
+      if(school?.owner!==s.owner||school.building.kind!=='barracks')return
       if(c.type==='rally'){
         if(!s.jobs.policy.canStand(c.cell))return
         d.rallies=d.rallies.filter(r=>r.site!==c.site)

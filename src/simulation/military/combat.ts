@@ -9,6 +9,7 @@ function acquire(m:MilitarySystem,u:Unit,cell:Cell,r:number){
   const s=m.s,eye=m.eye(u.owner)
   let pick=0,best=r+1
   disk(s.changes.world,cell,r,k=>{
+    if(eye.fog&&!eye.counts[k])return
     const w=s.traffic.occupants.get(k)
     if(!w?.weapon||!m.hostile(u.owner,w.owner)||!eye.live(w.cell))return
     const d=distance(cell,w.cell)

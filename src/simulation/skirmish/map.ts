@@ -1,3 +1,4 @@
+import {hallColumn,hallId} from './identity'
 import cfg from '../../data/skirmish.json'
 import {generateWorld} from '../../world/generate'
 import {slopeAt} from '../../world/terrain'
@@ -11,16 +12,16 @@ import {field} from '../../core/random'
 export function basinMap(seed:number,size:number,swap:boolean){
   if(!cfg.sizes.includes(size))throw Error('無效的遭遇戰尺寸')
   const base=generateWorld(seed,3),basin=generateWorld(808,3)
-  const y=size/2,spacing=size===128?29:40
+  const y=size/2,spacing=hallColumn(size,false)-y
   const world:World={width:size,height:size,seed,generatorVersion:cfg.version,tiles:[],buildings:[],
     barriers:new Set(),goods:new Map(),resources:new Map()}
   const objective={col:y,row:y}
   world.barriers.add(index(world,objective))
   for(const owner of [1,2]){
-    const x=y+((owner===1)!==swap?-spacing:spacing)
+    const x=hallColumn(size,(owner===1)!==swap)
     const translate=(p:Cell)=>({col:p.col+x-64,row:p.row+y-64})
     const hall=basin.buildings[0]
-    world.buildings.push({...translate(hall),id:1+(owner-1)*100000,owner,kind:'hall',
+    world.buildings.push({...translate(hall),id:hallId(owner),owner,kind:'hall',
       footprint:hall.footprint.map(translate),entrances:hall.entrances.map(translate)})
   }
   for(let row=0;row<size;row++)for(let col=0;col<size;col++){

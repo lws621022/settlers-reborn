@@ -1,3 +1,4 @@
+import {maxFactions} from '../skirmish/identity'
 import {z} from 'zod'
 import cfg from '../../data/military.json'
 import type {Cell} from '../../world/hex'
@@ -20,7 +21,7 @@ const command=z.discriminatedUnion('type',[
  z.strictObject({type:z.literal('march'),action,ids:z.array(id),cell,formation:z.enum(['line','square']),target:n})
 ])
 export const armySchema=z.strictObject({
-  mode:z.enum(['peace','trial','quick','scale']),teams:z.array(z.strictObject({id:n.max(8),name:z.string(),color:n,hostile:z.array(id)})).max(9),
+  mode:z.enum(['peace','trial','quick','scale']),teams:z.array(z.strictObject({id:n.max(maxFactions),name:z.string(),color:n,hostile:z.array(id)})).max(maxFactions+1),
   units:z.array(unit),posts:z.array(post),queue:z.array(training),serial:n,rallies:z.array(z.strictObject({site:id,cell})),
   orders:z.array(command),groups:z.array(z.array(id)).length(10),
   fallen:z.array(z.strictObject({id,owner:id.max(2),role,cell,direction:n.max(5),tick:n,state:z.literal('Dead')})),

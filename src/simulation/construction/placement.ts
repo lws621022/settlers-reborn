@@ -15,10 +15,11 @@ export function blueprint(kind: Plan, center: Cell, id: number, owner = 1): Buil
 }
 
 export function placement(s: WorkerSystem, b: Building, allowPeople=false): string {
+  if(b.owner!==s.owner)return '無權為其他勢力施工'
   if (!s.military && ['barracks','watchtower','frontierFort'].includes(b.kind)) return '此局未啟用軍事系統'
   const { changes, traffic, finder } = s, { world } = changes
   const def = definitions[b.kind], policy = finder.policy('carrier')
-  const entries = world.buildings.flatMap(other => other.entrances)
+  const entries = world.buildings.filter(other=>other.owner===s.owner).flatMap(other => other.entrances)
   const blocked = new Set(b.footprint.map(p => index(world, p)))
   const heights: number[] = []
   for (const p of [...b.footprint, ...b.entrances]) {

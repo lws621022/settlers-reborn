@@ -54,7 +54,7 @@ export class JobManager {
 
   requireTools = false
 
-  constructor(readonly policy: MovementPolicy) {}
+  constructor(readonly policy: MovementPolicy,private owner=1) {}
 
   checkpoint() {
     return { serial:this.serial, ...pick(this,'completed','cancelled','failed'),
@@ -69,7 +69,7 @@ export class JobManager {
     loadMap(this.spots,spots)
   }
 
-  add(task: Task, tick: number, priority = 0, owner = 1) {
+  add(task: Task, tick: number, priority = 0, owner = this.owner) {
     const job: Job = { id: ++this.serial, task: structuredClone(task), created: tick, priority,
       owner, retries: 0, ready: tick }
     this.pending.add(job)
@@ -79,9 +79,9 @@ export class JobManager {
 
   exists(task: Task) {
     const { world } = this.policy.changes
-    if (task.kind === 'return') return world.buildings.some(b => b.id === task.buildingId)
+    if (task.kind === 'return') return world.buildings.some(b => b.owner===this.owner&&b.id === task.buildingId)
     if (!inBounds(world, task.cell)) return false
-    if ('buildingId' in task) return world.buildings.some(b => b.id === task.buildingId)
+    if ('buildingId' in task) return world.buildings.some(b => b.owner===this.owner&&b.id === task.buildingId)
     if (task.kind === 'harvest') return world.resources.get(index(world, task.node))?.kind === rules.materials[task.material].source
     if (task.kind === 'tree' || task.kind === 'stone') {
       return world.resources.get(index(world, task.cell))?.kind === task.kind

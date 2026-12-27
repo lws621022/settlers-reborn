@@ -45,7 +45,7 @@ export class Clearance {
     const {s}=this,{changes:{world},jobs,tick,traffic}=s
     const crowded=s.workers.length>=config.crowd
     if(!this.plans.length&&tick%20!==0)return
-    const doors=world.buildings.flatMap(b=>b.entrances)
+    const doors=world.buildings.filter(b=>b.owner===s.owner).flatMap(b=>b.entrances)
     const nearby=(p:Cell)=>doors.some(e=>distance(e,p)<=1)
     let left=config.clearBudget
     for(const w of s.workers){

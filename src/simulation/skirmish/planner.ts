@@ -12,7 +12,7 @@ import {nation,type Settings} from './settings'
 const n=z.int().nonnegative()
 export const mind=z.strictObject({
   random:n.max(4294967295),next:n,cycles:n,objective:z.string(),reason:z.string(),plan:z.string(),
-  mode:z.enum(['prepare','attack','defend','recover','hold']),until:n,launched:n,scouted:z.boolean(),
+  mode:z.enum(['prepare','muster','attack','defend','recover','hold']),until:n,launched:n,scouted:z.boolean(),
   lastChange:n,lastCount:n,idle:n,replans:n,reinforced:n,shortage:z.string(),needed:n,
   avoid:z.array(n).max(16),log:z.array(z.string().max(150)).max(16)
 })
@@ -42,7 +42,7 @@ export class Commander {
     const s=this.s,f=s.frontier!,l=s.logistics!,w=s.changes.world
     const options:{pos:Cell;weight:number}[]=[]
     const owned=[...l.construction.sites.values()].map(v=>v.building).concat(s.hall)
-    disk(w,goal,6,k=>{
+    disk(w,goal,rules.searchRadius,k=>{
       if(!f.owned.has(k)||!f.vision.counts[k]||this.state.avoid.includes(k))return
       const t=w.tiles[k]
       if(w.resources.has(k)||!['grass','sand','forest'].includes(t.terrain))return
@@ -87,15 +87,15 @@ export class Commander {
     if(active.length>=this.level.concurrent)return
     const has=(kind:string)=>sites.some(v=>v.building.kind===kind)
     const choices=cfg.layout.filter(([name])=>!has(String(name)))
-    if(space<this.level.expansion&&!active.some(a=>a.building.kind==='depot'))choices.unshift(['depot',0,-6])
+    if(space<this.level.expansion&&!active.some(a=>a.building.kind==='depot'))choices.unshift(['depot',...rules.extraDepot])
     if(!choices.length){
       b.plan=''
       if(tick%3!==0||has('expansionOutpost'))return
       const low=l.stores.reduce((n,p)=>n+p.free('log')+p.free('stone'),0)<rules.deficit
       if(low||!l.industry.state.nodes.some(n=>n.known&&n.kind==='coal'&&n.left)){
         const dx=Math.sign(this.goal.col-h.col)
-        choices.push(['expansionOutpost',dx*16,0])
-        if(!s.frontier!.exploration.goals.length)s.frontier!.exploration.command({type:'target',cell:{col:h.col+17*dx,row:h.row}})
+        choices.push(['expansionOutpost',dx*rules.outpost,0])
+        if(!s.frontier!.exploration.goals.length)s.frontier!.exploration.command({type:'target',cell:{col:h.col+(rules.outpost+1)*dx,row:h.row}})
       }
     }
     for(const [name,x,y] of choices){
@@ -114,22 +114,22 @@ export class Commander {
     const s=this.s,l=s.logistics!,pop=l.population!,v=this.state
     if(!v.cycles){
       pop.target('general',0);pop.target('geologist',1)
-      for(const x of [-5,0,5])l.industry.request({col:s.hall.col+x,row:s.hall.row-6})
+      for(const x of rules.surveyColumns)l.industry.request({col:s.hall.col+x,row:s.hall.row+rules.surveyRow})
     }
-    if(l.industry.state.surveys.length>=3&&l.industry.state.surveys.every(q=>q.done)&&pop.targets.geologist)pop.target('geologist',0)
+    if(l.industry.state.surveys.length>=rules.surveyColumns.length&&l.industry.state.surveys.every(q=>q.done)&&pop.targets.geologist)pop.target('geologist',0)
     const stores=l.stores,space=stores.reduce((n,p)=>n+p.available,0)
     const stock=(k:'stone'|'log'|'bread'|'plank')=>stores.reduce((v,p)=>v+p.free(k),0)
     const set=(role:'forester'|'quarrier'|'porter'|'builder',n:number)=>{if(pop.targets[role]!==n)pop.target(role,n)}
     const count=pop.counts()
-    const strain=pop.added>=10&&count.general<2&&s.residents<36
-    set('porter',strain?rules.minHand:pop.added>=10?rules.maxHand:rules.minHand)
-    set('builder',pop.added>=10?2:4)
+    const strain=pop.added>=rules.growth&&count.general<2&&s.residents<rules.shortage
+    set('porter',strain?rules.minHand:pop.added>=rules.growth?rules.maxHand:rules.minHand)
+    set('builder',pop.added>=rules.growth?rules.minBuilders:rules.startBuilders)
     set('quarrier',stock('stone')>rules.stoneLimit?0:1)
     set('forester',stock('log')>rules.logLimit?1:3)
-    if(l.shipping.active.size&&s.shippingRetries>v.replans+10&&count.general>2){
+    if(l.shipping.active.size&&s.shippingRetries>v.replans+rules.stockRetry&&count.general>2){
       set('porter',rules.maxHand+1);v.replans=s.shippingRetries
     }
-    v.shortage=space<this.level.expansion?'倉位':stock('plank')<6?'木板':!stock('bread')?'麵包':!count.general?'一般居民':''
+    v.shortage=space<this.level.expansion?'倉位':stock('plank')<rules.minPlank?'木板':!stock('bread')?'麵包':!count.general?'一般居民':''
     for(const [id,p] of l.production.plants){
       if(p.site.building.kind==='armoury'){
         const a=s.military!.data,want=a.queue.find(q=>!q.paused)
@@ -164,7 +164,7 @@ export class Commander {
     const target=Math.min(level.force+(enemy?tactics.reinforce:0),Math.max(0,s.residents-rules.reserve))
     b.needed=Math.max(0,target-troops.length-a.queue.length)
     const ready=l.population!.counts().general-a.queue.length-level.reserve+1
-    if(b.needed&&ready>0&&a.queue.length<2){
+    if(b.needed&&ready>0&&a.queue.length<tactics.queue){
       const bows=troops.filter(u=>u.role==='archer').length+a.queue.filter(q=>q.role==='archer').length
       const role=bows<Math.round((troops.length+a.queue.length+1)*this.style/100)?'archer':'swordsman'
       m.command({type:'train',site:school.id,role})
@@ -188,6 +188,16 @@ export class Commander {
       send(troops,'retreat',base);b.mode='recover';b.until=tick+tactics.cooldown
       this.note('撤退','戰損過高，回城重整');return
     }
+    // Both armies assemble at the same distance from the crossing, regardless of their barracks' orientation.
+    if(tick>=level.launch-tactics.assemble&&tick<level.launch&&troops.length>=level.rearm){
+      if(b.mode!=='muster'||troops.length>b.launched){
+        const edge=this.goal.col+Math.sign(base.col-this.goal.col)*tactics.staging
+        send(troops,'move',{col:edge,row:this.goal.row})
+        b.launched=troops.length;b.mode='muster'
+        this.note('集結','前往我方河谷出口，等待全隊到齊')
+      }
+      return
+    }
     if(tick<level.launch||troops.length<level.rearm&&b.mode!=='attack'){
       const idle=troops.filter(u=>!u.station&&u.action==='guard')
       if(tower&&idle.length&&!troops.some(u=>u.station===tower.id))send(idle.splice(0,1),'enter',tower.cell,tower.id)
@@ -208,7 +218,7 @@ export class Commander {
     const b=this.state
     if(tick<b.next)return
     b.random=(Math.imul(1664525,b.random)+1013904223)>>>0
-    b.next=tick+this.level.period+b.random%7
+    b.next=tick+this.level.period+b.random%tactics.stagger
     this.manage(tick);this.orders(tick);b.cycles++
     const a=this.s.military!.data
     b.reinforced=Math.max(0,a.trained.sword+a.trained.bow-this.level.force)

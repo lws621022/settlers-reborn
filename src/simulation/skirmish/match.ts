@@ -82,7 +82,7 @@ export function encounter(input:Settings){
     const m=new MilitarySystem(s,initial('peace'))
     for(const owner of [1,2]){
       const {color,name}=nation(config,owner)
-      Object.assign(m.data.teams[owner],{name,color:config.nations[0]===config.nations[1]&&owner===2?0xae4584:color})
+      Object.assign(m.data.teams[owner],{name,color:config.nations[0]===config.nations[1]&&owner===2?cfg.sameColors:color})
     }
     m.data.begin=cfg.preparation
     return s
