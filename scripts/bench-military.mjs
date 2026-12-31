@@ -83,5 +83,5 @@ try{
    await page.close()
  }
  assert.deepEqual(errors,[])
- await writeFile(photos?folder+'/album.json':duration<10000?'tmp/army-smoke.json':'docs/military-scale.json',JSON.stringify(report,null,2)+'\n')
+ await writeFile(photos?folder+'/album.json':duration<10000?'tmp/army-smoke.json':'docs/v012-military-scale.json',JSON.stringify(report,null,2)+'\n')
 }finally{await browser?.close();await server.close()}

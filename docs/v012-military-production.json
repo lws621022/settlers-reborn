@@ -1,0 +1,4185 @@
+{
+  "seed": 808,
+  "verified": 144,
+  "production": [
+    {
+      "tick": 1000,
+      "recipes": {},
+      "log": 7,
+      "stone": 7,
+      "shipments": 19,
+      "stock": [
+        {
+          "id": 1,
+          "space": 584
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 2000,
+      "recipes": {
+        "saw": 1,
+        "draw": 1
+      },
+      "log": 17,
+      "stone": 15,
+      "shipments": 35,
+      "stock": [
+        {
+          "id": 1,
+          "space": 590
+        }
+      ],
+      "general": 1
+    },
+    {
+      "tick": 3000,
+      "recipes": {
+        "saw": 5,
+        "draw": 6
+      },
+      "log": 35,
+      "stone": 24,
+      "shipments": 57,
+      "stock": [
+        {
+          "id": 1,
+          "space": 583
+        }
+      ],
+      "general": 1
+    },
+    {
+      "tick": 4000,
+      "recipes": {
+        "saw": 12,
+        "draw": 10
+      },
+      "log": 61,
+      "stone": 32,
+      "shipments": 84,
+      "stock": [
+        {
+          "id": 1,
+          "space": 574
+        }
+      ],
+      "general": 0
+    },
+    {
+      "tick": 5000,
+      "recipes": {
+        "saw": 17,
+        "draw": 15
+      },
+      "log": 84,
+      "stone": 40,
+      "shipments": 110,
+      "stock": [
+        {
+          "id": 1,
+          "space": 560
+        }
+      ],
+      "general": 0
+    },
+    {
+      "tick": 6000,
+      "recipes": {
+        "saw": 22,
+        "draw": 18
+      },
+      "log": 106,
+      "stone": 49,
+      "shipments": 131,
+      "stock": [
+        {
+          "id": 1,
+          "space": 557
+        }
+      ],
+      "general": 7
+    },
+    {
+      "tick": 7000,
+      "recipes": {
+        "saw": 24,
+        "draw": 23,
+        "catchFish": 6,
+        "raisePig": 1
+      },
+      "log": 129,
+      "stone": 57,
+      "shipments": 159,
+      "stock": [
+        {
+          "id": 1,
+          "space": 547
+        }
+      ],
+      "general": 7
+    },
+    {
+      "tick": 8000,
+      "recipes": {
+        "saw": 28,
+        "draw": 26,
+        "catchFish": 11,
+        "raisePig": 2,
+        "dress": 1
+      },
+      "log": 151,
+      "stone": 65,
+      "shipments": 191,
+      "stock": [
+        {
+          "id": 1,
+          "space": 542
+        }
+      ],
+      "general": 7
+    },
+    {
+      "tick": 9000,
+      "recipes": {
+        "saw": 33,
+        "draw": 29,
+        "catchFish": 13,
+        "raisePig": 5,
+        "dress": 2,
+        "digIron": 2,
+        "digGold": 1
+      },
+      "log": 172,
+      "stone": 73,
+      "shipments": 226,
+      "stock": [
+        {
+          "id": 1,
+          "space": 538
+        }
+      ],
+      "general": 6
+    },
+    {
+      "tick": 10000,
+      "recipes": {
+        "saw": 38,
+        "draw": 30,
+        "catchFish": 14,
+        "raisePig": 7,
+        "dress": 2,
+        "digIron": 2,
+        "digGold": 4
+      },
+      "log": 190,
+      "stone": 80,
+      "shipments": 257,
+      "stock": [
+        {
+          "id": 1,
+          "space": 536
+        }
+      ],
+      "general": 4
+    },
+    {
+      "tick": 11000,
+      "recipes": {
+        "saw": 43,
+        "draw": 32,
+        "catchFish": 16,
+        "raisePig": 9,
+        "dress": 4,
+        "digIron": 3,
+        "digGold": 5
+      },
+      "log": 212,
+      "stone": 87,
+      "shipments": 288,
+      "stock": [
+        {
+          "id": 1,
+          "space": 529
+        }
+      ],
+      "general": 1
+    },
+    {
+      "tick": 12000,
+      "recipes": {
+        "saw": 45,
+        "draw": 34,
+        "catchFish": 18,
+        "raisePig": 11,
+        "dress": 5,
+        "digIron": 5,
+        "digGold": 8,
+        "grind": 4,
+        "pickaxe": 1,
+        "bake": 1
+      },
+      "log": 239,
+      "stone": 94,
+      "shipments": 325,
+      "stock": [
+        {
+          "id": 1,
+          "space": 516
+        }
+      ],
+      "general": 1
+    },
+    {
+      "tick": 13000,
+      "recipes": {
+        "saw": 47,
+        "draw": 37,
+        "catchFish": 21,
+        "raisePig": 11,
+        "dress": 5,
+        "digIron": 5,
+        "digGold": 11,
+        "grind": 8,
+        "pickaxe": 1,
+        "bake": 3,
+        "digCoal": 1
+      },
+      "log": 262,
+      "stone": 101,
+      "shipments": 361,
+      "stock": [
+        {
+          "id": 1,
+          "space": 505
+        }
+      ],
+      "general": 1
+    },
+    {
+      "tick": 14000,
+      "recipes": {
+        "saw": 48,
+        "draw": 40,
+        "catchFish": 22,
+        "raisePig": 12,
+        "dress": 6,
+        "digIron": 6,
+        "digGold": 11,
+        "grind": 12,
+        "pickaxe": 2,
+        "bake": 7,
+        "digCoal": 2,
+        "smeltIron": 1,
+        "smeltGold": 1
+      },
+      "log": 280,
+      "stone": 109,
+      "shipments": 399,
+      "stock": [
+        {
+          "id": 1,
+          "space": 490
+        }
+      ],
+      "general": 1
+    },
+    {
+      "tick": 15000,
+      "recipes": {
+        "saw": 49,
+        "draw": 43,
+        "catchFish": 22,
+        "raisePig": 13,
+        "dress": 6,
+        "digIron": 6,
+        "digGold": 12,
+        "grind": 15,
+        "pickaxe": 3,
+        "bake": 9,
+        "digCoal": 3,
+        "smeltIron": 2,
+        "smeltGold": 1
+      },
+      "log": 301,
+      "stone": 116,
+      "shipments": 431,
+      "stock": [
+        {
+          "id": 1,
+          "space": 479
+        }
+      ],
+      "general": 1
+    },
+    {
+      "tick": 16000,
+      "recipes": {
+        "saw": 50,
+        "draw": 45,
+        "catchFish": 23,
+        "raisePig": 13,
+        "dress": 6,
+        "digIron": 7,
+        "digGold": 13,
+        "grind": 16,
+        "pickaxe": 4,
+        "bake": 10,
+        "digCoal": 4,
+        "smeltIron": 4,
+        "smeltGold": 4
+      },
+      "log": 324,
+      "stone": 123,
+      "shipments": 462,
+      "stock": [
+        {
+          "id": 1,
+          "space": 470
+        }
+      ],
+      "general": 1
+    },
+    {
+      "tick": 17000,
+      "recipes": {
+        "saw": 52,
+        "draw": 47,
+        "catchFish": 24,
+        "raisePig": 14,
+        "dress": 6,
+        "digIron": 8,
+        "digGold": 15,
+        "grind": 18,
+        "pickaxe": 4,
+        "bake": 11,
+        "digCoal": 5,
+        "smeltIron": 6,
+        "smeltGold": 5,
+        "forgeSword": 1,
+        "makeBow": 1
+      },
+      "log": 345,
+      "stone": 130,
+      "shipments": 497,
+      "stock": [
+        {
+          "id": 1,
+          "space": 456
+        }
+      ],
+      "general": 1
+    },
+    {
+      "tick": 18000,
+      "recipes": {
+        "saw": 57,
+        "draw": 48,
+        "catchFish": 25,
+        "raisePig": 14,
+        "dress": 7,
+        "digIron": 8,
+        "digGold": 15,
+        "grind": 18,
+        "pickaxe": 4,
+        "bake": 11,
+        "digCoal": 5,
+        "smeltIron": 6,
+        "smeltGold": 5,
+        "forgeSword": 1,
+        "makeBow": 3
+      },
+      "log": 362,
+      "stone": 136,
+      "shipments": 532,
+      "stock": [
+        {
+          "id": 1,
+          "space": 450
+        }
+      ],
+      "general": 1
+    },
+    {
+      "tick": 19000,
+      "recipes": {
+        "saw": 61,
+        "draw": 49,
+        "catchFish": 25,
+        "raisePig": 14,
+        "dress": 7,
+        "digIron": 8,
+        "digGold": 15,
+        "grind": 18,
+        "pickaxe": 4,
+        "bake": 12,
+        "digCoal": 6,
+        "smeltIron": 7,
+        "smeltGold": 5,
+        "forgeSword": 1,
+        "makeBow": 3
+      },
+      "log": 386,
+      "stone": 144,
+      "shipments": 560,
+      "stock": [
+        {
+          "id": 1,
+          "space": 440
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 20000,
+      "recipes": {
+        "saw": 64,
+        "draw": 49,
+        "catchFish": 25,
+        "raisePig": 15,
+        "dress": 7,
+        "digIron": 9,
+        "digGold": 16,
+        "grind": 19,
+        "pickaxe": 4,
+        "bake": 13,
+        "digCoal": 6,
+        "smeltIron": 8,
+        "smeltGold": 6,
+        "forgeSword": 1,
+        "makeBow": 5
+      },
+      "log": 406,
+      "stone": 151,
+      "shipments": 589,
+      "stock": [
+        {
+          "id": 1,
+          "space": 434
+        }
+      ],
+      "general": 6
+    },
+    {
+      "tick": 21000,
+      "recipes": {
+        "saw": 65,
+        "draw": 50,
+        "catchFish": 26,
+        "raisePig": 15,
+        "dress": 7,
+        "digIron": 9,
+        "digGold": 16,
+        "grind": 20,
+        "pickaxe": 4,
+        "bake": 13,
+        "digCoal": 6,
+        "smeltIron": 8,
+        "smeltGold": 6,
+        "forgeSword": 1,
+        "makeBow": 6
+      },
+      "log": 431,
+      "stone": 158,
+      "shipments": 613,
+      "stock": [
+        {
+          "id": 1,
+          "space": 419
+        }
+      ],
+      "general": 4
+    },
+    {
+      "tick": 22000,
+      "recipes": {
+        "saw": 68,
+        "draw": 52,
+        "catchFish": 27,
+        "raisePig": 15,
+        "dress": 7,
+        "digIron": 9,
+        "digGold": 16,
+        "grind": 20,
+        "pickaxe": 4,
+        "bake": 15,
+        "digCoal": 6,
+        "smeltIron": 8,
+        "smeltGold": 6,
+        "forgeSword": 1,
+        "makeBow": 6
+      },
+      "log": 452,
+      "stone": 163,
+      "shipments": 635,
+      "stock": [
+        {
+          "id": 1,
+          "space": 403
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 23000,
+      "recipes": {
+        "saw": 68,
+        "draw": 53,
+        "catchFish": 27,
+        "raisePig": 15,
+        "dress": 7,
+        "digIron": 9,
+        "digGold": 16,
+        "grind": 21,
+        "pickaxe": 4,
+        "bake": 15,
+        "digCoal": 6,
+        "smeltIron": 8,
+        "smeltGold": 6,
+        "forgeSword": 1,
+        "makeBow": 6
+      },
+      "log": 476,
+      "stone": 169,
+      "shipments": 654,
+      "stock": [
+        {
+          "id": 1,
+          "space": 389
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 24000,
+      "recipes": {
+        "saw": 70,
+        "draw": 55,
+        "catchFish": 28,
+        "raisePig": 16,
+        "dress": 7,
+        "digIron": 10,
+        "digGold": 16,
+        "grind": 22,
+        "pickaxe": 4,
+        "bake": 17,
+        "digCoal": 7,
+        "smeltIron": 9,
+        "smeltGold": 7,
+        "forgeSword": 1,
+        "makeBow": 6
+      },
+      "log": 502,
+      "stone": 177,
+      "shipments": 679,
+      "stock": [
+        {
+          "id": 1,
+          "space": 372
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 25000,
+      "recipes": {
+        "saw": 72,
+        "draw": 58,
+        "catchFish": 30,
+        "raisePig": 18,
+        "dress": 8,
+        "digIron": 10,
+        "digGold": 17,
+        "grind": 23,
+        "pickaxe": 4,
+        "bake": 17,
+        "digCoal": 7,
+        "smeltIron": 9,
+        "smeltGold": 7,
+        "forgeSword": 1,
+        "makeBow": 7
+      },
+      "log": 525,
+      "stone": 184,
+      "shipments": 701,
+      "stock": [
+        {
+          "id": 1,
+          "space": 361
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 26000,
+      "recipes": {
+        "saw": 73,
+        "draw": 58,
+        "catchFish": 31,
+        "raisePig": 18,
+        "dress": 8,
+        "digIron": 10,
+        "digGold": 18,
+        "grind": 24,
+        "pickaxe": 4,
+        "bake": 17,
+        "digCoal": 7,
+        "smeltIron": 9,
+        "smeltGold": 7,
+        "forgeSword": 1,
+        "makeBow": 7
+      },
+      "log": 546,
+      "stone": 189,
+      "shipments": 724,
+      "stock": [
+        {
+          "id": 1,
+          "space": 342
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 27000,
+      "recipes": {
+        "saw": 77,
+        "draw": 61,
+        "catchFish": 31,
+        "raisePig": 18,
+        "dress": 8,
+        "digIron": 10,
+        "digGold": 18,
+        "grind": 24,
+        "pickaxe": 4,
+        "bake": 18,
+        "digCoal": 7,
+        "smeltIron": 9,
+        "smeltGold": 7,
+        "forgeSword": 1,
+        "makeBow": 7
+      },
+      "log": 570,
+      "stone": 194,
+      "shipments": 750,
+      "stock": [
+        {
+          "id": 1,
+          "space": 327
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 28000,
+      "recipes": {
+        "saw": 79,
+        "draw": 64,
+        "catchFish": 32,
+        "raisePig": 18,
+        "dress": 8,
+        "digIron": 10,
+        "digGold": 18,
+        "grind": 26,
+        "pickaxe": 4,
+        "bake": 19,
+        "digCoal": 7,
+        "smeltIron": 10,
+        "smeltGold": 7,
+        "forgeSword": 1,
+        "makeBow": 7
+      },
+      "log": 594,
+      "stone": 199,
+      "shipments": 777,
+      "stock": [
+        {
+          "id": 1,
+          "space": 307
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 29000,
+      "recipes": {
+        "saw": 82,
+        "draw": 68,
+        "catchFish": 32,
+        "raisePig": 18,
+        "dress": 8,
+        "digIron": 10,
+        "digGold": 18,
+        "grind": 26,
+        "pickaxe": 4,
+        "bake": 21,
+        "digCoal": 7,
+        "smeltIron": 10,
+        "smeltGold": 7,
+        "forgeSword": 1,
+        "makeBow": 7
+      },
+      "log": 615,
+      "stone": 203,
+      "shipments": 800,
+      "stock": [
+        {
+          "id": 1,
+          "space": 289
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 30000,
+      "recipes": {
+        "saw": 82,
+        "draw": 69,
+        "catchFish": 32,
+        "raisePig": 19,
+        "dress": 8,
+        "digIron": 10,
+        "digGold": 19,
+        "grind": 26,
+        "pickaxe": 4,
+        "bake": 21,
+        "digCoal": 7,
+        "smeltIron": 10,
+        "smeltGold": 8,
+        "forgeSword": 1,
+        "makeBow": 8
+      },
+      "log": 629,
+      "stone": 211,
+      "shipments": 821,
+      "stock": [
+        {
+          "id": 1,
+          "space": 278
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 31000,
+      "recipes": {
+        "saw": 86,
+        "draw": 74,
+        "catchFish": 33,
+        "raisePig": 20,
+        "dress": 8,
+        "digIron": 10,
+        "digGold": 19,
+        "grind": 28,
+        "pickaxe": 4,
+        "bake": 22,
+        "digCoal": 7,
+        "smeltIron": 10,
+        "smeltGold": 8,
+        "forgeSword": 1,
+        "makeBow": 8
+      },
+      "log": 647,
+      "stone": 218,
+      "shipments": 845,
+      "stock": [
+        {
+          "id": 1,
+          "space": 262
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 32000,
+      "recipes": {
+        "saw": 89,
+        "draw": 77,
+        "catchFish": 33,
+        "raisePig": 20,
+        "dress": 8,
+        "digIron": 10,
+        "digGold": 19,
+        "grind": 28,
+        "pickaxe": 4,
+        "bake": 23,
+        "digCoal": 7,
+        "smeltIron": 10,
+        "smeltGold": 8,
+        "forgeSword": 1,
+        "makeBow": 8
+      },
+      "log": 665,
+      "stone": 225,
+      "shipments": 872,
+      "stock": [
+        {
+          "id": 1,
+          "space": 242
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 33000,
+      "recipes": {
+        "saw": 92,
+        "draw": 81,
+        "catchFish": 34,
+        "raisePig": 20,
+        "dress": 8,
+        "digIron": 10,
+        "digGold": 19,
+        "grind": 28,
+        "pickaxe": 4,
+        "bake": 25,
+        "digCoal": 7,
+        "smeltIron": 10,
+        "smeltGold": 8,
+        "forgeSword": 1,
+        "makeBow": 8
+      },
+      "log": 686,
+      "stone": 231,
+      "shipments": 897,
+      "stock": [
+        {
+          "id": 1,
+          "space": 225
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 34000,
+      "recipes": {
+        "saw": 95,
+        "draw": 82,
+        "catchFish": 35,
+        "raisePig": 21,
+        "dress": 8,
+        "digIron": 10,
+        "digGold": 19,
+        "grind": 29,
+        "pickaxe": 4,
+        "bake": 26,
+        "digCoal": 7,
+        "smeltIron": 10,
+        "smeltGold": 8,
+        "forgeSword": 1,
+        "makeBow": 8
+      },
+      "log": 710,
+      "stone": 235,
+      "shipments": 925,
+      "stock": [
+        {
+          "id": 1,
+          "space": 207
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 35000,
+      "recipes": {
+        "saw": 98,
+        "draw": 83,
+        "catchFish": 35,
+        "raisePig": 21,
+        "dress": 9,
+        "digIron": 11,
+        "digGold": 19,
+        "grind": 30,
+        "pickaxe": 4,
+        "bake": 27,
+        "digCoal": 8,
+        "smeltIron": 11,
+        "smeltGold": 8,
+        "forgeSword": 1,
+        "makeBow": 8
+      },
+      "log": 734,
+      "stone": 243,
+      "shipments": 949,
+      "stock": [
+        {
+          "id": 1,
+          "space": 190
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 36000,
+      "recipes": {
+        "saw": 100,
+        "draw": 85,
+        "catchFish": 37,
+        "raisePig": 21,
+        "dress": 9,
+        "digIron": 11,
+        "digGold": 20,
+        "grind": 30,
+        "pickaxe": 4,
+        "bake": 28,
+        "digCoal": 8,
+        "smeltIron": 11,
+        "smeltGold": 9,
+        "forgeSword": 1,
+        "makeBow": 8
+      },
+      "log": 754,
+      "stone": 248,
+      "shipments": 972,
+      "stock": [
+        {
+          "id": 1,
+          "space": 178
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 37000,
+      "recipes": {
+        "saw": 103,
+        "draw": 89,
+        "catchFish": 38,
+        "raisePig": 22,
+        "dress": 9,
+        "digIron": 11,
+        "digGold": 20,
+        "grind": 30,
+        "pickaxe": 4,
+        "bake": 29,
+        "digCoal": 8,
+        "smeltIron": 11,
+        "smeltGold": 9,
+        "forgeSword": 1,
+        "makeBow": 9
+      },
+      "log": 779,
+      "stone": 254,
+      "shipments": 996,
+      "stock": [
+        {
+          "id": 1,
+          "space": 162
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 38000,
+      "recipes": {
+        "saw": 105,
+        "draw": 90,
+        "catchFish": 38,
+        "raisePig": 22,
+        "dress": 9,
+        "digIron": 11,
+        "digGold": 20,
+        "grind": 30,
+        "pickaxe": 4,
+        "bake": 30,
+        "digCoal": 8,
+        "smeltIron": 11,
+        "smeltGold": 9,
+        "forgeSword": 1,
+        "makeBow": 9
+      },
+      "log": 802,
+      "stone": 261,
+      "shipments": 1016,
+      "stock": [
+        {
+          "id": 1,
+          "space": 144
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 39000,
+      "recipes": {
+        "saw": 108,
+        "draw": 93,
+        "catchFish": 38,
+        "raisePig": 22,
+        "dress": 9,
+        "digIron": 11,
+        "digGold": 20,
+        "grind": 30,
+        "pickaxe": 4,
+        "bake": 30,
+        "digCoal": 8,
+        "smeltIron": 11,
+        "smeltGold": 9,
+        "forgeSword": 1,
+        "makeBow": 9
+      },
+      "log": 823,
+      "stone": 265,
+      "shipments": 1038,
+      "stock": [
+        {
+          "id": 1,
+          "space": 128
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 40000,
+      "recipes": {
+        "saw": 110,
+        "draw": 96,
+        "catchFish": 38,
+        "raisePig": 23,
+        "dress": 9,
+        "digIron": 11,
+        "digGold": 20,
+        "grind": 32,
+        "pickaxe": 4,
+        "bake": 31,
+        "digCoal": 8,
+        "smeltIron": 11,
+        "smeltGold": 9,
+        "forgeSword": 1,
+        "makeBow": 9
+      },
+      "log": 845,
+      "stone": 269,
+      "shipments": 1063,
+      "stock": [
+        {
+          "id": 1,
+          "space": 110
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 41000,
+      "recipes": {
+        "saw": 113,
+        "draw": 99,
+        "catchFish": 39,
+        "raisePig": 23,
+        "dress": 9,
+        "digIron": 11,
+        "digGold": 20,
+        "grind": 33,
+        "pickaxe": 4,
+        "bake": 32,
+        "digCoal": 8,
+        "smeltIron": 11,
+        "smeltGold": 9,
+        "forgeSword": 1,
+        "makeBow": 9
+      },
+      "log": 864,
+      "stone": 275,
+      "shipments": 1086,
+      "stock": [
+        {
+          "id": 1,
+          "space": 94
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 42000,
+      "recipes": {
+        "saw": 115,
+        "draw": 102,
+        "catchFish": 39,
+        "raisePig": 23,
+        "dress": 9,
+        "digIron": 11,
+        "digGold": 20,
+        "grind": 34,
+        "pickaxe": 4,
+        "bake": 33,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 9,
+        "forgeSword": 1,
+        "makeBow": 9
+      },
+      "log": 883,
+      "stone": 283,
+      "shipments": 1115,
+      "stock": [
+        {
+          "id": 1,
+          "space": 73
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 43000,
+      "recipes": {
+        "saw": 115,
+        "draw": 102,
+        "catchFish": 39,
+        "raisePig": 23,
+        "dress": 9,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 35,
+        "pickaxe": 4,
+        "bake": 33,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 9
+      },
+      "log": 898,
+      "stone": 291,
+      "shipments": 1135,
+      "stock": [
+        {
+          "id": 1,
+          "space": 60
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 44000,
+      "recipes": {
+        "saw": 117,
+        "draw": 105,
+        "catchFish": 40,
+        "raisePig": 23,
+        "dress": 9,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 35,
+        "pickaxe": 4,
+        "bake": 35,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 920,
+      "stone": 298,
+      "shipments": 1158,
+      "stock": [
+        {
+          "id": 1,
+          "space": 43
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 45000,
+      "recipes": {
+        "saw": 118,
+        "draw": 105,
+        "catchFish": 40,
+        "raisePig": 23,
+        "dress": 9,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 37,
+        "pickaxe": 4,
+        "bake": 35,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 946,
+      "stone": 306,
+      "shipments": 1181,
+      "stock": [
+        {
+          "id": 1,
+          "space": 27
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 46000,
+      "recipes": {
+        "saw": 121,
+        "draw": 107,
+        "catchFish": 40,
+        "raisePig": 23,
+        "dress": 9,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 38,
+        "pickaxe": 4,
+        "bake": 36,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 968,
+      "stone": 313,
+      "shipments": 1201,
+      "stock": [
+        {
+          "id": 1,
+          "space": 11
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 47000,
+      "recipes": {
+        "saw": 123,
+        "draw": 108,
+        "catchFish": 40,
+        "raisePig": 24,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 39,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 988,
+      "stone": 319,
+      "shipments": 1227,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 48000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1006,
+      "stone": 324,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 49000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1025,
+      "stone": 330,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 50000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1049,
+      "stone": 339,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 51000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1072,
+      "stone": 347,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 52000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1096,
+      "stone": 355,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 53000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1112,
+      "stone": 362,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 54000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1126,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 55000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1149,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 56000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1174,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 57000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1201,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 58000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1218,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 59000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1241,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 60000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1265,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 61000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1287,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 62000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1307,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 63000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1331,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 64000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1353,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 65000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1377,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 66000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1403,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 67000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1426,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 68000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1449,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 69000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1472,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 70000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1496,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 71000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1521,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 72000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1545,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 73000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1570,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 74000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1593,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 75000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1616,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 76000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1638,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 77000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1660,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 78000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1683,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 79000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1707,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 80000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1729,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 81000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1737,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 82000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1754,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 83000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1774,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 84000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1791,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 85000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1806,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 86000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1822,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 87000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1841,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 88000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1852,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 89000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1866,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 90000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1874,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 91000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1880,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 92000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1880,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 93000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 94000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 95000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 96000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 97000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 98000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 99000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 100000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 101000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 102000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 103000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 104000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 105000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 106000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 107000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 108000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 109000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 110000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 111000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 112000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 113000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 114000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 115000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 116000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 117000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 118000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 119000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 120000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 121000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 122000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 123000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 124000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 125000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 126000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 127000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 128000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 129000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 130000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 131000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 132000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 133000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 134000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 135000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 136000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 137000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 138000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 139000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 140000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 141000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 142000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 143000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    },
+    {
+      "tick": 144000,
+      "recipes": {
+        "saw": 123,
+        "draw": 109,
+        "catchFish": 40,
+        "raisePig": 25,
+        "dress": 10,
+        "digIron": 11,
+        "digGold": 21,
+        "grind": 44,
+        "pickaxe": 4,
+        "bake": 37,
+        "digCoal": 8,
+        "smeltIron": 12,
+        "smeltGold": 10,
+        "forgeSword": 1,
+        "makeBow": 10
+      },
+      "log": 1881,
+      "stone": 366,
+      "shipments": 1245,
+      "stock": [
+        {
+          "id": 1,
+          "space": 0
+        }
+      ],
+      "general": 3
+    }
+  ]
+}

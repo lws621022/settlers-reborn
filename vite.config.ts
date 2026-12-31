@@ -2,7 +2,8 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   base: './',
-  test: { include: ['tests/unit/**/*.test.ts'] },
+  // Keep concurrent full-world simulations within the available CPU and heap.
+  test: { maxWorkers: 2, minWorkers: 1, include: ['tests/unit/**/*.test.ts'] },
   build: {
     target: 'es2022',
     rollupOptions: {

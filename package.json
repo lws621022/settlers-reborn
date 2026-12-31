@@ -1,6 +1,6 @@
 {
   "name": "settlers-reborn",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -15,6 +15,12 @@
     "verify:saves": "vite-node scripts/verify-saves.ts",
     "samples:maps": "vite-node scripts/map-samples.ts",
     "verify:maps": "vite-node scripts/verify-maps.ts",
+    "photos:ai": "vite-node scripts/skirmish-scenes.ts && node scripts/skirmish-photos.mjs && node scripts/skirmish-photos.mjs --debug",
+    "bench:ai": "vite-node scripts/skirmish-run.ts",
+    "bench:ai:long": "vite-node scripts/skirmish-run.ts --long",
+    "verify:ai": "vite-node scripts/skirmish-replay.ts && vite-node scripts/skirmish-run.ts --replay",
+    "bench:queues": "vite-node scripts/queue-comparison.ts",
+    "verify:military:six": "vite-node scripts/military-run.ts --six",
     "bench:military": "vite-node scripts/military-scale.ts && node scripts/bench-military.mjs",
     "bench:military:long": "vite-node scripts/military-run.ts --long",
     "verify:military:supply": "vite-node scripts/military-run.ts --supply",

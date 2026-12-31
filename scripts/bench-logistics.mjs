@@ -82,7 +82,7 @@ try {
         }
       }
       if (scenario === 'town') await page.screenshot({ path: 'tmp/constructed.png' })
-      if (construction) await writeFile(military ? 'docs/v011-district.json' : 'docs/v011-construction.json', JSON.stringify(report, null, 2) + '\n')
+      if (construction) await writeFile(military ? 'docs/v012-district.json' : 'docs/v012-construction.json', JSON.stringify(report, null, 2) + '\n')
       await page.close()
     }
     if (!construction && !economics) await writeFile('docs/v06-logistics-' + suite + '.json', JSON.stringify(report, null, 2) + '\n')

@@ -5,6 +5,7 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {strict as assert} from 'node:assert'
 import cfg from '../src/data/military.json'
 
+const six=process.argv.includes('--six')
 const supply=process.argv.includes('--supply')
 const replay=process.argv.includes('--replay-long')
 const quick=process.argv.includes('--quick'),long=process.argv.includes('--long')
@@ -24,7 +25,7 @@ for(let i=0;i<ticks;i++){
      if(!b)site(s,'barracks',70,64)
      else if(!b.stage&&!d.serial){
        pop.target('porter',10)
-       for(const role of ['swordsman','archer','archer'] as const)m.command({type:'train',site:b.id,role})
+       for(const role of ['swordsman','archer','archer',...Array<'archer'>(six?3:0).fill('archer')] as const)m.command({type:'train',site:b.id,role})
      }
    }
  }
@@ -64,7 +65,7 @@ assert.equal(pop.errors+l.ledger.errors,0)
 assert(d.hits&&d.trained.sword&&d.trained.bow&&d.winner)
 if(!quick)assert(l.ledger.processed.sword&&l.ledger.processed.bow&&l.ledger.processed.iron)
 if(supply){
- writeFileSync('docs/military-supply.json',JSON.stringify({date,ticks,seed:808,ms:performance.now()-start,rows,production},null,2)+'\n')
+ writeFileSync('docs/v012-military-supply.json',JSON.stringify({date,ticks,seed:808,ms:performance.now()-start,rows,production},null,2)+'\n')
  const periods=production as {tick:number,shipments:number,recipes:Record<string,number>}[]
  for(let n=24;n<=144;n+=24){
    const cur=periods[n-1],past=periods[n-25]
@@ -75,8 +76,8 @@ if(supply){
  assert(raw.ms>=1800000&&raw.ticks===ticks&&raw.rate===4&&!raw.quick)
  const strip=(v:object)=>Object.fromEntries(Object.entries(v).filter(([k])=>k!=='ms'))
  assert.deepEqual(rows.map(strip),raw.rows.map(strip))
- writeFileSync('docs/military-production.json',JSON.stringify({seed:808,verified:rows.length,production},null,2)+'\n')
+ writeFileSync('docs/v012-military-production.json',JSON.stringify({seed:808,verified:rows.length,production},null,2)+'\n')
 }else{
 const file=long&&!quick?'military-normal-long':long?'military-long':quick?'military-drill':'military-economy'
-writeFileSync('docs/'+file+'.json',JSON.stringify({date,quick,ticks,rate,ms:performance.now()-start,seed:808,rows},null,2)+'\n')
+writeFileSync('docs/v012-'+file+(six?'-six':'')+'.json',JSON.stringify({date,quick,ticks,rate,ms:performance.now()-start,seed:808,rows},null,2)+'\n')
 }
