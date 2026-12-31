@@ -91,7 +91,7 @@ async function start() {
     build.reset()
     economy.reset()
     app.stage.addChild(session.scene.root)
-    byId('edition').textContent = session.crew.military?.post(900001)?'雙河邊境':session.map.world.atlas?.mode.free ? '自由建設' : '聚落世界'
+    byId('edition').textContent = session.crew.match?session.crew.military!.data.teams[1].name:session.crew.military?.post(900001)?'雙河邊境':session.map.world.atlas?.mode.free ? '自由建設' : '聚落世界'
     count = session.crew.config.count
     if (view) {
       if (view.grid !== controls.showGrid) byId('grid').click()

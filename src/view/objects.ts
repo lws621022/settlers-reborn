@@ -1,3 +1,4 @@
+import {cloth} from './livery'
 import { Container, Sprite } from 'pixi.js'
 import defs from '../data/buildings.json'
 import type { BuildingKind, Material, Stage, Field } from '../world/model'
@@ -10,6 +11,7 @@ import type { Bounds, Projection } from './projection'
 
 interface Item extends Point {
   key: ArtKey | Material | Field['stage'] | 'flag' | 'barrier' | 'crate' | 'log' | 'plank' | 'stone-pile'
+  owner?: number
   stage?: Stage
   width: number
   tint: number
@@ -40,9 +42,9 @@ export class Scenery {
   update(view: Bounds, flags: Point[]) {
     const map = this.map, { world } = map
     const objects: Item[] = []
-    const add = (key: Item['key'], x: number, y: number, w: number, tint = 0xffffff, mirror = false, stage?: Stage) => {
+    const add = (key: Item['key'], x: number, y: number, w: number, tint = 0xffffff, mirror = false, stage?: Stage, owner?:number) => {
       if (x + w < view.left || x - w > view.right || y + w / 2 < view.top || y - w * 1.65 > view.bottom) return
-      objects.push({ key, x, y, width: w, tint, mirror, stage })
+      objects.push({ key, x, y, width: w, tint, mirror, stage, owner })
     }
     for (const t of map.visible(view, 180)) {
       if (map.vision?.known(t)===false||t.terrain === 'water') continue
@@ -77,12 +79,12 @@ export class Scenery {
     for (const b of world.buildings) {
       const p = map.center(b)
       const width = defs[b.kind].width
-      add(b.kind, p.x, p.y, width, 0xffffff, false, b.stage)
+      add(b.kind, p.x, p.y, width, 0xffffff, false, b.stage, b.owner)
       for (const [i, k] of (b.supplies ?? []).entries()) {
         add(k === 'stone' ? 'stone-pile' : k, p.x - width * .29 + 30*i, p.y + 13, 30)
       }
     }
-    for (const flag of flags) add('flag', flag.x, flag.y, 31)
+    for (const flag of flags) add('flag', flag.x, flag.y, 31,0xffffff,false,undefined,1)
 
     this.count = 0
     objects.sort((a, b) => a.y - b.y)
@@ -90,7 +92,7 @@ export class Scenery {
       const width = key === 'flag' ? 20 : w * 1.45
       this.sprite('shadow', x + width * 0.1, y, width, width * 0.42, 0.5, 0.5)
     }
-    for (const { key, x, y, width, tint, mirror, stage } of objects) {
+    for (const { key, x, y, width, tint, mirror, stage, owner } of objects) {
       const tex = this.textures[key]
       const h = width * tex.height / tex.width
       const s = this.sprite(key, x, y, mirror ? -width : width, h, key === 'flag' ? 0.16 : 0.5,
@@ -100,6 +102,7 @@ export class Scenery {
         s.anchor.y=.62
       }
       if (stage) s.texture = constructionArt(key as BuildingKind, stage, this.textures)
+      if(!stage&&owner&&map.colors&&(key==='hall'||key==='flag'||key==='barracks'||key==='watchtower'))s.texture=cloth(tex,map.colors[owner])
       s.tint = tint
     }
     for (let i = this.count; i < this.pool.length; i++) this.pool[i].visible = false

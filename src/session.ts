@@ -56,7 +56,7 @@ export class MapSession {
       new MilitarySystem(this.crew)
     const vision=this.crew.frontier?.vision
     if(vision?.fog)this.display=new PlayerMap(vision)
-    this.map = new Projection(this.display?.world??world,vision)
+    this.map = new Projection(this.display?.world??world,vision,this.crew.match?this.crew.military!.data.teams.map(t=>t.color):undefined)
     this.camera = new Camera(this.map, viewport)
     this.scene = new Scene(this.map, textures)
     if(this.display){

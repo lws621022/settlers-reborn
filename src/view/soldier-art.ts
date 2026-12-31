@@ -3,8 +3,9 @@ import type {Role,Unit} from '../simulation/military/model'
 
 const cache=new Map<string,Texture[]>()
 const size=64,pitch=size*2,frames=28
-function paint(c:CanvasRenderingContext2D,dir:number,i:number,role:Role,enemy:boolean){
-  const blue=enemy?'#bd392b':'#246699',light=enemy?'#ff8362':'#61c1e0',shade=enemy?'#641e23':'#133956'
+function paint(c:CanvasRenderingContext2D,dir:number,i:number,role:Role,owner:number){
+  const [blue,light,shade]=owner===3?['#aa4381','#ff9bcc','#6d1c4c']:
+    owner===2?['#bd392b','#ff8362','#641e23']:['#246699','#61c1e0','#133956']
   const bow=role==='archer',rear=dir===0||dir===5,profile=dir===1||dir===4
   const gait=i<8?Math.sin(i*Math.PI/4):0,idle=i>=8&&i<12?Math.sin(i*Math.PI/2):0
   const attack=i>=12&&i<18?[-.4,-.65,.4,1,.6,.2][i-12]:0,hit=i>=18&&i<20
@@ -94,7 +95,7 @@ export function soldier(role:Role,owner:number,dir:number,frame:number){
     const c=canvas.getContext('2d')!
     for(let d=0;d<6;d++)for(let i=0;i<frames;i++){
       c.setTransform(2,0,0,2,(i+.5)*pitch,d*pitch+97)
-      paint(c,d,i,role,owner===2)
+      paint(c,d,i,role,owner)
     }
     const {source}=Texture.from(canvas)
     source.autoGenerateMipmaps=true

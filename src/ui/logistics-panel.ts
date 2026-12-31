@@ -85,7 +85,7 @@ export class LogisticsPanel {
   pick(point: Point) {
     const { map, scene, camera } = this.session()
     const id = index(map.world, map.pick(point))
-    if (!this.l || !map.world.goods.has(id) || scene.workers.pick(point, camera.zoom) && this.panel.hidden) return false
+    if (!this.l || map.world.goods.get(id)?.owner!==1 || scene.workers.pick(point, camera.zoom) && this.panel.hidden) return false
     this.tile = id
     this.toggle(true)
     return true
@@ -111,7 +111,7 @@ export class LogisticsPanel {
     for (const k of materials) {
       const b = ledger.balance(k)
       if (document.getElementById(k + '-ground')) {
-        put(k + '-ground', fog?[...piles.values()].reduce((n,p)=>p.kind===k?n+p.amount:n,0):b.ground)
+        put(k + '-ground', fog?[...piles.values()].reduce((n,p)=>p.owner===s.owner&&p.kind===k?n+p.amount:n,0):b.ground)
         put(k + '-carried', b.carried)
         put(k + '-stored', b.stored)
       }
@@ -129,7 +129,7 @@ export class LogisticsPanel {
     }
     put('roster', lines.join('\n'))
     const p = this.tile === undefined ? undefined : piles.get(this.tile)
-    put('pile-info', p && supported(p.kind) ? rules.materials[p.kind].name + '堆 #' + p.id + ' (' + p.col + ',' + p.row
+    put('pile-info', p?.owner===s.owner && supported(p.kind) ? rules.materials[p.kind].name + '堆 #' + p.id + ' (' + p.col + ',' + p.row
       + ')　' + p.amount + '/' + p.capacity + '　預約 ' + p.reserved : (fog?'視野內地面共 ':'地面共 ') + piles.size + ' 堆 · 點物資堆查看預約')
     const key = [...shipping.active.keys()].join(',')
     if (this.list !== key) {

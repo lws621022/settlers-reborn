@@ -11,6 +11,10 @@ const colors: Record<Terrain, number[]> = {
 }
 
 export class Minimap {
+  private faction(id:number,fallback:string){
+    const tint=this.map.colors?.[id]
+    return tint===undefined?fallback:'#'+tint.toString(16).padStart(6,'0')
+  }
   private readonly base = document.createElement('canvas')
   constructor(private readonly canvas: HTMLCanvasElement, private readonly map: Projection) {
     this.base.width = canvas.width = 512
@@ -50,7 +54,7 @@ export class Minimap {
       const t=world.tiles[id],x=Math.round((t.col+(t.row&1)*.5)*w),y=Math.round(t.row*h)
       const tw=Math.round((t.col+1+(t.row&1)*.5)*w)-x,th=Math.round((t.row+1)*h)-y
       const rgb=colors[t.terrain],r=world.resources.get(id)
-      ctx.fillStyle=!vision!.seen[id]?'#111e2a':world.goods.has(id)?'#ffe799':t.owner===1?'#2565bd':t.owner===2?'#a3362b':
+      ctx.fillStyle=!vision!.seen[id]?'#111e2a':world.goods.has(id)?'#ffe799':t.owner===1?this.faction(1,'#2565bd'):t.owner===2?this.faction(2,'#a3362b'):
         r?.kind==='tree'?'#245731':r?.kind==='stone'?'#cabb98':'rgb('+rgb.join(',')+')'
       ctx.fillRect(x,y,tw,th)
       if(vision!.seen[id]&&!vision!.counts[id]){ctx.fillStyle='rgba(20,35,55,.65)';ctx.fillRect(x,y,tw,th)}

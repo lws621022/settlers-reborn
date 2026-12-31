@@ -14,7 +14,7 @@
     <div class="hud" hidden>
       <header class="brand panel">
         <img src="./art/crest.svg" alt="">
-        <div><h1>Settlers Reborn</h1><div class="version"><b id="edition">聚落世界</b> <span>v0.11</span></div></div>
+        <div><h1>Settlers Reborn</h1><div class="version"><b id="edition">聚落世界</b> <span>v0.12</span></div></div>
       </header>
       <div class="crew-bar panel">
         <button id="workers" aria-label="工人管理" aria-expanded="false" title="工人管理 (J)"><i data-icon="crew"></i>工人 <strong id="worker-count">0</strong></button>
@@ -105,6 +105,8 @@
       <button id="objective" class="panel" hidden></button>
       <section class="panel" id="army-panel" aria-label="軍事管理" hidden>
         <header><img src="./art/barracks.svg" alt=""><div><h2>軍事管理</h2><small id="regiment"></small></div><button id="army-close" aria-label="關閉軍事">×</button></header>
+        <div id="duel-banners" hidden></div>
+        <details id="ai-trace" hidden><summary>開發者 · 電腦決策</summary><pre id="ai-log"></pre></details>
         <div class="army-tabs"><button data-tab="orders">軍令</button><button data-tab="training">兵營</button><button data-tab="posts">據點</button></div>
         <div id="army-orders">
           <p id="squad"></p>
@@ -283,9 +285,31 @@
     </div>
     <div id="loading"><img src="./art/crest.svg" alt=""><span>正在繪製地圖…</span></div>
   </main>
+  <dialog id="duel" class="panel" aria-labelledby="duel-title">
+    <form id="duel-form">
+      <header><div><small>邊境戰役　／　雙城河谷</small><h2 id="duel-title">單人遭遇戰</h2></div>
+        <button type="button" id="duel-close" data-icon="close" aria-label="關閉遭遇戰設定"></button>
+      </header>
+      <div class="standards">
+        <section><div id="your-flag"></div><label>我方勢力<select id="your-clan"></select></label><p id="your-traits"></p></section>
+        <section><div id="their-flag"></div><label>電腦勢力<select id="their-clan"></select></label><p id="their-traits"></p></section>
+      </div>
+      <div class="duel-options">
+        <label>電腦難度<select id="ai-level"></select></label>
+        <label>初始物資<select id="duel-goods"><option value="standard">標準補給</option><option value="rich">充裕補給</option></select></label>
+        <label>地圖大小<select id="duel-size"></select></label>
+        <label>地圖種子<input id="duel-seed" type="number" min="0" max="4294967295" required value="808"></label>
+        <label>勝利條件<select id="duel-goal"></select></label>
+        <label>我方起點<select id="duel-side"><option value="west">西岸</option><option value="east">東岸</option></select></label>
+      </div>
+      <div class="brief"><img src="./art/frontierFort.svg" alt=""><div><strong id="duel-rules"></strong><p id="duel-brief"></p></div></div>
+      <footer><small>開始前請先儲存目前進度。</small><button type="submit" id="duel-start" class="gold">開始遭遇戰</button></footer>
+    </form>
+  </dialog>
   <dialog class="panel" id="resolution">
-    <img src="./art/frontierFort.svg" alt=""><small>雙 河 邊 境</small>
+    <img src="./art/frontierFort.svg" alt=""><small id="battle-name">雙 河 邊 境</small>
     <h2 id="verdict"></h2><p id="conclusion"></p>
+    <div id="battle-summary" hidden></div>
     <button class="gold" id="watch">繼續觀看</button><button id="rematch">重新開始</button><button id="war-menu">返回主選單</button>
   </dialog>
   <dialog id="save-menu" class="panel" aria-labelledby="menu-title">
@@ -299,6 +323,7 @@
         <button id="continue-game" class="gold">繼續遊戲</button>
         <button id="map-setup">新遊戲設定</button>
         <button id="map-editor">地圖編輯器</button>
+        <button id="skirmish">單人遭遇戰</button>
         <button id="trial-normal">雙河邊境 · 經濟</button>
         <button id="trial-quick">雙河邊境 · 快速</button>
         <button id="new-game">開始新遊戲</button>

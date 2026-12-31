@@ -44,7 +44,7 @@ export function drawTerritory(map: Projection, claimed: ReadonlySet<number>) {
     }
     const points = loop.flatMap(p => [p.x, p.y])
     line.poly(points).stroke({ color: 0x15356b, alpha: 0.32, width: 8, join: 'round' })
-    line.poly(points).stroke({ color: 0x235ddc, alpha: 0.94, width: 4.5, join: 'round' })
+    line.poly(points).stroke({ color: map.colors?.[1]??0x235ddc, alpha: 0.94, width: 4.5, join: 'round' })
     const perimeter = loop.reduce((sum, p, i) => {
       const next = loop[(i + 1) % loop.length]
       return sum + Math.hypot(next.x - p.x, next.y - p.y)
@@ -67,7 +67,7 @@ export function drawTerritory(map: Projection, claimed: ReadonlySet<number>) {
       }
       offset += len
     }
-    line.stroke({ color: 0xa4e3ff, width: 1.9, cap: 'round' })
+    line.stroke({ color: map.colors?0xffefb0:0xa4e3ff, width: 1.9, cap: 'round' })
   }
   return { line, flags }
 }

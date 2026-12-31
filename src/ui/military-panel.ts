@@ -1,4 +1,7 @@
 import './military.css'
+import {SkirmishPanel} from './skirmish-panel'
+import {encounter} from '../simulation/skirmish/match'
+import type {Settings} from '../simulation/skirmish/settings'
 import type {MapSession} from '../session'
 import type {Game} from '../save/schema'
 import {byId,notify} from './hud'
@@ -20,6 +23,7 @@ const labels={Idle:'待命',Moving:'移動',Guarding:'防守',Patrolling:'巡邏
 
 interface Access {current():MapSession;load(game:Game):void;freeze(value:boolean):void}
 export class MilitaryPanel {
+  private duel=new SkirmishPanel(options=>this.begin(options))
   private panel=byId('army-panel')
   private tab:Tab='orders'
   private shape:'line'|'square'='square'
@@ -41,7 +45,7 @@ export class MilitaryPanel {
     button('army-cancel',()=>this.open('orders'))
     button('trial-normal',()=>this.begin('trial'))
     button('trial-quick',()=>this.begin('quick'))
-    button('objective',()=>this.locate(cfg.objective))
+    button('objective',()=>this.locate(this.game.crew.match?.objective??cfg.objective))
     button('army-all',()=>{this.choose(this.army.map(u=>u.id));this.refresh()})
     button('army-locate',()=>this.focus())
     button('army-add',()=>{this.add=!this.add;byId('army-add').setAttribute('aria-pressed',String(this.add))})
@@ -64,7 +68,7 @@ export class MilitaryPanel {
     button('rally',()=>this.aim('rally','設定集合點'))
     button('watch',()=>this.watch())
     button('war-menu',()=>{this.watch();byId('menu').click()})
-    button('rematch',()=>this.begin(this.m!.data.mode==='trial'?'trial':'quick',true))
+    button('rematch',()=>this.begin(this.game.crew.match?.options??(this.m!.data.mode==='trial'?'trial':'quick'),true))
     dialog().oncancel=e=>{e.preventDefault();this.watch()}
     for(const id of ['frontier','build','paths','workers','stock','economy','menu','help'])byId(id).addEventListener('click',()=>this.close())
     window.addEventListener('keydown',e=>{
@@ -79,8 +83,8 @@ export class MilitaryPanel {
     },true)
     this.pointer()
   }
-  private async begin(mode:'trial'|'quick',repeat=false){
-    if(!repeat&&!confirm('開始雙河邊境？未儲存的進度會遺失。'))return
+  private async begin(mode:'trial'|'quick'|Settings,repeat=false){
+    if(typeof mode==='string'&&!repeat&&!confirm('開始雙河邊境？未儲存的進度會遺失。'))return
     if(dialog().open)dialog().close()
     if(byId<HTMLDialogElement>('save-menu').open)byId('back-game').click()
     this.access.freeze(true)
@@ -88,8 +92,13 @@ export class MilitaryPanel {
     loading.hidden=false
     const previous=loading.innerHTML
     try{
-      text('loading',mode==='quick'?'雙河邊境 · 正在備料、建造及訓練…':'雙河邊境 · 開闢河谷…')
+      text('loading',typeof mode!=='string'?'雙城河谷 · 檢查道路、礦產與兩岸起點…':mode==='quick'?'雙河邊境 · 正在備料、建造及訓練…':'雙河邊境 · 開闢河谷…')
       await new Promise(requestAnimationFrame)
+      if(typeof mode!=='string'){
+        this.access.load(encounter(mode))
+        notify('雙城河谷 · 先建造鋸木廠與住宅，再發展糧食及軍備')
+        return
+      }
       const g=trial(mode)
       if(mode==='quick'){
         let batch=performance.now()
@@ -228,7 +237,7 @@ export class MilitaryPanel {
     byId('army-box').hidden=byId('army-cancel').hidden=true
     byId('army').setAttribute('aria-expanded','false')
   }
-  reset(){this.close();this.watched=false;this.elapsed=500;this.add=false;byId('army-add').setAttribute('aria-pressed','false')}
+  reset(){this.close();this.duel.reset(this.game.crew.match);this.watched=false;this.elapsed=500;this.add=false;byId('army-add').setAttribute('aria-pressed','false')}
   private refresh(){
     const m=this.m!,s=m.s,d=m.data,l=s.logistics!,army=this.army
     const swords=army.filter(u=>u.role==='swordsman').length
@@ -241,7 +250,7 @@ export class MilitaryPanel {
       const count=s.workers.filter(w=>availableCitizen(m,w)).length
       const stock=(k:'sword'|'bow')=>l.stores.reduce((n,p)=>n+p.stock[k],0)
       text('army-stock','可招募 '+count+' 人　倉庫　劍 '+stock('sword')+'　弓 '+stock('bow'))
-      const schools=s.changes.world.buildings.filter(b=>b.kind==='barracks'&&!b.stage)
+      const schools=s.changes.world.buildings.filter(b=>b.owner===s.owner&&b.kind==='barracks'&&!b.stage)
       const menu=select('school')
       if([...menu.options].map(a=>a.value).join()!==schools.map(b=>b.id).join()){
         menu.replaceChildren(...schools.map(b=>new Option('兵營 #'+b.id+'　'+b.col+' , '+b.row,String(b.id))))
@@ -288,7 +297,7 @@ export class MilitaryPanel {
         }))
       }
       posts.forEach((p,i)=>{
-        const g=d.units.filter(u=>u.station===p.id&&m.eye(1).live(s.person(u.id)!.cell))
+        const g=m.field.filter(u=>u.station===p.id&&m.eye(1).live(m.soldier(u.id)!.cell))
         list.children[i].querySelector('small')!.textContent=(p.id===central?'中央據點':defs[p.kind].name)+' · '+d.teams[p.owner].name+
          '　耐久 '+p.hp+' / '+cfg[p.kind].hp+'　駐軍 '+g.filter(u=>u.inside).length+' / '+defs[p.kind].military+
          (p.owner===1?'　預約 '+g.filter(u=>!u.inside).length:'')+(p.contested?'　爭奪中':p.progress?'　占領 '+Math.floor(p.progress*100/cfg.capture)+'%':'')
@@ -305,10 +314,13 @@ export class MilitaryPanel {
     byId('objective').hidden=!p
     if(!m)return
     for(const id of this.selected)if(!m.units.has(id))this.selected.delete(id)
-    if(!this.panel.hidden)this.refresh()
+    if(!this.panel.hidden){this.refresh();this.duel.debug(m.s.match)}
     if(!p)return
     const d=m.data
-    const clock=(ticks:number)=>Math.ceil(ticks/20)+' 秒'
+    const clock=(ticks:number)=>{
+      const seconds=Math.ceil(ticks/20)
+      return m.s.match&&seconds>=60?Math.floor(seconds/60)+' 分 '+seconds%60+' 秒':seconds+' 秒'
+    }
     const owner=p.owner===1?'我方':p.owner===2?'敵方':'中立'
     const status=d.begin===10000000?'備戰中':d.winner?d.winner===1?'已勝利':'已失守':d.begin>m.s.tick?'準備期 '+clock(d.begin-m.s.tick):
       p.contested?'爭奪中 · 暫停計時':p.captor?'易主中 · 暫停計時':owner+' · '+clock(cfg.hold-d.hold)
@@ -317,6 +329,7 @@ export class MilitaryPanel {
       this.access.freeze(true)
       text('verdict',d.winner===1?'勝利':'失敗')
       text('conclusion',d.teams[d.winner].name+'持續控制中央據點 120 秒。')
+      this.duel.report(m.s.match)
       dialog().showModal()
     }
   }

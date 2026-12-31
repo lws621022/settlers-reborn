@@ -14,7 +14,7 @@ export class Projection {
   readonly width: number
   readonly height: number
   maxRise: number
-  constructor(readonly world: World,readonly vision?:import('../simulation/territory/vision').VisionSystem) {
+  constructor(readonly world: World, readonly vision?:import('../simulation/territory/vision').VisionSystem, readonly colors?:readonly number[]) {
     this.width = world.width * DX
     this.height = world.height * DY
     this.centers = world.tiles.map(project)

@@ -33,7 +33,7 @@ export class WorkerLayer {
     let limit = Math.max(14, 11 / zoom)
     for (let i = 0; i < this.visible; i++) {
       const { body, who } = this.pool[i]
-      if(military?!who.weapon:who.duty)continue
+      if(military?!who.weapon:who.duty||who.owner!==1)continue
       const d = Math.hypot((body.x - point.x) * 1.25, body.y - 13 - point.y)
       if (d < limit) { best = who; limit = d }
     }
@@ -61,7 +61,7 @@ export class WorkerLayer {
     const bounds = camera.bounds, g = this.overlay.clear()
     this.army.update(s.military,alpha)
     this.visible = 0
-    for (const w of s.workers) {
+    for(const roster of s.match?.players??[s])for (const w of roster.workers) {
       if(this.map.vision?.live(w.cell)===false)continue
       const a = projectedPose(this.map, w.previous), b = projectedPose(this.map, w)
       const x = mix(a.x, b.x, alpha), y = mix(a.y, b.y, alpha)
@@ -87,7 +87,7 @@ export class WorkerLayer {
       if (x < bounds.left - 20 || x > bounds.right + 20 || y < bounds.top - 8 || y > bounds.bottom + 38) continue
       const { body, shadow } = this.sprite(w)
       const phase = s.tick + w.id * 3
-      const task = w.jobId ? s.jobs.all.get(w.jobId)?.task.kind : undefined
+      const task = w.jobId ? roster.jobs.all.get(w.jobId)?.task.kind : undefined
       const handling = task === 'pickup' || task === 'deliver'
       const frame = w.state === 'Working' ? 12 + (handling ? Math.floor(w.delay / 2) % 6 : Math.floor(phase / 3) % 6)
         : w.next || w.previous.next ? Math.floor(w.walk * 12) % 8 : 8 + Math.floor(phase / 7) % 4
@@ -95,7 +95,8 @@ export class WorkerLayer {
       shadow.position.set(x + 2, y)
       body.position.set(x, y)
       body.zIndex = y
-      const u=s.military?.units.get(w.id)
+      const u=s.military?.unit(w.id)
+      body.tint=w.owner!==s.owner&&!u?0xffb9a5:0xffffff
       if(u)this.army.pose(s.military!,u,w,body,g)
       else{
         body.texture=workerAtlas(w.profession,w.cargo?.kind)[frameIndex(w.direction,frame)]

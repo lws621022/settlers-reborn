@@ -161,7 +161,7 @@ export class ConstructionPanel {
     if(map.vision?.live(p)===false)return true
     if (scene.workers.pick(point, camera.zoom)) return false
     const b = changes.buildingAt(p)
-    if (!b) return false
+    if (!b||b.owner!==1) return false
     if (b.kind === 'hall') {
       if (byId('logistics').hidden) byId('stock').click()
     } else this.open(b.id)
@@ -225,7 +225,7 @@ export class ConstructionPanel {
         lines.push(rules.materials[k].name + '　送達 ' + have + '/' + a.cost[k] + '　在途 ' + m.incoming(k) + '　尚缺 ' + (a.cost[k] - have))
       }
       if (a.cost.plank && !a.paid.plank && m.stock.plank < a.cost.plank &&
-        !map.world.buildings.some(x => x.kind === 'mill' && !x.stage)) lines.push('木板不足，請先建造鋸木廠')
+        !map.world.buildings.some(x => x.owner===1&&x.kind === 'mill' && !x.stage)) lines.push('木板不足，請先建造鋸木廠')
     } else {
       for (const p of crew.logistics!.ports.filter(p => p.active && p.building === b)) {
         const label = p.port === 'warehouse' ? '庫存' : p.port === 'input' ? '輸入' : '輸出'
